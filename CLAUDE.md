@@ -783,10 +783,30 @@ cruz del campanario y el Cristo del frontis. **No usar el logo**: es casi
 cuadrado y con transparencia, y WhatsApp lo rellena de negro. Por la misma
 razón el `twitter:card` es `summary_large_image` y no `summary`.
 
-Los valores de DNS que da Vercel para este proyecto son `A 76.76.21.21` y
-`CNAME cname.vercel-dns.com`, pero **ya no son los mismos para todos los
-proyectos**: si alguna vez hay que rehacerlos, se miran en Settings → Domains,
-no en un tutorial.
+El DNS lo lleva **Vercel**, no NIC Chile: en NIC Chile están puestos
+`ns1.vercel-dns.com` y `ns2.vercel-dns.com`, y la zona vive en Vercel. **NIC
+Chile no aloja zonas DNS** —su propia FAQ dice que no entrega servicio de DNS
+primario—, así que no hay donde poner un registro A allí; el único camino es
+delegar a un tercero.
+
+**La trampa que costó una hora:** un dominio añadido al proyecto por API queda
+con `zone: false` y `serviceType: "external"`, es decir, Vercel espera que los
+registros los pongas en otro proveedor y **sus propios servidores devuelven
+REFUSED** para ese dominio. Delegar a ellos en ese estado deja el dominio
+muerto, sin ningún error visible. La zona solo se crea al dar de alta el
+dominio **a nivel de cuenta** con `zone: true`, y eso no se puede cambiar en un
+dominio ya existente: hay que darlo de baja y volver a crearlo. Se comprueba
+así, y tiene que decir `NOERROR` con la marca `aa`:
+
+```bash
+dig SOA plourdeslaserena.cl @ns1.vercel-dns.com
+```
+
+Los registros los crea y mantiene Vercel solo. **No fijarlos a mano ni copiar
+una IP de un tutorial**: la documentación de Vercel los escribe como
+`your_project_ip` porque son propios de cada proyecto, y aquí resultaron ser
+`216.198.79.1` y `216.198.79.65`, no el `76.76.21.21` que recomienda su API
+para DNS externo.
 
 ## Despliegue
 
