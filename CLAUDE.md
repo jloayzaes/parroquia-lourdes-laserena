@@ -43,12 +43,14 @@ sitio/
 
 ## La regla que más importa
 
-**La cabecera, el menú y el pie están duplicados en las 12 páginas.** Es el
+**La cabecera, el menú y el pie están duplicados en las 13 páginas.** Es el
 precio de no tener build. Cualquier cambio en un elemento compartido —un dato de
-contacto, un ítem del menú, el pie— hay que aplicarlo en **las doce**, no en una.
+contacto, un ítem del menú, el pie— hay que aplicarlo en **las trece**, no en una.
 
-El menú tiene **nueve botones**: Inicio · Nuestra parroquia · Horarios ·
-Sacramentos · Servicios · Certificados · Capillas · Pastorales · **Avisos**.
+El menú tiene **diez botones**: Inicio · Nuestra parroquia · Horarios ·
+**Calendario** · Sacramentos · Servicios · Certificados · Capillas ·
+Pastorales · **Avisos**. Calendario va detrás de Horarios a propósito: uno es
+lo que se repite cada semana y el otro lo que pasa este mes.
 
 **Avisos cierra la fila** y se distingue solo por el peso
 (`.menu__enlace--destacado`): mismo azul parroquial que los demás, en negrita, sin
@@ -56,9 +58,9 @@ fondo ni ícono. Es deliberadamente sutil —se probó como botón celeste y el 
 lo pidió más discreto—, así que no volver a agregarle caja, color propio ni ícono.
 Cuando está activo sigue la regla general: celeste con subrayado inset.
 
-El menú horizontal ocupa 1076px y cabe justo sobre **1180px**, que es el umbral del
-menú táctil; quedan 32px de holgura. **Un décimo botón obliga a repensar el menú**,
-no basta con sumarlo.
+Con esos diez botones el menú ocupa **966px** y en el quiebre de 1180 quedan
+**142px de holgura**. Ya se gastó el margen que había: **un botón más no cabe**,
+y habría que repensar el menú en vez de sumarlo.
 
 Conviene hacerlo con un script en vez de a mano:
 
@@ -483,6 +485,57 @@ Lo que la parroquia aún no confirma se marca literalmente así:
 Al completarlo se borra el `<span>` entero y se escribe el texto real. **No
 inventar** requisitos, documentos, nombres de coordinadores ni horarios: si el
 dato no está, se deja marcado.
+
+## Calendario del mes
+
+`calendario.html` publica las celebraciones, conmemoraciones y fiestas del mes
+en curso: lo que no cabe en Horarios porque no se repite cada semana.
+
+**Lo único que se edita es la lista `<ol class="agenda" data-mes="AAAA-MM">`.**
+La cuadrícula del mes la dibuja `iniciarCalendario()` a partir de ella: no hay
+que contar días, ni escribir la tabla, ni acertar en qué día de la semana cae
+el 1. Al cambiar de mes se tocan dos cosas y tienen que coincidir: el `<h1>` y
+el `data-mes`. La página lleva un comentario con las instrucciones de copiar y
+pegar, como `avisos.html`; mantenerlo al día si cambia la estructura.
+
+**El orden importa y es deliberado: la lista se ve por defecto y la cuadrícula
+no.** `.calendario` nace en `display: none` y solo aparece cuando el
+JavaScript ha podido dibujarla, momento en que marca la sección con
+`.con-calendario`. Si el JavaScript no corre, el mes se sigue leyendo entero
+como agenda y no queda ningún hueco. Es la misma regla de la red de seguridad
+del revelado: una cuadrícula que no aparece es un detalle, un mes de
+actividades que no aparece, no. **No invertirlo.**
+
+Bajo **760px la cuadrícula se esconde** y manda la agenda: siete columnas en
+un teléfono obligan a encoger el texto por debajo de lo legible, y la lista
+ahí se lee mejor de todas formas.
+
+Las actividades con texto abren una **ventana de detalle** (`.detalle`), que
+sigue las mismas reglas que el visor de fotografías: Escape, botón o pinchar
+fuera, y el foco vuelve a donde se pinchó. **El foco se pide con
+`enfocarPronto()`, que espera dos cuadros de pantalla**: en el mismo tick la
+ventana sigue en `visibility: hidden` y el navegador ignora el `focus()`, así
+que el teclado se quedaba detrás del diálogo; y con un solo cuadro fallaba la
+primera apertura, porque hasta entonces no se había pintado nunca. El visor de
+fotografías tenía el mismo fallo y se corrigió a la vez.
+
+`.actividad--destacada` va en **azul profundo, no en azul medio**:
+`--celeste-sobre-azul` está medido contra el azul profundo (7,52) y sobre el
+medio cae a **4,34**, por debajo del mínimo. Conviene reservarlo para dos o
+tres actividades del mes.
+
+**La portada no tiene copia de las actividades.** El bloque «Este mes en la
+parroquia» (`#este-mes`) las trae con `fetch` desde `calendario.html` y muestra
+las tres más próximas, descartando las que ya pasaron. Es a propósito: con dos
+listas separadas se termina como se terminó con la kermés de septiembre. Si la
+petición falla, el bloque se queda con su título y su botón, que es lo que de
+verdad hace falta, y `.proximas` sin hijos no ocupa alto, así que no deja hueco.
+
+**Lo que hay publicado hoy son tres actividades de ejemplo**, marcadas con
+`[EJEMPLO]` en el título. Están puestas a petición de la parroquia para ver el
+mecanismo funcionando, pero **hay que reemplazarlas por actividades reales o
+borrarlas antes de difundir la página**: contradicen la regla de no dejar
+contenido de muestra en el sitio publicado.
 
 ## Avisos
 

@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/thin/style.css">
-<link rel="stylesheet" href="assets/css/sitio.css?v=eb46a7e0">
+<link rel="stylesheet" href="assets/css/sitio.css?v=820444a9">
 </head>
 <body>
 <a class="salto-contenido" href="#contenido">Ir al contenido</a>
@@ -100,6 +100,9 @@
       </li>
       <li class="menu__item">
         <a class="menu__enlace" href="horarios.html">Horarios</a>
+      </li>
+      <li class="menu__item">
+        <a class="menu__enlace" href="calendario.html">Calendario</a>
       </li>
       <li class="menu__item">
         <a class="menu__enlace" href="sacramentos.html">Sacramentos</a>
@@ -260,6 +263,20 @@
       </div>
     </section>
 
+    <!-- Este mes en la parroquia
+         NO SE EDITA AQUÍ. El contenido lo trae sitio.js desde calendario.html,
+         que es el único sitio donde se escriben las actividades. Así no hay
+         dos listas que puedan quedar desacompasadas, que es exactamente lo
+         que pasó con la kermés de septiembre. Si el navegador no puede
+         traerlo, queda el título y el enlace, que es lo que importa. -->
+    <section class="bloque bloque--sup centrado" id="este-mes">
+      <p class="antetitulo">Calendario</p>
+      <h2 class="titulo-grande mb-8">Este mes en la <strong>parroquia</strong></h2>
+      <p class="bajada" style="margin:0 auto 38px;font-size:18px;color:var(--texto-3)">Celebraciones, conmemoraciones y fiestas de las próximas semanas.</p>
+      <div class="proximas" data-origen="calendario.html"></div>
+      <p style="margin-top:34px"><a class="boton" href="calendario.html">Ver el calendario del mes</a></p>
+    </section>
+
     <!-- Avisos (los más recientes; la lista completa está en avisos.html) -->
     <section class="bloque bloque--sup bloque--celeste centrado">
       <p class="antetitulo">Vida parroquial</p>
@@ -394,6 +411,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=3aa6aeba"></script>
+<script src="assets/js/sitio.js?v=753aaf0a"></script>
 </body>
 </html>

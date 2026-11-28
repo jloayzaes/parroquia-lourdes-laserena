@@ -282,7 +282,11 @@ var ENDPOINT_CERTIFICADOS = "";
       pie.hidden = !foto.alt;
       visor.classList.add("visor--abierto");
       document.body.style.overflow = "hidden";
-      cerrar.focus();
+      // El foco va dos cuadros después. En el mismo tick la ventana sigue en
+      // visibility:hidden y el navegador ignora el focus(), así que el teclado
+      // se quedaba detrás del diálogo; y con un solo cuadro fallaba la primera
+      // vez, porque hasta entonces no se había pintado nunca.
+      enfocarPronto(cerrar);
     }
     function ocultar() {
       visor.classList.remove("visor--abierto");
@@ -308,6 +312,277 @@ var ENDPOINT_CERTIFICADOS = "";
     });
   }
 
+
+  /* ------------------------------------------------------------------------
+     7. Calendario del mes
+     Lee <ol class="agenda" data-mes="AAAA-MM"> y dibuja la cuadrícula del mes
+     en <div class="calendario">. La lista es la fuente: si esta función no
+     corre, el mes se sigue leyendo entero como agenda. Por eso la cuadrícula
+     nace oculta en el CSS y solo aparece cuando aquí se ha podido dibujar.
+     ------------------------------------------------------------------------ */
+  var DIAS_CORTOS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+  var DIAS_LARGOS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+               "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+  function iniciarCalendario() {
+    var agenda = document.querySelector(".agenda[data-mes]");
+    var rejilla = document.querySelector(".calendario");
+    if (!agenda) return;
+
+    var mes = agenda.getAttribute("data-mes") || "";
+    var partes = mes.split("-");
+    if (partes.length !== 2) return;
+    var anio = parseInt(partes[0], 10);
+    var numMes = parseInt(partes[1], 10) - 1;
+    if (isNaN(anio) || isNaN(numMes) || numMes < 0 || numMes > 11) return;
+
+    /* --- Leer las actividades y ordenarlas por fecha y hora --------------- */
+    var actos = [];
+    Array.prototype.forEach.call(agenda.querySelectorAll(".actividad"), function (li, i) {
+      var fecha = li.getAttribute("data-fecha") || "";
+      var t = fecha.split("-");
+      if (t.length !== 3) return;
+      var hora = texto(li, ".actividad__hora");
+      actos.push({
+        nodo: li,
+        dia: parseInt(t[2], 10),
+        anio: parseInt(t[0], 10),
+        mes: parseInt(t[1], 10) - 1,
+        hora: hora,
+        orden: (hora.match(/\d{1,2}:\d{2}/) || ["99:99"])[0],
+        titulo: texto(li, ".actividad__titulo"),
+        lugar: texto(li, ".actividad__lugar"),
+        detalle: texto(li, ".actividad__texto"),
+        destacada: li.classList.contains("actividad--destacada"),
+        indice: i
+      });
+    });
+    actos.sort(function (a, b) {
+      if (a.dia !== b.dia) return a.dia - b.dia;
+      if (a.orden !== b.orden) return a.orden < b.orden ? -1 : 1;
+      return a.indice - b.indice;
+    });
+
+    /* --- Poner cada actividad en su sitio dentro de la lista -------------- */
+    actos.forEach(function (acto) {
+      agenda.appendChild(acto.nodo);
+      if (!acto.nodo.querySelector(".actividad__dia")) {
+        var rotulo = document.createElement("p");
+        rotulo.className = "actividad__dia";
+        var d = new Date(acto.anio, acto.mes, acto.dia);
+        rotulo.textContent = DIAS_LARGOS[(d.getDay() + 6) % 7].replace(/^./, function (c) {
+          return c.toUpperCase();
+        }) + " " + acto.dia;
+        acto.nodo.insertBefore(rotulo, acto.nodo.firstChild);
+      }
+    });
+
+    var ventana = crearVentana();
+
+    /* --- Dibujar la cuadrícula ------------------------------------------- */
+    if (rejilla) {
+      var primero = new Date(anio, numMes, 1);
+      // getDay() da 0 para domingo; la semana aquí empieza en lunes.
+      var huecoInicial = (primero.getDay() + 6) % 7;
+      var diasDelMes = new Date(anio, numMes + 1, 0).getDate();
+      var hoy = new Date();
+      var esMesActual = hoy.getFullYear() === anio && hoy.getMonth() === numMes;
+
+      var html = "";
+      DIAS_CORTOS.forEach(function (d) {
+        html += '<div class="calendario__rotulo">' + d + "</div>";
+      });
+      for (var h = 0; h < huecoInicial; h++) {
+        html += '<div class="calendario__dia calendario__dia--fuera"></div>';
+      }
+      for (var dia = 1; dia <= diasDelMes; dia++) {
+        var clase = "calendario__dia";
+        if (esMesActual && hoy.getDate() === dia) clase += " calendario__dia--hoy";
+        html += '<div class="' + clase + '"><span class="calendario__numero">' + dia + "</span>";
+        actos.forEach(function (acto) {
+          if (acto.dia !== dia) return;
+          html += '<button type="button" class="calendario__acto' +
+            (acto.destacada ? " calendario__acto--destacada" : "") +
+            '" data-acto="' + acto.indice + '">' +
+            (acto.hora ? "<strong>" + escapar(acto.hora) + "</strong>" : "") +
+            escapar(acto.titulo) + "</button>";
+        });
+        html += "</div>";
+      }
+      // Completar la última semana para que la caja no quede dentada.
+      var ocupadas = huecoInicial + diasDelMes;
+      var sobran = (7 - (ocupadas % 7)) % 7;
+      for (var f = 0; f < sobran; f++) {
+        html += '<div class="calendario__dia calendario__dia--fuera"></div>';
+      }
+      rejilla.innerHTML = html;
+      rejilla.removeAttribute("aria-hidden");
+      // La sección solo se marca cuando la cuadrícula existe de verdad.
+      var seccion = rejilla.closest("section") || rejilla.parentNode;
+      seccion.classList.add("con-calendario");
+
+      rejilla.addEventListener("click", function (e) {
+        var boton = e.target.closest(".calendario__acto");
+        if (!boton) return;
+        var acto = actos[parseInt(boton.getAttribute("data-acto"), 10)];
+        if (acto) ventana.abrir(acto, boton);
+      });
+    }
+
+    /* --- La agenda también abre la ventana -------------------------------- */
+    actos.forEach(function (acto) {
+      if (!acto.detalle) return;
+      acto.nodo.setAttribute("tabindex", "0");
+      acto.nodo.setAttribute("role", "button");
+      acto.nodo.style.cursor = "pointer";
+      acto.nodo.addEventListener("click", function () { ventana.abrir(acto, acto.nodo); });
+      acto.nodo.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ventana.abrir(acto, acto.nodo); }
+      });
+    });
+
+    function texto(li, sel) {
+      var el = li.querySelector(sel);
+      return el ? el.textContent.trim() : "";
+    }
+  }
+
+  /* Pide el foco cuando el elemento ya está pintado y es enfocable. Lo usan
+     las dos ventanas modales del sitio. */
+  function enfocarPronto(el) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { el.focus(); });
+    });
+  }
+
+  function escapar(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+  }
+
+  /* La ventana de detalle. Mismas reglas que el visor de fotografías:
+     Escape, botón o fuera; y el foco vuelve a donde se pinchó. */
+  function crearVentana() {
+    var v = document.createElement("div");
+    v.className = "detalle";
+    v.setAttribute("role", "dialog");
+    v.setAttribute("aria-modal", "true");
+    v.setAttribute("aria-labelledby", "detalle-titulo");
+    v.innerHTML =
+      '<div class="detalle__panel">' +
+      '<button class="detalle__cerrar" type="button" aria-label="Cerrar">' +
+      '<i class="ph-thin ph-x" aria-hidden="true"></i></button>' +
+      '<p class="detalle__fecha"></p>' +
+      '<h2 class="detalle__titulo" id="detalle-titulo"></h2>' +
+      '<div class="detalle__datos"></div>' +
+      '<p class="detalle__texto"></p>' +
+      "</div>";
+    document.body.appendChild(v);
+
+    var fecha = v.querySelector(".detalle__fecha");
+    var titulo = v.querySelector(".detalle__titulo");
+    var datos = v.querySelector(".detalle__datos");
+    var cuerpo = v.querySelector(".detalle__texto");
+    var cerrar = v.querySelector(".detalle__cerrar");
+    var origen = null;
+
+    function ocultar() {
+      v.classList.remove("detalle--abierto");
+      document.body.style.overflow = "";
+      if (origen) { origen.focus(); origen = null; }
+    }
+    cerrar.addEventListener("click", ocultar);
+    v.addEventListener("click", function (e) { if (e.target === v) ocultar(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && v.classList.contains("detalle--abierto")) ocultar();
+    });
+
+    return {
+      abrir: function (acto, desde) {
+        origen = desde;
+        var d = new Date(acto.anio, acto.mes, acto.dia);
+        fecha.textContent = DIAS_LARGOS[(d.getDay() + 6) % 7] + " " + acto.dia +
+                            " de " + MESES[acto.mes] + " de " + acto.anio;
+        titulo.textContent = acto.titulo;
+        var filas = "";
+        if (acto.hora) {
+          filas += '<p class="datos-icono__linea"><i class="ph-thin ph-clock" aria-hidden="true"></i>' +
+                   "<span>" + escapar(acto.hora) + "</span></p>";
+        }
+        if (acto.lugar) {
+          filas += '<p class="datos-icono__linea"><i class="ph-thin ph-map-pin" aria-hidden="true"></i>' +
+                   "<span>" + escapar(acto.lugar) + "</span></p>";
+        }
+        datos.innerHTML = filas;
+        datos.hidden = !filas;
+        cuerpo.textContent = acto.detalle || "";
+        cuerpo.hidden = !acto.detalle;
+        v.classList.add("detalle--abierto");
+        document.body.style.overflow = "hidden";
+        // Ver la nota del visor: el foco va dos cuadros después.
+        enfocarPronto(cerrar);
+      }
+    };
+  }
+
+
+  /* ------------------------------------------------------------------------
+     8. «Este mes en la parroquia», en la portada
+     Trae las actividades desde calendario.html en vez de tenerlas copiadas:
+     una sola lista que mantener. Si la petición falla o no hay nada próximo,
+     el bloque se queda con su título y su botón, que es lo que de verdad
+     hace falta; nunca se muestra un hueco ni un error.
+     ------------------------------------------------------------------------ */
+  function iniciarProximas() {
+    var caja = document.querySelector(".proximas[data-origen]");
+    if (!caja || typeof fetch !== "function") return;
+
+    fetch(caja.getAttribute("data-origen"), { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        var hoy = new Date();
+        hoy.setHours(0, 0, 0, 0);
+
+        var actos = [];
+        Array.prototype.forEach.call(doc.querySelectorAll(".actividad"), function (li) {
+          var t = (li.getAttribute("data-fecha") || "").split("-");
+          if (t.length !== 3) return;
+          var f = new Date(+t[0], +t[1] - 1, +t[2]);
+          if (f < hoy) return;              // lo que ya pasó no se anuncia
+          actos.push({
+            fecha: f,
+            hora: texto(li, ".actividad__hora"),
+            titulo: texto(li, ".actividad__titulo"),
+            lugar: texto(li, ".actividad__lugar")
+          });
+        });
+        actos.sort(function (a, b) { return a.fecha - b.fecha; });
+        if (!actos.length) return;
+
+        var html2 = "";
+        actos.slice(0, 3).forEach(function (a) {
+          var dia = DIAS_LARGOS[(a.fecha.getDay() + 6) % 7];
+          html2 += '<article class="proxima">' +
+            '<p class="proxima__fecha">' + escapar(dia.charAt(0).toUpperCase() + dia.slice(1)) +
+            " " + a.fecha.getDate() + " de " + MESES[a.fecha.getMonth()] + "</p>" +
+            '<h3 class="proxima__titulo">' + escapar(a.titulo) + "</h3>" +
+            (a.hora ? '<p class="proxima__dato">' + escapar(a.hora) + "</p>" : "") +
+            (a.lugar ? '<p class="proxima__dato proxima__dato--lugar">' + escapar(a.lugar) + "</p>" : "") +
+            "</article>";
+        });
+        caja.innerHTML = html2;
+        caja.classList.add("proximas--con-datos");
+      })
+      .catch(function () { /* se queda el título y el botón */ });
+
+    function texto(li, sel) {
+      var el = li.querySelector(sel);
+      return el ? el.textContent.trim() : "";
+    }
+  }
+
   /* ------------------------------------------------------------------------ */
   function iniciar() {
     iniciarMenu();
@@ -316,6 +591,8 @@ var ENDPOINT_CERTIFICADOS = "";
     iniciarMenuFijo();
     iniciarRevelado();
     iniciarVisor();
+    iniciarCalendario();
+    iniciarProximas();
   }
 
   if (document.readyState === "loading") {
