@@ -231,8 +231,27 @@ Secretaría y el teléfono aparecen en varias páginas.
   reescribe en Nunito Sans. Hoy la cabecera y el pie sí lo escriben como texto
   al lado del dibujo. Falta que la parroquia entregue ese SVG.
 
-  **Íconos**: solo Phosphor Thin
-  (`<i class="ph-thin ph-church" aria-hidden="true">`), por CDN.
+  **Íconos**: los 26 dibujos de Phosphor Thin, pero **ya no por CDN**: van
+  como símbolos SVG dentro de cada página, entre `<!-- ICONOS -->` y
+  `<!-- /ICONOS -->`. Costaban **160 KB** de hoja de estilo y tipografía para
+  26 dibujos; el sprite son **4,8 KB comprimidos por página**. El punto de
+  equilibrio está en 34 páginas visitadas, así que solo saldría peor para
+  alguien que recorriera el sitio dos veces y media seguidas.
+
+  El `<i>` se conserva a propósito —`<i class="ico"><svg><use href="#i-church">`—
+  para no tocar las dieciséis reglas de CSS que ya le daban tamaño y color.
+  El SVG de dentro mide 1em, así que hereda el `font-size` de siempre.
+
+  **Para agregar un ícono:**
+
+  ```bash
+  python3 herramientas/iconos.py --traer nombre-del-icono
+  python3 herramientas/iconos.py
+  ```
+
+  El primero lo baja del paquete oficial a `herramientas/iconos/`; el segundo
+  reescribe el sprite en las trece páginas y avisa si alguna usa un ícono que
+  no está guardado.
   Varias excepciones, todas porque Phosphor no tiene el glifo. **Dibujadas
   aquí, en SVG en línea** con el mismo trazo de 8 sobre un `viewBox` de 256: el
   calendario-con-reloj del horario de Secretaría en la cabecera, los **anillos**

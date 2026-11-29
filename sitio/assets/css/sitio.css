@@ -221,6 +221,12 @@ html { scroll-behavior: smooth; }
 .barra-superior a:hover { color: #fff; text-decoration: underline; }
 .barra-superior__grupo { display: flex; align-items: center; gap: 16px 28px; flex-wrap: wrap; }
 .barra-superior__dato { display: inline-flex; align-items: center; gap: 7px; }
+/* Los íconos: un <i> que hereda el font-size de siempre y un SVG dentro que
+   mide 1em. Se conserva el <i> a propósito, para no tocar las dieciséis
+   reglas que ya le daban tamaño y color. */
+i.ico { display: inline-flex; align-items: center; justify-content: center; font-style: normal; }
+i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; }
+
 .barra-superior i { font-size: 18px; line-height: 1; flex: none; }
 /* El horario de Misa encabeza todas las páginas: es a lo que viene la gente.
    La dirección y el correo salieron de aquí y siguen completos en el pie, que
