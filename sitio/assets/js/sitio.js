@@ -528,17 +528,20 @@ var ENDPOINT_CERTIFICADOS = "";
 
 
   /* ------------------------------------------------------------------------
-     8. «Este mes en la parroquia», en la portada
-     Trae las actividades desde calendario.html en vez de tenerlas copiadas:
-     una sola lista que mantener. Si la petición falla o no hay nada próximo,
-     el bloque se queda con su título y su botón, que es lo que de verdad
-     hace falta; nunca se muestra un hueco ni un error.
+     8. Lo próximo del calendario, en la portada
+     Alimenta dos cosas con una sola lectura de calendario.html: el bloque
+     «Este mes en la parroquia» y el atajo flotante. Ninguna de las dos tiene
+     copiadas las actividades, que es como se termina anunciando la kermés de
+     septiembre en noviembre. Si la petición falla, el bloque se queda con su
+     título y su botón y la píldora no aparece: nunca un hueco ni un error.
      ------------------------------------------------------------------------ */
   function iniciarProximas() {
     var caja = document.querySelector(".proximas[data-origen]");
-    if (!caja || typeof fetch !== "function") return;
+    var pastilla = document.querySelector(".flotante");
+    if ((!caja && !pastilla) || typeof fetch !== "function") return;
+    var origen = (caja && caja.getAttribute("data-origen")) || "calendario.html";
 
-    fetch(caja.getAttribute("data-origen"), { credentials: "same-origin" })
+    fetch(origen, { credentials: "same-origin" })
       .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
       .then(function (html) {
         var doc = new DOMParser().parseFromString(html, "text/html");
@@ -561,19 +564,8 @@ var ENDPOINT_CERTIFICADOS = "";
         actos.sort(function (a, b) { return a.fecha - b.fecha; });
         if (!actos.length) return;
 
-        var html2 = "";
-        actos.slice(0, 3).forEach(function (a) {
-          var dia = DIAS_LARGOS[(a.fecha.getDay() + 6) % 7];
-          html2 += '<article class="proxima">' +
-            '<p class="proxima__fecha">' + escapar(dia.charAt(0).toUpperCase() + dia.slice(1)) +
-            " " + a.fecha.getDate() + " de " + MESES[a.fecha.getMonth()] + "</p>" +
-            '<h3 class="proxima__titulo">' + escapar(a.titulo) + "</h3>" +
-            (a.hora ? '<p class="proxima__dato">' + escapar(a.hora) + "</p>" : "") +
-            (a.lugar ? '<p class="proxima__dato proxima__dato--lugar">' + escapar(a.lugar) + "</p>" : "") +
-            "</article>";
-        });
-        caja.innerHTML = html2;
-        caja.classList.add("proximas--con-datos");
+        if (caja) pintarTarjetas(caja, actos);
+        if (pastilla) encenderPastilla(pastilla, actos[0]);
       })
       .catch(function () { /* se queda el título y el botón */ });
 
@@ -581,6 +573,53 @@ var ENDPOINT_CERTIFICADOS = "";
       var el = li.querySelector(sel);
       return el ? el.textContent.trim() : "";
     }
+  }
+
+  function pintarTarjetas(caja, actos) {
+    var html = "";
+    actos.slice(0, 3).forEach(function (a) {
+      var dia = DIAS_LARGOS[(a.fecha.getDay() + 6) % 7];
+      html += '<article class="proxima">' +
+        '<p class="proxima__fecha">' + escapar(dia.charAt(0).toUpperCase() + dia.slice(1)) +
+        " " + a.fecha.getDate() + " de " + MESES[a.fecha.getMonth()] + "</p>" +
+        '<h3 class="proxima__titulo">' + escapar(a.titulo) + "</h3>" +
+        (a.hora ? '<p class="proxima__dato">' + escapar(a.hora) + "</p>" : "") +
+        (a.lugar ? '<p class="proxima__dato proxima__dato--lugar">' + escapar(a.lugar) + "</p>" : "") +
+        "</article>";
+    });
+    caja.innerHTML = html;
+    caja.classList.add("proximas--con-datos");
+  }
+
+  /* La píldora se esconde sobre el hero, donde taparía los botones de Misa, y
+     junto al pie, donde taparía los datos de contacto. */
+  function encenderPastilla(pastilla, acto) {
+    var DIAS_BREVES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
+    var MESES_BREVES = ["ene", "feb", "mar", "abr", "may", "jun",
+                        "jul", "ago", "sep", "oct", "nov", "dic"];
+    pastilla.querySelector(".flotante__dato").textContent =
+      DIAS_BREVES[(acto.fecha.getDay() + 6) % 7] + " " + acto.fecha.getDate() + " " +
+      MESES_BREVES[acto.fecha.getMonth()] + " · " + acto.titulo;
+    pastilla.hidden = false;
+
+    var pie = document.querySelector(".pie");
+    var hero = document.querySelector(".hero");
+    var pendiente = false;
+    function mirar() {
+      pendiente = false;
+      var altoHero = hero ? hero.offsetHeight : 400;
+      var pasadoHero = window.scrollY > altoHero * 0.6;
+      var pieALaVista = pie && pie.getBoundingClientRect().top < window.innerHeight;
+      pastilla.classList.toggle("flotante--visible", pasadoHero && !pieALaVista);
+    }
+    function alDesplazar() {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(mirar);
+    }
+    mirar();
+    window.addEventListener("scroll", alDesplazar, { passive: true });
+    window.addEventListener("resize", alDesplazar, { passive: true });
   }
 
   /* ------------------------------------------------------------------------ */

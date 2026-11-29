@@ -525,11 +525,31 @@ medio cae a **4,34**, por debajo del mínimo. Conviene reservarlo para dos o
 tres actividades del mes.
 
 **La portada no tiene copia de las actividades.** El bloque «Este mes en la
-parroquia» (`#este-mes`) las trae con `fetch` desde `calendario.html` y muestra
-las tres más próximas, descartando las que ya pasaron. Es a propósito: con dos
-listas separadas se termina como se terminó con la kermés de septiembre. Si la
-petición falla, el bloque se queda con su título y su botón, que es lo que de
-verdad hace falta, y `.proximas` sin hijos no ocupa alto, así que no deja hueco.
+parroquia» (`#este-mes`) y el atajo flotante las traen con **una sola** lectura
+de `calendario.html`: `iniciarProximas()` hace el `fetch` y reparte. Es a
+propósito: con dos listas separadas se termina como se terminó con la kermés de
+septiembre. Si la petición falla, el bloque se queda con su título y su botón,
+que es lo que de verdad hace falta, `.proximas` sin hijos no ocupa alto y la
+píldora no aparece: nunca un hueco ni un error.
+
+**El bloque va en banda celeste y detrás de los accesos.** Estaba al final, a
+**2,7 pantallas de scroll**, donde no llega casi nadie; hoy empieza a 1,8. El
+fondo celeste no es decorativo: sobre arena quedaba pegado a Comunidad, que
+también lo es.
+
+**El atajo flotante (`.flotante`) va solo en la portada**, nunca en las otras
+doce: una píldora fija en trece páginas tapa contenido más de lo que ayuda.
+Muestra la actividad más próxima y **se esconde en los dos sitios donde
+estorbaría**: sobre el hero, donde taparía los botones de Misa, y junto al pie,
+donde taparía los datos de contacto. Si no hay ninguna actividad próxima no
+aparece nunca, porque nace con `hidden` y solo se enseña al encontrar una.
+
+En el teléfono va **en una sola fila y con el texto a dos líneas como mucho**.
+Con `flex-wrap` el rótulo, el texto y la flecha caían en tres líneas y llegaba
+a 111px, el 14 % de una pantalla de 812; así se queda en 67. Y ojo:
+**`-webkit-line-clamp` no funciona dentro de un contenedor flex**, porque el
+`display: -webkit-box` del hijo se convierte en bloque. El recorte va por
+`max-height`.
 
 **Lo que hay publicado hoy son tres actividades de ejemplo**, marcadas con
 `[EJEMPLO]` en el título. Están puestas a petición de la parroquia para ver el
@@ -726,6 +746,14 @@ se agrega otro fondo de sección, conviene repetir ese par.
   porque mejoran: `--texto: #44536B` (7,79:1) y `--texto-3: #5C6F8A` (5,13:1).
   Si alguna vez se quiere el antetítulo en celeste de verdad, `#507191` es el
   mismo tono y llega a 5,11:1.
+
+- **`--celeste-sobre-azul` solo va sobre `--azul`, nunca sobre
+  `--azul-medio`.** Está medido contra el azul profundo, donde da 7,52; sobre
+  el azul medio cae a **4,34** y se salta el mínimo. Ya mordió dos veces en el
+  mismo día, en la actividad destacada del calendario y en el hover del atajo
+  flotante, y las dos veces el fallo era invisible mirando. **Un fondo que
+  cambia al pasar por encima hay que medirlo también**: ahí es donde se
+  escapa, porque el estado normal sí pasaba.
 
 - **El celeste no es un color de texto.** Es la regla que más se repite en este
   archivo porque es la que más veces se rompió: `.antetitulo`, `.etiqueta-dato`,

@@ -1748,3 +1748,51 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .proxima__titulo { font: 700 19px/1.3 var(--fuente); color: var(--azul); margin-bottom: 12px; }
 .proxima__dato { font: 600 16px/1.4 var(--fuente); color: var(--azul); font-variant-numeric: lining-nums tabular-nums; }
 .proxima__dato--lugar { font-weight: 400; font-size: 15px; color: var(--texto-3); margin-top: 4px; }
+
+/* --- Atajo flotante al calendario (solo en la portada) ------------------- */
+/* Nace con el atributo hidden y solo se enseña cuando hay una actividad
+   próxima de verdad. No aparece sobre el hero, donde taparía los botones de
+   Misa, ni junto al pie, donde taparía los datos de contacto. */
+.flotante {
+  position: fixed; right: 24px; bottom: 24px; z-index: 90;
+  display: flex; align-items: baseline; gap: 10px;
+  background: var(--azul); color: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-alta);
+  padding: 14px 20px;
+  /* Un título largo estiraba la píldora media pantalla. */
+  max-width: min(440px, calc(100% - 48px));
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .25s var(--curva), transform .25s var(--curva);
+  pointer-events: none;
+}
+.flotante--visible { opacity: 1; transform: none; pointer-events: auto; }
+/* Al pasar por encima no se aclara el fondo: sobre azul medio el rótulo en
+   --celeste-sobre-azul cae a 4,34. Se realza con un anillo, como las tarjetas
+   de acceso y las actividades del calendario. */
+.flotante:hover, .flotante:focus-visible {
+  background: var(--azul); color: var(--blanco);
+  box-shadow: var(--sombra-alta), inset 0 0 0 1px var(--celeste);
+}
+.flotante__rotulo {
+  font: 600 12px/1.3 var(--fuente); color: var(--celeste-sobre-azul);
+  letter-spacing: .14em; text-transform: uppercase; flex: none;
+}
+.flotante__dato {
+  font: 600 15px/1.35 var(--fuente);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+.flotante__flecha { font-size: 15px; flex: none; }
+
+@media (max-width: 760px) {
+  /* Nada de envolver: con flex-wrap el rótulo, el texto y la flecha caían en
+     tres líneas y la píldora llegaba a 111px, el 14% de una pantalla de 812.
+     En fila y con el texto acotado a dos líneas se queda en unos 67. */
+  .flotante { right: 16px; left: 16px; bottom: 16px; max-width: none;
+              flex-wrap: nowrap; align-items: center; gap: 10px; padding: 13px 18px; }
+  /* max-height y no -webkit-line-clamp: dentro de un contenedor flex el
+     display:-webkit-box se convierte en bloque y el recorte no se aplica. */
+  .flotante__dato { white-space: normal; max-height: 2.7em; overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .flotante { transition: none; } }
+@media print { .flotante { display: none; } }
