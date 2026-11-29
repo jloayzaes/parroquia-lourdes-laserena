@@ -355,8 +355,10 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
 .menu__item--derecha .menu__panel { left: auto; right: -16px; }
 
 /* En escritorio el desplegable se abre al pasar el cursor, sin JavaScript.
-   :focus-within lo abre también al recorrer el menú con el teclado. */
-@media (min-width: 1180px) {
+   :focus-within lo abre también al recorrer el menú con el teclado.
+   El quiebre es 1024 y no 1180: ver el comentario del bloque de la
+   hamburguesa, en el apartado 21. */
+@media (min-width: 1024px) {
   .menu__item:hover > .menu__panel,
   .menu__item:focus-within > .menu__panel { display: block; }
 }
@@ -368,6 +370,28 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
   color: var(--azul);
   white-space: nowrap;
 }
+/* Rótulo de grupo dentro de un desplegable. Nació al bajar el menú de diez
+   botones a ocho: Capillas entró en «Nuestra parroquia» y Certificados en
+   «Servicios y trámites», y un desplegable con dos temas dentro necesita
+   decir dónde empieza el segundo.
+
+   Es un ENLACE de verdad —lleva a su página, que si no quedaría
+   inalcanzable—, pero se lee como encabezado y no como un hermano más de la
+   lista: más chico, más pesado, en azul medio y con un filete encima. */
+.menu__grupo {
+  display: block;
+  margin-top: 8px;
+  padding: 12px 24px 8px;
+  border-top: 1px solid var(--borde);
+  font: 700 13px/1.4 var(--fuente);
+  color: var(--azul-medio);
+  white-space: nowrap;
+}
+.menu__grupo:hover,
+.menu__grupo:focus-visible { color: var(--azul); background: var(--celeste-claro); }
+/* Si abre el panel no separa nada, así que no lleva filete. */
+.menu__panel > .menu__grupo:first-child { margin-top: 0; border-top: 0; }
+
 .menu__sub:hover,
 .menu__sub:focus-visible {
   color: var(--azul);
@@ -1352,10 +1376,33 @@ div.templo__foto { display: flex; }
 @media (max-width: 1179px) {
   :root { --lateral: 24px; }
 
+
   .rejilla--avisos { grid-template-columns: 1fr; }
 
   .marca__horario { display: none; }  /* El horario sigue en el pie */
 
+}
+
+/* --- Hasta 1023px: el menú pasa a hamburguesa ----------------------------
+   El quiebre estaba en 1180 y bajó a 1024 el 29 de noviembre de 2026.
+   Incluso con los diez botones de entonces la fila medía 966px, y con 24px
+   de canaleta a cada lado cabía desde 1014px de pantalla: entre 1015 y 1179
+   se estaba escondiendo un menú que cabía perfectamente.
+
+   Esa franja no es rara —una tableta en horizontal son 1024, y cualquier
+   ventana de portátil sin maximizar cae ahí—, y esconder los destinos tras
+   un toque cuando no hace falta es lo contrario de lo que necesita quien
+   entra a buscar el horario de Misa.
+
+   Con los ocho botones de hoy la fila mide 843px, así que en 1024 quedan
+   976 de sitio para 843 de menú: 133px de holgura. Hubo un momento en que
+   el hueco entre botones se estrechaba a 24px para que cupieran los diez;
+   con ocho sobra espacio y volvió a 30.
+
+   Si algún día se agrega un botón, hay que volver a medir la fila y subir
+   el quiebre si hace falta.
+   ------------------------------------------------------------------------ */
+@media (max-width: 1023px) {
   .menu { padding: 0; }
   .menu__abrir {
     display: flex;
@@ -1405,8 +1452,16 @@ div.templo__foto { display: flex; }
   }
   .menu__item--abierto .menu__panel { display: block; }
   .menu__sub { padding: 16px var(--lateral) 16px calc(var(--lateral) + 14px); white-space: normal; border-bottom: 1px solid var(--borde); min-height: 56px; display: flex; align-items: center; }
+  /* El rótulo de grupo va sin sangrar, para que se lea como encabezado de
+     los que vienen debajo, que sí van sangrados. */
+  .menu__grupo {
+    margin-top: 0; border-top: 0;
+    padding: 14px var(--lateral);
+    border-bottom: 1px solid var(--borde);
+    min-height: 48px; display: flex; align-items: center;
+    white-space: normal;
+  }
   .menu__item .menu__panel a:last-child { border-bottom: 0; }
-
 }
 
 /* --- Hasta 960px: rejillas grandes a una o dos columnas ------------------- */

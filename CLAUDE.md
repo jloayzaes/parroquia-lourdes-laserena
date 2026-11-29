@@ -47,10 +47,34 @@ sitio/
 precio de no tener build. Cualquier cambio en un elemento compartido —un dato de
 contacto, un ítem del menú, el pie— hay que aplicarlo en **las trece**, no en una.
 
-El menú tiene **diez botones**: Inicio · Nuestra parroquia · Horarios ·
-**Calendario** · Sacramentos · Servicios · Certificados · Capillas ·
-Pastorales · **Avisos**. Calendario va detrás de Horarios a propósito: uno es
-lo que se repite cada semana y el otro lo que pasa este mes.
+El menú tiene **ocho botones**: Inicio · Nuestra parroquia ▾ · Horarios ·
+**Calendario** · Sacramentos ▾ · Servicios y trámites ▾ · Pastorales ▾ ·
+**Avisos**. Calendario va detrás de Horarios a propósito: uno es lo que se
+repite cada semana y el otro lo que pasa este mes.
+
+**Eran diez hasta el 29 de noviembre de 2026**, y la parroquia pidió juntar
+los que se repetían. Se movieron dos, y los dos por la misma razón —ya
+pertenecían a otro—:
+
+| Antes, botón propio | Ahora, dentro de |
+|---|---|
+| Capillas | **Nuestra parroquia**, bajo el rótulo «Capillas y Santuario» |
+| Certificados | **Servicios y trámites**, el primero de la lista |
+
+**Horarios y Calendario se quedaron fuera a propósito.** Se evaluó juntarlos
+en un «Celebraciones ▾» y se descartó: son las dos cosas que más se vienen a
+buscar, y esconder el horario de Misa tras un toque es exactamente lo que no
+debe pasar.
+
+**El rótulo de grupo (`.menu__grupo`) es un enlace de verdad**, no un título
+muerto: «Capillas y Santuario» lleva a `capillas.html`, que si no quedaría
+inalcanzable desde el menú. Se lee como encabezado —13px en 700, azul medio,
+con un filete encima— y en el móvil va sin sangrar, para que los seis de
+abajo se lean colgando de él.
+
+Solo lo lleva «Nuestra parroquia», que mezcla dos temas. **No ponérselo a un
+desplegable de un solo tema**: se probó un rótulo «Servicios» sobre los tres
+servicios y sobraba, porque esos cuatro ítems son todos lo mismo.
 
 **Avisos cierra la fila** y se distingue solo por el peso
 (`.menu__enlace--destacado`): mismo azul parroquial que los demás, en negrita, sin
@@ -58,9 +82,28 @@ fondo ni ícono. Es deliberadamente sutil —se probó como botón celeste y el 
 lo pidió más discreto—, así que no volver a agregarle caja, color propio ni ícono.
 Cuando está activo sigue la regla general: celeste con subrayado inset.
 
-Con esos diez botones el menú ocupa **966px** y en el quiebre de 1180 quedan
-**142px de holgura**. Ya se gastó el margen que había: **un botón más no cabe**,
-y habría que repensar el menú en vez de sumarlo.
+**El menú es horizontal hasta 1024px, no hasta 1180.** Con ocho botones la
+fila mide **843px**, así que en 1024 quedan 976 de sitio y **133px de
+holgura**. El quiebre estaba en 1180 por costumbre, no por medida: incluso
+con los diez botones de antes la fila cabía desde 1014px, de modo que entre
+1015 y 1179 se escondía tras la hamburguesa un menú que cabía entero. Esa
+franja no es rara —una tableta en horizontal son 1024— y esconder los
+destinos cuando no hace falta es lo contrario de lo que necesita quien entra
+a buscar el horario de Misa.
+
+**Al agregar o renombrar un botón hay que volver a medir la fila**, y subir
+el quiebre si deja de caber. Se mide sumando el ancho de los `.menu__item`
+más los huecos de 30px, y comparándolo con el ancho de pantalla menos 48 de
+canaleta.
+
+**El activo y el `aria-current` no son lo mismo.** La clase
+`.menu__item--activo` marca el botón de la sección en que estás —en
+`capillas.html` se enciende «Nuestra parroquia»—, mientras que
+`aria-current="page"` va **solo en el enlace que apunta a la página en la que
+estás**, sea el botón de arriba o uno de dentro del desplegable. Antes se
+ponía siempre en el de arriba, y en `patrona.html` eso le decía al lector de
+pantalla que «Nuestra parroquia» era la página actual cuando apuntaba a
+`historia.html`.
 
 Conviene hacerlo con un script en vez de a mano:
 
@@ -208,8 +251,9 @@ también el de la barra.
   13 de una pasada: el menú se fue con ellos aunque no es un rótulo, es la
   navegación. Las referencias lo tienen bastante más grande —Vatican News en
   18/500, Cedarcrest en 16/400—, y 15 en peso 600 queda ópticamente cerca de
-  ese 16/400. Con nueve botones el menú mide 862px y en el quiebre de 1180
-  sobran 246px, así que **todavía cabría un décimo botón**, pero poco más.
+  ese 16/400. (Las cuentas de ancho que traía esta línea quedaron viejas al
+  pasar el menú a ocho botones: hoy la fila mide 843px y el quiebre está en
+  1024. Ver el apartado del menú, más arriba.)
 
   **La única excepción al peso 300 es `.banda-patrona h2`**, que va en 600. La
   parroquia pidió dos veces que ese título fuera más grueso, primero con
@@ -219,8 +263,9 @@ también el de la barra.
 
   **Las mayúsculas sostenidas quedan solo en el antetítulo.** El menú, los
   botones, las pestañas y todos los rótulos van en minúscula normal, y sin
-  `letter-spacing`. Eso encogió el menú de 1076px a 821px, así que ahora sobran
-  287px en el quiebre de 1180 en vez de 32: **hoy sí cabría un décimo botón**.
+  `letter-spacing`. **Eso solo encogió el menú de 1076px a 821px**, que es la
+  razón por la que la fila de entonces cabía holgada; el recuento de botones
+  que seguía a esta frase quedó viejo y se quitó.
 
   El `letter-spacing` solo sobrevive en tres sitios: el antetítulo (`.25em`),
   los títulos mayores (`-.01em`) y los dos lockups de marca.
@@ -1013,7 +1058,7 @@ se agrega otro fondo de sección, conviene repetir ese par.
 ## Móvil
 
 Quedó pendiente en el handoff y se resolvió aquí. Los quiebres están al final de
-`sitio.css`, comentados: **1000px** (menú hamburguesa con submenús en acordeón),
+`sitio.css`, comentados: **1024px** (menú hamburguesa con submenús en acordeón),
 **960px**, **860px**, **760px** (teléfono) y **460px**. Verificado sin desbordes
 hasta 320px.
 
