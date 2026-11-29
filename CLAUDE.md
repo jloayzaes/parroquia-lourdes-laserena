@@ -420,11 +420,22 @@ también el de la barra.
   `.comunidad`): caja blanca, fotografía a sangre por el lado izquierdo y la
   hora de Misa en 24px arriba a la derecha. Reemplazó en noviembre de 2026 a
   las fichas sin caja separadas por una línea, y el motivo no era de gusto:
-  **dos comunidades no tienen fotografía**, así que cuatro fichas iban a dos
+  **dos comunidades no tenían fotografía**, así que cuatro fichas iban a dos
   columnas y dos a una, y las seis no se leían como lo mismo. La hora, que es
   lo que se viene a buscar, era el segundo de tres datos en letra normal.
 
-  A las dos sin fotografía les va `.comunidad__foto--sello`, un panel celeste
+  **Queda una sola sin fotografía**: la Capilla Sagrado Corazón de Jesús y
+  María. El Santuario Santa Teresa de los Andes ya tiene la suya desde el 29
+  de noviembre de 2026, entregada por la parroquia, y va en Capillas y en
+  Horarios con el mismo archivo de 920×600.
+
+  **La foto de una capilla la tiene que tomar alguien de la parroquia.** Para
+  el Sagrado Corazón se propuso una captura de Google Street View, y no se
+  publicó: lleva la marca «© 2025 Google» repetida encima y es material de
+  Google, no de la parroquia. Es la misma regla que dejó fuera el pesebre de
+  Getty. Una foto de teléfono desde la vereda basta y sobra.
+
+  A la que no tiene fotografía le va `.comunidad__foto--sello`, un panel celeste
   con el ícono de iglesia. Es la misma regla de los marcadores rayados por el
   otro lado: un dibujo deliberado se lee como un dibujo, un recuadro vacío se
   lee como una imagen rota. **Cuando lleguen las fotos se cambia el panel por
