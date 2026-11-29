@@ -259,8 +259,11 @@ Secretaría y el teléfono aparecen en varias páginas.
   tamaño de ícono se desvanecía. Se corrige con `.badge svg.paloma`, que le
   agrega `stroke` para engrosarla y le da un 69 % del badge en vez del 55 %,
   porque es una figura ancha y con mucho aire.
-- **Sin `border-radius`** en tarjetas ni botones. Solo círculos perfectos en los
-  badges de ícono (`.badge`).
+- **Esquinas: `--radio`, hoy 6px.** Esta línea decía «sin `border-radius` en
+  tarjetas ni botones», heredado del documento de tipografía, y **era falso
+  desde hacía tiempo**: el CSS aplica `var(--radio)` en 23 reglas. Corregido el
+  29 de noviembre de 2026 al comprobarlo. El redondeo se cambia en un solo
+  sitio, el token. Los círculos perfectos de los badges van aparte.
 - **Interacción.** El movimiento es corto, con una sola curva
   (`var(--curva)`), y siempre dentro de `prefers-reduced-motion`. Hay cuatro
   gestos y no más: las tarjetas suben 3px con sombra más alta al pasar por
@@ -871,8 +874,17 @@ Qué viste:
 | Elemento | Qué le hace |
 |---|---|
 | `.barra-superior` | pasa a `--navidad-noche` y le sale una estrella de ocho puntas, hecha con `clip-path`: ni imagen ni glifo |
+| `.marca` (la cabecera) | se viste de noche entera, el logo pasa al blanco que ya existía y los rótulos al oro; en la portada lleva además el pesebre |
 | `#este-mes` (portada) | fondo de noche, antetítulo y botón en oro, y las tarjetas pierden la caja blanca |
 | `.portada-seccion--navidad` (calendario) | lo mismo, más la ilustración del pesebre |
+
+**El pesebre necesita que la cabecera sea de noche, no una placa.** Se probaron
+las dos cosas. Sobre el blanco de siempre el dibujo se lava y deja un halo
+pálido alrededor, porque es luz dorada. Con una placa oscura detrás el dibujo
+se arreglaba, pero quedaba un rectángulo oscuro entre dos cosas claras, es
+decir un parche. De noche la cabecera entera, el pesebre deja de ser un
+añadido. El logo blanco ya existía —`marca-blanco.png`, el del pie—, así que
+no hubo que dibujar nada.
 
 **El azul de marca no se toca.** `--navidad-noche` es `#0A1729`, el fondo de la
 propia ilustración, y vive **solo dentro de `.navidad`**. Se evaluó adoptarlo
