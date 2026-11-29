@@ -1888,8 +1888,19 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .navidad .marca { justify-content: flex-start; gap: 24px clamp(28px, 4vw, 56px); }
 .navidad .marca__enlace { order: 1; }
 .navidad .marca__horario { order: 2; }
-.navidad .marca__navidad { display: block; order: 3; flex: none; margin-left: auto; }
+.navidad .marca__navidad {
+  display: flex; align-items: center; gap: 16px;
+  order: 3; flex: none; margin-left: auto;
+}
 .navidad .marca__navidad img { height: 88px; width: auto; display: block; }
+.marca__temporada {
+  font: 600 13px/1.4 var(--fuente);
+  color: var(--azul-medio);
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  text-align: right;
+  max-width: 7em;
+}
 @media (max-width: 1180px) { .navidad .marca__navidad { display: none; } }
 /* ======================================================================
    26 bis. Lo que se trajo de la página del arzobispado de La Serena
