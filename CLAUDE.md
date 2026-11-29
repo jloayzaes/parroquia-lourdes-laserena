@@ -552,6 +552,19 @@ también el de la barra.
   Está repetido en las doce páginas, que es exactamente cómo se termina con un
   aviso de septiembre en noviembre.
 
+- **Una sola foto lleva filtro, y es a propósito.** La asamblea del Domingo
+  de Ramos (`.banda-comunidad__foto`) es la más ruidosa del sitio: parkas
+  amarillas, rojas y fucsias a pleno sol y un cartel comercial rojo al fondo.
+  Al lado de una página de crema y azul se leía como un recorte pegado
+  encima. Lleva `saturate(.72) brightness(1.04) contrast(.97)`: lo justo para
+  que entre en la paleta sin volverse una foto antigua.
+
+  **No convertirlo en regla general**: las demás fotos son fachadas de
+  templo, de suyo tranquilas, y filtrarlas todas aplanaría el sitio. Y no se
+  pierde nada, porque la foto es `.ampliable` y el visor la pinta en
+  `.visor__imagen`, que no hereda el filtro: al abrirla se ve con su color de
+  verdad.
+
 - **Visor de fotografías.** Cualquier `<img class="ampliable">` se abre en
   grande. El `alt` hace de pie de foto, así que no se escribe el texto dos
   veces —y eso es un motivo más para que el `alt` describa de verdad—. Se

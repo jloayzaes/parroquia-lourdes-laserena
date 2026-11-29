@@ -1629,7 +1629,25 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
    el arena la fotografía marca el canto y el texto sigue pasando AA
    —antetítulo 5,6 · título 9,7 · cuerpo 6,57—. */
 .banda-comunidad { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; background: transparent; }
-.banda-comunidad__foto { width: 100%; height: 100%; min-height: 440px; object-fit: cover; display: block; }
+/* La foto de la asamblea del Domingo de Ramos es la más ruidosa del sitio:
+   parkas amarillas, rojas y fucsias a pleno sol, y un cartel comercial rojo
+   al fondo. Al lado de una página de crema y azul se lee como un recorte
+   pegado encima. Se baja la saturación y se levanta un punto el brillo: lo
+   justo para que entre en la paleta sin convertirla en una foto antigua
+   —queda a plena luz, solo deja de gritar—.
+
+   Es la ÚNICA foto del sitio con filtro, y tiene motivo: las demás son
+   fachadas de templo, de suyo tranquilas. No convertir esto en una regla
+   general para todas las fotos.
+
+   Y no se pierde nada: la foto es `.ampliable`, y el visor la pinta en
+   `.visor__imagen`, que no lleva este filtro. Al abrirla se ve entera y con
+   su color de verdad. */
+.banda-comunidad__foto {
+  width: 100%; height: 100%; min-height: 440px;
+  object-fit: cover; display: block;
+  filter: saturate(.72) brightness(1.04) contrast(.97);
+}
 .banda-comunidad__texto { display: flex; flex-direction: column; align-items: flex-start;
   justify-content: center; gap: 18px; padding: 64px clamp(32px, 5vw, 80px); }
 .banda-comunidad__texto .bajada { max-width: 26em; }
