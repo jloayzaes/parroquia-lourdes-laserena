@@ -597,72 +597,43 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
 .hero__horario strong { font-weight: 600; }
 .hero__botones { display: flex; gap: 14px; flex-wrap: wrap; }
 
-/* La franja del 1% es una banda dorada, no una franja celeste más. El oro
-   no es un color nuevo de la parroquia: es el de la campaña nacional «1% a
-   mi Iglesia», y la franja lo lleva porque está citando esa campaña, igual
-   que la de la arquidiócesis. Por eso el token vive aquí dentro y no en
-   :root, y por eso no vale para ningún otro sitio del sitio: repartido,
-   dejaría de leerse como la campaña y pasaría a ser un segundo color de
-   marca, que es justo lo que `--acento` tiene prohibido.
+/* --- Franja del 1% ------------------------------------------------------
+   Vuelve a ser una BANDA de borde a borde sobre celeste claro, y no una
+   tarjeta flotando sobre el papel. Se probó lo segundo y el problema no era
+   el dorado: una pieza con márgenes a los lados deja la sección sin cantos,
+   así que entre el hero y los accesos no quedaba ninguna línea que dijera
+   dónde termina una cosa y empieza la otra. La portada tiene ritmo de
+   superficies —ninguna sección contigua comparte fondo— y una banda sin
+   fondo propio se salta ese ritmo.
 
-   Medido sobre el oro: el texto en --azul da 11,39 y el botón 11,39 de
-   canto. --azul-medio NO sirve aquí: se queda en 4,21, y el botón normal es
-   azul medio, así que hay que cambiárselo. */
+   El dorado ya no lo pone el CSS: lo trae la pieza de la campaña. Por eso
+   aquí no hay ningún token de color nuevo.
+   ------------------------------------------------------------------------ */
 .franja-uno {
-  --uno-oro: #EFCB45;
-  margin: 0 var(--canaleta);
-  background: var(--uno-oro);
-  border-radius: var(--radio);
-  padding: 22px 32px;
+  background: var(--celeste-claro);
+  padding: 34px var(--canaleta);
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 18px 28px;
+  justify-content: space-between;
+  gap: 26px 44px;
   flex-wrap: wrap;
 }
-/* El botón se va a la derecha solo, sin tener que envolver nada. */
-.franja-uno .boton {
-  margin-left: auto;
-  background: var(--azul); border-color: var(--azul);
+.franja-uno__texto { flex: 1 1 360px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+.franja-uno__titulo { font: 300 21px/1.35 var(--fuente); color: var(--azul); max-width: 24em; }
+.franja-uno__titulo strong { font-weight: 700; }
+/* La pieza oficial de la campaña. No se recorta ni se le toca el color: es
+   material de la arquidiócesis, no una ilustración del sitio. El redondeo y
+   la sombra son del sitio y se pueden quitar; el dibujo, no. */
+.franja-uno__pieza {
+  flex: 0 1 540px;
+  width: 100%; max-width: 540px; height: auto;
+  display: block;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
 }
-.franja-uno .boton:hover { background: var(--azul-medio); border-color: var(--azul-medio); }
-/* El sello: círculo claro con el «1%» en la serif. Es un dibujo deliberado,
-   no un hueco esperando una foto, que es la regla del sitio para lo que
-   todavía no llega. */
-.franja-uno__sello {
-  flex: none;
-  width: 76px; height: 76px;
-  border-radius: 50%;
-  background: var(--blanco);
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 2px 10px rgba(10, 23, 41, .14);
-}
-.franja-uno__sello span {
-  font: italic 400 30px/1 var(--display);
-  color: var(--azul);
-  font-variant-numeric: lining-nums;
-}
-.franja-uno__sello em { font-size: .62em; font-style: inherit; }
-/* Cuando llegue la imagen oficial, recorta sola al círculo. */
-.franja-uno__sello-foto {
-  width: 100%; height: 100%; border-radius: 50%;
-  object-fit: cover; display: block;
-}
-/* La frase, en la cursiva de la serif: es el gesto que trae la banda de la
-   arquidiócesis y lo que la separa de una franja informativa cualquiera. */
-.franja-uno__texto {
-  font: italic 300 25px/1.3 var(--display);
-  color: var(--azul);
-  max-width: 20em;
-}
-.franja-uno__texto strong { font-weight: 600; }
-@media (max-width: 760px) {
-  .franja-uno { padding: 20px 22px; gap: 14px 18px; }
-  .franja-uno__sello { width: 62px; height: 62px; }
-  .franja-uno__sello span { font-size: 25px; }
-  .franja-uno__texto { font-size: 21px; }
-  /* Apilado, el botón ya no tiene a qué empujar. */
-  .franja-uno .boton { margin-left: 0; }
+@media (max-width: 860px) {
+  .franja-uno { padding: 26px var(--canaleta); gap: 22px; }
+  .franja-uno__pieza { flex-basis: auto; max-width: none; }
 }
 
 /* Accesos prioritarios de la portada.
@@ -1431,7 +1402,11 @@ div.templo__foto { display: flex; }
   .ficha__cuerpo { padding: 28px 24px 30px; }
 
   .franja-uno { flex-direction: column; align-items: flex-start; }
-  .franja-uno__texto { font-size: 19px; }
+  /* En columna, flex-basis pasa a ser ALTO: los `1 1 360px` del escritorio
+     le daban 360px de alto a un bloque de 168, y entre el botón y la pieza
+     de la campaña quedaba casi media pantalla en blanco. */
+  .franja-uno__texto { flex: 0 0 auto; }
+  .franja-uno__titulo { font-size: 19px; }
 
   .destacado-celeste { font-size: 19px; padding: 28px 26px; }
   .franja-inscripcion { grid-template-columns: 1fr; }

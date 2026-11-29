@@ -465,24 +465,26 @@ también el de la barra.
   sitio. Sobre el arena la fotografía marca el canto y el texto sigue pasando
   AA (antetítulo 5,6 · título 9,7 · cuerpo 6,57).
 
-- **La franja del 1% es una banda dorada**, no una franja celeste más
-  (`.franja-uno`). El oro `#EFCB45` **no es un color nuevo de la parroquia**:
-  es el de la campaña nacional «1% a mi Iglesia», y la franja lo lleva porque
-  está citando esa campaña, igual que hace la arquidiócesis. Por eso el token
-  vive dentro de la propia regla y no en `:root`, y por eso no vale para
-  ningún otro sitio: repartido dejaría de leerse como la campaña y pasaría a
-  ser un segundo color de marca, que es justo lo que `--acento` tiene
-  prohibido.
+- **La franja del 1% es una banda de borde a borde sobre celeste claro**, con
+  el texto y el botón a la izquierda y **la pieza oficial de la campaña** a la
+  derecha (`assets/img/uno-por-ciento-banner.jpg`, entregada por la parroquia:
+  es el material que reparte la arquidiócesis). **No se recorta ni se le
+  cambia el color**; el redondeo y la sombra son del sitio y sí se pueden
+  tocar.
 
-  Medido sobre el oro: el texto en `--azul` da **11,39**. **`--azul-medio` no
-  sirve ahí**, se queda en 4,21, así que al botón hay que cambiarle el fondo
-  —el `.boton` normal es azul medio—.
+  Antes de eso se montó como una tarjeta dorada flotando sobre el papel, con
+  un sello dibujado aquí, y la parroquia la rechazó. **El problema de fondo no
+  era el dorado**: una pieza con márgenes a los lados deja la sección sin
+  cantos, así que entre el hero y los accesos no quedaba ninguna línea que
+  dijera dónde termina una cosa y empieza la otra. La portada tiene ritmo de
+  superficies y una banda sin fondo propio se lo salta. **Si algún día se
+  vuelve a tocar esta sección, lo que no puede perder es el fondo.**
 
-  El sello redondo lleva hoy un «1%» tipográfico, en la cursiva de la serif.
-  Es un dibujo deliberado y no un hueco, que es la regla del sitio para lo
-  que todavía no llega. **Falta la imagen oficial de la campaña**; cuando la
-  entregue la parroquia se cambia el `<span>` por un
-  `<img class="franja-uno__sello-foto">` y el CSS ya la recorta al círculo.
+  Y una trampa del quiebre de móvil: `.franja-uno` pasa a `flex-direction:
+  column`, y ahí **`flex-basis` deja de ser ancho y pasa a ser alto**. El
+  `flex: 1 1 360px` del escritorio le daba 360px de alto a un bloque de 168, y
+  entre el botón y la pieza quedaba casi media pantalla en blanco. En el
+  quiebre va `flex: 0 0 auto`.
 
 - **Los accesos de la portada son seis celdas con filete, no seis tarjetas**
   (`.accesos`). Y aquí hay una lección que costó ocho intentos: se probaron
