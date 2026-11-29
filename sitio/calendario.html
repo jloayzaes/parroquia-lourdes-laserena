@@ -27,9 +27,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/thin/style.css">
-<link rel="stylesheet" href="assets/css/sitio.css?v=e1a5bdae">
+<link rel="stylesheet" href="assets/css/sitio.css?v=b95deab9">
 </head>
-<body>
+<body class="navidad">
 <a class="salto-contenido" href="#contenido">Ir al contenido</a>
 
 <div class="pagina">
@@ -161,10 +161,21 @@
   <main id="contenido">
 
     <!-- Portada de sección -->
-    <section class="portada-seccion">
+    <!-- NAVIDAD · la clase --navidad y el pesebre se quitan en enero, el
+         resto de la sección se queda tal cual. -->
+    <section class="portada-seccion portada-seccion--navidad">
+      <div>
       <p class="antetitulo" style="margin-bottom:16px">Calendario</p>
       <h1 class="titulo-portada">Diciembre de 2026 en la <strong>parroquia</strong></h1>
       <p class="bajada">Las celebraciones, conmemoraciones y fiestas del mes. La Santa Misa de cada semana no se repite aquí: está completa en <a href="horarios.html">Horarios</a>.</p>
+      <p class="aclaracion" style="margin-top:14px">Los horarios y lugares de cada celebración se confirmarán en los próximos días.</p>
+      </div>
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/img/navidad-pesebre-movil.webp">
+        <img class="navidad__pesebre" src="assets/img/navidad-pesebre.webp"
+             alt="Pesebre dorado bajo la estrella de Belén: María y José junto al Niño en el establo"
+             width="880" height="743">
+      </picture>
     </section>
 
     <!-- ======================================================================
@@ -213,25 +224,64 @@
 
       <ol class="agenda" data-mes="2026-12">
 
+        <li class="actividad" data-fecha="2026-12-06">
+          <h3 class="actividad__titulo">II Domingo de Adviento</h3>
+          <p class="actividad__texto">Segundo domingo del tiempo de Adviento, la preparación para la Navidad que comenzó el 29 de noviembre.</p>
+        </li>
+
         <li class="actividad actividad--destacada" data-fecha="2026-12-08">
-          <p class="actividad__hora">19:00 hrs.</p>
-          <h3 class="actividad__titulo">[EJEMPLO] Solemnidad de la Inmaculada Concepción</h3>
-          <p class="actividad__lugar">Templo parroquial</p>
-          <p class="actividad__texto">Este es un ejemplo para ver cómo funciona el calendario. Hay que reemplazarlo por una actividad real de la parroquia o borrarlo antes de difundir la página.</p>
+          <h3 class="actividad__titulo">Inmaculada Concepción de la Virgen María</h3>
+          <p class="actividad__lugar">[POR COMPLETAR]</p>
+          <p class="actividad__texto">Solemnidad, y feriado en Chile. Ese mismo día se cierra el Mes de María, que en Chile se reza del 8 de noviembre al 8 de diciembre.</p>
         </li>
 
         <li class="actividad" data-fecha="2026-12-12">
-          <p class="actividad__hora">20:00 hrs.</p>
-          <h3 class="actividad__titulo">[EJEMPLO] Procesión de Nuestra Señora de Guadalupe</h3>
-          <p class="actividad__lugar">Desde el templo parroquial</p>
-          <p class="actividad__texto">Este es un ejemplo para ver cómo funciona el calendario. Hay que reemplazarlo por una actividad real de la parroquia o borrarlo antes de difundir la página.</p>
+          <h3 class="actividad__titulo">Nuestra Señora de Guadalupe</h3>
+          <p class="actividad__lugar">[POR COMPLETAR]</p>
+          <p class="actividad__texto">Fiesta de la patrona de América, aparecida en el Tepeyac.</p>
+        </li>
+
+        <li class="actividad" data-fecha="2026-12-13">
+          <h3 class="actividad__titulo">III Domingo de Adviento · Gaudete</h3>
+          <p class="actividad__texto">El domingo de la alegría, a mitad del Adviento, cuando los ornamentos pueden ser de color rosado.</p>
+        </li>
+
+        <li class="actividad" data-fecha="2026-12-14">
+          <h3 class="actividad__titulo">San Juan de la Cruz</h3>
+          <p class="actividad__texto">Memoria del presbítero y doctor de la Iglesia, maestro de la oración contemplativa.</p>
+        </li>
+
+        <li class="actividad" data-fecha="2026-12-20">
+          <h3 class="actividad__titulo">IV Domingo de Adviento</h3>
+          <p class="actividad__texto">Último domingo antes de la Navidad.</p>
         </li>
 
         <li class="actividad actividad--destacada" data-fecha="2026-12-24">
-          <p class="actividad__hora">20:00 hrs.</p>
-          <h3 class="actividad__titulo">[EJEMPLO] Misa de Nochebuena</h3>
-          <p class="actividad__lugar">Templo parroquial</p>
-          <p class="actividad__texto">Este es un ejemplo para ver cómo funciona el calendario. Hay que reemplazarlo por una actividad real de la parroquia o borrarlo antes de difundir la página.</p>
+          <h3 class="actividad__titulo">Misa de Nochebuena</h3>
+          <p class="actividad__lugar">[POR COMPLETAR]</p>
+          <p class="actividad__texto">La Misa de la Vigilia en la noche del nacimiento del Señor.</p>
+        </li>
+
+        <li class="actividad actividad--destacada" data-fecha="2026-12-25">
+          <h3 class="actividad__titulo">Natividad del Señor</h3>
+          <p class="actividad__lugar">[POR COMPLETAR]</p>
+          <p class="actividad__texto">Solemnidad de la Navidad, y feriado irrenunciable en Chile.</p>
+        </li>
+
+        <li class="actividad actividad--destacada" data-fecha="2026-12-26">
+          <h3 class="actividad__titulo">Fiesta Grande de Andacollo</h3>
+          <p class="actividad__lugar">Santuario de Andacollo</p>
+          <p class="actividad__texto">Día central de la fiesta en honor a Nuestra Señora del Rosario de Andacollo, a poco más de una hora de La Serena. Este año se conmemoran los 125 años de su Coronación Canónica. La Fiesta Grande se desarrolla entre el 23 y el 27 de diciembre.</p>
+        </li>
+
+        <li class="actividad" data-fecha="2026-12-27">
+          <h3 class="actividad__titulo">Sagrada Familia de Jesús, María y José</h3>
+          <p class="actividad__texto">Fiesta del domingo siguiente a la Navidad.</p>
+        </li>
+
+        <li class="actividad" data-fecha="2026-12-28">
+          <h3 class="actividad__titulo">Los Santos Inocentes</h3>
+          <p class="actividad__texto">Fiesta de los niños de Belén, los primeros mártires.</p>
         </li>
 
       </ol>
@@ -294,6 +344,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=32a0b1c4"></script>
+<script src="assets/js/sitio.js?v=98a215f0"></script>
 </body>
 </html>

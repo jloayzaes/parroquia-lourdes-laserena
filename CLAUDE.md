@@ -847,6 +847,50 @@ PY
 
 3. Revisar la consola del navegador: debe estar limpia.
 
+## Navidad · vestido temporal
+
+**Todo cuelga de `<body class="navidad">`**, en las trece páginas. Para quitarlo
+en enero basta con borrar esa clase de las trece: el CSS del apartado 27 y el
+token se quedan sin efecto, y no hay ninguna sección que desmontar. Es
+deliberado: la parroquia pidió que la Navidad **estuviera en el diseño, no
+como un apartado aparte**, así que viste lo que ya existe en vez de añadir un
+bloque nuevo.
+
+Qué viste:
+
+| Elemento | Qué le hace |
+|---|---|
+| `.barra-superior` | pasa a `--navidad-noche` y le sale una estrella de ocho puntas, hecha con `clip-path`: ni imagen ni glifo |
+| `#este-mes` (portada) | fondo de noche, antetítulo y botón en oro, y las tarjetas pierden la caja blanca |
+| `.portada-seccion--navidad` (calendario) | lo mismo, más la ilustración del pesebre |
+
+**El azul de marca no se toca.** `--navidad-noche` es `#0A1729`, el fondo de la
+propia ilustración, y vive **solo dentro de `.navidad`**. Se evaluó adoptarlo
+como azul del sitio y se descartó con números: el azul de la parroquia tiene
+un **24 % de claridad** y este un **10 %**, y a ese nivel deja de leerse como
+azul —sirve para una noche de diciembre, no para la identidad—. El tono es
+casi el mismo, 213° contra 215°, así que conviven sin chocar. Y oscurecer no
+arreglaba nada más: el ocre de marca sobre el azul actual da 2,50 y sobre el
+oscuro 3,90, por debajo del mínimo en los dos.
+
+**Sobre fondo de noche hay que volver a medir, y no basta con el texto
+propio.** El enlace «Horarios» de dentro de una bajada conservaba el azul medio
+de siempre y quedaba en **2,71**. Los enlaces dentro de lo navideño van en oro
+**y subrayados**, porque el color por sí solo no puede ser lo único que
+distinga un enlace.
+
+**Las tarjetas no se quedan blancas sobre la noche.** Pierden la caja y quedan
+con filete dorado: rectángulos claros flotando sobre un fondo oscuro se leen
+como parches, que es lo mismo que pasaba con los accesos sobre el campo azul.
+
+**La ilustración del pesebre la entregó la parroquia.** Venía con su fondo liso
+`#0A1729`, y se recortó a transparencia midiendo cuánto más claro es cada píxel
+que ese fondo, no con un recorte por color: así el resplandor del pesebre y el
+halo de la estrella se conservan en vez de quedar con un borde duro. Está en
+WebP con transparencia, 880 y 560px. **No usar la imagen de archivo que se
+propuso primero**: era de Getty, con marca de agua, y publicarla sin licencia
+expone a la parroquia a una reclamación.
+
 ## Dominio y metadatos
 
 El dominio es **plourdeslaserena.cl**, comprado en NIC Chile el 28 de noviembre

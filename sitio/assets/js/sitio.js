@@ -569,9 +569,14 @@ var ENDPOINT_CERTIFICADOS = "";
       })
       .catch(function () { /* se queda el título y el botón */ });
 
+    /* [POR COMPLETAR] es el marcador del sitio para un dato que la parroquia
+       todavía no confirma. En el calendario se ve, que es donde lo tiene que
+       ver quien lo mantiene; en la portada y en la píldora se omite, porque
+       ahí solo sería ruido para el visitante. */
     function texto(li, sel) {
       var el = li.querySelector(sel);
-      return el ? el.textContent.trim() : "";
+      var t = el ? el.textContent.trim() : "";
+      return t.indexOf("[POR COMPLETAR]") !== -1 ? "" : t;
     }
   }
 
