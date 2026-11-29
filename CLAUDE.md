@@ -920,6 +920,14 @@ Peso: JPEG con calidad 80, entre 50 y 110 KB por archivo.
 
 Exportar al doble de la medida indicada (retina) y comprimir.
 
+**El `width`/`height` del `<img>` tiene que ser la medida REAL del archivo.**
+No es decoración: es lo que reserva el hueco mientras la foto carga, y si
+miente, la página salta cuando llega. `uno-asamblea.jpg` declaraba 1600x900 y
+mide 1600x506 —reservaba un 78 % de alto de más— y nadie lo vio hasta que se
+comprobo archivo por archivo. Conviene repetir esa comprobacion al reemplazar
+fotos: recorrer los `<img>` de las trece paginas, abrir cada archivo con
+Pillow y comparar su tamano con lo que declara el HTML.
+
 **Ojo con `aspect-ratio`**: si el `<img>` trae atributos `width`/`height`, el
 navegador los usa como alto y el `aspect-ratio` del CSS no se aplica. Hay que
 agregar `height: auto` en la regla. Pasó en el par de la historia y en la gruta.
