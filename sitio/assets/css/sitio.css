@@ -9,7 +9,10 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Colores de marca */
-  --azul: #1B3A61;              /* Azul parroquial */
+  /* El azul pasó al oscuro el 29 de noviembre de 2026, por decisión de la
+     parroquia: es el de la ilustración del pesebre y sobre el arena da más
+     contraste. Antes era #1B3A61, con un 24% de claridad; este tiene 10%. */
+  --azul: #0A1729;              /* Azul parroquial */
   --azul-medio: #2C5F92;
   /* Acento principal. Es color de SUPERFICIE —fondos, badges, bordes, foco—,
      no de texto: el anterior (#6E9CC9) daba 2,89:1 sobre blanco y no llegaba
@@ -1752,7 +1755,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* Nace vacío a propósito: lo rellena sitio.js desde calendario.html. Si no
    puede, no queda ningún hueco porque sin hijos no ocupa nada. */
 .proximas { display: grid; gap: 16px; }
-.proximas--con-datos { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+/* En listado vertical, no en fila de tres: se lee como una agenda y cada
+   línea entra de un vistazo. */
+.proximas--con-datos { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }
 /* La tarjeta pasa a fila: la fecha en bloque vertical a la izquierda y el
    texto al lado. Antes la fecha iba escrita entera —«Domingo 6 de
    diciembre»— encima del título, y entre eso y el relleno la tarjeta medía
@@ -1845,7 +1850,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 /* La barra superior pasa a noche, con una estrella. Es lo que hace que la
    Navidad se note en las trece páginas sin añadir nada a ninguna. */
-.navidad .barra-superior { background: var(--navidad-noche); }
+
 .navidad .barra-superior__misas::before {
   content: "";
   width: 15px; height: 15px; flex: none; margin-right: 2px;
@@ -1854,59 +1859,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   clip-path: polygon(50% 0%, 59% 37%, 100% 50%, 59% 63%, 50% 100%, 41% 63%, 0% 50%, 41% 37%);
 }
 
-/* Las secciones que ya hablaban de diciembre se visten de noche: la de la
-   portada y la portada de la página del calendario. */
-.navidad #este-mes,
-.navidad .portada-seccion--navidad {
-  background-color: var(--navidad-noche);
-  background-image:
-    radial-gradient(1.4px 1.4px at 18% 22%, rgba(255,255,255,.55), transparent),
-    radial-gradient(1.6px 1.6px at 72% 14%, rgba(255,255,255,.5), transparent),
-    radial-gradient(1.2px 1.2px at 36% 68%, rgba(255,255,255,.4), transparent),
-    radial-gradient(1.5px 1.5px at 86% 55%, rgba(255,255,255,.45), transparent),
-    radial-gradient(1.2px 1.2px at 8% 78%, rgba(255,255,255,.35), transparent),
-    radial-gradient(1.3px 1.3px at 57% 88%, rgba(255,255,255,.4), transparent);
-}
-.navidad #este-mes .antetitulo,
-.navidad .portada-seccion--navidad .antetitulo { color: var(--navidad-oro); }
-.navidad #este-mes h2,
-.navidad .portada-seccion--navidad h1 { color: #fff; }
-.navidad #este-mes h2 strong,
-.navidad .portada-seccion--navidad h1 strong { color: var(--navidad-oro); font-weight: 600; }
-.navidad #este-mes .bajada,
-.navidad .portada-seccion--navidad .bajada,
-.navidad .portada-seccion--navidad .aclaracion { color: var(--celeste-sobre-azul) !important; }
-/* Los enlaces de dentro del texto conservaban el azul medio de siempre, que
-   sobre la noche da 2,71. Van en oro y subrayados, que el color por sí solo
-   no puede ser lo único que distinga un enlace. */
-.navidad #este-mes a:not(.boton),
-.navidad .portada-seccion--navidad a:not(.boton) {
-  color: var(--navidad-oro);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.navidad #este-mes a:not(.boton):hover,
-.navidad .portada-seccion--navidad a:not(.boton):hover { color: #F0CE86; }
-
-.navidad #este-mes .boton { background: var(--navidad-oro); border-color: var(--navidad-oro); color: var(--navidad-noche); }
-.navidad #este-mes .boton:hover { background: #E8BD68; border-color: #E8BD68; color: var(--navidad-noche); }
-
-/* Las tarjetas pierden la caja blanca: seis rectángulos claros sobre un
-   fondo de noche se leen como parches. Quedan con filete y texto claro. */
-.navidad #este-mes .proxima {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px rgba(217,164,65,.38);
-}
-.navidad #este-mes .proxima:hover {
-  transform: translateY(-3px);
-  box-shadow: inset 0 0 0 1px var(--navidad-oro);
-}
-.navidad #este-mes .proxima__fecha { background: rgba(217,164,65,.14); }
-.navidad #este-mes .proxima__dia-semana,
-.navidad #este-mes .proxima__mes { color: var(--navidad-oro); }
-.navidad #este-mes .proxima__numero { color: #fff; }
-.navidad #este-mes .proxima__titulo { color: #fff; }
-.navidad #este-mes .proxima__dato { color: var(--celeste-sobre-azul); }
+/* La Navidad va en tinta azul sobre el arena, no en oro sobre noche. Se probó
+   lo segundo y pesaba: dos secciones oscuras en una portada que vive de papel
+   cálido. Con el azul oscuro de marca sobre el crema, la ilustración parece un
+   grabado y la página no cambia de temperatura. */
+.navidad .portada-seccion--navidad { background: var(--blanco); }
 
 /* El pesebre, en la portada de la página del calendario. */
 .portada-seccion--navidad {
@@ -1921,39 +1878,19 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 /* El pesebre en la cabecera de la portada. Decorativo: va con aria-hidden y
    sin alt, porque no aporta nada que no diga ya el texto de al lado. */
-/* La cabecera se queda clara y la noche ocupa SOLO el extremo derecho, donde
-   vive el pesebre. Se probaron las tres: sobre el blanco el dibujo se lava,
-   porque es luz dorada; con una placa suelta queda un parche oscuro entre dos
-   cosas claras; y de noche entera pesaba demasiado para una cabecera que se
-   ve en las trece páginas todo el mes. Anclada al borde no es un parche, es
-   el remate de la franja. */
+/* El pesebre va en tinta azul directamente sobre el papel de la cabecera. Se
+   probaron antes tres versiones con el dibujo dorado —sobre el blanco se
+   lavaba, con placa quedaba un parche, y de noche entera pesaba demasiado—.
+   Redibujado en el azul de marca el problema desaparece: ya no hace falta
+   fondo oscuro ninguno. */
 .marca__dibujo--blanco { display: none; }
 .marca__navidad { display: none; }
-.navidad .marca { position: relative; padding-right: 0; }
-.navidad .marca__navidad {
-  display: flex; align-items: center; justify-content: center;
-  flex: none; align-self: stretch;
-  background: var(--navidad-noche);
-  padding: 10px clamp(24px, 3vw, 44px);
-  /* Se come la canaleta para llegar pegada al borde de la pantalla. */
-  margin: -22px 0;
-}
-.navidad .marca__navidad img { height: 92px; width: auto; display: block; }
-/* El horario de Secretaría se recoge hacia la izquierda, junto a la marca, y
-   el pesebre se va al final. En el HTML el pesebre está antes que el horario
-   —para que el lector de pantalla no se tropiece con un adorno entre dos
-   datos—, así que el orden visual se arregla aquí con order. */
 .navidad .marca { justify-content: flex-start; gap: 24px clamp(28px, 4vw, 56px); }
 .navidad .marca__enlace { order: 1; }
 .navidad .marca__horario { order: 2; }
-.navidad .marca__navidad { order: 3; margin-left: auto; }
-
-/* Bajo 1180 la cabecera ya se apretó a propósito hasta 226px de alto: ahí el
-   pesebre no cabe sin comerse la pantalla. */
-@media (max-width: 1180px) {
-  .navidad .marca { padding-right: var(--canaleta); }
-  .navidad .marca__navidad { display: none; }
-}
+.navidad .marca__navidad { display: block; order: 3; flex: none; margin-left: auto; }
+.navidad .marca__navidad img { height: 88px; width: auto; display: block; }
+@media (max-width: 1180px) { .navidad .marca__navidad { display: none; } }
 /* ======================================================================
    26 bis. Lo que se trajo de la página del arzobispado de La Serena
    ====================================================================== */

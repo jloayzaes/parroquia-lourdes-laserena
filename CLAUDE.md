@@ -886,14 +886,20 @@ decir un parche. De noche la cabecera entera, el pesebre deja de ser un
 añadido. El logo blanco ya existía —`marca-blanco.png`, el del pie—, así que
 no hubo que dibujar nada.
 
-**El azul de marca no se toca.** `--navidad-noche` es `#0A1729`, el fondo de la
-propia ilustración, y vive **solo dentro de `.navidad`**. Se evaluó adoptarlo
-como azul del sitio y se descartó con números: el azul de la parroquia tiene
-un **24 % de claridad** y este un **10 %**, y a ese nivel deja de leerse como
-azul —sirve para una noche de diciembre, no para la identidad—. El tono es
-casi el mismo, 213° contra 215°, así que conviven sin chocar. Y oscurecer no
-arreglaba nada más: el ocre de marca sobre el azul actual da 2,50 y sobre el
-oscuro 3,90, por debajo del mínimo en los dos.
+**El azul de marca pasó al oscuro, `#0A1729`.** Es el de la ilustración del
+pesebre. Yo recomendé no cambiarlo —a un 10 % de claridad, frente al 24 % del
+anterior, deja de leerse como azul— y **la parroquia decidió cambiarlo igual
+tras verlo montado**, el 29 de noviembre de 2026. El tono es casi el mismo,
+213° contra 215°, así que el resto de la paleta no chocó. Contra el arena sube
+de 9,7 a 15,2.
+
+**La Navidad va en tinta azul sobre el crema, no en oro sobre noche.** Se
+montó primero con secciones oscuras y pesaba: dos bloques de noche en una
+portada que vive de papel cálido. La ilustración se redibujó en el azul de
+marca y parece un grabado. Para eso el alfa se saca igual —por luminancia—
+pero se le aplica una curva `a**1.45`, que apaga los medios tonos: sin ella el
+resplandor del pesebre, que en el original es luz, se convertía en un borrón
+oscuro.
 
 **Sobre fondo de noche hay que volver a medir, y no basta con el texto
 propio.** El enlace «Horarios» de dentro de una bajada conservaba el azul medio
