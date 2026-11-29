@@ -438,18 +438,22 @@ también el de la barra.
   columnas y dos a una, y las seis no se leían como lo mismo. La hora, que es
   lo que se viene a buscar, era el segundo de tres datos en letra normal.
 
-  **Queda una sola sin fotografía**: la Capilla Sagrado Corazón de Jesús y
-  María. El Santuario Santa Teresa de los Andes ya tiene la suya desde el 29
-  de noviembre de 2026, entregada por la parroquia, y va en Capillas y en
-  Horarios con el mismo archivo de 920×600.
+  **Las seis tienen fotografía desde el 29 de noviembre de 2026**, así que
+  `.comunidad__foto--sello` ya no se usa en ninguna. La regla se conserva por
+  si entra una comunidad nueva sin foto.
 
-  **La foto de una capilla la tiene que tomar alguien de la parroquia.** Para
-  el Sagrado Corazón se propuso una captura de Google Street View, y no se
-  publicó: lleva la marca «© 2025 Google» repetida encima y es material de
-  Google, no de la parroquia. Es la misma regla que dejó fuera el pesebre de
-  Getty. Una foto de teléfono desde la vereda basta y sobra.
+  **Ojo con la procedencia de las fotos.** La del Sagrado Corazón llegó a la
+  parroquia de terceros y hay motivo para dudar de que la tomara alguien: las
+  tres versiones que se recibieron muestran el mismo lienzo de la Jornada
+  Nacional de la Juventud **de 2023**, y la primera traía «© 2025 Google»
+  repetido encima, es decir, era Street View. Se advirtió dos veces y **la
+  parroquia decidió publicarla igual**; es su sitio y su riesgo. Si algún día
+  llega una foto propia, conviene reemplazarla.
 
-  A la que no tiene fotografía le va `.comunidad__foto--sello`, un panel celeste
+  El metadato no sirve para distinguirlas: las dos llegaron en PNG y ninguna
+  conserva EXIF, porque convertir a PNG lo borra.
+
+  A una comunidad sin fotografía le iría `.comunidad__foto--sello`, un panel celeste
   con el ícono de iglesia. Es la misma regla de los marcadores rayados por el
   otro lado: un dibujo deliberado se lee como un dibujo, un recuadro vacío se
   lee como una imagen rota. **Cuando lleguen las fotos se cambia el panel por

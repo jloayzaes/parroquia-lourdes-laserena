@@ -10,18 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **40 datos**.
+Total pendiente: **39 datos**.
 
-## Imágenes — 2 datos
-
-- **Fotografía de la Capilla Sagrado Corazón de Jesús y María** (La Colina
-  1476, Colina El Pino). Tiene que tomarla alguien de la parroquia: la
-  captura de Google Street View que se propuso lleva la marca «© 2025 Google»
-  encima y no se puede publicar. Una foto de teléfono desde la vereda basta.
-  Se exporta a 920×600 con
-  `python3 herramientas/recortar-fotos.py FOTO capilla-sagrado-corazon --solo ficha --centro 0.5`
-  y se reemplaza el panel `.comunidad__foto--sello` de `capillas.html` por un
-  `<img class="comunidad__foto ampliable">`, igual que en Horarios.
+## Imágenes — 1 dato
 
 - **Logotipo oficial de la parroquia en SVG** (símbolo + nombre). Hoy la
   cabecera y el pie escriben el nombre como texto al lado del dibujo, y el
