@@ -77,6 +77,12 @@ PY
 Lo mismo vale para los datos que se repiten dentro del contenido: el horario de
 Secretaría y el teléfono aparecen en varias páginas.
 
+**La barra superior y el pie llevan el mismo azul, `--azul`.** Son las dos
+franjas oscuras que cierran la página por arriba y por abajo, y con dos tonos
+distintos no se leían como un par: la de arriba, en `--azul-medio`, quedaba a
+medio camino entre el pie y el papel. Si cambia el fondo del pie, cambia
+también el de la barra.
+
 ## Convenciones
 
 - **Ancho**: el sitio ocupa la pantalla completa. Los fondos (barra superior,
@@ -189,6 +195,14 @@ Secretaría y el teléfono aparecen en varias páginas.
   | 13 | 600 | 1.4 | **Antetítulo** · `letter-spacing: .25em` | 12 |
   | 13 | 400 | 1.5 | Solo accesorio: crédito del pie y marcadores de foto | 13 |
 
+  **Los botones también van en 15px, no en 13.** Un botón no es una
+  etiqueta: es lo que hay que pulsar, y a 13 junto a un cuerpo de 16 se leía
+  como un pie de foto. Cayó en el mismo arrastre que el menú, cuando el cuerpo
+  bajó a 16 y todos los 14px del sitio pasaron a 13 de una pasada. Y había un
+  efecto colateral que nadie vio: **`.boton--pequeno` quedó midiendo MÁS que
+  el botón normal**, porque se quedó en los 14 de cuando la base eran 14. Con
+  la base en 15 vuelve a ser más chico. `.boton--grande` subió de 17 a 18.
+
   **El menú va en 15px y no en los 13 del resto de los rótulos.** Quedó en 13
   por arrastre cuando el cuerpo bajó a 16 y todos los 14px del sitio pasaron a
   13 de una pasada: el menú se fue con ellos aunque no es un rótulo, es la
@@ -241,6 +255,15 @@ Secretaría y el teléfono aparecen en varias páginas.
   El `<i>` se conserva a propósito —`<i class="ico"><svg><use href="#i-church">`—
   para no tocar las dieciséis reglas de CSS que ya le daban tamaño y color.
   El SVG de dentro mide 1em, así que hereda el `font-size` de siempre.
+
+  **El JavaScript también inyecta íconos, y se quedaron atrás.** La migración
+  al sprite tocó solo el HTML, así que cuatro `<i class="ph-thin ph-…">` de
+  `sitio.js` sobrevivieron sin tipografía detrás: el reloj y el alfiler de la
+  ventana de detalle del calendario y, peor, **la equis de cerrar de las dos
+  ventanas modales**, que dejó un botón vacío. La comprobación de los 403
+  íconos no lo vio porque contaba los de las páginas, no los que se crean al
+  pinchar. Ahora `herramientas/iconos.py` lee también `assets/js/*.js` y avisa
+  si encuentra una clase `ph-`.
 
   **Para agregar un ícono:**
 
@@ -301,6 +324,20 @@ Secretaría y el teléfono aparecen en varias páginas.
   scroll y eso anula el `position: sticky` del menú. Fue exactamente lo que
   pasó al montarlo.
 
+- **El papel es el crema del arzobispado, `#F8F4EE`.** Hasta el 29 de
+  noviembre de 2026 era el arena `#F1EBE0`. La parroquia prefirió el del
+  arzobispado tras verlos juntos, y los números acompañan: el cuerpo sube de
+  6,57 a **7,11**, el gris de las aclaraciones de 4,32 a **4,68** y el
+  separador `--papel-linea` se ve más, de 1,38 a **1,49**. Lo que se pierde es
+  el canto de las tarjetas blancas, que baja de 1,19 a **1,10**: por eso la
+  tarjeta se apoya en la sombra y no en el salto de tono, y por eso **no se
+  puede quitar la sombra de las tarjetas** sin que se fundan con la página.
+
+  El valor salió de medir su hoja de estilo, no de mirar una captura: su
+  `body` va en `#FBFAF8` y sus secciones en `#F8F4EE`, muchas veces como
+  degradado `180deg` entre los dos. Se tomó el de las secciones. De paso
+  confirmó el azul: el suyo es `#0A1628` y el nuestro `#0A1729`.
+
 - **Al cambiar el fondo hay que volver a medir el contraste.** Pasar la página
   de blanco a arena rompió tres cosas en silencio, porque todo estaba medido
   contra blanco: las aclaraciones caían a 4,32, el `[POR COMPLETAR]` a 2,65 y
@@ -317,6 +354,34 @@ Secretaría y el teléfono aparecen en varias páginas.
   `.sacerdote--sin-foto`—. Un recuadro a rayas al lado de fichas con foto real
   se lee como una imagen rota, y sobre el arena, siendo azul frío, peor todavía.
   **No reintroducirlos.**
+
+- **El espacio manda: antes de dejar algo en una sola columna, preguntarse si
+  cabe en dos.** Es una regla que pidió la parroquia el 29 de noviembre de
+  2026, con el reglamento de la sala velatoria como ejemplo: seis puntos
+  cortos, uno debajo de otro, dentro de un bloque a todo el ancho. Medían
+  580px y obligaban a desplazarse para leer seis frases que caben de un
+  vistazo; en dos columnas son 285.
+
+  Para eso están `.ayuda-lista--dos` y `.datos-icono--dos`. **Dos columnas
+  fijas, no `auto-fit`**: con un mínimo de 300px, a 1440 salían tres columnas
+  y la línea bajaba a unos 40 caracteres. Bajo 760px vuelven a una.
+
+  Dos trampas, las dos ya pisadas:
+
+  - El filete separa **filas**, y con dos columnas «el anterior» ya no es «el
+    de arriba»: `li + li` le ponía borde al primero de la columna derecha. Se
+    le quita a los dos primeros con `:nth-child(-n + 2)`, y **tiene que ser
+    así y no con una regla de menos peso**: `.ayuda-lista--dos li` lleva una
+    clase y un elemento, y pierde contra `.ayuda-lista li + li`, que lleva una
+    clase y dos. Escrito al revés, el filete desaparece entero.
+  - Si se vuelve a `auto-fit`, el mínimo va como `minmax(min(300px, 100%),
+    1fr)`. Con `minmax(300px, 1fr)` a secas, en un hueco más angosto que 300px
+    la columna se queda en 300 y desborda: pasó en el teléfono, dentro del
+    recuadro celeste del velatorio, y sacó la ficha entera 25px de la pantalla.
+
+  No vale para cualquier lista: las de dentro de una tarjeta —las pastorales,
+  las fichas de sacramentos— se quedan en una columna, porque ahí la columna
+  ya es estrecha.
 
 - **Densidad de scroll: medir antes de apretar.** Se hizo una pasada completa y
   el reparto es claro: en Horarios y Sacramentos **las imágenes son el 63–68 %
@@ -523,6 +588,20 @@ sin valor no informa de nada.
 `calendario.html` publica las celebraciones, conmemoraciones y fiestas del mes
 en curso: lo que no cabe en Horarios porque no se repite cada semana.
 
+**El calendario puede empezar antes del día 1, con `data-desde`.** Hoy vale
+`2026-11-29`, el primer domingo de Adviento: partir en el 1 de diciembre
+dejaba fuera el domingo que abre el tiempo. El atributo solo tira hacia atrás
+—el último día lo fija siempre `data-mes`— y si no hace falta, se borra y el
+calendario vuelve a empezar el día 1.
+
+Eso obligó a dos arreglos que no se ven pero importan: la agenda **ordena por
+fecha completa y no por número de día** (con el mes a caballo entre noviembre
+y diciembre, ordenar por el día suelto manda el 29 de noviembre detrás del 28
+de diciembre), y el rótulo de cada actividad **nombra el mes cuando no es el
+del título**, porque «Domingo 29» bajo un `<h1>` que dice diciembre se lee
+como el 29 de diciembre. Los días del mes anterior llevan
+`.calendario__dia--previo`, que solo atenúa el número.
+
 **Lo único que se edita es la lista `<ol class="agenda" data-mes="AAAA-MM">`.**
 La cuadrícula del mes la dibuja `iniciarCalendario()` a partir de ella: no hay
 que contar días, ni escribir la tabla, ni acertar en qué día de la semana cae
@@ -564,6 +643,11 @@ septiembre. Si la petición falla, el bloque se queda con su título y su botón
 que es lo que de verdad hace falta, `.proximas` sin hijos no ocupa alto y la
 píldora no aparece: nunca un hueco ni un error.
 
+**El bloque va a dos columnas**: el encabezado y el botón a la izquierda, la
+agenda a la derecha (`.este-mes`). Apilado y centrado medía casi una pantalla
+para tres líneas de contenido, porque el título, la bajada y el botón se
+llevaban tres bandas horizontales que no hacían falta. Bajo 860px se apila.
+
 **El bloque va en banda celeste y detrás de los accesos.** Estaba al final, a
 **2,7 pantallas de scroll**, donde no llega casi nadie; hoy empieza a 1,8. El
 fondo celeste no es decorativo: sobre arena quedaba pegado a Comunidad, que
@@ -583,11 +667,10 @@ a 111px, el 14 % de una pantalla de 812; así se queda en 67. Y ojo:
 `display: -webkit-box` del hijo se convierte en bloque. El recorte va por
 `max-height`.
 
-**Lo que hay publicado hoy son tres actividades de ejemplo**, marcadas con
-`[EJEMPLO]` en el título. Están puestas a petición de la parroquia para ver el
-mecanismo funcionando, pero **hay que reemplazarlas por actividades reales o
-borrarlas antes de difundir la página**: contradicen la regla de no dejar
-contenido de muestra en el sitio publicado.
+**Lo que hay publicado son trece celebraciones reales**, del 29 de noviembre
+al 28 de diciembre de 2026. Ya no queda ninguna de muestra. Lo que sí falta
+son **los horarios y los lugares**: van como `<!-- FALTA: el lugar -->` y la
+portada de la página lo dice en una aclaración.
 
 ## Avisos
 
@@ -893,9 +976,20 @@ Qué viste:
 | Elemento | Qué le hace |
 |---|---|
 | `.barra-superior` | pasa a `--navidad-noche` y le sale una estrella de ocho puntas, hecha con `clip-path`: ni imagen ni glifo |
-| `.marca` (la cabecera) | se viste de noche entera, el logo pasa al blanco que ya existía y los rótulos al oro; en la portada lleva además el pesebre |
-| `#este-mes` (portada) | fondo de noche, antetítulo y botón en oro, y las tarjetas pierden la caja blanca |
-| `.portada-seccion--navidad` (calendario) | lo mismo, más la ilustración del pesebre |
+| `.marca` (la cabecera) | lleva el pesebre y el rótulo «Tiempo de Adviento», en **las trece páginas** |
+| `#este-mes` (portada) | el bloque del calendario, a dos columnas |
+
+**El pesebre va en la cabecera de las TRECE páginas, no solo en la portada.**
+La cabecera es la misma en todo el sitio y el pesebre es parte de ella
+mientras dure el vestido navideño; la parroquia lo pidió así el 29 de
+noviembre de 2026. Está en `.marca__navidad`, justo detrás del
+`<a class="marca__enlace">`, y bajo 1180px se esconde.
+
+Al ponerlo en todas se descubrió que en `calendario.html` salía **dos veces**:
+una en la cabecera y otra a media portada, y la segunda se leía como un error.
+Se quitó la de la portada, y con ella `.portada-seccion--navidad` y
+`.navidad__pesebre`, que se quedaron sin uso. La portada de esa página vuelve
+a ocupar el ancho entero.
 
 **El pesebre necesita que la cabecera sea de noche, no una placa.** Se probaron
 las dos cosas. Sobre el blanco de siempre el dibujo se lava y deja un halo

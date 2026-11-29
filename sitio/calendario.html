@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=3495d3ab">
+<link rel="stylesheet" href="assets/css/sitio.css?v=aa103869">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -63,6 +63,21 @@
         <span class="marca__linea-inf">La Serena</span>
       </span>
     </a>
+
+    <!-- NAVIDAD · decorativo. Va en la cabecera de LAS TRECE páginas: la
+         cabecera es la misma en todo el sitio y el pesebre es parte de ella
+         mientras dure el vestido navideño. Se quita en enero junto con la
+         clase navidad del <body>. -->
+    <div class="marca__navidad">
+      <!-- OJO CON LA FECHA: el Adviento va del 29 de noviembre al 24 de
+           diciembre. El 25 esto pasa a decir «Tiempo de Navidad», y en enero
+           se quita la clase navidad del <body> y desaparece todo. -->
+      <p class="marca__temporada">Tiempo de Adviento</p>
+      <picture>
+        <source media="(max-width: 1180px)" srcset="assets/img/navidad-pesebre-azul-movil.webp">
+        <img src="assets/img/navidad-pesebre-azul.webp" alt="" width="880" height="743">
+      </picture>
+    </div>
     <div class="marca__horario">
       <svg class="marca__horario-icono" viewBox="0 0 256 256" width="34" height="34" fill="none"
            stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
@@ -166,21 +181,14 @@
   <main id="contenido">
 
     <!-- Portada de sección -->
-    <!-- NAVIDAD · la clase --navidad y el pesebre se quitan en enero, el
-         resto de la sección se queda tal cual. -->
-    <section class="portada-seccion portada-seccion--navidad">
-      <div>
+    <!-- El pesebre estuvo aquí, a media portada, hasta que pasó a la cabecera
+         de las trece páginas: en esta página salía dos veces, y la segunda
+         se leía como un error. La portada vuelve a ocupar el ancho entero. -->
+    <section class="portada-seccion">
       <p class="antetitulo" style="margin-bottom:16px">Calendario</p>
       <h1 class="titulo-portada">Diciembre de 2026 en la <strong>parroquia</strong></h1>
-      <p class="bajada">Las celebraciones, conmemoraciones y fiestas del mes. La Santa Misa de cada semana no se repite aquí: está completa en <a href="horarios.html">Horarios</a>.</p>
+      <p class="bajada">Las celebraciones, conmemoraciones y fiestas del mes, desde el primer domingo de Adviento. La Santa Misa de cada semana no se repite aquí: está completa en <a href="horarios.html">Horarios</a>.</p>
       <p class="aclaracion" style="margin-top:14px">Los horarios y lugares de cada celebración se confirmarán en los próximos días.</p>
-      </div>
-      <picture>
-        <source media="(max-width: 860px)" srcset="assets/img/navidad-pesebre-azul-movil.webp">
-        <img class="navidad__pesebre" src="assets/img/navidad-pesebre-azul.webp"
-             alt="Pesebre dorado bajo la estrella de Belén: María y José junto al Niño en el establo"
-             width="880" height="743">
-      </picture>
     </section>
 
     <!-- ======================================================================
@@ -192,6 +200,13 @@
               Para enero de 2027 sería  data-mes="2027-01".
             La cuadrícula del mes la dibuja sola el navegador a partir de ahí:
             no hay que contar días ni escribir la tabla.
+
+            · data-desde es OPCIONAL y sirve para que el calendario empiece
+              antes del día 1, cuando algo arranca a fin del mes anterior
+              —hoy, el Adviento, que empieza el 29 de noviembre—. Formato
+              AAAA-MM-DD. Si no hace falta, se borra el atributo entero y el
+              calendario vuelve a empezar el día 1. Nunca sirve para alargar
+              el final: el último día lo fija siempre data-mes.
 
          2. UNA ACTIVIDAD. Copia este bloque dentro de <ol class="agenda">:
 
@@ -227,7 +242,23 @@
            se queda vacía y la lista de abajo sigue leyéndose entera. -->
       <div class="calendario" aria-hidden="true"></div>
 
-      <ol class="agenda" data-mes="2026-12">
+      <!-- data-desde tira la cuadrícula hacia atrás, hasta el 29 de noviembre:
+           el Adviento empieza ese domingo y partir el calendario el 1 de
+           diciembre dejaba fuera el domingo que abre el tiempo. Solo sirve
+           para empezar antes del día 1; el final lo fija siempre data-mes. -->
+      <ol class="agenda" data-mes="2026-12" data-desde="2026-11-29">
+
+        <li class="actividad actividad--destacada" data-fecha="2026-11-29">
+          <h3 class="actividad__titulo">I Domingo de Adviento</h3>
+          <!-- FALTA: el lugar -->
+          <p class="actividad__texto">Comienza el Adviento y, con él, el año litúrgico: cuatro domingos de preparación para la Navidad. Es el primer día del nuevo ciclo de lecturas.</p>
+        </li>
+
+        <li class="actividad" data-fecha="2026-11-30">
+          <h3 class="actividad__titulo">San Andrés Apóstol</h3>
+          <!-- FALTA: el lugar -->
+          <p class="actividad__texto">Fiesta del apóstol, hermano de Simón Pedro y el primero en seguir a Jesús.</p>
+        </li>
 
         <li class="actividad" data-fecha="2026-12-06">
           <h3 class="actividad__titulo">II Domingo de Adviento</h3>
@@ -349,6 +380,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=527a3cc7"></script>
+<script src="assets/js/sitio.js?v=b2e6d498"></script>
 </body>
 </html>

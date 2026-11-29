@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=3495d3ab">
+<link rel="stylesheet" href="assets/css/sitio.css?v=aa103869">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -63,6 +63,21 @@
         <span class="marca__linea-inf">La Serena</span>
       </span>
     </a>
+
+    <!-- NAVIDAD · decorativo. Va en la cabecera de LAS TRECE páginas: la
+         cabecera es la misma en todo el sitio y el pesebre es parte de ella
+         mientras dure el vestido navideño. Se quita en enero junto con la
+         clase navidad del <body>. -->
+    <div class="marca__navidad">
+      <!-- OJO CON LA FECHA: el Adviento va del 29 de noviembre al 24 de
+           diciembre. El 25 esto pasa a decir «Tiempo de Navidad», y en enero
+           se quita la clase navidad del <body> y desaparece todo. -->
+      <p class="marca__temporada">Tiempo de Adviento</p>
+      <picture>
+        <source media="(max-width: 1180px)" srcset="assets/img/navidad-pesebre-azul-movil.webp">
+        <img src="assets/img/navidad-pesebre-azul.webp" alt="" width="880" height="743">
+      </picture>
+    </div>
     <div class="marca__horario">
       <svg class="marca__horario-icono" viewBox="0 0 256 256" width="34" height="34" fill="none"
            stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
@@ -593,6 +608,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=527a3cc7"></script>
+<script src="assets/js/sitio.js?v=b2e6d498"></script>
 </body>
 </html>

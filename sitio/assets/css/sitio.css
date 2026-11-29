@@ -48,8 +48,15 @@
      sobre su propio fondo, es decir no se veía— y el resultado era un campo
      plano sin relieve. Ahora hay cuatro planos: arena, blanco, celeste pálido
      y el azul del pie. */
-  --papel: #F1EBE0;             /* fondo de página */
-  --papel-linea: #D6C9B2;       /* separador sobre el arena (1,38) y sobre blanco (1,63) */
+  /* El papel es el crema del arzobispado de La Serena, #F8F4EE, no el arena
+     #F1EBE0 que tuvo hasta el 29 de noviembre de 2026. La parroquia prefirió
+     el suyo tras verlos juntos, y los números acompañan: todo el texto sube
+     —el gris de las aclaraciones pasa de 4,32 a 4,68, el cuerpo de 6,57 a
+     7,11— y el separador se ve más, de 1,38 a 1,49. Lo que se pierde es el
+     canto de las tarjetas blancas, que baja de 1,19 a 1,10: por eso la
+     tarjeta se apoya en la sombra y no en el salto de tono. */
+  --papel: #F8F4EE;             /* fondo de página */
+  --papel-linea: #D6C9B2;       /* separador sobre el crema (1,49) y sobre blanco (1,63) */
   --blanco: #FFFFFF;            /* superficie de tarjeta */
   --borde: #E4EDF5;
   --borde-campo: #CFDDEA;
@@ -205,8 +212,13 @@ html { scroll-behavior: smooth; }
 /* --------------------------------------------------------------------------
    4. Cabecera
    -------------------------------------------------------------------------- */
+/* La barra superior lleva el MISMO azul que el pie, --azul, no --azul-medio.
+   Son las dos franjas oscuras que cierran la página por arriba y por abajo, y
+   con dos tonos distintos no se leían como un par: la de arriba quedaba como
+   un azul a medio camino entre el pie y el papel. Si cambia el fondo del pie,
+   cambia también este. El texto va en blanco, que sobre --azul sube a 16,8. */
 .barra-superior {
-  background: var(--azul-medio);
+  background: var(--azul);
   color: #fff;
   padding: 10px var(--canaleta);
   display: flex;
@@ -432,7 +444,12 @@ strong, .fuerte { font-weight: 600; }
      Con azul medio sube a 6,1:1, y era el color que ya tenía al pasar encima. */
   background: var(--azul-medio);
   color: #fff;
-  font: 600 13px/1.4 var(--fuente);
+  /* 15px, no los 13 de los rótulos. Un botón no es una etiqueta: es lo que
+     hay que pulsar, y a 13 junto a un cuerpo de 16 se leía como un pie de
+     foto. Es la misma corrección que ya se le hizo al menú, y por el mismo
+     motivo: los dos se fueron a 13 de arrastre cuando el cuerpo bajó a 16 y
+     todos los 14px del sitio pasaron a 13 de una pasada. */
+  font: 600 15px/1.4 var(--fuente);
   padding: 20px 28px;
   text-align: center;
   border: 1px solid var(--azul-medio);
@@ -450,11 +467,14 @@ strong, .fuerte { font-weight: 600; }
 .boton--linea-blanca { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .8); font-weight: 600; }
 .boton--linea-blanca:hover { background: rgba(255, 255, 255, .14); border-color: #fff; color: #fff; }
 
-.boton--linea { background: transparent; color: var(--azul-medio); border: 1px solid var(--celeste); font: 600 13px/1.4 var(--fuente); padding: 15px 20px; }
+.boton--linea { background: transparent; color: var(--azul-medio); border: 1px solid var(--celeste); font: 600 15px/1.4 var(--fuente); padding: 15px 20px; }
 .boton--linea:hover { background: var(--celeste-claro); color: var(--azul-medio); }
 
+/* Ojo: «pequeño» estuvo midiendo MÁS que el botón normal. Quedó en 14 de
+   cuando la base eran 14, y al bajar la base a 13 el modificador se invirtió
+   sin que nadie lo notara. Con la base en 15 vuelve a ser más chico. */
 .boton--pequeno { font-size: 14px; padding: 17px 24px; }
-.boton--grande { font-size: 17px; padding: 23px 34px; }
+.boton--grande { font-size: 18px; padding: 23px 34px; }
 
 .enlace-flecha {
   display: inline-block;
@@ -1117,6 +1137,38 @@ div.templo__foto { display: flex; }
 .ayuda-lista li + li { border-top: 1px solid var(--papel-linea); }
 .ayuda-lista i { font-size: 28px; color: var(--azul-medio); flex: none; line-height: 1.1; }
 
+/* --- Listas a dos columnas ----------------------------------------------
+   El espacio manda: una lista de puntos cortos y numerosos dentro de un
+   bloque a todo el ancho desperdicia media pantalla en una sola columna y
+   obliga a desplazarse para leer seis frases que caben de un vistazo. Las
+   seis reglas de la sala velatoria medían 580px en una columna y 285 en dos.
+
+   Dos columnas fijas, no `auto-fit`. Con auto-fit y un mínimo de 300px, a
+   1440 salían TRES columnas y la línea bajaba a unos 40 caracteres; además
+   el número de columnas dejaba de ser conocido, y sin saberlo no se puede
+   decir qué ítems forman la primera fila, que es justo lo que necesita el
+   filete. Bajo 760px vuelve a una sola columna, como el resto del sitio. */
+.ayuda-lista--dos,
+.datos-icono--dos {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: clamp(28px, 4vw, 56px);
+}
+.ayuda-lista--dos { max-width: none; }
+.datos-icono--dos { row-gap: 12px; }
+@media (min-width: 760px) {
+  .ayuda-lista--dos,
+  .datos-icono--dos { grid-template-columns: 1fr 1fr; }
+  /* El filete separa filas, y con dos columnas «el anterior» ya no es «el de
+     arriba»: la regla de li + li le ponía borde al primero de la columna
+     derecha. Basta con quitárselo a los dos primeros, que son la fila de
+     arriba. Y hay que quitárselo con :nth-child y no con una regla de menos
+     peso: `.ayuda-lista--dos li` tiene una clase y un elemento, y pierde
+     contra `.ayuda-lista li + li`, que tiene una clase y dos. Escrito así
+     primero, el filete desaparecía entero. */
+  .ayuda-lista--dos li:nth-child(-n + 2) { border-top: 0; }
+}
+
 .aporte { display: flex; flex-direction: column; gap: 18px; padding: 36px 34px; }
 .aporte--borde { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); }
 .aporte--celeste { background: var(--celeste-claro); }
@@ -1621,8 +1673,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   color: var(--texto-3);
   font-variant-numeric: lining-nums tabular-nums;
 }
-/* Los huecos antes del día 1 y después del último: ni número ni filete. */
+/* Los huecos antes del primer día y después del último: ni número ni filete. */
 .calendario__dia--fuera { background: transparent; }
+/* Los días que vienen del mes anterior, cuando el calendario arranca antes
+   del día 1 —el Adviento empieza el 29 de noviembre—. Son días de verdad, con
+   sus actividades: solo se atenúa el número para que se vea de dónde salen. */
+.calendario__dia--previo { background: rgba(214, 201, 178, .12); }
+.calendario__dia--previo .calendario__numero { opacity: .62; }
 /* El día de hoy, cuando el mes mostrado es el mes en curso. */
 .calendario__dia--hoy { background: var(--celeste-claro); }
 .calendario__dia--hoy .calendario__numero {
@@ -1760,10 +1817,31 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* --- «Este mes en la parroquia», en la portada --------------------------- */
 /* Nace vacío a propósito: lo rellena sitio.js desde calendario.html. Si no
    puede, no queda ningún hueco porque sin hijos no ocupa nada. */
-.proximas { display: grid; gap: 16px; }
+.proximas { display: grid; gap: 14px; }
 /* En listado vertical, no en fila de tres: se lee como una agenda y cada
    línea entra de un vistazo. */
 .proximas--con-datos { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }
+
+/* El bloque de la portada va a dos columnas: el encabezado y el botón a la
+   izquierda, la agenda a la derecha. Apilado y centrado medía casi una
+   pantalla entera para tres líneas de contenido, porque el título, la bajada
+   y el botón se llevaban tres bandas horizontales que no hacían falta: al
+   lado de la agenda ocupan el alto que ya ocupa ella. */
+.este-mes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+/* Dentro de la columna la agenda manda de borde a borde: el centrado y el
+   tope de 680px son para cuando el listado va solo, a todo el ancho. */
+.este-mes .proximas--con-datos { max-width: none; margin: 0; }
+.este-mes__bajada { margin: 0 0 26px; font-size: 17px; color: var(--texto-3); }
+.este-mes__boton { margin: 0; }
+@media (max-width: 860px) {
+  .este-mes { grid-template-columns: 1fr; gap: 26px; }
+  .este-mes__bajada { margin-bottom: 20px; }
+}
 /* La tarjeta pasa a fila: la fecha en bloque vertical a la izquierda y el
    texto al lado. Antes la fecha iba escrita entera —«Domingo 6 de
    diciembre»— encima del título, y entre eso y el relleno la tarjeta medía
@@ -1865,22 +1943,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   clip-path: polygon(50% 0%, 59% 37%, 100% 50%, 59% 63%, 50% 100%, 41% 63%, 0% 50%, 41% 37%);
 }
 
-/* La Navidad va en tinta azul sobre el arena, no en oro sobre noche. Se probó
-   lo segundo y pesaba: dos secciones oscuras en una portada que vive de papel
-   cálido. Con el azul oscuro de marca sobre el crema, la ilustración parece un
-   grabado y la página no cambia de temperatura. */
-.navidad .portada-seccion--navidad { background: var(--blanco); }
-
-/* El pesebre, en la portada de la página del calendario. */
-.portada-seccion--navidad {
-  display: grid; grid-template-columns: 1fr auto; align-items: center;
-  gap: clamp(28px, 4vw, 64px);
-}
-.navidad__pesebre { width: 100%; max-width: 420px; height: auto; display: block; }
-@media (max-width: 860px) {
-  .portada-seccion--navidad { grid-template-columns: 1fr; }
-  .navidad__pesebre { max-width: 280px; margin: 0 auto; }
-}
+/* Aquí vivían .portada-seccion--navidad y .navidad__pesebre, el pesebre a
+   media portada en la página del calendario. Se fueron el 29 de noviembre de
+   2026, cuando el dibujo pasó a la cabecera de las trece páginas: en esa
+   página salía dos veces. */
 
 /* El pesebre en la cabecera de la portada. Decorativo: va con aria-hidden y
    sin alt, porque no aporta nada que no diga ya el texto de al lado. */

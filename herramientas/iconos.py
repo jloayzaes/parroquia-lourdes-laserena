@@ -32,10 +32,20 @@ def traer(nombre):
 
 
 def usados():
+    """Los íconos que pide el sitio: los de las páginas Y los que inyecta el
+    JavaScript. Olvidar el JavaScript costó cuatro íconos invisibles —entre
+    ellos la equis de cerrar de las dos ventanas modales, que dejó un botón
+    vacío— porque la migración a SVG solo tocó el HTML."""
     nombres = set()
-    for f in glob.glob(os.path.join(SITIO, "*.html")):
+    for f in glob.glob(os.path.join(SITIO, "*.html")) + \
+             glob.glob(os.path.join(SITIO, "assets", "js", "*.js")):
         s = open(f, encoding="utf-8").read()
         nombres |= set(re.findall(r'<use href="#i-([a-z0-9-]+)"', s))
+        # Restos de la época del CDN: si queda alguno, el ícono no se ve.
+        for viejo_ph in re.findall(r'ph-thin ph-([a-z0-9-]+)', s):
+            print("  OJO  %s todavía usa la clase de Phosphor ph-%s: ese ícono "
+                  "no se ve. Cámbialo por <i class=\"ico\"><svg><use "
+                  'href="#i-%s"></use></svg></i>' % (os.path.basename(f), viejo_ph, viejo_ph))
     return nombres
 
 

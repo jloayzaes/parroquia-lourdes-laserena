@@ -264,7 +264,7 @@ var ENDPOINT_CERTIFICADOS = "";
     visor.setAttribute("aria-label", "Fotografía ampliada");
     visor.innerHTML =
       '<button class="visor__cerrar" type="button" aria-label="Cerrar">' +
-      '<i class="ph-thin ph-x" aria-hidden="true"></i></button>' +
+      '<i class="ico" aria-hidden="true"><svg><use href="#i-x"></use></svg></i></button>' +
       '<figure class="visor__figura"><img class="visor__imagen" alt="">' +
       '<figcaption class="visor__pie"></figcaption></figure>';
     document.body.appendChild(visor);
@@ -337,6 +337,19 @@ var ENDPOINT_CERTIFICADOS = "";
     var numMes = parseInt(partes[1], 10) - 1;
     if (isNaN(anio) || isNaN(numMes) || numMes < 0 || numMes > 11) return;
 
+    /* La cuadrícula va del día 1 al último del mes, salvo que data-desde
+       mande empezar antes: el Adviento arranca el 29 de noviembre y partir
+       el calendario el 1 de diciembre dejaba fuera el primer domingo, que es
+       justamente el que abre el tiempo. data-desde solo puede tirar hacia
+       atrás; el final lo fija siempre data-mes. */
+    var inicio = new Date(anio, numMes, 1);
+    var desde = (agenda.getAttribute("data-desde") || "").split("-");
+    if (desde.length === 3) {
+      var d = new Date(+desde[0], +desde[1] - 1, +desde[2]);
+      if (!isNaN(d.getTime()) && d < inicio) inicio = d;
+    }
+    var fin = new Date(anio, numMes + 1, 0);
+
     /* --- Leer las actividades y ordenarlas por fecha y hora --------------- */
     var actos = [];
     Array.prototype.forEach.call(agenda.querySelectorAll(".actividad"), function (li, i) {
@@ -349,6 +362,10 @@ var ENDPOINT_CERTIFICADOS = "";
         dia: parseInt(t[2], 10),
         anio: parseInt(t[0], 10),
         mes: parseInt(t[1], 10) - 1,
+        /* La marca de tiempo, no el número de día: con el calendario a
+           caballo entre dos meses, ordenar por el día suelto manda el 29 de
+           noviembre detrás del 28 de diciembre. */
+        sello: new Date(parseInt(t[0], 10), parseInt(t[1], 10) - 1, parseInt(t[2], 10)).getTime(),
         hora: hora,
         orden: (hora.match(/\d{1,2}:\d{2}/) || ["99:99"])[0],
         titulo: texto(li, ".actividad__titulo"),
@@ -359,7 +376,7 @@ var ENDPOINT_CERTIFICADOS = "";
       });
     });
     actos.sort(function (a, b) {
-      if (a.dia !== b.dia) return a.dia - b.dia;
+      if (a.sello !== b.sello) return a.sello - b.sello;
       if (a.orden !== b.orden) return a.orden < b.orden ? -1 : 1;
       return a.indice - b.indice;
     });
@@ -373,7 +390,11 @@ var ENDPOINT_CERTIFICADOS = "";
         var d = new Date(acto.anio, acto.mes, acto.dia);
         rotulo.textContent = DIAS_LARGOS[(d.getDay() + 6) % 7].replace(/^./, function (c) {
           return c.toUpperCase();
-        }) + " " + acto.dia;
+        }) + " " + acto.dia +
+          /* Si la actividad no es del mes del título hay que decir de cuál
+             es: «Domingo 29» a secas, bajo un <h1> que dice diciembre, se
+             lee como el 29 de diciembre. */
+          (acto.mes !== numMes ? " de " + MESES[acto.mes] : "");
         acto.nodo.insertBefore(rotulo, acto.nodo.firstChild);
       }
     });
@@ -382,12 +403,11 @@ var ENDPOINT_CERTIFICADOS = "";
 
     /* --- Dibujar la cuadrícula ------------------------------------------- */
     if (rejilla) {
-      var primero = new Date(anio, numMes, 1);
       // getDay() da 0 para domingo; la semana aquí empieza en lunes.
-      var huecoInicial = (primero.getDay() + 6) % 7;
-      var diasDelMes = new Date(anio, numMes + 1, 0).getDate();
+      var huecoInicial = (inicio.getDay() + 6) % 7;
       var hoy = new Date();
-      var esMesActual = hoy.getFullYear() === anio && hoy.getMonth() === numMes;
+      hoy.setHours(0, 0, 0, 0);
+      var selloHoy = hoy.getTime();
 
       var html = "";
       DIAS_CORTOS.forEach(function (d) {
@@ -396,12 +416,17 @@ var ENDPOINT_CERTIFICADOS = "";
       for (var h = 0; h < huecoInicial; h++) {
         html += '<div class="calendario__dia calendario__dia--fuera"></div>';
       }
-      for (var dia = 1; dia <= diasDelMes; dia++) {
+      var celdas = 0;
+      var cursor = new Date(inicio.getTime());
+      while (cursor <= fin) {
+        var sello = cursor.getTime();
         var clase = "calendario__dia";
-        if (esMesActual && hoy.getDate() === dia) clase += " calendario__dia--hoy";
-        html += '<div class="' + clase + '"><span class="calendario__numero">' + dia + "</span>";
+        if (sello === selloHoy) clase += " calendario__dia--hoy";
+        if (cursor.getMonth() !== numMes) clase += " calendario__dia--previo";
+        html += '<div class="' + clase + '"><span class="calendario__numero">' +
+          cursor.getDate() + "</span>";
         actos.forEach(function (acto) {
-          if (acto.dia !== dia) return;
+          if (acto.sello !== sello) return;
           html += '<button type="button" class="calendario__acto' +
             (acto.destacada ? " calendario__acto--destacada" : "") +
             '" data-acto="' + acto.indice + '">' +
@@ -409,9 +434,11 @@ var ENDPOINT_CERTIFICADOS = "";
             escapar(acto.titulo) + "</button>";
         });
         html += "</div>";
+        celdas++;
+        cursor.setDate(cursor.getDate() + 1);
       }
       // Completar la última semana para que la caja no quede dentada.
-      var ocupadas = huecoInicial + diasDelMes;
+      var ocupadas = huecoInicial + celdas;
       var sobran = (7 - (ocupadas % 7)) % 7;
       for (var f = 0; f < sobran; f++) {
         html += '<div class="calendario__dia calendario__dia--fuera"></div>';
@@ -472,7 +499,7 @@ var ENDPOINT_CERTIFICADOS = "";
     v.innerHTML =
       '<div class="detalle__panel">' +
       '<button class="detalle__cerrar" type="button" aria-label="Cerrar">' +
-      '<i class="ph-thin ph-x" aria-hidden="true"></i></button>' +
+      '<i class="ico" aria-hidden="true"><svg><use href="#i-x"></use></svg></i></button>' +
       '<p class="detalle__fecha"></p>' +
       '<h2 class="detalle__titulo" id="detalle-titulo"></h2>' +
       '<div class="detalle__datos"></div>' +
@@ -507,11 +534,11 @@ var ENDPOINT_CERTIFICADOS = "";
         titulo.textContent = acto.titulo;
         var filas = "";
         if (acto.hora) {
-          filas += '<p class="datos-icono__linea"><i class="ph-thin ph-clock" aria-hidden="true"></i>' +
+          filas += '<p class="datos-icono__linea"><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i>' +
                    "<span>" + escapar(acto.hora) + "</span></p>";
         }
         if (acto.lugar) {
-          filas += '<p class="datos-icono__linea"><i class="ph-thin ph-map-pin" aria-hidden="true"></i>' +
+          filas += '<p class="datos-icono__linea"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i>' +
                    "<span>" + escapar(acto.lugar) + "</span></p>";
         }
         datos.innerHTML = filas;
