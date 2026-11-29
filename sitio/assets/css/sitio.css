@@ -200,6 +200,26 @@ html { scroll-behavior: smooth; }
    Una sección con fondo propio necesita más aire que una transparente: en la
    transparente el título flota sobre la página; en la banda el canto está ahí
    y a 56px lo roza. */
+/* --- Línea fina entre secciones ----------------------------------------
+   Solo donde hace falta: entre dos secciones que comparten fondo. Si la de
+   arriba es una banda de color o una fotografía, el canto ya está ahí y una
+   línea encima sería un segundo borde sobre el mismo sitio.
+
+   De ahí los :not(): una sección con fondo propio (--blanco o --celeste) no
+   le pone línea a la siguiente. Y van con tres clases de peso a propósito,
+   para ganarle a `.bloque + .bloque { padding-top: 0 }`, que es la regla que
+   pega las dos secciones y que aquí hay que deshacer: una línea pegada al
+   texto de abajo no separa, aprieta.
+
+   El color es --papel-linea, el filete que va SOBRE la página; --borde es el
+   de dentro de las tarjetas blancas y aquí se perdería. */
+.portada-seccion + .bloque,
+.bloque:not(.bloque--blanco):not(.bloque--celeste) + .bloque:not(.bloque--blanco):not(.bloque--celeste) {
+  border-top: 1px solid var(--papel-linea);
+}
+.bloque:not(.bloque--blanco):not(.bloque--celeste) + .bloque:not(.bloque--blanco):not(.bloque--celeste) {
+  padding-top: 52px;
+}
 .bloque--blanco { background: var(--blanco); }
 .bloque--celeste { background: var(--celeste-claro); }
 .bloque--blanco.bloque--sup, .bloque--celeste.bloque--sup { padding-top: 72px; }
@@ -618,14 +638,14 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
      la sección sigue teniendo cantos, que era lo que faltaba. */
   --uno-crema: #F5D99C;
   background: var(--uno-crema);
-  padding: 40px var(--canaleta);
+  padding: 26px var(--canaleta);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 28px clamp(32px, 4vw, 56px);
   flex-wrap: wrap;
 }
-.franja-uno__texto { flex: 1 1 420px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.franja-uno__texto { flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 /* Título de sección de verdad, en la serif y a 30px: a 21px y con tope de
    24em se quedaba corto y dejaba 280px de banda vacíos a su derecha. Sin
    tope, llena su columna en dos líneas. */
@@ -634,18 +654,44 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
 /* La pieza oficial de la campaña. No se recorta ni se le toca el color: es
    material de la arquidiócesis, no una ilustración del sitio. El redondeo y
    la sombra son del sitio y se pueden quitar; el dibujo, no. */
-/* La pieza oficial de la campaña. No se recorta ni se le toca el color: es
-   material de la arquidiócesis, no una ilustración del sitio. Va sin sombra
-   y sin redondeo: el marco del dibujo es el mismo crema de la banda, así que
-   cualquiera de las dos cosas le dibujaría un borde a algo que no lo tiene y
-   la delataría como un recorte. */
+/* La pieza oficial de la campaña, y a la vez el enlace: sustituyó al botón
+   «Conoce más». Por eso SÍ lleva caja —redondeo, sombra y el mismo gesto al
+   pasar por encima que las demás tarjetas del sitio—: si se pincha, tiene
+   que parecer que se pincha. Antes iba a ras, sin caja, para fundirse con el
+   crema de la banda; eso valía mientras era solo un dibujo.
+
+   El dibujo en sí no se recorta ni se le toca el color: es material de la
+   arquidiócesis, no una ilustración del sitio. */
+/* La caja es la del arzobispado, medida en su propia página y no a ojo:
+   `rounded-[2rem]` → 32px de radio (casi el triple de nuestro --radio de 12),
+   filete de 1px, y una sombra larga y baja, `0 30px 60px -36px` al 38 %. Su
+   tinta de sombra es rgba(15,23,42) y la nuestra es #0A1729: prácticamente
+   el mismo color, así que va con nuestro token.
+
+   El gesto también es el suyo y NO el de las demás tarjetas del sitio: la
+   caja no se mueve, se apaga al 95 %, y la imagen de dentro crece un 2 % en
+   medio segundo. Por eso esta pieza no entra en las listas del apartado 26
+   bis. El `overflow: hidden` es lo que hace que ese crecimiento se recorte
+   contra la esquina redonda. */
 .franja-uno__pieza {
-  flex: 0 1 560px;
-  width: 100%; max-width: 560px; height: auto;
+  flex: 0 1 460px;
+  width: 100%; max-width: 460px;
   display: block;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  box-shadow: 0 30px 60px -36px rgba(10, 23, 41, .38);
+}
+.franja-uno__pieza img { width: 100%; height: auto; display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .franja-uno__pieza { transition: opacity .2s var(--curva); }
+  .franja-uno__pieza img { transition: transform .5s var(--curva); }
+  .franja-uno__pieza:hover, .franja-uno__pieza:focus-visible { opacity: .95; }
+  .franja-uno__pieza:hover img, .franja-uno__pieza:focus-visible img { transform: scale(1.02); }
 }
 @media (max-width: 860px) {
-  .franja-uno { padding: 30px var(--canaleta); gap: 24px; }
+  .franja-uno { padding: 24px var(--canaleta); gap: 20px; }
   .franja-uno__pieza { flex-basis: auto; max-width: none; }
 }
 

@@ -354,6 +354,20 @@ también el de la barra.
   degradado `180deg` entre los dos. Se tomó el de las secciones. De paso
   confirmó el azul: el suyo es `#0A1628` y el nuestro `#0A1729`.
 
+- **Línea fina entre secciones, pero solo donde hace falta.** Va entre dos
+  secciones que comparten fondo, que es donde no se ve dónde termina una y
+  empieza la otra: `.portada-seccion + .bloque` y dos `.bloque` seguidos. Si
+  la de arriba es una banda de color o una fotografía, **el canto ya está
+  ahí** y una línea encima sería un segundo borde sobre el mismo sitio; de
+  ahí los `:not(.bloque--blanco):not(.bloque--celeste)`.
+
+  Esos `:not()` también sirven para ganarle en peso a
+  `.bloque + .bloque { padding-top: 0 }`, que es la regla que pega las dos
+  secciones y que aquí hay que deshacer: una línea pegada al texto de abajo
+  no separa, aprieta. El color es `--papel-linea`, el filete que va sobre la
+  página; `--borde` es el de dentro de las tarjetas blancas y aquí se
+  perdería.
+
 - **Al cambiar el fondo hay que volver a medir el contraste.** Pasar la página
   de blanco a arena rompió tres cosas en silencio, porque todo estaba medido
   contra blanco: las aclaraciones caían a 4,32, el `[POR COMPLETAR]` a 2,65 y
@@ -480,6 +494,19 @@ también el de la barra.
   tiene y la delataría como un recorte. Contra el papel da 1,25 de contraste
   —más salto que el celeste que tenía antes, que daba 1,02—, así que la
   sección conserva sus cantos.
+
+  **La pieza es el enlace**: sustituyó al botón «Conoce más» que había a la
+  izquierda. Por eso lleva caja, y la caja está copiada de la del
+  arzobispado, **medida en su página y no a ojo**: `rounded-[2rem]` → **32px
+  de radio** (casi el triple de nuestro `--radio` de 12), filete de 1px y una
+  sombra larga y baja, `0 30px 60px -36px` al 38 %. Su tinta de sombra es
+  `rgba(15,23,42)` y la nuestra `#0A1729`, prácticamente el mismo color.
+
+  **Su gesto al pasar por encima tampoco es el nuestro**: la caja no se
+  mueve, se apaga al 95 %, y la imagen de dentro crece un 2 % en medio
+  segundo, recortada por el `overflow: hidden` contra la esquina redonda. Por
+  eso esta pieza **no entra** en las listas del apartado 26 bis, que suben la
+  tarjeta 4px.
 
   El título va en la serif a **30px y sin tope de medida**. A 21px y con tope
   de 24em se quedaba corto y dejaba 280px de banda vacíos a su derecha; sin
