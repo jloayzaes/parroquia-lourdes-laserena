@@ -1899,13 +1899,19 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   order: 3; flex: none; margin-left: auto;
 }
 .navidad .marca__navidad img { height: 88px; width: auto; display: block; }
+/* «Tiempo de Adviento» no va en el rótulo de 13px en versalitas espaciadas
+   que usa el resto del sitio. La ilustración es un grabado a pluma, de trazo
+   dibujado, y una grotesca en mayúsculas al lado se lee como una etiqueta
+   administrativa pegada a un dibujo. La cursiva de Petrona tiene el mismo
+   gesto manuscrito que las líneas del pesebre, y la tinta es la misma
+   (--azul, no --azul-medio): el rótulo y el dibujo se leen como una pieza.
+   Es la segunda excepción a que la cursiva sea solo de las citas, y dura lo
+   que dure el vestido navideño. */
 .marca__temporada {
-  font: 600 13px/1.4 var(--fuente);
-  color: var(--azul-medio);
-  text-transform: uppercase;
-  letter-spacing: .22em;
+  font: italic 400 23px/1.2 var(--display);
+  color: var(--azul);
   text-align: right;
-  max-width: 7em;
+  max-width: 6.5em;
 }
 @media (max-width: 1180px) { .navidad .marca__navidad { display: none; } }
 /* ======================================================================

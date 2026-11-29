@@ -930,6 +930,21 @@ distinga un enlace.
 con filete dorado: rectángulos claros flotando sobre un fondo oscuro se leen
 como parches, que es lo mismo que pasaba con los accesos sobre el campo azul.
 
+**«Tiempo de Adviento» va en la serif y en cursiva.** Es el rótulo que
+acompaña al pesebre en la cabecera de la portada (`.marca__temporada`), y es
+la única pieza del sitio que no usa el rótulo de 13px en versalitas
+espaciadas: la ilustración es un grabado a pluma y una grotesca en mayúsculas
+al lado se lee como una etiqueta administrativa pegada a un dibujo. La
+cursiva de Petrona tiene el mismo gesto manuscrito que el trazo del pesebre.
+Va en `--azul`, la misma tinta del dibujo, no en `--azul-medio`, para que
+rótulo e ilustración se lean como una sola pieza (15,16 sobre el arena).
+**Es la segunda excepción a que la cursiva sea solo de las citas**, y dura lo
+que dure el vestido navideño: se va con la clase `navidad` del `<body>`.
+
+**OJO CON LA FECHA:** el Adviento va del 29 de noviembre al 24 de diciembre.
+El 25 ese rótulo pasa a decir «Tiempo de Navidad». Está anotado también como
+comentario en `index.html`, justo encima de la línea.
+
 **La ilustración del pesebre la entregó la parroquia.** Venía con su fondo liso
 `#0A1729`, y se recortó a transparencia midiendo cuánto más claro es cada píxel
 que ese fondo, no con un recorte por color: así el resplandor del pesebre y el
