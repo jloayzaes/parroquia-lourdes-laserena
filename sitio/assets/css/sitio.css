@@ -610,29 +610,42 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
    aquí no hay ningún token de color nuevo.
    ------------------------------------------------------------------------ */
 .franja-uno {
-  background: var(--celeste-claro);
-  padding: 34px var(--canaleta);
+  /* El fondo es el crema del propio marco de la pieza, no el celeste de las
+     otras franjas: así el dibujo se apoya en la banda en vez de quedar como
+     una estampilla pegada sobre un fondo que no tiene nada que ver con él.
+     El token vive aquí dentro, igual que el oro: es el color de la campaña.
+     Contra el papel da 1,25 —más salto que el celeste, que da 1,02—, así que
+     la sección sigue teniendo cantos, que era lo que faltaba. */
+  --uno-crema: #F5D99C;
+  background: var(--uno-crema);
+  padding: 40px var(--canaleta);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 26px 44px;
+  gap: 28px clamp(32px, 4vw, 56px);
   flex-wrap: wrap;
 }
-.franja-uno__texto { flex: 1 1 360px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-.franja-uno__titulo { font: 300 21px/1.35 var(--fuente); color: var(--azul); max-width: 24em; }
-.franja-uno__titulo strong { font-weight: 700; }
+.franja-uno__texto { flex: 1 1 420px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+/* Título de sección de verdad, en la serif y a 30px: a 21px y con tope de
+   24em se quedaba corto y dejaba 280px de banda vacíos a su derecha. Sin
+   tope, llena su columna en dos líneas. */
+.franja-uno__titulo { font: 300 30px/1.3 var(--display); color: var(--azul); }
+.franja-uno__titulo strong { font-weight: 600; }
 /* La pieza oficial de la campaña. No se recorta ni se le toca el color: es
    material de la arquidiócesis, no una ilustración del sitio. El redondeo y
    la sombra son del sitio y se pueden quitar; el dibujo, no. */
+/* La pieza oficial de la campaña. No se recorta ni se le toca el color: es
+   material de la arquidiócesis, no una ilustración del sitio. Va sin sombra
+   y sin redondeo: el marco del dibujo es el mismo crema de la banda, así que
+   cualquiera de las dos cosas le dibujaría un borde a algo que no lo tiene y
+   la delataría como un recorte. */
 .franja-uno__pieza {
-  flex: 0 1 540px;
-  width: 100%; max-width: 540px; height: auto;
+  flex: 0 1 560px;
+  width: 100%; max-width: 560px; height: auto;
   display: block;
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
 }
 @media (max-width: 860px) {
-  .franja-uno { padding: 26px var(--canaleta); gap: 22px; }
+  .franja-uno { padding: 30px var(--canaleta); gap: 24px; }
   .franja-uno__pieza { flex-basis: auto; max-width: none; }
 }
 
@@ -1632,22 +1645,38 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* La foto de la asamblea del Domingo de Ramos es la más ruidosa del sitio:
    parkas amarillas, rojas y fucsias a pleno sol, y un cartel comercial rojo
    al fondo. Al lado de una página de crema y azul se lee como un recorte
-   pegado encima. Se baja la saturación y se levanta un punto el brillo: lo
-   justo para que entre en la paleta sin convertirla en una foto antigua
-   —queda a plena luz, solo deja de gritar—.
+   pegado encima.
 
-   Es la ÚNICA foto del sitio con filtro, y tiene motivo: las demás son
-   fachadas de templo, de suyo tranquilas. No convertir esto en una regla
-   general para todas las fotos.
+   Se baja con un VELO BLANCO, no con un filtro de saturación. Se probó lo
+   segundo y no era lo mismo: quitarle color la deja apagada, como una foto
+   vieja. El velo la aclara sin desteñirla —los rojos siguen siendo rojos,
+   solo que más lejos— y además es el gesto que ya usa el sitio en sus tres
+   fotos de fondo: el hero, la banda de la Patrona y la del 1 %.
+
+   Va en el ::after de la banda y no en la foto, porque un velo es una capa
+   encima, no un ajuste de la imagen. Ocupa la celda 1/1 de la rejilla, que
+   es la foto tanto en dos columnas como apilado, y lleva pointer-events
+   none para no comerse el clic que abre el visor.
 
    Y no se pierde nada: la foto es `.ampliable`, y el visor la pinta en
-   `.visor__imagen`, que no lleva este filtro. Al abrirla se ve entera y con
-   su color de verdad. */
+   `.visor__imagen`, fuera de esta banda, así que al abrirla se ve entera,
+   sin velo y con su color de verdad. */
+/* Las tres piezas van COLOCADAS A MANO en la rejilla. El ::after es un hijo
+   más, así que al mandarlo a la celda 1/1 el colocador automático empujaba
+   la foto a la columna 2 y el texto a una fila nueva: la banda se daba
+   vuelta sola. Con las tres explícitas no hay nada que adivinar. */
+.banda-comunidad::after {
+  content: "";
+  grid-row: 1; grid-column: 1;
+  background: rgba(255, 255, 255, .30);
+  pointer-events: none;
+}
 .banda-comunidad__foto {
+  grid-row: 1; grid-column: 1;
   width: 100%; height: 100%; min-height: 440px;
   object-fit: cover; display: block;
-  filter: saturate(.72) brightness(1.04) contrast(.97);
 }
+.banda-comunidad__texto { grid-row: 1; grid-column: 2; }
 .banda-comunidad__texto { display: flex; flex-direction: column; align-items: flex-start;
   justify-content: center; gap: 18px; padding: 64px clamp(32px, 5vw, 80px); }
 .banda-comunidad__texto .bajada { max-width: 26em; }
@@ -1683,7 +1712,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (max-width: 860px) {
   .banda-comunidad { grid-template-columns: 1fr; }
   .banda-comunidad__foto { min-height: 240px; }
-  .banda-comunidad__texto { padding: 40px var(--lateral) 48px; }
+  /* Apilado, el texto baja a la segunda fila y el velo se queda con la
+     primera, que sigue siendo la foto. */
+  .banda-comunidad__texto { grid-row: 2; grid-column: 1; padding: 40px var(--lateral) 48px; }
 }
 
 /* --------------------------------------------------------------------------

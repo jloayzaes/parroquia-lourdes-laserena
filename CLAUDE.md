@@ -465,12 +465,25 @@ también el de la barra.
   sitio. Sobre el arena la fotografía marca el canto y el texto sigue pasando
   AA (antetítulo 5,6 · título 9,7 · cuerpo 6,57).
 
-- **La franja del 1% es una banda de borde a borde sobre celeste claro**, con
+- **La franja del 1% es una banda de borde a borde sobre el crema de la
+  campaña** (`--uno-crema: #F5D99C`, el mismo color del marco de la pieza),
+  con
   el texto y el botón a la izquierda y **la pieza oficial de la campaña** a la
   derecha (`assets/img/uno-por-ciento-banner.jpg`, entregada por la parroquia:
   es el material que reparte la arquidiócesis). **No se recorta ni se le
-  cambia el color**; el redondeo y la sombra son del sitio y sí se pueden
-  tocar.
+  cambia el color.**
+
+  El fondo es el del propio marco del dibujo, así que la pieza **se apoya en
+  la banda** en vez de quedar como una estampilla pegada sobre un color que
+  no tiene nada que ver con ella. Por lo mismo va **sin sombra y sin
+  redondeo**: cualquiera de las dos le dibujaría un borde a algo que no lo
+  tiene y la delataría como un recorte. Contra el papel da 1,25 de contraste
+  —más salto que el celeste que tenía antes, que daba 1,02—, así que la
+  sección conserva sus cantos.
+
+  El título va en la serif a **30px y sin tope de medida**. A 21px y con tope
+  de 24em se quedaba corto y dejaba 280px de banda vacíos a su derecha; sin
+  tope llena su columna de 752px en dos líneas.
 
   Antes de eso se montó como una tarjeta dorada flotando sobre el papel, con
   un sello dibujado aquí, y la parroquia la rechazó. **El problema de fondo no
@@ -552,18 +565,25 @@ también el de la barra.
   Está repetido en las doce páginas, que es exactamente cómo se termina con un
   aviso de septiembre en noviembre.
 
-- **Una sola foto lleva filtro, y es a propósito.** La asamblea del Domingo
-  de Ramos (`.banda-comunidad__foto`) es la más ruidosa del sitio: parkas
-  amarillas, rojas y fucsias a pleno sol y un cartel comercial rojo al fondo.
-  Al lado de una página de crema y azul se leía como un recorte pegado
-  encima. Lleva `saturate(.72) brightness(1.04) contrast(.97)`: lo justo para
-  que entre en la paleta sin volverse una foto antigua.
+- **La foto de la asamblea lleva velo, no filtro.** Es la más ruidosa del
+  sitio —parkas amarillas, rojas y fucsias a pleno sol y un cartel comercial
+  rojo al fondo— y al lado de una página de crema y azul se leía como un
+  recorte pegado encima. Se probó primero con `saturate()` y **no es lo
+  mismo**: quitarle color la deja apagada, como una foto vieja. El velo
+  blanco al 30 % la aclara sin desteñirla —los rojos siguen siendo rojos,
+  solo que más lejos— y además es el gesto que el sitio ya usa en sus tres
+  fotos de fondo.
 
-  **No convertirlo en regla general**: las demás fotos son fachadas de
-  templo, de suyo tranquilas, y filtrarlas todas aplanaría el sitio. Y no se
-  pierde nada, porque la foto es `.ampliable` y el visor la pinta en
-  `.visor__imagen`, que no hereda el filtro: al abrirla se ve con su color de
-  verdad.
+  Va en el `::after` de `.banda-comunidad`, no en la foto: un velo es una
+  capa encima, no un ajuste de la imagen. Lleva `pointer-events: none` para
+  no comerse el clic que abre el visor, y **no se pierde nada**, porque el
+  visor pinta en `.visor__imagen`, fuera de la banda: al ampliarla se ve con
+  su color de verdad.
+
+  **Trampa de la rejilla:** ese `::after` es un hijo más. Al mandarlo a la
+  celda 1/1 el colocador automático empujó la foto a la columna 2 y el texto
+  a una fila nueva, y la banda se dio vuelta sola. Las tres piezas van
+  colocadas a mano, y en el quiebre de móvil el texto baja a la fila 2.
 
 - **Visor de fotografías.** Cualquier `<img class="ampliable">` se abre en
   grande. El `alt` hace de pie de foto, así que no se escribe el texto dos
