@@ -1902,3 +1902,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   .portada-seccion--navidad { grid-template-columns: 1fr; }
   .navidad__pesebre { max-width: 280px; margin: 0 auto; }
 }
+
+/* El pesebre en la cabecera de la portada. Decorativo: va con aria-hidden y
+   sin alt, porque no aporta nada que no diga ya el texto de al lado. */
+.marca__navidad { display: none; }
+/* Va sobre su propia noche, no sobre el blanco de la cabecera: el dibujo es
+   luz dorada y sobre fondo claro se lava y deja un halo pálido alrededor.
+   Con la placa se lee como un adorno puesto a propósito. */
+.navidad .marca__navidad {
+  display: block; flex: none;
+  background: var(--navidad-noche);
+  padding: 10px 26px;
+  border-radius: var(--radio);
+}
+.navidad .marca__navidad img { height: 76px; width: auto; display: block; }
+/* Bajo 1180 la cabecera ya se apretó a propósito hasta 226px de alto: ahí no
+   cabe nada más sin comerse la pantalla. */
+@media (max-width: 1180px) { .navidad .marca__navidad { display: none; } }

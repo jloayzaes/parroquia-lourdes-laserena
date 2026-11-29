@@ -476,15 +476,25 @@ medio. Con `--cursiva` para la aclaración de la Misa de San Carlo Acutis.
 
 ## Contenido pendiente
 
-Lo que la parroquia aún no confirma se marca literalmente así:
+**Lo que falta no se enseña.** El 29 de noviembre de 2026, con el sitio ya en
+su dominio, la parroquia pidió quitar de la vista los `[POR COMPLETAR]`: a un
+visitante le dicen que la página está a medio hacer. Ahora cada hueco va como
+comentario en el HTML, que solo lee quien edita el archivo:
 
 ```html
-<span class="pendiente">[POR COMPLETAR]</span>
+<!-- FALTA: el lugar -->
 ```
 
-Al completarlo se borra el `<span>` entero y se escribe el texto real. **No
-inventar** requisitos, documentos, nombres de coordinadores ni horarios: si el
-dato no está, se deja marcado.
+Y **todos están listados en `PENDIENTES.md`**, en la raíz. Son 38. Ese archivo
+es el único sitio donde queda constancia, así que **al abrir un hueco nuevo hay
+que ponerle su comentario y sumarlo ahí**, y al completarlo, borrar el
+comentario y tacharlo en la lista. La clase `.pendiente` del CSS se conserva
+para los marcadores de fotografía, que siguen usándola.
+
+**No inventar** requisitos, documentos, nombres de coordinadores ni horarios:
+si el dato no está, se deja el hueco. Cuando quitar el dato deja una etiqueta
+sola —un «Coordinador/a» sin nombre—, se quita también la etiqueta: un rótulo
+sin valor no informa de nada.
 
 ## Calendario del mes
 
