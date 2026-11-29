@@ -10,7 +10,18 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **38 datos**.
+Total pendiente: **40 datos**.
+
+## Imágenes · portada y calendario — 2 datos
+
+- **Imagen oficial de la campaña «1% a mi Iglesia»** (la del sello redondo de
+  la banda dorada de la portada, `index.html`). Mientras no llegue, el sello
+  lleva un «1%» tipográfico. La distribuye la arquidiócesis; sirve cuadrada y
+  de unos 300px. Al ponerla se cambia el `<span>` por
+  `<img class="franja-uno__sello-foto">`, y el CSS ya la recorta al círculo.
+- **Logotipo oficial de la parroquia en SVG** (símbolo + nombre). Hoy la
+  cabecera y el pie escriben el nombre como texto al lado del dibujo, y el
+  documento de tipografía pide que sea siempre la imagen oficial.
 
 ## Sacramentos · `sacramentos.html` — 6 datos
 

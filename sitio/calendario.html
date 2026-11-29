@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=aa103869">
+<link rel="stylesheet" href="assets/css/sitio.css?v=c466402f">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -187,8 +187,6 @@
     <section class="portada-seccion">
       <p class="antetitulo" style="margin-bottom:16px">Calendario</p>
       <h1 class="titulo-portada">Diciembre de 2026 en la <strong>parroquia</strong></h1>
-      <p class="bajada">Las celebraciones, conmemoraciones y fiestas del mes, desde el primer domingo de Adviento. La Santa Misa de cada semana no se repite aquí: está completa en <a href="horarios.html">Horarios</a>.</p>
-      <p class="aclaracion" style="margin-top:14px">Los horarios y lugares de cada celebración se confirmarán en los próximos días.</p>
     </section>
 
     <!-- ======================================================================
@@ -241,6 +239,12 @@
       <!-- La cuadrícula se dibuja aquí. Si el navegador no ejecuta JavaScript
            se queda vacía y la lista de abajo sigue leyéndose entera. -->
       <div class="calendario" aria-hidden="true"></div>
+
+      <!-- La nota va aquí, al pie de la cuadrícula, y no en la portada: es una
+           advertencia sobre lo que se está mirando, así que se lee después de
+           mirarlo. En el teléfono la cuadrícula se esconde y la nota queda
+           encabezando la agenda, que sigue siendo el sitio correcto. -->
+      <p class="aclaracion calendario__nota">Los horarios y lugares de cada celebración se confirmarán en los próximos días.</p>
 
       <!-- data-desde tira la cuadrícula hacia atrás, hasta el 29 de noviembre:
            el Adviento empieza ese domingo y partir el calendario el 1 de

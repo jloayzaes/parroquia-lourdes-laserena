@@ -256,6 +256,22 @@ también el de la barra.
   para no tocar las dieciséis reglas de CSS que ya le daban tamaño y color.
   El SVG de dentro mide 1em, así que hereda el `font-size` de siempre.
 
+  **`.badge > svg` lleva el `>` a propósito, y quitarlo borra seis íconos.**
+  Esa regla viste los dibujos hechos a mano —los anillos, el cirio, la
+  paloma— con `fill: none; stroke: #fff; stroke-width: 8`. Los del sprite
+  cuelgan de un `<i class="ico">` dentro del mismo badge, así que sin el `>`
+  la regla también los alcanzaba: el relleno lo salvaba `i.ico svg`, que
+  gana por peso, pero **`stroke` no lo pisaba nadie**. Y como el trazo de
+  Phosphor Thin mide exactamente 8 sobre 256, el contorno blanco se comía la
+  línea entera y el ícono quedaba blanco sobre tarjeta blanca: se veía un
+  fantasma. Afectaba a las seis tarjetas de acceso de la portada y a los
+  badges de Sacramentos y Servicios.
+
+  **Y enseña qué hay que medir**: el tamaño, el color de relleno y que el
+  símbolo exista no bastan. Un ícono se puede borrar sin cambiar de tamaño ni
+  de relleno, solo con un `stroke` heredado del grosor de su propio trazo.
+  La comprobación tiene que mirar también `stroke` y `fill: none`.
+
   **El JavaScript también inyecta íconos, y se quedaron atrás.** La migración
   al sprite tocó solo el HTML, así que cuatro `<i class="ph-thin ph-…">` de
   `sitio.js` sobrevivieron sin tipografía detrás: el reloj y el alfiler de la
@@ -438,6 +454,25 @@ también el de la barra.
   sitio. Sobre el arena la fotografía marca el canto y el texto sigue pasando
   AA (antetítulo 5,6 · título 9,7 · cuerpo 6,57).
 
+- **La franja del 1% es una banda dorada**, no una franja celeste más
+  (`.franja-uno`). El oro `#EFCB45` **no es un color nuevo de la parroquia**:
+  es el de la campaña nacional «1% a mi Iglesia», y la franja lo lleva porque
+  está citando esa campaña, igual que hace la arquidiócesis. Por eso el token
+  vive dentro de la propia regla y no en `:root`, y por eso no vale para
+  ningún otro sitio: repartido dejaría de leerse como la campaña y pasaría a
+  ser un segundo color de marca, que es justo lo que `--acento` tiene
+  prohibido.
+
+  Medido sobre el oro: el texto en `--azul` da **11,39**. **`--azul-medio` no
+  sirve ahí**, se queda en 4,21, así que al botón hay que cambiarle el fondo
+  —el `.boton` normal es azul medio—.
+
+  El sello redondo lleva hoy un «1%» tipográfico, en la cursiva de la serif.
+  Es un dibujo deliberado y no un hueco, que es la regla del sitio para lo
+  que todavía no llega. **Falta la imagen oficial de la campaña**; cuando la
+  entregue la parroquia se cambia el `<span>` por un
+  `<img class="franja-uno__sello-foto">` y el CSS ya la recorta al círculo.
+
 - **Los accesos de la portada son seis celdas con filete, no seis tarjetas**
   (`.accesos`). Y aquí hay una lección que costó ocho intentos: se probaron
   **ocho fondos de color** bajo esas tarjetas —azul profundo, azul medio, azul
@@ -587,6 +622,12 @@ sin valor no informa de nada.
 
 `calendario.html` publica las celebraciones, conmemoraciones y fiestas del mes
 en curso: lo que no cabe en Horarios porque no se repite cada semana.
+
+**La nota de los horarios por confirmar va al pie de la cuadrícula**
+(`.calendario__nota`), no en la portada de la página: es una advertencia
+sobre lo que se está mirando, así que se lee después de mirarlo. La portada
+se quedó solo con el antetítulo y el título. En el teléfono la cuadrícula se
+esconde y la nota encabeza la agenda, que sigue siendo el sitio correcto.
 
 **El calendario puede empezar antes del día 1, con `data-desde`.** Hoy vale
 `2026-11-29`, el primer domingo de Adviento: partir en el 1 de diciembre

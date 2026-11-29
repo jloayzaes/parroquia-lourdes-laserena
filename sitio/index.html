@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=aa103869">
+<link rel="stylesheet" href="assets/css/sitio.css?v=c466402f">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -194,9 +194,15 @@
       </div>
     </section>
 
-    <!-- Franja del 1% -->
+    <!-- Franja del 1% · banda dorada con sello, en la línea de la campaña
+         nacional. El sello es tipográfico mientras no llegue la imagen
+         oficial de «Me comprometo · 1% a mi Iglesia»: cuando la entreguen,
+         se reemplaza el <span> por un <img class="franja-uno__sello-foto">
+         y el CSS ya lo recorta al círculo. -->
+    <!-- FALTA: la imagen oficial de la campaña «1% a mi Iglesia» -->
     <section class="franja-uno">
-      <p class="franja-uno__texto">1% a mi Iglesia: <strong>tu aporte sostiene la misión y la vida de nuestra comunidad</strong></p>
+      <p class="franja-uno__sello" aria-hidden="true"><span>1<em>%</em></span></p>
+      <p class="franja-uno__texto">Hoy más que nunca, <strong>tu 1% a la Iglesia</strong></p>
       <a class="boton" href="uno-por-ciento.html">Conoce más</a>
     </section>
 

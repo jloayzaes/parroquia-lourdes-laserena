@@ -237,7 +237,7 @@ html { scroll-behavior: smooth; }
    mide 1em. Se conserva el <i> a propósito, para no tocar las dieciséis
    reglas que ya le daban tamaño y color. */
 i.ico { display: inline-flex; align-items: center; justify-content: center; font-style: normal; }
-i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; }
+i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke: none; }
 
 .barra-superior i { font-size: 18px; line-height: 1; flex: none; }
 /* El horario de Misa encabeza todas las páginas: es a lo que viene la gente.
@@ -499,8 +499,17 @@ strong, .fuerte { font-weight: 600; }
 }
 .badge i { color: #fff; line-height: 1; font-size: calc(var(--tam, 64px) * .55); }
 /* Íconos dibujados aquí, con el trazo de Phosphor Thin (8 sobre 256).
-   Se usan solo cuando la familia no tiene el símbolo: cáliz y anillos. */
-.badge svg {
+   Se usan solo cuando la familia no tiene el símbolo: cáliz y anillos.
+
+   OJO CON EL `>`: tiene que ser HIJO DIRECTO del badge. Los dibujos a mano
+   cuelgan del badge; los del sprite van dentro de un <i class="ico">. Sin el
+   `>` esta regla alcanzaba también a los del sprite y les metía
+   `stroke: #fff; stroke-width: 8`. Como el trazo de Phosphor Thin mide
+   exactamente 8 sobre 256, el contorno blanco se comía la línea entera: el
+   ícono quedaba pintado de blanco sobre una tarjeta blanca y solo se veía un
+   fantasma. `fill` no hacía falta tocarlo —`i.ico svg` gana por peso— pero
+   `stroke` no lo pisaba nadie. */
+.badge > svg {
   width: calc(var(--tam, 64px) * .55);
   height: calc(var(--tam, 64px) * .55);
   fill: none;
@@ -512,7 +521,7 @@ strong, .fuerte { font-weight: 600; }
 /* La paloma de Confirmación la entregó la parroquia como contorno relleno, con
    un trazo más fino que el de la familia: se engruesa con stroke y ocupa algo
    más del badge, porque es una figura ancha y con mucho aire. */
-.badge svg.paloma {
+.badge > svg.paloma {
   width: calc(var(--tam, 64px) * .69);
   height: calc(var(--tam, 64px) * .69);
   fill: #fff;
@@ -588,17 +597,73 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
 .hero__horario strong { font-weight: 600; }
 .hero__botones { display: flex; gap: 14px; flex-wrap: wrap; }
 
+/* La franja del 1% es una banda dorada, no una franja celeste más. El oro
+   no es un color nuevo de la parroquia: es el de la campaña nacional «1% a
+   mi Iglesia», y la franja lo lleva porque está citando esa campaña, igual
+   que la de la arquidiócesis. Por eso el token vive aquí dentro y no en
+   :root, y por eso no vale para ningún otro sitio del sitio: repartido,
+   dejaría de leerse como la campaña y pasaría a ser un segundo color de
+   marca, que es justo lo que `--acento` tiene prohibido.
+
+   Medido sobre el oro: el texto en --azul da 11,39 y el botón 11,39 de
+   canto. --azul-medio NO sirve aquí: se queda en 4,21, y el botón normal es
+   azul medio, así que hay que cambiárselo. */
 .franja-uno {
-  background: var(--celeste-claro);
-  padding: 30px var(--canaleta);
+  --uno-oro: #EFCB45;
+  margin: 0 var(--canaleta);
+  background: var(--uno-oro);
+  border-radius: var(--radio);
+  padding: 22px 32px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px 32px;
+  justify-content: flex-start;
+  gap: 18px 28px;
   flex-wrap: wrap;
 }
-.franja-uno__texto { font: 300 21px/1.35 var(--fuente); color: var(--azul); }
-.franja-uno__texto strong { font-weight: 700; }
+/* El botón se va a la derecha solo, sin tener que envolver nada. */
+.franja-uno .boton {
+  margin-left: auto;
+  background: var(--azul); border-color: var(--azul);
+}
+.franja-uno .boton:hover { background: var(--azul-medio); border-color: var(--azul-medio); }
+/* El sello: círculo claro con el «1%» en la serif. Es un dibujo deliberado,
+   no un hueco esperando una foto, que es la regla del sitio para lo que
+   todavía no llega. */
+.franja-uno__sello {
+  flex: none;
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: var(--blanco);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 10px rgba(10, 23, 41, .14);
+}
+.franja-uno__sello span {
+  font: italic 400 30px/1 var(--display);
+  color: var(--azul);
+  font-variant-numeric: lining-nums;
+}
+.franja-uno__sello em { font-size: .62em; font-style: inherit; }
+/* Cuando llegue la imagen oficial, recorta sola al círculo. */
+.franja-uno__sello-foto {
+  width: 100%; height: 100%; border-radius: 50%;
+  object-fit: cover; display: block;
+}
+/* La frase, en la cursiva de la serif: es el gesto que trae la banda de la
+   arquidiócesis y lo que la separa de una franja informativa cualquiera. */
+.franja-uno__texto {
+  font: italic 300 25px/1.3 var(--display);
+  color: var(--azul);
+  max-width: 20em;
+}
+.franja-uno__texto strong { font-weight: 600; }
+@media (max-width: 760px) {
+  .franja-uno { padding: 20px 22px; gap: 14px 18px; }
+  .franja-uno__sello { width: 62px; height: 62px; }
+  .franja-uno__sello span { font-size: 25px; }
+  .franja-uno__texto { font-size: 21px; }
+  /* Apilado, el botón ya no tiene a qué empujar. */
+  .franja-uno .boton { margin-left: 0; }
+}
 
 /* Accesos prioritarios de la portada.
    Eran seis bloques de texto centrado flotando en blanco, sin caja ni borde.
@@ -1639,6 +1704,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
    actividades que no aparece, no.
    -------------------------------------------------------------------------- */
 .calendario { display: none; }
+/* La nota al pie de la cuadrícula. Con cuadrícula va pegada a ella; sin
+   cuadrícula —en el teléfono, o sin JavaScript— encabeza la agenda y
+   necesita su propio aire abajo. */
+.calendario__nota { margin: 16px 0 0; }
+.con-calendario .calendario__nota { margin-bottom: 34px; }
 /* JS marca la sección cuando ha podido dibujar el mes. */
 .con-calendario .calendario {
   display: grid;
