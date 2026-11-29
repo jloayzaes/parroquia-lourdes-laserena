@@ -584,13 +584,24 @@ var ENDPOINT_CERTIFICADOS = "";
     var html = "";
     actos.slice(0, 3).forEach(function (a) {
       var dia = DIAS_LARGOS[(a.fecha.getDay() + 6) % 7];
+      // La fecha va en bloque vertical, como la hoja de un calendario: ocupa
+      // mucho menos que escrita «Domingo 6 de diciembre» y se lee de un golpe.
+      var MESES_BREVES = ["ene","feb","mar","abr","may","jun",
+                          "jul","ago","sep","oct","nov","dic"];
       html += '<article class="proxima">' +
-        '<p class="proxima__fecha">' + escapar(dia.charAt(0).toUpperCase() + dia.slice(1)) +
-        " " + a.fecha.getDate() + " de " + MESES[a.fecha.getMonth()] + "</p>" +
-        '<h3 class="proxima__titulo">' + escapar(a.titulo) + "</h3>" +
-        (a.hora ? '<p class="proxima__dato">' + escapar(a.hora) + "</p>" : "") +
-        (a.lugar ? '<p class="proxima__dato proxima__dato--lugar">' + escapar(a.lugar) + "</p>" : "") +
-        "</article>";
+        '<p class="proxima__fecha"><span class="proxima__dia-semana">' +
+          escapar(dia.slice(0, 3)) + '</span>' +
+          '<span class="proxima__numero">' + a.fecha.getDate() + '</span>' +
+          '<span class="proxima__mes">' + MESES_BREVES[a.fecha.getMonth()] + '</span></p>' +
+        '<div class="proxima__cuerpo">' +
+          '<h3 class="proxima__titulo">' + escapar(a.titulo) + "</h3>" +
+          (a.hora || a.lugar
+            ? '<p class="proxima__dato">' +
+              (a.hora ? escapar(a.hora) : "") +
+              (a.hora && a.lugar ? " · " : "") +
+              (a.lugar ? escapar(a.lugar) : "") + "</p>"
+            : "") +
+        "</div></article>";
     });
     caja.innerHTML = html;
     caja.classList.add("proximas--con-datos");
