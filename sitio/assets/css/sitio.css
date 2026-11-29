@@ -26,6 +26,9 @@
      repartirlo por antetítulos o enlaces lo convierte en un segundo color de
      marca y deja de marcar nada. */
   --acento: #9C6B2E;
+  /* Navidad, temporal. Es --acento aclarado: el ocre de marca sobre el azul
+     profundo da 2,50 y no se puede leer; este llega a 5,12. */
+  --navidad-oro: #D9A441;
 
   /* Texto */
   --texto: #44536B;             /* absorbió a --texto-2, que era indistinguible */
@@ -593,21 +596,31 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
    tarjetas les sobraba la caja. Ahora la rejilla sola ordena.
    Los filetes se recolocan en cada quiebre porque la rejilla pasa de tres
    columnas a dos y a una: si no, quedan líneas sueltas a mitad de fila. */
-.accesos { gap: 0; }
+/* El relleno es igual en las seis celdas y la rejilla se sale hacia los lados
+   lo mismo que ese relleno, así que el texto de la primera columna sigue
+   alineado con el margen de la página. Antes se le quitaba el relleno a la
+   primera columna y a la primera fila, y al pasar el ratón el fondo quedaba
+   pegado al texto justo en esas celdas. El min() con --lateral evita que el
+   margen negativo se salga de la pantalla cuando la canaleta se estrecha. */
+.accesos {
+  gap: 0;
+  --relleno-celda: min(30px, var(--lateral));
+  margin-left: calc(-1 * var(--relleno-celda));
+  margin-right: calc(-1 * var(--relleno-celda));
+}
 .accesos .acceso {
   background: transparent;
   box-shadow: none;
   border-radius: 0;
-  padding: 26px 30px;
+  padding: 26px var(--relleno-celda);
   border-left: 1px solid var(--borde);
 }
 .accesos .acceso:hover, .accesos .acceso:focus-within {
   box-shadow: none;
   background: var(--celeste-claro);
 }
-.accesos .acceso:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+.accesos .acceso:nth-child(3n+1) { border-left: 0; }
 .accesos .acceso:nth-child(n+4) { border-top: 1px solid var(--borde); }
-.accesos .acceso:nth-child(-n+3) { padding-top: 0; }
 
 /* El ícono deja de ocupar un renglón para él solo y se pone junto al título:
    eran 46 de los 338px de alto de la tarjeta. */
@@ -1243,11 +1256,10 @@ div.templo__foto { display: flex; }
 
   /* Dos columnas: el filete de la izquierda salta a las impares y el de
      arriba empieza en la tercera celda. */
-  .accesos .acceso:nth-child(3n+1) { border-left: 1px solid var(--borde); padding-left: 30px; }
-  .accesos .acceso:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .accesos .acceso:nth-child(3n+1) { border-left: 1px solid var(--borde); }
+  .accesos .acceso:nth-child(2n+1) { border-left: 0; }
   .accesos .acceso:nth-child(n+3) { border-top: 1px solid var(--borde); }
-  .accesos .acceso:nth-child(-n+2) { border-top: 0; padding-top: 0; }
-  .accesos .acceso:nth-child(3) { padding-top: 26px; }
+  .accesos .acceso:nth-child(-n+2) { border-top: 0; }
 
   .avisos-portada { grid-template-columns: 1fr 1fr; }
 
@@ -1300,10 +1312,12 @@ div.templo__foto { display: flex; }
   .rejilla--2, .rejilla--3, .rejilla--4 { grid-template-columns: 1fr; }
 
   /* Una columna: fuera los filetes verticales, uno horizontal entre cada par. */
-  .accesos .acceso { border-left: 0; padding-left: 0; padding-right: 0; }
-  .accesos .acceso:nth-child(3n+1) { border-left: 0; padding-left: 0; }
-  .accesos .acceso:nth-child(n+2) { border-top: 1px solid var(--borde); padding-top: 26px; }
-  .accesos .acceso:first-child { border-top: 0; padding-top: 0; }
+  /* Una columna: sin filetes verticales y sin desbordar hacia los lados. */
+  .accesos { margin-left: 0; margin-right: 0; --relleno-celda: 0px; }
+  .accesos .acceso { border-left: 0; }
+  .accesos .acceso:nth-child(3n+1) { border-left: 0; }
+  .accesos .acceso:nth-child(n+2) { border-top: 1px solid var(--borde); }
+  .accesos .acceso:first-child { border-top: 0; }
 
   /* En el teléfono 72px de banda se comen media pantalla: el resto de las
      secciones usa 52. */
@@ -1796,3 +1810,27 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 }
 @media (prefers-reduced-motion: reduce) { .flotante { transition: none; } }
 @media print { .flotante { display: none; } }
+
+/* ===================== BANDA DE NAVIDAD · TEMPORAL =====================
+   Se borra entera al pasar la Navidad, junto con su <section> en index.html
+   y con el token --navidad-oro. El pesebre es un dibujo propio en SVG en
+   línea, así que no deja ningún archivo de imagen huérfano. */
+.banda-navidad {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  background: var(--azul);
+  padding: clamp(48px, 6vw, 76px) var(--canaleta);
+}
+.banda-navidad .antetitulo { color: var(--celeste-sobre-azul); margin-bottom: 14px; }
+.banda-navidad h2 { font: 300 32px/1.2 var(--display); color: var(--blanco); margin-bottom: 14px; }
+.banda-navidad h2 strong { font-weight: 600; color: var(--navidad-oro); }
+/* :not(.antetitulo) porque el atajo font reinicia tamaño, peso y espaciado,
+   y este selector gana al de .antetitulo: se lo estaba comiendo. */
+.banda-navidad p:not(.antetitulo) { font: 400 16px/1.65 var(--fuente); color: var(--celeste-sobre-azul); max-width: 32em; }
+.banda-navidad__dibujo { display: flex; justify-content: center; }
+.pesebre { width: 100%; max-width: 420px; height: auto; color: var(--navidad-oro); }
+@media (max-width: 860px) {
+  .banda-navidad { grid-template-columns: 1fr; gap: 34px; }
+  .banda-navidad__dibujo { order: -1; }
+  .pesebre { max-width: 290px; }
+}
