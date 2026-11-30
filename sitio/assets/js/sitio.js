@@ -671,11 +671,16 @@ var ENDPOINT_CERTIFICADOS = "";
       while (nombre.firstChild) boton.appendChild(nombre.firstChild);
       nombre.appendChild(boton);
 
-      var flecha = document.createElement("i");
-      flecha.className = "ico sacramento__flecha";
-      flecha.setAttribute("aria-hidden", "true");
-      flecha.innerHTML = '<svg><use href="#i-caret-down"></use></svg>';
-      t.appendChild(flecha);
+      /* La línea que dice que la tarjeta se abre. Es decorativa para el
+         lector de pantalla —el botón es el nombre y ya lleva aria-expanded—,
+         pero para quien mira es la única señal de que hay algo detrás: un
+         galón suelto en la esquina no se entendía. */
+      var accion = document.createElement("span");
+      accion.className = "sacramento__accion";
+      accion.setAttribute("aria-hidden", "true");
+      accion.innerHTML = "Más información" +
+        '<i class="ico" aria-hidden="true"><svg><use href="#i-caret-down"></use></svg></i>';
+      t.appendChild(accion);
 
       panel.hidden = true;
       boton.addEventListener("click", function () { abrir(t, false); });

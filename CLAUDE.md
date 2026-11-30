@@ -1199,10 +1199,32 @@ dibujo le ponía el piso a la ficha. Arreglando la ficha horizontal por dentro
 —datos a tres columnas, notas plegadas— las siete solo bajaban de 3.374 a
 3.075px.
 
-| | Escritorio (1440) | Teléfono (375) | Lado del dibujo |
-|---|---|---|---|
-| Siete fichas horizontales | 5.101px · 5,67 pantallas | 9.817px · 12,1 pantallas | 336px |
-| **Rejilla con despliegue** | **3.435px · 3,82** | **6.319px · 7,78** | **440px** |
+| | Escritorio (1440) | Teléfono (375) | Dibujo | Tarjeta |
+|---|---|---|---|---|
+| Siete fichas horizontales | 5.101px · 5,67 pantallas | 9.817px · 12,1 pantallas | 336px | — |
+| Rejilla de tres columnas | 3.435px · 3,82 | 6.319px · 7,78 | 440px | 601px |
+| **Rejilla de cuatro** | **2.401px · 2,67** | **3.529px · 4,35** | **327px** | **399px** |
+
+**Son cuatro columnas y no tres, y eso se corrigió sobre la marcha.** A tres
+el dibujo medía 440px y la tarjeta 601: en una pantalla de 900 cabía una fila
+y poco, y la parroquia lo dijo derecho, «quedaron muy grandes». A cuatro el
+dibujo queda en 327 —todavía más del doble que el motivo real de la ficha
+vieja, que dentro de sus 336px llevaba un 20 % de blanco alrededor— y la
+tarjeta baja a la mitad. En el teléfono son **dos columnas, no una**: en una
+sola el dibujo ocupaba 339 de los 812px de alto de la pantalla.
+
+**Y la tarjeta lleva una línea que dice que se abre.** El galón suelto en la
+esquina no bastaba —«no es tan intuitivo que son desplegables», dijo la
+parroquia—; hoy va «Más información» con su flecha, abajo de la tarjeta, con
+el color y el peso de un enlace, y se enciende entera al pasar por encima.
+**No acortarla a un ícono**: es justo lo que ya falló una vez. El rótulo es
+genérico a propósito: Unción y Reconciliación no tienen requisitos, así que
+«Ver requisitos» sería mentira en dos de las siete.
+
+**El resumen y el subtítulo viven en el panel, no en la tarjeta.** El resumen
+se llevaba 70px por tarjeta y abajo es lo primero que hay que leer del
+detalle. El subtítulo lo tiene **una sola** de las siete, y en la tarjeta
+estiraba su fila entera y dejaba un hueco blanco en la de al lado.
 
 **El detalle es hermano de las tarjetas y ocupa la fila entera**, y colocarlo
 es lo único que el CSS no puede hacer solo: el colocador automático de la
@@ -1225,9 +1247,13 @@ pide la dirección, al cargar y al cambiar el `#`. Si se agrega un sacramento,
 hay que darle su `id` y sumarlo a los trece menús.
 
 **La ilustración ya no es `.ampliable`.** La tarjeta entera se pincha y el
-clic tiene dueño; es la misma regla de las tarjetas de aviso. A cambio el
-dibujo pasó de 336 a 440px, que es más de lo que daba el visor en la mayoría
-de las pantallas.
+clic tiene dueño; es la misma regla de las tarjetas de aviso.
+
+**No se puede recortar la acuarela para ganar alto.** Se midió el motivo de
+las siete: ocupa entre el **76 y el 85 % del alto** del archivo, así que
+cualquier recorte a formato apaisado se mete en el dibujo. El cuadrado no es
+negociable, y por eso el único resorte para achicar la tarjeta es el número
+de columnas.
 
 **El badge se fue a la cabecera del panel**, en 48px. Dentro de la tarjeta
 competía con la acuarela, que es el mismo símbolo dibujado dos veces.

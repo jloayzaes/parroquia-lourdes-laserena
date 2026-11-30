@@ -673,7 +673,12 @@ strong, .fuerte { font-weight: 600; }
    colocador automático de la rejilla lo pondría justo detrás de su propia
    tarjeta y empujaría a la fila siguiente las que iban a su lado.
    -------------------------------------------------------------------------- */
-.rejilla-sacramentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+/* Cuatro columnas, no tres. A tres la acuarela medía 440px y la tarjeta 601:
+   en una pantalla de 900 cabía una fila y poco, y la parroquia lo dijo
+   derecho, «quedaron muy grandes». A cuatro el dibujo queda en 307 —todavía
+   el doble que los 336 de la ficha vieja menos el blanco que la rodeaba— y la
+   tarjeta baja a la mitad. */
+.rejilla-sacramentos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .sacramento {
   position: relative;
   background: var(--blanco);
@@ -689,9 +694,26 @@ strong, .fuerte { font-weight: 600; }
   width: 100%; height: auto; aspect-ratio: 1; object-fit: contain;
   display: block; background: var(--blanco);
 }
-.sacramento__nombre { font: 700 21px/1.25 var(--fuente); color: var(--azul); padding: 0 24px; text-wrap: balance; }
-.sacramento__sub { font: 400 15px/1.5 var(--fuente); color: var(--texto-3); padding: 6px 24px 0; }
-.sacramento__resumen { font: 400 16px/1.6 var(--fuente); color: var(--texto); padding: 10px 24px 22px; }
+.sacramento__nombre { font: 700 18px/1.3 var(--fuente); color: var(--azul); padding: 0 18px; text-wrap: balance; }
+.sacramento__sub { font: 400 15px/1.5 var(--fuente); color: var(--texto-3); margin-top: -14px; margin-bottom: 16px; }
+/* El resumen vive en el panel, no en la tarjeta: en la tarjeta se llevaba 70px
+   por sacramento y ahí abajo es lo primero que hay que leer del detalle. */
+.sacramento__resumen { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 60em; margin-bottom: 20px; }
+/* **La señal de que la tarjeta se abre.** Un galón en la esquina no bastaba:
+   la parroquia dijo que no se entendía que fueran desplegables. Una línea que
+   dice lo que hay detrás, con el color y el peso de un enlace y su flecha al
+   lado, sí se lee como una acción. Va en la propia tarjeta, debajo del
+   nombre, y se enciende entera al pasar por encima. */
+.sacramento__accion {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: auto; padding: 12px 18px 16px;
+  font: 600 15px/1.4 var(--fuente); color: var(--azul-medio);
+  white-space: nowrap;
+}
+.sacramento__accion i { font-size: 18px; transition: transform .2s var(--curva); }
+.sacramento:hover .sacramento__accion, .sacramento:focus-within .sacramento__accion { color: var(--azul); }
+.sacramento--abierto .sacramento__accion i { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .sacramento__accion i { transition: none; } }
 .sacramento__boton {
   display: block; width: 100%; padding: 0; margin: 0;
   background: none; border: 0; cursor: pointer;
@@ -703,9 +725,6 @@ strong, .fuerte { font-weight: 600; }
 /* La tarjeta abierta se queda marcada: si no, al desplegarse el panel no se
    ve de cuál de las tres salió. */
 .sacramento--abierto { box-shadow: var(--sombra-alta), inset 0 0 0 2px var(--celeste); }
-.sacramento__flecha { position: absolute; top: 16px; right: 16px; font-size: 22px; color: var(--celeste); transition: transform .2s var(--curva); }
-.sacramento--abierto .sacramento__flecha { transform: rotate(180deg); }
-@media (prefers-reduced-motion: reduce) { .sacramento__flecha { transition: none; } }
 
 .sacramento__detalle {
   grid-column: 1 / -1;
@@ -730,11 +749,16 @@ strong, .fuerte { font-weight: 600; }
 @media (min-width: 1100px) {
   .sacramento__detalle .datos-2 { grid-template-columns: repeat(3, 1fr); }
 }
-@media (max-width: 1023px) {
-  .rejilla-sacramentos { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1199px) {
+  .rejilla-sacramentos { grid-template-columns: repeat(3, 1fr); }
 }
-@media (max-width: 660px) {
-  .rejilla-sacramentos { grid-template-columns: 1fr; }
+/* Dos columnas hasta el teléfono inclusive, no una. En una sola el dibujo
+   ocupaba 339px de los 812 de alto de la pantalla y las siete tarjetas
+   medían 3.823px; en dos, 1.242. */
+@media (max-width: 859px) {
+  .rejilla-sacramentos { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .sacramento__nombre { font-size: 16px; padding: 0 14px; }
+  .sacramento__accion { font-size: 14px; padding: 10px 14px 14px; gap: 6px; }
   .sacramento__detalle { padding: 24px 22px 26px; }
 }
 
