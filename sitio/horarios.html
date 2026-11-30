@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=97305026">
+<link rel="stylesheet" href="assets/css/sitio.css?v=26919391">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -182,150 +182,143 @@
 
     <section class="bloque bloque--sup-corto">
       <h2 class="solo-lectores">Horarios por templo</h2>
-      <div class="rejilla rejilla--2">
-
-        <article class="templo templo--matriz">
-          <picture>
-            <source media="(max-width: 960px)" srcset="assets/img/templo-parroquia.jpg" width="920" height="600">
-            <img class="templo__foto ampliable" src="assets/img/templo-parroquia-banda.jpg" alt="Fachada de la parroquia con el Cristo del frontis, el campanario y las palmeras del atrio" width="1400" height="400">
-          </picture>
-          <div class="templo__cuerpo">
-            <p class="templo__etiqueta">Parroquia</p>
-            <h3 class="templo__nombre">Parroquia Nuestra Señora de Lourdes</h3>
-            <p class="templo__direccion">Av. Balmaceda 1596, La Serena</p>
-            <div class="templo__misa">
-              <i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>
-              <div>
-                <p class="templo__misa-etiqueta">Santa Misa</p>
-                <p class="templo__misa-horas">Martes a sábado 19:00 hrs.<br>Domingos 11:00 hrs.</p>
-              </div>
+      <!-- Listado, no fichas con fotografía. Las siete fichas medían 2.588px
+           y 1.871 eran foto: el 47 % del alto de la página, para repetir las
+           mismas seis imágenes que ya están en Capillas, a un clic de aquí.
+           Quien entra a Horarios viene a ver una hora. -->
+      <ol class="lista-horarios">
+        <li class="horario">
+          <div class="horario__encabezado">
+            <div>
+              <p class="horario__etiqueta">Parroquia</p>
+              <h3 class="horario__nombre">Parroquia Nuestra Señora de Lourdes</h3>
             </div>
-            <div class="templo__especiales">
-              <h4 class="templo__etiqueta" style="letter-spacing:.16em;margin-bottom:14px">Celebraciones especiales</h4>
-              <p class="templo__especiales-lista">Miércoles · Misa por los enfermos<br>Jueves · Misa por las vocaciones<br>Sábados · Misa por los niños y jóvenes<br>Día 12 de cada mes · Misa de San Carlo Acutis</p>
-              <p class="aclaracion aclaracion--cursiva">En el horario del día que corresponda.</p>
-            </div>
-            <div class="templo__acciones">
-              <a class="boton boton--linea" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación</a>
-            </div>
+            <p class="horario__misas">
+              <span class="horario__misa"><span class="horario__dia">Martes a sábado</span><span class="horario__hora">19:00</span></span>
+              <span class="horario__misa"><span class="horario__dia">Domingos</span><span class="horario__hora">11:00</span></span>
+            </p>
           </div>
-        </article>
-
-        <article class="templo">
-          <img class="templo__foto ampliable" src="assets/img/capilla-santuario.jpg" alt="Fachada clara con torre de techo cónico rojo y el nombre del santuario grabado sobre el pórtico" width="920" height="600" loading="lazy">
-          <div class="templo__cuerpo">
-            <h3 class="templo__nombre">Santuario Santa Teresa de los Andes</h3>
-            <p class="templo__direccion">Av. Balmaceda 2774, La Serena</p>
-            <div class="templo__misa">
-              <i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>
-              <div>
-                <p class="templo__misa-etiqueta">Santa Misa</p>
-                <p class="templo__misa-horas">Domingos 11:00 hrs.</p>
-              </div>
-            </div>
-            <div class="templo__acciones">
-              <a class="boton boton--linea" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+2774%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación</a>
-              <a class="enlace-flecha" href="capillas.html#cap-santuario">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
-            </div>
+          <ul class="datos-icono horario__datos">
+            <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Balmaceda 1596, La Serena</span></li>
+          </ul>
+          <div class="horario__especiales">
+            <h4 class="horario__etiqueta horario__etiqueta--titulo">Celebraciones especiales</h4>
+            <p class="horario__especiales-lista">Miércoles · Misa por los enfermos<br>Jueves · Misa por las vocaciones<br>Sábados · Misa por los niños y jóvenes<br>Día 12 de cada mes · Misa de San Carlo Acutis</p>
+            <p class="aclaracion aclaracion--cursiva">En el horario del día que corresponda.</p>
           </div>
-        </article>
+          <p class="horario__acciones">
+            <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </li>
 
-        <article class="templo">
-          <img class="templo__foto ampliable" src="assets/img/capilla-sagrado-corazon.jpg" alt="Capilla de muro rojo con techo a dos aguas, una cruz blanca en el antejardín y una palmera junto a la reja" width="920" height="600" loading="lazy">
-          <div class="templo__cuerpo">
-            <h3 class="templo__nombre">Capilla Sagrado Corazón de Jesús y María</h3>
-            <p class="templo__direccion">La Colina 1476, sector Colina El Pino, La Serena</p>
-            <div class="templo__misa">
-              <i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>
-              <div>
-                <p class="templo__misa-etiqueta">Santa Misa</p>
-                <p class="templo__misa-horas">Sábados 17:30 hrs.</p>
-              </div>
+        <li class="horario">
+          <div class="horario__encabezado">
+            <div>
+              <h3 class="horario__nombre">Santuario Santa Teresa de los Andes</h3>
             </div>
-            <div class="templo__acciones">
-              <a class="boton boton--linea" href="https://www.google.com/maps/search/?api=1&amp;query=La+Colina+1476%2C+Colina+El+Pino%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación</a>
-              <a class="enlace-flecha" href="capillas.html#cap-sagrado-corazon">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
-            </div>
+            <p class="horario__misas">
+              <span class="horario__misa"><span class="horario__dia">Domingos</span><span class="horario__hora">11:00</span></span>
+            </p>
           </div>
-        </article>
+          <ul class="datos-icono horario__datos">
+            <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Balmaceda 2774, La Serena</span></li>
+          </ul>
+          <p class="horario__acciones">
+            <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+2774%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">&rarr;</span></a>
+            <a class="enlace-flecha" href="capillas.html#cap-santuario">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </li>
 
-        <article class="templo">
-          <img class="templo__foto ampliable" src="assets/img/capilla-san-joaquin.jpg" alt="Muro blanco con una gran cruz vidriada" width="920" height="600" loading="lazy">
-          <div class="templo__cuerpo">
-            <h3 class="templo__nombre">Capilla San Joaquín y Santa Ana</h3>
-            <p class="templo__direccion">Alberto Arenas esq. Ernesto Molina Garmendia, La Serena</p>
-            <div class="templo__misa">
-              <i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>
-              <div>
-                <p class="templo__misa-etiqueta">Santa Misa</p>
-                <p class="templo__misa-horas">Sábados 17:30 hrs.</p>
-              </div>
+        <li class="horario">
+          <div class="horario__encabezado">
+            <div>
+              <h3 class="horario__nombre">Capilla Sagrado Corazón de Jesús y María</h3>
             </div>
-            <div class="templo__acciones">
-              <a class="boton boton--linea" href="https://www.google.com/maps/search/?api=1&amp;query=Alberto+Arenas+esq.+Ernesto+Molina+Garmendia%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación</a>
-              <a class="enlace-flecha" href="capillas.html#cap-san-joaquin">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
-            </div>
+            <p class="horario__misas">
+              <span class="horario__misa"><span class="horario__dia">Sábados</span><span class="horario__hora">17:30</span></span>
+            </p>
           </div>
-        </article>
+          <ul class="datos-icono horario__datos">
+            <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>La Colina 1476, sector Colina El Pino, La Serena</span></li>
+          </ul>
+          <p class="horario__acciones">
+            <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=La+Colina+1476%2C+Colina+El+Pino%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">&rarr;</span></a>
+            <a class="enlace-flecha" href="capillas.html#cap-sagrado-corazon">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </li>
 
-        <article class="templo">
-          <img class="templo__foto ampliable" src="assets/img/capilla-misericordia.jpg" alt="Fachada de ladrillo con torre campanario y una cruz" width="920" height="600" loading="lazy">
-          <div class="templo__cuerpo">
-            <h3 class="templo__nombre">Capilla Jesús de la Misericordia</h3>
-            <p class="templo__direccion">Av. Guillermo Ulriksen 1771, La Serena</p>
-            <div class="templo__misa">
-              <i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>
-              <div>
-                <p class="templo__misa-etiqueta">Santa Misa</p>
-                <p class="templo__misa-horas">Domingos 12:30 hrs.</p>
-              </div>
+        <li class="horario">
+          <div class="horario__encabezado">
+            <div>
+              <h3 class="horario__nombre">Capilla San Joaquín y Santa Ana</h3>
             </div>
-            <div class="templo__acciones">
-              <a class="boton boton--linea" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Guillermo+Ulriksen+1771%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación</a>
-              <a class="enlace-flecha" href="capillas.html#cap-misericordia">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
-            </div>
+            <p class="horario__misas">
+              <span class="horario__misa"><span class="horario__dia">Sábados</span><span class="horario__hora">17:30</span></span>
+            </p>
           </div>
-        </article>
+          <ul class="datos-icono horario__datos">
+            <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Alberto Arenas esq. Ernesto Molina Garmendia, La Serena</span></li>
+          </ul>
+          <p class="horario__acciones">
+            <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Alberto+Arenas+esq.+Ernesto+Molina+Garmendia%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">&rarr;</span></a>
+            <a class="enlace-flecha" href="capillas.html#cap-san-joaquin">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </li>
 
-        <article class="templo">
-          <img class="templo__foto ampliable" src="assets/img/capilla-corpus-christi.jpg" alt="Fachada roja con techo de zinc y campanario de ladrillo" width="920" height="600" loading="lazy">
-          <div class="templo__cuerpo">
-            <h3 class="templo__nombre">Capilla Corpus Christi</h3>
-            <p class="templo__direccion">Av. Gabriel González Videla con Julio Díaz, La Serena</p>
-            <div class="templo__misa">
-              <i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>
-              <div>
-                <p class="templo__misa-etiqueta">Santa Misa</p>
-                <p class="templo__misa-horas">Sábados 19:00 hrs.</p>
-              </div>
+        <li class="horario">
+          <div class="horario__encabezado">
+            <div>
+              <h3 class="horario__nombre">Capilla Jesús de la Misericordia</h3>
             </div>
-            <div class="templo__acciones">
-              <a class="boton boton--linea" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Gabriel+Gonz%C3%A1lez+Videla+con+Julio+D%C3%ADaz%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación</a>
-              <a class="enlace-flecha" href="capillas.html#cap-corpus">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
-            </div>
+            <p class="horario__misas">
+              <span class="horario__misa"><span class="horario__dia">Domingos</span><span class="horario__hora">12:30</span></span>
+            </p>
           </div>
-        </article>
+          <ul class="datos-icono horario__datos">
+            <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Guillermo Ulriksen 1771, La Serena</span></li>
+          </ul>
+          <p class="horario__acciones">
+            <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Guillermo+Ulriksen+1771%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">&rarr;</span></a>
+            <a class="enlace-flecha" href="capillas.html#cap-misericordia">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </li>
 
-        <article class="templo">
-          <img class="templo__foto ampliable" src="assets/img/capilla-santiago.jpg" alt="Frontis blanco de madera con campanario" width="920" height="600" loading="lazy">
-          <div class="templo__cuerpo">
-            <h3 class="templo__nombre">Capilla Santiago Apóstol</h3>
-            <p class="templo__direccion">Aguirre Valín con 1 de mayo, La Serena</p>
-            <div class="templo__misa">
-              <i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>
-              <div>
-                <p class="templo__misa-etiqueta">Santa Misa</p>
-                <p class="templo__misa-horas">Domingos 09:30 hrs.</p>
-              </div>
+        <li class="horario">
+          <div class="horario__encabezado">
+            <div>
+              <h3 class="horario__nombre">Capilla Corpus Christi</h3>
             </div>
-            <div class="templo__acciones">
-              <a class="boton boton--linea" href="https://www.google.com/maps/search/?api=1&amp;query=Aguirre+Val%C3%ADn+con+1+de+mayo%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación</a>
-              <a class="enlace-flecha" href="capillas.html#cap-santiago">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
-            </div>
+            <p class="horario__misas">
+              <span class="horario__misa"><span class="horario__dia">Sábados</span><span class="horario__hora">19:00</span></span>
+            </p>
           </div>
-        </article>
+          <ul class="datos-icono horario__datos">
+            <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Gabriel González Videla con Julio Díaz, La Serena</span></li>
+          </ul>
+          <p class="horario__acciones">
+            <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Gabriel+Gonz%C3%A1lez+Videla+con+Julio+D%C3%ADaz%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">&rarr;</span></a>
+            <a class="enlace-flecha" href="capillas.html#cap-corpus">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </li>
 
-      </div>
+        <li class="horario">
+          <div class="horario__encabezado">
+            <div>
+              <h3 class="horario__nombre">Capilla Santiago Apóstol</h3>
+            </div>
+            <p class="horario__misas">
+              <span class="horario__misa"><span class="horario__dia">Domingos</span><span class="horario__hora">09:30</span></span>
+            </p>
+          </div>
+          <ul class="datos-icono horario__datos">
+            <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Aguirre Valín con 1 de mayo, La Serena</span></li>
+          </ul>
+          <p class="horario__acciones">
+            <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Aguirre+Val%C3%ADn+con+1+de+mayo%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación <span aria-hidden="true">&rarr;</span></a>
+            <a class="enlace-flecha" href="capillas.html#cap-santiago">Conocer esta comunidad <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </li>
+      </ol>
     </section>
 
     <section class="bloque" style="padding-top:64px">

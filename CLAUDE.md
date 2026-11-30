@@ -467,7 +467,10 @@ también el de la barra.
 
   Lo que sí funcionó: **bajar la foto de las tarjetas de templo de 46/30 a
   46/18** —se llevaba 438 de los 723px de la tarjeta, para tres líneas de
-  texto— que dejó Horarios un 13 % más corta. Y quitar repeticiones: el dato de
+  texto— que dejó Horarios un 13 % más corta. Y, más tarde, quitarla del
+  todo: ver el apartado de Horarios. La lección de las dos veces es la
+  misma, **la fotografía es lo que pesa**, y conviene preguntarse si aporta
+  algo que no esté ya en otra página. Y quitar repeticiones: el dato de
   inscripción estaba cinco veces en Sacramentos, además de la barra superior y
   de la bajada de esa misma página.
 
@@ -675,6 +678,34 @@ también el de la barra.
   commit que toque esos dos archivos**; la versión se calcula sola.
 - En hover de menú y pestañas se engruesa con `text-shadow`, **nunca** con
   `font-weight`: cambiar el peso mueve el layout.
+
+## Horarios
+
+**La sección «Horarios por templo» es un listado, no fichas con fotografía.**
+Cambió el 29 de noviembre de 2026, y los números del antes explican por qué:
+las siete fichas medían **2.588px**, de los que **1.871 eran fotografía** —el
+**47 % del alto de la página entera**— y la página pedía **4,2 pantallas** de
+desplazamiento. Quien entra a Horarios viene a ver una hora.
+
+Peor aún: **eran las mismas seis fotografías que ya están en Capillas**, a un
+clic de distancia. No era contenido, era duplicación.
+
+Hoy el bloque mide **1.521px** y la página **3,2 pantallas**. Las fotos no se
+borraron del sitio: siguen en Capillas, que es la página que existe para
+presentar cada comunidad.
+
+**La hora va en 24px arriba a la derecha** (`.horario__hora`), el mismo
+tratamiento que en las fichas de Capillas: es el dato que se viene a buscar y
+así se lee sin leer. Como todas las filas lo alinean a la derecha, las siete
+horas quedan en columna y se recorren de un vistazo. **Encoger esa cifra
+deshace la mejora.**
+
+Bajo 660px la hora vuelve a la izquierda: alineada a la derecha y sola en su
+línea quedaba colgando lejos del nombre al que pertenece.
+
+**Las clases `.templo*` se retiraron enteras**, HTML y CSS: eran 28 reglas y
+ya no las usaba ninguna página. Si alguna vez vuelve la ficha con fotografía,
+hay que recuperarlas del historial, no reinventarlas a medias.
 
 ## Evangelio del día
 
