@@ -700,6 +700,22 @@ que caduque, ni un token que renovar—. Si el JavaScript no corre, el párrafo
 se queda vacío, `:empty` lo esconde, y quedan el título y el botón, que es lo
 que de verdad hace falta.
 
+**Y en el pie de las trece páginas**, al final de «En el sitio», para que se
+alcance desde cualquier parte y no solo desde la portada. Es el único enlace
+del pie que sale del sitio, por eso abre en pestaña nueva.
+
+**No se puso como botón flotante, y conviene saber por qué**: ese sitio ya lo
+ocupa el atajo al calendario (`.flotante`). Dos píldoras a la vez tapan
+**145px** del alto de un teléfono —67 cada una más el hueco, el 17 % de una
+pantalla de 844—, y la regla del atajo nació justamente de pelear ese alto,
+que ya se bajó de 111 a 67. Si algún día se quiere flotando, hay que
+**cambiar una por otra**, no sumarlas.
+
+**Tampoco entró en la barra superior.** En escritorio sobran 820px y cabría,
+pero en el teléfono la barra ya mide 71px en dos líneas —el teléfono se
+esconde ahí justamente por eso— y un tercer dato la dejaría en tres, sobre
+una cabecera que costó bajar de 280 a 226px.
+
 **Va bajo el hero porque es lo único del sitio que cambia todos los días**:
 quien entra por la mañana a mirar el horario de Misa se la encuentra sin
 buscarla. Su fondo es celeste claro por la regla de la portada —va entre una
