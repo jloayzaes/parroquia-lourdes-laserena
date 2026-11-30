@@ -810,6 +810,61 @@ buscarla. Su fondo es celeste claro por la regla de la portada —va entre una
 fotografía y la franja crema del 1 %, y ninguna sección contigua comparte
 fondo—.
 
+## Pastorales
+
+**Las 29 pastorales son una lista desplegable, no 29 tarjetas en cinco
+pestañas.** Cambió el 30 de noviembre de 2026, y lo que decidió el cambio no
+fue el tamaño sino un recuento: **22 de las 29 no tienen descripción**. Solo
+siete la tienen. Las otras son un nombre y quién coordina —dos líneas— dentro
+de una caja de 165px que promete un contenido que no está.
+
+| Forma | Las 29 a la vez |
+|---|---|
+| 29 tarjetas en cinco pestañas | 5.806px, y solo se veían 1.408 |
+| **Lista desplegable** | **2.361px** |
+
+Y lo que de verdad decide: **el alto de la lista no crece cuando lleguen las
+22 descripciones que faltan**. En tarjetas, las mismas 29 llenas pasarían de
+los 8.000px repartidos en cinco pestañas.
+
+**La fila que no tiene nada que desplegar no se pincha y no lleva flecha.**
+Una fila que se abre y no enseña nada es peor que una fila quieta. Por eso
+**el botón y la flecha los monta `iniciarPastorales()`, solo donde hay
+`.pastoral__texto`**: en el HTML no hay ningún botón y todo está a la vista,
+así que sin JavaScript la página se lee entera y no queda ningún control
+muerto. Es la red de seguridad del calendario y de las ventanas de contenido.
+
+**El botón envuelve solo el nombre, y su `::after` cubre la fila.** Así se
+pincha toda sin meter el párrafo de coordinación dentro de un `<button>`, que
+no admite contenido de bloque. Mismo recurso que las tarjetas de aviso y las
+cajas de horario; si se agrega otro enlace dentro de una fila, hay que
+levantarlo con `position: relative`.
+
+**Sobre 860px la tercera columna se reserva aunque esté vacía** (24px fijos).
+Las 22 filas sin flecha, con una columna `auto`, dejaban su coordinación 24px
+más a la derecha que las otras siete, y una lista en que la columna derecha
+baila no se recorre de un vistazo. Bajo 860 **no** se reserva: ahí los 24 de
+hueco más los 20 de separación le quitaban 44 de los 295 que hay para el
+nombre y lo partían en dos líneas. Hoy 21 de los 29 nombres caben en una
+línea en el teléfono.
+
+**El índice dejó de filtrar y ahora salta.** Las cinco categorías se ven a la
+vez; el índice lleva a cada una y marca en cuál vas, con un
+`IntersectionObserver` que se queda con la primera en orden de documento para
+que la marca no parpadee entre dos. Ese es el uso correcto de `--acento`: es
+el color de «dónde estás». Los enlaces `pastorales.html#catequesis` del menú
+de las trece páginas siguen funcionando, y ahora como ancla de verdad.
+
+**La franja de inscripción es una sola, al final.** Estaba repetida en las
+cinco categorías —no se notaba porque solo se veía una— y son cinco copias de
+un teléfono que cambia. El mismo dato está además en el pie de las trece
+páginas.
+
+**Las clases `.grupo*` y `.categoria__grupos` se retiraron enteras**, HTML y
+CSS, y `.grupo` salió de las listas de gesto y del revelado; la fila no es una
+tarjeta y no se levanta al pasar por encima. El revelado pasó a
+`.lista-pastorales`: una pieza por categoría, no 29.
+
 ## Ventanas de contenido
 
 **Un botón abre en una ventana un trozo de la propia página** (`[data-abre]`

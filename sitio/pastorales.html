@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=e8655924">
+<link rel="stylesheet" href="assets/css/sitio.css?v=85dd5590">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -177,15 +177,16 @@
     <section class="portada-seccion">
       <p class="antetitulo" style="margin-bottom:16px">Pastorales y grupos</p>
       <h1 class="titulo-portada">Encuentra dónde <strong>participar</strong></h1>
-      <p class="bajada">Nuestros grupos se organizan en cinco categorías. Elige una en el índice y revisa sus comunidades con toda su información.</p>
+      <p class="bajada">Veintinueve comunidades en cinco categorías, con quién coordina cada una. Pincha el nombre de un grupo para leer de qué se trata.</p>
     </section>
 
     <section class="bloque" style="padding-top:52px">
       <div class="pastorales">
 
+        <!-- El índice salta a cada categoría; ya no esconde las otras. -->
         <nav class="indice" aria-label="Categorías de pastorales">
           <p class="indice__titulo">Categorías</p>
-          <a class="indice__enlace indice__enlace--activo" href="#catequesis">Catequesis y formación<span class="indice__n">5</span></a>
+          <a class="indice__enlace" href="#catequesis">Catequesis y formación<span class="indice__n">5</span></a>
           <a class="indice__enlace" href="#juvenil">Pastoral juvenil y vocacional<span class="indice__n">3</span></a>
           <a class="indice__enlace" href="#ministerios">Ministerios y espiritualidad<span class="indice__n">8</span></a>
           <a class="indice__enlace" href="#servicio">Servicio y misión<span class="indice__n">6</span></a>
@@ -193,348 +194,243 @@
         </nav>
 
         <div id="panel-pastorales">
+          <!-- Las cinco categorías se ven a la vez, una debajo de otra, y el
+               índice de al lado salta a cada una en vez de esconder las demás.
+               Cada pastoral es una fila: el nombre y quién la coordina a la
+               vista, y la descripción desplegada al pinchar. Las que no tienen
+               descripción no se pueden pinchar y no llevan flecha: una fila
+               que se abre y no enseña nada es peor que una fila quieta.
+               El botón y el plegado los monta sitio.js. En el HTML todo está
+               abierto, así que sin JavaScript la página se lee entera. -->
 
           <section class="categoria" id="catequesis">
             <div class="categoria__encabezado">
-              <div class="badge" style="--tam:68px"><i class="ico" aria-hidden="true"><svg><use href="#i-users-three"></use></svg></i></div>
+              <div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-users-three"></use></svg></i></div>
               <div>
                 <h2 class="categoria__titulo">Catequesis y formación</h2>
-                <p class="categoria__bajada">Acompañamos el camino de la fe de niños, jóvenes, adultos y familias. <span class="pendiente">· 5 grupos</span></p>
-                <p class="aclaracion" style="margin-top:8px">Coordinación general: Carmen Gatica.</p>
+                <p class="categoria__bajada">Acompañamos el camino de la fe de niños, jóvenes, adultos y familias.</p>
+                <p class="aclaracion" style="margin-top:6px">Coordinación general: Carmen Gatica.</p>
               </div>
             </div>
-            <div class="categoria__grupos">
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Catequesis bautismal</h3>
-                <p class="texto-tarjeta">Reúne a padres y padrinos que se preparan para el Bautismo de sus hijos o ahijados, acompañándolos en la comprensión de este sacramento y en su compromiso de educar en la fe. Es un espacio de encuentro, reflexión y aprendizaje que invita a vivir la fe en familia y a formar parte de la comunidad parroquial.</p>
+            <ul class="lista-pastorales">
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Catequesis bautismal</h3>
                 <!-- FALTA: Coordinador/a del grupo -->
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Catequesis de niños · Primera Comunión</h3>
-                <p class="texto-tarjeta">Reúne a los niños de primer y segundo año que participan en este proceso de formación, junto a sus encargados y catequistas, quienes los acompañan y guían en su camino de fe. Es un espacio de encuentro, aprendizaje y preparación para la Primera Comunión, vivido en comunidad y como parte de la vida parroquial.</p>
-                <!-- FALTA: Coordinador/a del grupo -->
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Catequesis de jóvenes - Confirmación</h3>
-                <p class="texto-tarjeta">Reúne a los jóvenes de primer y segundo año que participan en este proceso de formación, junto a sus encargados y catequistas, quienes los acompañan y guían en su camino de fe. Es un espacio de encuentro, aprendizaje y preparación para la Confirmación, fortaleciendo también su participación en la vida de la comunidad parroquial.</p>
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Paula Castillo</p>
+                <div class="pastoral__texto">
+                  <p>Reúne a padres y padrinos que se preparan para el Bautismo de sus hijos o ahijados, acompañándolos en la comprensión de este sacramento y en su compromiso de educar en la fe. Es un espacio de encuentro, reflexión y aprendizaje que invita a vivir la fe en familia y a formar parte de la comunidad parroquial.</p>
                 </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Catequesis matrimonial</h3>
-                <p class="texto-tarjeta">Acompaña a las parejas que se preparan para celebrar el sacramento del Matrimonio, ofreciendo un espacio de encuentro, diálogo y reflexión sobre la vida en común a la luz de la fe. Invita a fortalecer el amor, el respeto y el compromiso mutuo, y a construir una familia que viva y comparta su fe como parte de la comunidad parroquial.</p>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Catequesis de niños · Primera Comunión</h3>
                 <!-- FALTA: Coordinador/a del grupo -->
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Catequesis adultos</h3>
-                <p class="texto-tarjeta">Reúne a las personas adultas que participan en este proceso de formación, junto a sus encargados y catequistas, quienes los acompañan y guían en su camino de fe. Es un espacio de encuentro, aprendizaje y preparación sacramental, que favorece también una mayor integración a la vida de la comunidad parroquial.</p>
+                <div class="pastoral__texto">
+                  <p>Reúne a los niños de primer y segundo año que participan en este proceso de formación, junto a sus encargados y catequistas, quienes los acompañan y guían en su camino de fe. Es un espacio de encuentro, aprendizaje y preparación para la Primera Comunión, vivido en comunidad y como parte de la vida parroquial.</p>
+                </div>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Catequesis de jóvenes - Confirmación</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Paula Castillo</p>
+                <div class="pastoral__texto">
+                  <p>Reúne a los jóvenes de primer y segundo año que participan en este proceso de formación, junto a sus encargados y catequistas, quienes los acompañan y guían en su camino de fe. Es un espacio de encuentro, aprendizaje y preparación para la Confirmación, fortaleciendo también su participación en la vida de la comunidad parroquial.</p>
+                </div>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Catequesis matrimonial</h3>
                 <!-- FALTA: Coordinador/a del grupo -->
-              </article>
-            </div>
-
-          <div class="franja-inscripcion">
-            <div>
-              <p class="titulo-tarjeta" style="margin-bottom:12px">¿Quieres ser parte de alguno de nuestros grupos?</p>
-              <p class="texto-tarjeta">La inscripción y consultas se realizan a través de secretaría parroquial.</p>
-            </div>
-            <ul class="datos-icono">
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-blank"></use></svg></i><span>Martes a sábado</span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span>10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Av. Balmaceda 1596, La Serena</a></span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><span><a href="tel:+56992803442">+56 9 9280 3442</a></span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><span><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></span></li>
+                <div class="pastoral__texto">
+                  <p>Acompaña a las parejas que se preparan para celebrar el sacramento del Matrimonio, ofreciendo un espacio de encuentro, diálogo y reflexión sobre la vida en común a la luz de la fe. Invita a fortalecer el amor, el respeto y el compromiso mutuo, y a construir una familia que viva y comparta su fe como parte de la comunidad parroquial.</p>
+                </div>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Catequesis adultos</h3>
+                <!-- FALTA: Coordinador/a del grupo -->
+                <div class="pastoral__texto">
+                  <p>Reúne a las personas adultas que participan en este proceso de formación, junto a sus encargados y catequistas, quienes los acompañan y guían en su camino de fe. Es un espacio de encuentro, aprendizaje y preparación sacramental, que favorece también una mayor integración a la vida de la comunidad parroquial.</p>
+                </div>
+              </li>
             </ul>
-          </div>
           </section>
 
           <section class="categoria" id="juvenil">
             <div class="categoria__encabezado">
-              <div class="badge" style="--tam:68px"><i class="ico" aria-hidden="true"><svg><use href="#i-cross"></use></svg></i></div>
+              <div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-cross"></use></svg></i></div>
               <div>
                 <h2 class="categoria__titulo">Pastoral juvenil y vocacional</h2>
-                <p class="categoria__bajada">Espacios de encuentro, servicio y discernimiento para los jóvenes de la parroquia. <span class="pendiente">· 3 grupos</span></p>
+                <p class="categoria__bajada">Espacios de encuentro, servicio y discernimiento para los jóvenes de la parroquia.</p>
               </div>
             </div>
-            <div class="categoria__grupos">
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Pastoral Juvenil KERYGMA</h3>
+            <ul class="lista-pastorales">
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Pastoral Juvenil KERYGMA</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadores</span>Francheska Herrera e Iván Barrios</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadores</p>
-                  <p class="grupo__valor">Francheska Herrera e Iván Barrios</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Pastoral Prejuvenil KAIROS</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Pastoral Prejuvenil KAIROS</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadoras</span>Soledad Jofre y Trinidad Alfaro</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadoras</p>
-                  <p class="grupo__valor">Soledad Jofre y Trinidad Alfaro</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Pastoral de Acólitos San Carlo Acutis</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Pastoral de Acólitos San Carlo Acutis</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinador</span>Francisco Hernández</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinador</p>
-                  <p class="grupo__valor">Francisco Hernández</p>
-                </div>
-              </article>
-            </div>
-
-          <div class="franja-inscripcion">
-            <div>
-              <p class="titulo-tarjeta" style="margin-bottom:12px">¿Quieres ser parte de alguno de nuestros grupos?</p>
-              <p class="texto-tarjeta">La inscripción y consultas se realizan a través de secretaría parroquial.</p>
-            </div>
-            <ul class="datos-icono">
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-blank"></use></svg></i><span>Martes a sábado</span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span>10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Av. Balmaceda 1596, La Serena</a></span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><span><a href="tel:+56992803442">+56 9 9280 3442</a></span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><span><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></span></li>
+              </li>
             </ul>
-          </div>
           </section>
 
           <section class="categoria" id="ministerios">
             <div class="categoria__encabezado">
-              <div class="badge" style="--tam:68px"><i class="ico" aria-hidden="true"><svg><use href="#i-hands-praying"></use></svg></i></div>
+              <div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-hands-praying"></use></svg></i></div>
               <div>
                 <h2 class="categoria__titulo">Ministerios y espiritualidad</h2>
-                <p class="categoria__bajada">Comunidades de oración, liturgia y servicio al altar. <span class="pendiente">· 8 grupos</span></p>
+                <p class="categoria__bajada">Comunidades de oración, liturgia y servicio al altar.</p>
               </div>
             </div>
-            <div class="categoria__grupos">
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Comunidad de Ministros Mandatados</h3>
+            <ul class="lista-pastorales">
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Comunidad de Ministros Mandatados</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Beatriz Morros Valenzuela</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Beatriz Morros Valenzuela</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Comunidad de Adoradores</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Comunidad de Adoradores</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadoras</span>Jimena Barahona y Aida Vega</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadoras</p>
-                  <p class="grupo__valor">Jimena Barahona y Aida Vega</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Cursillo de Cristiandad</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Cursillo de Cristiandad</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadores</span>María Teresa Pizarro y Agustín Figueroa</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadores</p>
-                  <p class="grupo__valor">María Teresa Pizarro y Agustín Figueroa</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Renovación Carismática</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Renovación Carismática</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Paulina Pérez Pinto</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Paulina Pérez Pinto</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Legión de María «María Madre del Salvador»</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Legión de María «María Madre del Salvador»</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Angélica Henríquez González</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Angélica Henríquez González</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Taller de Oración Ignacio Larrañaga</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Taller de Oración Ignacio Larrañaga</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Eliana Bustamante</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Eliana Bustamante</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Pastoral de Liturgia</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Pastoral de Liturgia</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Paula Castillo</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Paula Castillo</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Comunidad Waldo Alcalde</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Comunidad Waldo Alcalde</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Norma Pérez</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Norma Pérez</p>
-                </div>
-              </article>
-            </div>
-
-          <div class="franja-inscripcion">
-            <div>
-              <p class="titulo-tarjeta" style="margin-bottom:12px">¿Quieres ser parte de alguno de nuestros grupos?</p>
-              <p class="texto-tarjeta">La inscripción y consultas se realizan a través de secretaría parroquial.</p>
-            </div>
-            <ul class="datos-icono">
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-blank"></use></svg></i><span>Martes a sábado</span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span>10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Av. Balmaceda 1596, La Serena</a></span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><span><a href="tel:+56992803442">+56 9 9280 3442</a></span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><span><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></span></li>
+              </li>
             </ul>
-          </div>
           </section>
 
           <section class="categoria" id="servicio">
             <div class="categoria__encabezado">
-              <div class="badge" style="--tam:68px"><i class="ico" aria-hidden="true"><svg><use href="#i-hand-heart"></use></svg></i></div>
+              <div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-hand-heart"></use></svg></i></div>
               <div>
                 <h2 class="categoria__titulo">Servicio y misión</h2>
-                <p class="categoria__bajada">Grupos que llevan el Evangelio y la caridad a los sectores de la parroquia. <span class="pendiente">· 6 grupos</span></p>
+                <p class="categoria__bajada">Grupos que llevan el Evangelio y la caridad a los sectores de la parroquia.</p>
               </div>
             </div>
-            <div class="categoria__grupos">
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Misioneros del 1%</h3>
+            <ul class="lista-pastorales">
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Misioneros del 1%</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>María Eugenia Veliz</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">María Eugenia Veliz</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Pastoral Social Santa Marta</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Pastoral Social Santa Marta</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Beatriz Morros</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Beatriz Morros</p>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Pastoral de Migrantes</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Matrimonio coordinador</span>Yxora Vacaro y Francisco Herrera</p>
+                <div class="pastoral__texto">
+                  <p>Reúne a personas migrantes que llegan a nuestra ciudad desde otros países, así como también a chilenos provenientes de otras regiones, junto a quienes forman parte de esta pastoral. Su misión es generar un espacio de acogida, cercanía e integración, favoreciendo su participación y vinculación con la comunidad parroquial.</p>
                 </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Pastoral de Migrantes</h3>
-                <p class="texto-tarjeta">Reúne a personas migrantes que llegan a nuestra ciudad desde otros países, así como también a chilenos provenientes de otras regiones, junto a quienes forman parte de esta pastoral. Su misión es generar un espacio de acogida, cercanía e integración, favoreciendo su participación y vinculación con la comunidad parroquial.</p>
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Matrimonio coordinador</p>
-                  <p class="grupo__valor">Yxora Vacaro y Francisco Herrera</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Pastoral de Servidores</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Pastoral de Servidores</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinador</span>Hernán Alcayaga</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinador</p>
-                  <p class="grupo__valor">Hernán Alcayaga</p>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Pastoral de Redes Sociales</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Matrimonio coordinador</span>Jimena Ceballos y Joaquín Loayza</p>
+                <div class="pastoral__texto">
+                  <p>Reúne a quienes colaboran en la comunicación digital de la parroquia, apoyando la difusión de sus actividades, celebraciones, pastorales y vida comunitaria. A través de las redes sociales y otros medios digitales, busca acercar la parroquia a la comunidad, mantenerla informada y dar visibilidad al trabajo de sus distintos grupos, fortaleciendo también la coordinación y participación entre ellos.</p>
                 </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Pastoral de Redes Sociales</h3>
-                <p class="texto-tarjeta">Reúne a quienes colaboran en la comunicación digital de la parroquia, apoyando la difusión de sus actividades, celebraciones, pastorales y vida comunitaria. A través de las redes sociales y otros medios digitales, busca acercar la parroquia a la comunidad, mantenerla informada y dar visibilidad al trabajo de sus distintos grupos, fortaleciendo también la coordinación y participación entre ellos.</p>
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Matrimonio coordinador</p>
-                  <p class="grupo__valor">Jimena Ceballos y Joaquín Loayza</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Club Adulto Mayor «Amanecer de Lourdes»</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Club Adulto Mayor «Amanecer de Lourdes»</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Marta Molina Ángel</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Marta Molina Ángel</p>
-                </div>
-              </article>
-            </div>
-
-          <div class="franja-inscripcion">
-            <div>
-              <p class="titulo-tarjeta" style="margin-bottom:12px">¿Quieres ser parte de alguno de nuestros grupos?</p>
-              <p class="texto-tarjeta">La inscripción y consultas se realizan a través de secretaría parroquial.</p>
-            </div>
-            <ul class="datos-icono">
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-blank"></use></svg></i><span>Martes a sábado</span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span>10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Av. Balmaceda 1596, La Serena</a></span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><span><a href="tel:+56992803442">+56 9 9280 3442</a></span></li>
-              <li><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><span><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></span></li>
+              </li>
             </ul>
-          </div>
           </section>
 
           <section class="categoria" id="musica">
             <div class="categoria__encabezado">
-              <div class="badge" style="--tam:68px"><i class="ico" aria-hidden="true"><svg><use href="#i-music-notes"></use></svg></i></div>
+              <div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-music-notes"></use></svg></i></div>
               <div>
                 <h2 class="categoria__titulo">Música y expresión religiosa</h2>
-                <p class="categoria__bajada">Coros y expresiones que animan nuestras celebraciones. <span class="pendiente">· 7 grupos</span></p>
+                <p class="categoria__bajada">Coros y expresiones que animan nuestras celebraciones.</p>
               </div>
             </div>
-            <div class="categoria__grupos">
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Coro Aguinaldito</h3>
+            <ul class="lista-pastorales">
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Coro Aguinaldito</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinador</span>Francisco Herrera</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinador</p>
-                  <p class="grupo__valor">Francisco Herrera</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Coro Santa Bernardita</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Coro Santa Bernardita</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinador</span>Francisco Herrera</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinador</p>
-                  <p class="grupo__valor">Francisco Herrera</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Coro de Pastoral Juvenil</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Coro de Pastoral Juvenil</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Paula Castillo</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Paula Castillo</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Coro Matrimonio Rodríguez Gallardo</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Coro Matrimonio Rodríguez Gallardo</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Matrimonio coordinador</span>Raúl Rodríguez y Carmen Gallardo</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Matrimonio coordinador</p>
-                  <p class="grupo__valor">Raúl Rodríguez y Carmen Gallardo</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Coro Patricio Pastén</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Coro Patricio Pastén</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinador</span>Patricio Pastén</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinador</p>
-                  <p class="grupo__valor">Patricio Pastén</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Solista Pilar Ángel</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Solista Pilar Ángel</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadora</span>Pilar Ángel</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadora</p>
-                  <p class="grupo__valor">Pilar Ángel</p>
-                </div>
-              </article>
-              <article class="grupo">
-                <h3 class="titulo-tarjeta">Baile Religioso Toba Guerreros de Dios</h3>
+              </li>
+              <li class="pastoral">
+                <h3 class="pastoral__nombre">Baile Religioso Toba Guerreros de Dios</h3>
+                <p class="pastoral__coord"><span class="pastoral__rotulo">Coordinadoras</span>Francisca Alarcón Rojas y Mirian Rojas Chilla</p>
                 <!-- FALTA: la descripción del grupo, su misión y a quién está dirigido -->
-                <div class="grupo__pie">
-                  <p class="etiqueta-dato" style="margin-bottom:7px">Coordinadoras</p>
-                  <p class="grupo__valor">Francisca Alarcón Rojas y Mirian Rojas Chilla</p>
-                </div>
-              </article>
-            </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Una sola, al cierre. Estaba repetida en las cinco categorías, que
+               es como se termina con cinco copias de un teléfono que cambia. -->
           <div class="franja-inscripcion">
             <div>
               <p class="titulo-tarjeta" style="margin-bottom:12px">¿Quieres ser parte de alguno de nuestros grupos?</p>
-              <p class="texto-tarjeta">La inscripción y consultas se realizan a través de secretaría parroquial.</p>
+              <p class="texto-tarjeta">La inscripción y las consultas se hacen en la Secretaría parroquial.</p>
             </div>
-            <ul class="datos-icono">
+            <ul class="datos-icono datos-icono--dos">
               <li><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-blank"></use></svg></i><span>Martes a sábado</span></li>
               <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span>10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</span></li>
               <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Av. Balmaceda 1596, La Serena</a></span></li>
@@ -542,7 +438,6 @@
               <li><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><span><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></span></li>
             </ul>
           </div>
-          </section>
         </div>
       </div>
     </section>
@@ -620,6 +515,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=2e49732a"></script>
+<script src="assets/js/sitio.js?v=97036944"></script>
 </body>
 </html>

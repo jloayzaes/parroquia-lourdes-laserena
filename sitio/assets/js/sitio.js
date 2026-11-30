@@ -75,58 +75,87 @@ var ENDPOINT_CERTIFICADOS = "";
   /* ------------------------------------------------------------------------
      2. Pastorales: una categoría a la vez
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     Pastorales: el acordeón y el índice
+     Antes esto escondía cuatro de las cinco categorías y enseñaba una. Ya no:
+     las cinco se ven a la vez y el índice salta a cada una. Lo que hace ahora
+     es montar el desplegable de cada pastoral.
+
+     **El botón lo crea el JavaScript, y solo donde hay descripción.** De las
+     29 pastorales, 22 no la tienen todavía, y una fila que se abre y no
+     enseña nada es peor que una fila quieta. En el HTML no hay ningún botón
+     y todo está a la vista: sin JavaScript la página se lee entera y no queda
+     ningún control muerto, que es la misma red de seguridad del calendario y
+     de las ventanas de contenido.
+     ------------------------------------------------------------------------ */
   function iniciarPastorales() {
-    var indice = document.querySelector(".indice");
-    var categorias = document.querySelectorAll(".categoria");
-    if (!indice || !categorias.length) return;
+    var filas = document.querySelectorAll(".pastoral");
+    if (!filas.length) return;
 
-    var enlaces = indice.querySelectorAll(".indice__enlace");
+    Array.prototype.forEach.call(filas, function (fila, i) {
+      var texto = fila.querySelector(".pastoral__texto");
+      var nombre = fila.querySelector(".pastoral__nombre");
+      if (!texto || !nombre) return;
 
-    function mostrar(id, desplazar) {
-      var encontrada = false;
+      if (!texto.id) texto.id = "pastoral-" + (i + 1);
+      var boton = document.createElement("button");
+      boton.className = "pastoral__boton";
+      boton.type = "button";
+      boton.setAttribute("aria-expanded", "false");
+      boton.setAttribute("aria-controls", texto.id);
+      while (nombre.firstChild) boton.appendChild(nombre.firstChild);
+      nombre.appendChild(boton);
 
-      Array.prototype.forEach.call(categorias, function (cat) {
-        var visible = cat.id === id;
-        cat.hidden = !visible;
-        if (visible) encontrada = true;
+      var flecha = document.createElement("i");
+      flecha.className = "ico pastoral__flecha";
+      flecha.setAttribute("aria-hidden", "true");
+      flecha.innerHTML = '<svg><use href="#i-caret-down"></use></svg>';
+      // Antes del texto, para que caiga en la primera fila de la rejilla.
+      fila.insertBefore(flecha, texto);
+
+      fila.classList.add("pastoral--abrible");
+      texto.hidden = true;
+
+      boton.addEventListener("click", function () {
+        var abierto = boton.getAttribute("aria-expanded") === "true";
+        boton.setAttribute("aria-expanded", abierto ? "false" : "true");
+        texto.hidden = abierto;
       });
+    });
 
-      // Si el id no existe, se muestra la primera categoría
-      if (!encontrada) {
-        categorias[0].hidden = false;
-        id = categorias[0].id;
-      }
+    /* El índice marca en cuál categoría vas. `--acento` es el color de «dónde
+       estás» y esto es exactamente eso. Se queda con la última categoría que
+       cruzó la franja de arriba, así que la marca no parpadea al desplazarse
+       entre dos. */
+    var enlaces = document.querySelectorAll(".indice__enlace");
+    var categorias = document.querySelectorAll(".categoria");
+    if (!enlaces.length || !categorias.length) return;
+    if (!("IntersectionObserver" in window)) return;
 
+    function marcar(id) {
       Array.prototype.forEach.call(enlaces, function (a) {
         var activo = a.getAttribute("href") === "#" + id;
         a.classList.toggle("indice__enlace--activo", activo);
         if (activo) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
-
-      if (desplazar) {
-        var panel = document.getElementById("panel-pastorales");
-        if (panel) panel.scrollIntoView({ block: "start" });
-      }
     }
 
-    Array.prototype.forEach.call(enlaces, function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        var id = a.getAttribute("href").slice(1);
-        mostrar(id, true);
-        // Deja la categoría en la dirección, para poder compartir el enlace
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, "", "#" + id);
-        }
+    var vistas = [];
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        var i = vistas.indexOf(e.target.id);
+        if (e.isIntersecting && i < 0) vistas.push(e.target.id);
+        if (!e.isIntersecting && i >= 0) vistas.splice(i, 1);
       });
-    });
+      if (!vistas.length) return;
+      // La primera en orden de documento, no la última que avisó.
+      var orden = Array.prototype.map.call(categorias, function (c) { return c.id; });
+      vistas.sort(function (a, b) { return orden.indexOf(a) - orden.indexOf(b); });
+      marcar(vistas[0]);
+    }, { rootMargin: "-20% 0px -60% 0px" });
 
-    // Al abrir con #ministerios, o al cambiar el hash desde el menú
-    mostrar((window.location.hash || "").slice(1) || categorias[0].id, false);
-    window.addEventListener("hashchange", function () {
-      mostrar((window.location.hash || "").slice(1), true);
-    });
+    Array.prototype.forEach.call(categorias, function (c) { obs.observe(c); });
   }
 
   /* ------------------------------------------------------------------------
@@ -218,7 +247,7 @@ var ENDPOINT_CERTIFICADOS = "";
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var piezas = document.querySelectorAll(
-      ".acceso, .aviso-tarjeta, .ficha, .templo, .sacerdote, .grupo, .paso, .capilla, .banda-comunidad"
+      ".acceso, .aviso-tarjeta, .ficha, .templo, .sacerdote, .lista-pastorales, .paso, .capilla, .banda-comunidad"
     );
     if (!piezas.length) return;
     var obs = new IntersectionObserver(function (entradas) {
