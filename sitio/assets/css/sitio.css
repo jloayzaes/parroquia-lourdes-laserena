@@ -592,6 +592,41 @@ strong, .fuerte { font-weight: 600; }
 
 .tarjeta { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 24px 26px; }
 .tarjeta--celeste { background: var(--celeste-claro); border: 0; padding: 32px 30px; }
+
+/* --- «Otros horarios»: tres cajas, tres tonos -----------------------------
+   Reconciliación en crema, Adoración en oro y Secretaría en el celeste de
+   siempre. Lo pidió la parroquia el 29 de noviembre de 2026 y **rompe la
+   regla de que el color no crea jerarquía**: hasta aquí el sitio era un solo
+   azul en catorce claridades y un único cálido, --acento, reservado para
+   «dónde estás».
+
+   Se acotó el daño: los tonos son FONDOS, no textos, y --acento no se toca,
+   así que el ítem activo del menú sigue siendo lo único de ese color. El oro
+   del ostensorio (#A8761A) es un archivo aparte, recoloreado del original
+   celeste píxel a píxel: ni el dibujo blanco ni el alfa se tocaron.
+
+   Si algún día se quiere volver atrás, basta con que las tres usen
+   --celeste-claro y el ícono original.
+
+   El relieve es el mismo de las cajas de horario: esquina redonda y sombra.
+   NO se levantan al pasar por encima, porque no se pinchan.
+   -------------------------------------------------------------------------- */
+.caja-otro {
+  background: var(--tono);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 28px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.caja-otro--crema { --tono: #F4EADA; }
+.caja-otro--oro { --tono: #F7EBCE; }
+.caja-otro--celeste { --tono: var(--celeste-claro); }
+/* El gris de la aclaración se queda en 4,30 sobre el crema y 4,33 sobre el
+   oro, por debajo del mínimo. Dentro de estas cajas sube al gris del cuerpo,
+   que da 6,54 y 6,58. */
+.caja-otro .aclaracion { color: var(--texto); }
 /* Panel de cierre de página: la pregunta a un lado, Secretaría al otro. */
 .panel-cierre { background: var(--celeste-claro); padding: 40px 36px; gap: 40px; align-items: center; }
 

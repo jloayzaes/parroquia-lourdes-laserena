@@ -714,6 +714,29 @@ estiraba a 398px para 148 de contenido.
 **La hora va en 24px** (`.caja-horario__hora`), el mismo tratamiento que en
 Capillas: es el dato que se viene a buscar. Encogerlo deshace la mejora.
 
+**«Otros horarios» son tres cajas con tres tonos**: Reconciliación en crema
+(`#F4EADA`), Adoración en oro (`#F7EBCE`) y Secretaría en el celeste de
+siempre. Lo pidió la parroquia el 29 de noviembre de 2026 y **rompe la regla
+de que el color no crea jerarquía**, que hasta entonces mandaba en el sitio.
+
+Se acotó el daño de tres maneras, y conviene mantenerlas:
+
+- **Los tonos son fondos, nunca textos.** El texto sigue siendo el azul y los
+  grises de siempre.
+- **`--acento` no se toca.** El ítem activo del menú sigue siendo lo único de
+  ese color, que es de lo que vivía.
+- **El gris de la aclaración sube dentro de estas cajas.** `--texto-3` da
+  4,30 sobre el crema y 4,33 sobre el oro, por debajo del mínimo; dentro de
+  `.caja-otro` pasa a `--texto`, que da 6,54 y 6,58.
+
+El ostensorio dorado es **un archivo aparte**,
+`icono-adoracion-oro.png`, recoloreado del celeste original píxel a píxel: se
+cambió solo el color del círculo y ni el dibujo blanco ni el alfa se tocaron,
+así que no perdió un solo borde. El original sigue ahí por si se vuelve atrás.
+
+Las tres llevan el mismo relieve que las cajas de horario —esquina redonda y
+sombra— y **no se levantan al pasar por encima**, porque no se pinchan.
+
 **Las clases `.templo*` y `.horario*` se retiraron enteras**, HTML y CSS. Si
 alguna vez vuelve una de esas formas, hay que recuperarla del historial, no
 reinventarla a medias.
