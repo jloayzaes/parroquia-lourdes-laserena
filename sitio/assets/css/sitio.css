@@ -2707,7 +2707,42 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   text-align: right;
   max-width: 6.5em;
 }
-@media (max-width: 1180px) { .navidad .marca__navidad { display: none; } }
+/* --- La marca navideña en el teléfono ------------------------------------
+   Se escondía bajo 1180px, y la parroquia pidió verla también ahí: «muchas
+   personas ven la página desde el celular».
+
+   **No cabe al lado del logo.** En 375px la fila de la marca mide 343 de
+   ancho y el logo más el nombre se llevan 339: quedan 4. Así que baja a una
+   línea propia dentro de la misma fila —`flex-wrap` en `.marca`, no un
+   bloque nuevo—, con un filete que la separa del nombre.
+
+   **El pesebre va a 56px y no a 88.** Se probó a 44, 56 y 72: a 44 se lee,
+   pero pierde el trazo del establo; a 56 conserva las figuras y la estrella.
+   Más grande no cabe sin empujar la cabecera por encima de un tercio de la
+   pantalla.
+
+   Cuesta alto y conviene saber cuánto: la cabecera pasa de 207 a 271px en un
+   teléfono de 812. Es el precio de que el Adviento se vea donde la mayoría
+   mira, y **se va solo en enero** con la clase `navidad` del <body>. */
+@media (max-width: 1180px) {
+  .navidad .marca { flex-wrap: wrap; row-gap: 0; }
+  .navidad .marca__navidad {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; width: 100%; margin-left: 0; order: 3;
+    margin-top: 8px; padding-top: 10px;
+    border-top: 1px solid var(--papel-linea);
+  }
+  /* El dibujo primero y el rótulo después: en escritorio el rótulo va a la
+     izquierda porque el pesebre cierra la fila por el canto derecho; aquí,
+     centrados, se leen mejor como dibujo y pie. */
+  .navidad .marca__navidad picture { order: 1; }
+  .navidad .marca__temporada { order: 2; text-align: left; max-width: none; font-size: 20px; }
+  .navidad .marca__navidad img { height: 56px; }
+}
+@media (max-width: 460px) {
+  .navidad .marca__navidad img { height: 44px; }
+  .navidad .marca__temporada { font-size: 18px; }
+}
 /* ======================================================================
    26 bis. Lo que se trajo de la página del arzobispado de La Serena
    ====================================================================== */

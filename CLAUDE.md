@@ -655,7 +655,10 @@ también el de la barra.
   grano. Va embebido en el CSS, así que no cuesta una petición.
 
 - **La cabecera en móvil está apretada a propósito.** Ocupaba 280px, el 34 % de
-  la pantalla, antes de que empezara el contenido; hoy son 226px. El teléfono
+  la pantalla, antes de que empezara el contenido; se bajó a 226px, y hoy
+  vuelve a 270 **solo mientras dure el vestido navideño**, porque la
+  parroquia pidió ver el pesebre también en el teléfono: ver el apartado de
+  Navidad. Medida sin Navidad, la cabecera son 207px en un iPhone de 375. El teléfono
   sale de la barra en el teléfono —está en la tarjeta «Comunícate» y completo en
   el pie—, el logo baja a 50px y la fila del menú a 52px, que sigue sobre el
   mínimo táctil de 44. **No quitar la palabra «Menú»**: va en la misma fila que
@@ -1640,7 +1643,25 @@ Qué viste:
 La cabecera es la misma en todo el sitio y el pesebre es parte de ella
 mientras dure el vestido navideño; la parroquia lo pidió así el 29 de
 noviembre de 2026. Está en `.marca__navidad`, justo detrás del
-`<a class="marca__enlace">`, y bajo 1180px se esconde.
+`<a class="marca__enlace">`.
+
+**Y también en el teléfono, desde el 30 de noviembre de 2026.** Se escondía
+bajo 1180px y la parroquia pidió verlo ahí, que es desde donde mira la
+mayoría. **No cabe al lado del logo**: en 375px la fila de la marca mide 343
+de ancho y el logo más el nombre se llevan 339, quedan 4. Así que baja a una
+línea propia dentro de la misma fila —`flex-wrap` en `.marca`, no un bloque
+nuevo— separada por un filete.
+
+El pesebre va a **56px entre 461 y 1180, y a 44 por debajo**. Se probó a 44,
+56 y 72 mirando el dibujo ampliado: a 44 se lee, aunque pierde el trazo del
+establo; a 56 conserva las figuras y la estrella.
+
+**Cuesta alto y conviene tenerlo escrito: la cabecera pasa de 207 a 270px en
+un teléfono de 812, del 25 % al 33 % de la pantalla.** Es casi lo que se
+peleó en noviembre para bajarla de 280 a 226, así que es una excepción
+deliberada y con fecha de término: se va sola en enero al quitar la clase
+`navidad` del `<body>`. Si alguna vez molesta, lo que se toca es el alto del
+pesebre, no el rótulo.
 
 Al ponerlo en todas se descubrió que en `calendario.html` salía **dos veces**:
 una en la cabecera y otra a media portada, y la segunda se leía como un error.
