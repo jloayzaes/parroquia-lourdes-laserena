@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=562a4928">
+<link rel="stylesheet" href="assets/css/sitio.css?v=ef50bd65">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -283,6 +283,14 @@
           </div>
         </div>
         <p class="pie__texto">Comunidad de la Arquidiócesis de La Serena.</p>
+        <!-- Instagram vive aquí, con la marca: es identidad, no una sección
+             aparte. Tenía columna propia y gastaba 147px de aire muerto. -->
+        <div class="pie__lista pie__social">
+          <div class="pie__fila">
+            <i class="ico" aria-hidden="true"><svg><use href="#i-instagram-logo"></use></svg></i>
+            <a href="https://www.instagram.com/lourdes_laserena/?hl=es" target="_blank" rel="noopener">@lourdes_laserena</a>
+          </div>
+        </div>
       </div>
       <div>
         <h2 class="pie__titulo">Información de contacto</h2>
@@ -306,13 +314,20 @@
         </div>
       </div>
       <div>
-        <h2 class="pie__titulo">Redes sociales</h2>
-        <div class="pie__lista">
-          <div class="pie__fila">
-            <i class="ico" aria-hidden="true"><svg><use href="#i-instagram-logo"></use></svg></i>
-            <a href="https://www.instagram.com/lourdes_laserena/?hl=es" target="_blank" rel="noopener">@lourdes_laserena</a>
-          </div>
-        </div>
+        <h2 class="pie__titulo">En el sitio</h2>
+        <!-- Los rótulos van cortos a propósito: la columna es angosta y aquí
+             no hace falta repetir «Servicios y trámites» ni «Capillas y
+             Santuario», que es como se llaman en el menú. -->
+        <nav class="pie__enlaces" aria-label="Secciones del sitio">
+          <a href="horarios.html">Horarios</a>
+          <a href="calendario.html">Calendario</a>
+          <a href="sacramentos.html">Sacramentos</a>
+          <a href="servicios.html">Servicios</a>
+          <a href="certificados.html">Certificados</a>
+          <a href="capillas.html">Capillas</a>
+          <a href="pastorales.html">Pastorales</a>
+          <a href="avisos.html">Avisos</a>
+        </nav>
       </div>
     </div>
     <div class="pie__credito">

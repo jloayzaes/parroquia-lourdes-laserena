@@ -676,6 +676,45 @@ también el de la barra.
 - En hover de menú y pestañas se engruesa con `text-shadow`, **nunca** con
   `font-weight`: cambiar el peso mueve el layout.
 
+## El pie
+
+Tres columnas: **la marca** (logo, nombre, la línea de la Arquidiócesis e
+Instagram), **Información de contacto** y **En el sitio**, que es la
+navegación. Debajo, la línea de crédito.
+
+**La columna de Instagram se eliminó el 29 de noviembre de 2026.** Se llamaba
+«Redes sociales» y gastaba 388px de ancho y 212 de alto para **un solo
+enlace**: 147px de aire muerto, medidos. Instagram bajó con la marca, que es
+donde le corresponde —es identidad, no una sección—, y el hueco lo tomó la
+navegación, que era lo que de verdad faltaba: quien llegaba al final de la
+página no tenía adónde seguir, en un sitio de trece páginas.
+
+Las tres columnas usan ahora **155, 212 y 180** de los 212px de la fila, en
+vez de 111, 212 y 65.
+
+**Los rótulos de «En el sitio» van cortos a propósito** —«Servicios»,
+«Capillas»— aunque en el menú se llamen «Servicios y trámites» y «Capillas y
+Santuario»: la columna es angosta y ahí el nombre largo parte en dos líneas.
+Y van en **dos columnas**, porque ocho enlaces en una sola estiraban el pie
+266px.
+
+**Los enlaces del pie eran los únicos del sitio por debajo del mínimo táctil.**
+Medían 26px de alto cuando la parroquia pidió 44, y son justo los que más se
+pulsan desde un teléfono: tocar el número para llamar, tocar la dirección
+para abrir el mapa. Se agrandan con **relleno vertical y no con
+`min-height`**: el enlace tiene que seguir siendo `inline-block` para que el
+correo pueda partirse por su `<wbr>`, y un `min-height` sobre un elemento en
+línea no hace nada. El hueco de la lista baja de 14 a 2px, porque ahora
+separa el relleno. Hoy los doce enlaces miden exactamente 44.
+
+El precio es que en el teléfono el pie pasó de 673 a **911px**: la navegación
+nueva se lleva unos 220 y el relleno táctil el resto. Es algo más de una
+pantalla, y se aceptó a cambio de tener los enlaces al alcance abajo, donde
+el menú queda lejísimos.
+
+**El pie es idéntico en las trece páginas** y conviene que siga siéndolo: se
+comprueba con un hash del bloque `<footer>` de cada una.
+
 ## Reglas de redacción que pidió la parroquia
 
 - **«Parroquia», nunca «parroquia matriz».** Es una sola parroquia con un

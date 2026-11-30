@@ -1327,6 +1327,21 @@ div.templo__foto { display: flex; }
 .pie__lista { font: 400 16px/1.65 var(--fuente); color: var(--celeste-sobre-azul); display: flex; flex-direction: column; gap: 14px; }
 .pie__fila { display: flex; align-items: flex-start; gap: 12px; }
 .pie__fila i { font-size: 24px; color: var(--celeste-sobre-azul); line-height: 1; flex: none; }
+/* Instagram, bajo la marca. Tenía columna propia —«Redes sociales»— que
+   gastaba 388px de ancho y 212 de alto para un solo enlace: 147px de aire
+   muerto. Es un dato de identidad, así que vive con la marca. */
+.pie__social { margin-top: 18px; }
+
+/* La navegación que al pie le faltaba: quien llegaba abajo se quedaba sin
+   nada que pulsar. Ocupa el hueco que dejó la columna de redes. Dos
+   columnas, porque ocho enlaces en una sola estiraban el pie 266px. */
+.pie__enlaces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  font: 400 16px/1.65 var(--fuente);
+}
+
 .pie a { color: var(--celeste-sobre-azul); }
 .pie a:hover { color: #fff; text-decoration: underline; }
 .pie__credito {
@@ -1462,6 +1477,26 @@ div.templo__foto { display: flex; }
     white-space: normal;
   }
   .menu__item .menu__panel a:last-child { border-bottom: 0; }
+
+  /* --- El pie, con área táctil de verdad -------------------------------
+     Los enlaces del pie medían 26px de alto: la dirección, el teléfono, el
+     correo y el Instagram. Eran los ÚNICOS del sitio por debajo del mínimo
+     de 44px que pidió la parroquia, y justo los que más se pulsan desde un
+     teléfono —tocar el número para llamar, tocar la dirección para abrir el
+     mapa—.
+
+     Se agranda con relleno vertical y no con min-height: el enlace tiene
+     que seguir siendo inline-block para que el correo pueda partirse por su
+     <wbr>, y un min-height sobre un inline no hace nada. El hueco de la
+     lista baja de 14 a 2px, porque ahora separa el relleno: la distancia de
+     fila a fila queda casi igual, 46px en vez de 40. */
+  .pie__lista { gap: 2px; }
+  .pie__enlaces { gap: 2px 24px; }
+  .pie__fila a,
+  .pie__enlaces a { display: inline-block; padding-block: 9px; }
+  /* El crédito de autoría va en 13px, así que necesita más relleno para
+     llegar a los mismos 44. */
+  .pie__credito a { display: inline-block; padding-block: 13px; }
 }
 
 /* --- Hasta 960px: rejillas grandes a una o dos columnas ------------------- */
