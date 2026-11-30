@@ -1292,11 +1292,32 @@ también atrapaba a los avisos con portada, que llevan `.aviso__portada`.
 Ganaba porque `:not(:has(.clase))` pesa como dos clases y `.aviso--portada`
 como una, aunque esta venga después en el archivo. Hoy pregunta por `img`.
 
+**El detalle va plegado.** Un aviso de campaña trae dos cosas de largo muy
+distinto: el gancho —portada, fecha, de qué se trata— y el detalle, que en la
+Caja Navideña son trece productos y siete filas de cuenta bancaria. Juntos,
+la tarjeta medía 1.063px y la página 4,55 pantallas con tres avisos. Con el
+detalle detrás de un botón, la tarjeta queda en 715 y la página en 3,44.
+
+**El rótulo del botón lo trae el HTML en `data-plegable`**, y dice qué
+guarda: «Qué lleva la caja y cómo aportar», no «Ver más». Hay que saber si
+detrás está lo que uno busca. El botón mide 44px de alto, el mínimo táctil.
+
+Red de seguridad de siempre: en el HTML el detalle está a la vista y no hay
+ningún botón; solo cuando `iniciarAvisos()` puede montarlo se esconde.
+
+**Se quitó el panel de cierre «¿Buscas un horario?»**, 401px para repetir lo
+que está en el menú y en el pie de las trece páginas. Se había puesto de
+relleno cuando la página tenía un solo aviso y se veía vacía.
+
 Piezas propias de estos avisos: `.aviso--portada` (una sola columna, portada
-16:9 arriba), `.aviso__dos` (el cuerpo a dos columnas, que a todo el ancho
+16:9 arriba), `.aviso__dos` (el detalle a dos columnas, que a todo el ancho
 hace falta porque el párrafo se corta en 32em y dejaba media tarjeta en
-blanco), `.lista-caja` (las trece cosas en dos columnas, llenadas por columna
-y no por fila) y `.lista-pasos`.
+blanco), `.aviso__desplegar`, `.lista-caja` (las trece cosas en dos columnas,
+llenadas por columna y no por fila) y `.lista-pasos`.
+
+**Una frase que la portada ya dice no se repite debajo.** Las dos piezas
+traen su bajada impresa —«Prepararemos juntos la Navidad…», «Ven a cantarle
+al Niño Jesús…»— y estaban otra vez en el texto de la tarjeta.
 
 **Los datos de la cuenta van como texto, no como imagen.** La parroquia
 entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:

@@ -1102,7 +1102,13 @@ strong, .fuerte { font-weight: 600; }
    **La tarjeta no se levanta al pasar por encima**, porque no se pincha
    entera: el enlace es la flecha de abajo. Una caja que se mueve promete que
    se pincha. */
-.rejilla--avisos { grid-template-columns: minmax(0, 952px); gap: 24px; }
+/* La tarjeta se corta en 860 y no en 952. Con la portada a todo el ancho,
+   cada 100px de tarjeta son 56 de alto de portada: es el resorte más corto
+   para achicar el aviso sin recortarle el dibujo a la pieza. De paso la
+   portada gana nitidez, de 1,68 a 1,86 píxeles de imagen por cada uno de
+   pantalla. Más abajo de 860 la columna de la lista se estrecha y los ítems
+   largos empiezan a partirse en dos líneas. */
+.rejilla--avisos { grid-template-columns: minmax(0, 860px); gap: 24px; }
 
 /* --- Avisos de la portada: tres tarjetas verticales parejas --------------
    En la portada los avisos no se leen enteros, se ojean. Por eso van en
@@ -1222,7 +1228,23 @@ strong, .fuerte { font-weight: 600; }
 /* Con la portada arriba, el cuerpo tiene el ancho entero de la tarjeta: la
    lista de la caja y la cuenta caben una al lado de la otra. A todo el ancho
    el párrafo se corta en 32em y dejaría media tarjeta en blanco. */
-.aviso__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; margin-top: 22px; align-items: start; }
+.aviso__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; margin-top: 18px; align-items: start; }
+/* El botón que pliega el detalle. Lleva el rótulo de lo que guarda, no un
+   «Ver más»: hay que saber si detrás está lo que uno busca. Ocupa la fila
+   entera para que el área táctil sea toda ella. */
+.aviso__desplegar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; margin-top: 18px; padding: 14px 0 8px;
+  /* 44px es el mínimo táctil que pide la parroquia. Con el relleno de arriba
+     y la línea del rótulo se quedaba en 37. */
+  min-height: 44px;
+  border: 0; border-top: 1px solid var(--borde); background: none; cursor: pointer;
+  font: 600 16px/1.4 var(--fuente); color: var(--azul-medio); text-align: left;
+}
+.aviso__desplegar i { font-size: 20px; flex: none; transition: transform .2s var(--curva); }
+.aviso__desplegar[aria-expanded="true"] i { transform: rotate(180deg); }
+.aviso__desplegar:hover { color: var(--azul); }
+@media (prefers-reduced-motion: reduce) { .aviso__desplegar i { transition: none; } }
 .aviso__dos .datos-icono { margin-top: 8px; }
 @media (max-width: 760px) { .aviso__dos { grid-template-columns: 1fr; } }
 
