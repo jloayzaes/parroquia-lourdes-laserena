@@ -747,45 +747,6 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
 
 
   /* ------------------------------------------------------------------------
-     Avisos: el detalle plegado
-     Un aviso de campaña trae dos cosas de largo muy distinto: el gancho —la
-     portada, la fecha, de qué se trata— y el detalle, que en la Caja
-     Navideña son trece productos y siete filas de cuenta bancaria. Juntos,
-     la tarjeta medía 1.063px y la página 4,55 pantallas con tres avisos.
-
-     El detalle se pliega detrás de un botón que dice qué guarda, y la página
-     baja a 3,76. **El rótulo lo trae el HTML en `data-plegable`**, porque
-     «Ver más» no dice nada: hay que saber si detrás está lo que uno busca.
-
-     Red de seguridad de siempre: en el HTML el detalle está a la vista y no
-     hay ningún botón. Solo cuando este código puede montarlo se esconde.
-     ------------------------------------------------------------------------ */
-  function iniciarAvisos() {
-    var bloques = document.querySelectorAll("[data-plegable]");
-    if (!bloques.length) return;
-
-    Array.prototype.forEach.call(bloques, function (bloque, i) {
-      if (!bloque.id) bloque.id = "aviso-detalle-" + (i + 1);
-      var boton = document.createElement("button");
-      boton.className = "aviso__desplegar";
-      boton.type = "button";
-      boton.setAttribute("aria-expanded", "false");
-      boton.setAttribute("aria-controls", bloque.id);
-      boton.innerHTML = escapar(bloque.getAttribute("data-plegable")) +
-        '<i class="ico" aria-hidden="true"><svg><use href="#i-caret-down"></use></svg></i>';
-      bloque.parentNode.insertBefore(boton, bloque);
-      bloque.hidden = true;
-
-      boton.addEventListener("click", function () {
-        var abierto = boton.getAttribute("aria-expanded") === "true";
-        boton.setAttribute("aria-expanded", abierto ? "false" : "true");
-        bloque.hidden = abierto;
-      });
-    });
-  }
-
-
-  /* ------------------------------------------------------------------------
      7 bis. Ventanas de contenido
      Un botón abre en una ventana un trozo de la propia página. Es para lo que
      hay que poder consultar y no hay que leer de paso: el reglamento de la
@@ -1006,7 +967,6 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     iniciarRevelado();
     iniciarVisor();
     iniciarVentanas();
-    iniciarAvisos();
     iniciarSacramentos();
     iniciarCalendario();
     iniciarProximas();

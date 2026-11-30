@@ -344,6 +344,16 @@ también el de la barra.
   pinchar. Ahora `herramientas/iconos.py` lee también `assets/js/*.js` y avisa
   si encuentra una clase `ph-`.
 
+  **Y el CSS se quedó atrás en un sitio más, que tardó un día en verse.** El
+  botón del menú en el teléfono lleva dos íconos, la hamburguesa y la equis, y
+  las tres reglas que los turnaban apuntaban a `.ph-x` y `.ph-list`. Sin esas
+  clases no acertaban a nada, así que **el botón enseñaba los dos a la vez, en
+  las trece páginas y en todo ancho de teléfono**. Hoy el HTML los distingue
+  con `.menu__ico-abrir` y `.menu__ico-cerrar`. La comprobación de íconos no
+  lo vio porque mira que existan, que se vean y que no los borre un trazo
+  heredado; **un par que se turna hay que medirlo distinto: que en cada estado
+  uno de los dos esté escondido.**
+
   **Y se retiran los que dejan de usarse.** Al pasar el reglamento a una
   ventana, su lista de seis puntos con ícono se convirtió en texto numerado y
   dejó sin uso `flame`, `house-line`, `microphone`, `plant` y `prohibit`: 2,6
@@ -1266,19 +1276,58 @@ la tarjeta de la portada lleve al aviso correcto.
 para quien edite sin ser programador: mantenerlo al día si cambia la estructura.
 
 Hay **tres avisos vigentes**: la Campaña Caja Navideña 2026, las Misas de
-Aguinaldos y el 1%. Los dos primeros entraron el 30 de noviembre de 2026 con
-las piezas gráficas que entregó la parroquia.
+Aguinaldos y el 1%. **Los tres llevan pieza de campaña**, entregada por la
+parroquia: las dos de Navidad el 30 de noviembre de 2026 y la del 1% ese
+mismo día, un poco más tarde.
 
-**La portada la hace la parroquia para el sitio, 1600×900.** No es el afiche
-de WhatsApp recortado: eso se probó el 30 de noviembre de 2026 y no sirvió.
-La tarjeta la enseña a 952px de ancho, así que una portada de 900 —el ancho
-al que WhatsApp baja las piezas— se veía estirada y la parroquia lo notó
-enseguida. Con 1600 de origen son 1,68 píxeles de imagen por cada uno de
-pantalla, y en el teléfono 4,7.
+**La portada va al costado, en la columna de 380px**, la misma de la
+fotografía de un aviso normal. Estuvo unas horas como banda a todo el ancho
+de la tarjeta y la parroquia lo dijo derecho, «es muy grande» — y añadió lo
+que de verdad importaba: **«no me molestaba el contenido, sino la imagen»**.
+Tenía razón y la cuenta lo explica: a 860px de tarjeta, una pieza 16:9 mide
+**484px de alto**, media pantalla de portátil para una sola imagen. En la
+columna de 380 mide **214**.
 
-**Al incorporar una portada nueva hay que pedirla de 1600×900**, y nunca
+| | Caja | Aguinaldos | 1% | Página |
+|---|---|---|---|---|
+| Portada como banda | 1.063 | 940 | 345 | 4.096px · 4,55 pantallas |
+| Detalle plegado *(descartado)* | 715 | 688 | 345 | 3.094 · 3,44 |
+| **Portada al costado** | **623** | **527** | **372** | **2.707 · 3,01** |
+
+**Lo que se ahorra no es solo la diferencia de la imagen.** Al costado, el
+encabezado —fecha, título y bajada— comparte fila con ella en vez de ir
+debajo, así que la fila cuesta el alto de la más alta de las dos y no la
+suma. Por eso gana incluso al detalle plegado, que escondía contenido.
+
+**Y enseña a no apretar lo que no estorba.** El primer intento midió bien el
+problema —la página era larga— y falló en el porqué: plegó el detalle, que
+era justo lo único que no molestaba. **Cuando alguien dice que algo es
+demasiado grande, conviene preguntar qué parte.**
+
+**El detalle, `.aviso__dos`, es hermano de `.aviso__cuerpo` y no hijo.**
+Tiene que serlo para poder ocupar la fila entera por debajo de la portada y
+del encabezado; dentro del cuerpo quedaría encerrado en la columna de texto,
+y sus dos columnas —los trece productos y la cuenta bancaria— no caben ahí.
+
+**La pieza se enseña entera, sin recortar**: `height: auto` y nada de
+`object-fit`, así que cada una manda su propia proporción. Las dos de
+Navidad vienen 16:9 y la del 1% 2:1, y las tres se ven como se dibujaron.
+Por eso tampoco lleva `aspect-ratio`, que sería inventarle una forma a algo
+que ya la trae, y por eso lleva **`align-self: start`**, que no es
+cosmético: sin él la rejilla la estira al alto de la fila y, sin
+`object-fit`, la deforma.
+
+**Al incorporar una portada nueva hay que pedirla de 1600 de ancho** y nunca
 agrandarla al exportar: el primer intento la subió de 900×450 a 1.100×550,
-píxeles inventados sobre píxeles estirados.
+píxeles inventados sobre píxeles estirados, y la parroquia lo notó enseguida.
+Tampoco sirve recortar el afiche de WhatsApp, que también se probó: WhatsApp
+baja las piezas a 900 de ancho y se veían estiradas.
+
+**La portada aguanta dos columnas hasta 760px**, más abajo que la fotografía,
+que apila en 940. Apilada vuelve a ser la banda a todo el ancho que se quiso
+evitar, así que entre 760 y 940 la columna va en porcentaje (40 %) para que
+encoja con la tarjeta. Esa regla **tiene que ir después** de la que apila
+`.aviso`: las dos pesan una clase y gana la última.
 
 Debajo de la portada va la información **escrita con la tipografía, el color
 y los patrones del sitio**: el rótulo de fecha, el título de aviso, los
@@ -1292,32 +1341,25 @@ también atrapaba a los avisos con portada, que llevan `.aviso__portada`.
 Ganaba porque `:not(:has(.clase))` pesa como dos clases y `.aviso--portada`
 como una, aunque esta venga después en el archivo. Hoy pregunta por `img`.
 
-**El detalle va plegado.** Un aviso de campaña trae dos cosas de largo muy
-distinto: el gancho —portada, fecha, de qué se trata— y el detalle, que en la
-Caja Navideña son trece productos y siete filas de cuenta bancaria. Juntos,
-la tarjeta medía 1.063px y la página 4,55 pantallas con tres avisos. Con el
-detalle detrás de un botón, la tarjeta queda en 715 y la página en 3,44.
-
-**El rótulo del botón lo trae el HTML en `data-plegable`**, y dice qué
-guarda: «Qué lleva la caja y cómo aportar», no «Ver más». Hay que saber si
-detrás está lo que uno busca. El botón mide 44px de alto, el mínimo táctil.
-
-Red de seguridad de siempre: en el HTML el detalle está a la vista y no hay
-ningún botón; solo cuando `iniciarAvisos()` puede montarlo se esconde.
-
 **Se quitó el panel de cierre «¿Buscas un horario?»**, 401px para repetir lo
 que está en el menú y en el pie de las trece páginas. Se había puesto de
 relleno cuando la página tenía un solo aviso y se veía vacía.
 
-Piezas propias de estos avisos: `.aviso--portada` (una sola columna, portada
-16:9 arriba), `.aviso__dos` (el detalle a dos columnas, que a todo el ancho
-hace falta porque el párrafo se corta en 32em y dejaba media tarjeta en
-blanco), `.aviso__desplegar`, `.lista-caja` (las trece cosas en dos columnas,
-llenadas por columna y no por fila) y `.lista-pasos`.
+Piezas propias de estos avisos: `.aviso--portada`, `.aviso__portada` (la
+pieza entera, al costado), `.aviso__dos` (el detalle a dos columnas, que
+ocupa la fila entera porque el párrafo se corta en 32em y dejaría media
+tarjeta en blanco), `.lista-caja` (las trece cosas en dos columnas, llenadas
+por columna y no por fila) y `.lista-pasos`.
 
-**Una frase que la portada ya dice no se repite debajo.** Las dos piezas
-traen su bajada impresa —«Prepararemos juntos la Navidad…», «Ven a cantarle
-al Niño Jesús…»— y estaban otra vez en el texto de la tarjeta.
+**Una frase que la portada ya dice no se repite debajo.** Las dos piezas de
+Navidad traen su bajada impresa —«Prepararemos juntos la Navidad…», «Ven a
+cantarle al Niño Jesús…»— y estaban otra vez en el texto de la tarjeta.
+
+**En la portada del sitio el 1% conserva su fotografía**, no la pieza. Esa
+tarjeta recorta a 16/7 y la pieza perdería por los lados sus tres rótulos
+—«Sostén de nuestra parroquia y capillas», «Apoyo a la labor pastoral»,
+«Evangelización y vida comunitaria»—. Una pieza de campaña se enseña entera
+o no se enseña; para un recorte está la fotografía del templo.
 
 **Los datos de la cuenta van como texto, no como imagen.** La parroquia
 entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:

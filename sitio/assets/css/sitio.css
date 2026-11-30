@@ -1205,46 +1205,46 @@ strong, .fuerte { font-weight: 600; }
 .aviso .enlace-flecha { margin-top: 16px; display: inline-block; }
 
 /* --- Aviso con portada ---------------------------------------------------
-   **La portada la hace la parroquia para el sitio**, 1600×900, y la tarjeta
-   la enseña a todo su ancho. Debajo va la información escrita con la
-   tipografía, el color y los patrones de siempre.
+   **La portada la hace la parroquia para el sitio** y va al costado, en la
+   misma columna de 380px que la fotografía de un aviso normal. Estuvo un día
+   como banda a todo el ancho de la tarjeta y la parroquia lo dijo derecho:
+   «es muy grande». Lo era, y la cuenta lo explica — a 860px de tarjeta, una
+   pieza 16:9 mide **484px de alto**, que es media pantalla de portátil para
+   una sola imagen. En la columna de 380 mide **214**.
 
-   Esto no se podía antes. Se intentó recortando una portada del afiche de
-   WhatsApp, y el origen tenía 900px de ancho: a 952 se veía estirada y la
-   parroquia lo notó enseguida. Con 1600 de origen la tarjeta la enseña a
-   952, o sea 1,68 píxeles de imagen por cada uno de pantalla.
+   **Lo que se ahorra no es solo la diferencia de la imagen**: al costado, el
+   encabezado —fecha, título y bajada— comparte la fila con ella en vez de ir
+   debajo, así que la fila cuesta el alto de la más alta de las dos y no la
+   suma.
 
-   **Al incorporar una portada nueva hay que pedirla de 1600×900.** Menos que
-   eso se nota, y recortarla de una pieza vertical ya se probó y no sirve. */
-.aviso--portada { grid-template-columns: 1fr; }
+   **La pieza se enseña entera, sin recortar**: `height: auto` y nada de
+   `object-fit`, así que cada una manda su propia proporción. Las dos de
+   Navidad vienen 16:9 y la del 1 % 2:1, y las tres se ven como se
+   dibujaron. Por eso tampoco lleva `aspect-ratio`: sería inventarle una
+   forma a algo que ya la trae. Y por eso lleva **`align-self: start`**, que
+   no es cosmético — sin él la rejilla la estira al alto de la fila y, sin
+   `object-fit`, la deforma.
+
+   **Al incorporar una portada nueva hay que pedirla de 1600 de ancho.** La
+   columna la enseña a 380, así que sobran píxeles para pantalla retina; lo
+   que no se puede es agrandarla al exportar, que ya se probó y se notó. */
 .aviso__portada {
-  width: 100%; height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  width: 100%;
+  height: auto;
+  align-self: start;
   display: block;
-  border-radius: var(--radio) var(--radio) 0 0;
 }
 
-/* Con la portada arriba, el cuerpo tiene el ancho entero de la tarjeta: la
-   lista de la caja y la cuenta caben una al lado de la otra. A todo el ancho
-   el párrafo se corta en 32em y dejaría media tarjeta en blanco. */
-.aviso__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; margin-top: 18px; align-items: start; }
-/* El botón que pliega el detalle. Lleva el rótulo de lo que guarda, no un
-   «Ver más»: hay que saber si detrás está lo que uno busca. Ocupa la fila
-   entera para que el área táctil sea toda ella. */
-.aviso__desplegar {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  width: 100%; margin-top: 18px; padding: 14px 0 8px;
-  /* 44px es el mínimo táctil que pide la parroquia. Con el relleno de arriba
-     y la línea del rótulo se quedaba en 37. */
-  min-height: 44px;
-  border: 0; border-top: 1px solid var(--borde); background: none; cursor: pointer;
-  font: 600 16px/1.4 var(--fuente); color: var(--azul-medio); text-align: left;
+/* El detalle es hermano del cuerpo, no hijo, y ocupa la fila entera por
+   debajo de la portada y del encabezado. Dentro de `.aviso__cuerpo` habría
+   quedado encerrado en la columna de texto, que es justo lo que no sirve:
+   la lista de la caja y la cuenta necesitan ir una al lado de la otra. */
+.aviso__dos {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px;
+  padding: 0 30px 28px;
+  align-items: start;
 }
-.aviso__desplegar i { font-size: 20px; flex: none; transition: transform .2s var(--curva); }
-.aviso__desplegar[aria-expanded="true"] i { transform: rotate(180deg); }
-.aviso__desplegar:hover { color: var(--azul); }
-@media (prefers-reduced-motion: reduce) { .aviso__desplegar i { transition: none; } }
 .aviso__dos .datos-icono { margin-top: 8px; }
 @media (max-width: 760px) { .aviso__dos { grid-template-columns: 1fr; } }
 
@@ -1286,6 +1286,11 @@ strong, .fuerte { font-weight: 600; }
 @media (max-width: 940px) {
   .aviso { grid-template-columns: 1fr; }
   .aviso__foto { height: 220px; min-height: 0; }
+  /* La portada aguanta dos columnas más abajo que la fotografía, porque
+     apilada vuelve a ser la banda a todo el ancho que se quiso evitar.
+     Va en porcentaje para que encoja con la tarjeta. Tiene que ir
+     DESPUÉS de la regla de arriba: las dos pesan igual y gana la última. */
+  .aviso--portada { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
 }
 
 .lugar__filas { display: flex; flex-direction: column; gap: 10px; font: 400 16px/1.65 var(--fuente); color: var(--texto); }
@@ -1976,9 +1981,17 @@ strong, .fuerte { font-weight: 600; }
     min-height: 56px;
   }
   .menu__abrir i { font-size: 26px; color: var(--celeste); }
-  .menu__abrir .ph-x { display: none; }
-  .menu__abrir[aria-expanded="true"] .ph-list { display: none; }
-  .menu__abrir[aria-expanded="true"] .ph-x { display: inline-block; }
+  /* La equis se esconde mientras el menú está cerrado, y cambian de turno al
+     abrirlo. Estas tres reglas apuntaban a `.ph-x` y `.ph-list`, clases de la
+     tipografía de Phosphor que salió del sitio con la migración al sprite, así
+     que no acertaban a nada: **el botón enseñaba la hamburguesa Y la equis a la
+     vez, en las trece páginas y en todo ancho de teléfono**. Nadie lo vio
+     porque la comprobación de íconos mira que existan y se vean, no que el par
+     se turne. Si vuelve a aparecer un par así, lo que hay que medir es que uno
+     de los dos esté escondido en cada estado. */
+  .menu__abrir .menu__ico-cerrar { display: none; }
+  .menu__abrir[aria-expanded="true"] .menu__ico-abrir { display: none; }
+  .menu__abrir[aria-expanded="true"] .menu__ico-cerrar { display: inline-flex; }
 
   .menu__lista { display: none; flex-direction: column; gap: 0; white-space: normal; border-top: 1px solid var(--borde); }
   .menu__lista--abierta { display: flex; }
@@ -2180,6 +2193,7 @@ strong, .fuerte { font-weight: 600; }
   .aviso { grid-template-columns: 1fr; }
   .aviso__foto { width: 100%; height: 200px; min-height: 0; }
   .aviso__cuerpo { padding: 20px 22px 24px; }
+  .aviso__dos { padding: 0 22px 24px; }
 
   .bloque--sup { padding-top: 48px; }
   .bloque--sup-corto { padding-top: 40px; }

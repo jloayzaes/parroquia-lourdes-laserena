@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=a4c7a836">
+<link rel="stylesheet" href="assets/css/sitio.css?v=f9c36e74">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -103,7 +103,7 @@
   <nav class="menu" aria-label="Menú principal">
     <button class="menu__abrir" type="button" aria-expanded="false" aria-controls="menu-lista">
       Menú
-      <span aria-hidden="true"><i class="ico"><svg><use href="#i-list"></use></svg></i><i class="ico"><svg><use href="#i-x"></use></svg></i></span>
+      <span aria-hidden="true"><i class="ico menu__ico-abrir"><svg><use href="#i-list"></use></svg></i><i class="ico menu__ico-cerrar"><svg><use href="#i-x"></use></svg></i></span>
     </button>
     <ul class="menu__lista" id="menu-lista">
       <li class="menu__item">
@@ -199,6 +199,11 @@
               de unos 800 px de ancho.
               Si no hay foto, borra la línea <img> entera: el aviso se ve bien
               igual, solo con texto.
+              Si en vez de una fotografía es una PIEZA DE CAMPAÑA hecha para el
+              sitio, se usa la otra variante: <article class="aviso aviso--portada">
+              y <img class="aviso__portada">. La diferencia es que la pieza se
+              enseña entera, sin recortar, mientras que la fotografía se recorta
+              al hueco. Pídela de 1600 px de ancho.
 
            2. LA FECHA. Es la línea celeste de arriba y puede ser una fecha
               («Domingo 13 de septiembre de 2026»), un plazo («Hasta el viernes
@@ -239,49 +244,53 @@
 
 
 
-        <!-- La portada la hizo la parroquia para el sitio, 1600x900: no es el
-             afiche de WhatsApp recortado, que es lo que se intentó antes y se
-             veía estirado. Debajo, la información en la tipografía y los
-             patrones de siempre.
-             Al incorporar una portada nueva, pedirla de 1600x900: la tarjeta
-             la enseña a 952, así que menos de eso se nota en pantalla retina. -->
+        <!-- AVISO CON PORTADA
+             La portada la hace la parroquia para el sitio y va al costado, en
+             la columna de 380px. Estuvo un dia como banda a todo el ancho de
+             la tarjeta y era demasiado: 484px de alto para una sola imagen.
+             La pieza se enseña entera, sin recortar, asi que cada una puede
+             traer su propia proporcion -las dos de Navidad vienen 16:9 y la
+             del 1% 2:1-. Pedirla de 1600 de ancho y no agrandarla al exportar.
+             Debajo de la portada va el detalle, <div class="aviso__dos">, que
+             es hermano de <div class="aviso__cuerpo"> y no hijo: asi ocupa la
+             fila entera y sus dos columnas caben. -->
         <article class="aviso aviso--portada" id="aviso-caja-navidena">
           <img class="aviso__portada ampliable" src="assets/img/aviso-caja-navidena-portada.webp" alt="Campaña Caja Navideña 2026: el pesebre con la Sagrada Familia, las velas de Adviento y la invitación a prepararnos juntos para la Navidad" width="1600" height="900" loading="lazy">
           <div class="aviso__cuerpo">
             <p class="aviso__fecha"><time datetime="2026-12-22">Hasta el martes 22 de diciembre</time></p>
             <h3 class="aviso__titulo">Campaña Caja Navideña 2026</h3>
             <p><strong>Por cada caja regalada ponemos una estrella por ti o por tu familia en el pesebre.</strong></p>
-            <div class="aviso__dos" data-plegable="Qué lleva la caja y cómo aportar">
-              <div>
-                <p class="etiqueta-dato">Qué lleva la caja</p>
-                <ul class="lista-caja">
-                  <li>1 kilo de arroz</li>
-                  <li>1 litro de aceite</li>
-                  <li>1 kilo de azúcar</li>
-                  <li>2 tarros de atún</li>
-                  <li>1 caja de té</li>
-                  <li>1 tarro de arvejas</li>
-                  <li>1 tarro de café</li>
-                  <li>2 litros de bebida o jugo</li>
-                  <li>1 caja de leche</li>
-                  <li>1 pan de Pascua</li>
-                  <li>1 tarro de crema</li>
-                  <li>1 tarro de durazno o fruta en conserva</li>
-                  <li>1 bolsa de caramelos o galletas</li>
-                </ul>
-              </div>
-              <div>
-                <p class="etiqueta-dato">O deposita el valor de una caja</p>
-                <dl class="transferencia transferencia--aviso">
-                  <dt>Monto</dt><dd><strong>$25.000</strong> por caja</dd>
-                  <dt>Banco</dt><dd>BancoEstado</dd>
-                  <dt>Tipo de cuenta</dt><dd>Cuenta corriente</dd>
-                  <dt>N.º de cuenta</dt><dd><strong>12800002948</strong></dd>
-                  <dt>RUT</dt><dd>81.779.306-1</dd>
-                  <dt>Correo</dt><dd><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></dd>
-                  <dt>Asunto</dt><dd>«Regalo para Jesús»</dd>
-                </dl>
-              </div>
+          </div>
+          <div class="aviso__dos">
+            <div>
+              <p class="etiqueta-dato">Qué lleva la caja</p>
+              <ul class="lista-caja">
+                <li>1 kilo de arroz</li>
+                <li>1 litro de aceite</li>
+                <li>1 kilo de azúcar</li>
+                <li>2 tarros de atún</li>
+                <li>1 caja de té</li>
+                <li>1 tarro de arvejas</li>
+                <li>1 tarro de café</li>
+                <li>2 litros de bebida o jugo</li>
+                <li>1 caja de leche</li>
+                <li>1 pan de Pascua</li>
+                <li>1 tarro de crema</li>
+                <li>1 tarro de durazno o fruta en conserva</li>
+                <li>1 bolsa de caramelos o galletas</li>
+              </ul>
+            </div>
+            <div>
+              <p class="etiqueta-dato">O deposita el valor de una caja</p>
+              <dl class="transferencia transferencia--aviso">
+                <dt>Monto</dt><dd><strong>$25.000</strong> por caja</dd>
+                <dt>Banco</dt><dd>BancoEstado</dd>
+                <dt>Tipo de cuenta</dt><dd>Cuenta corriente</dd>
+                <dt>N.º de cuenta</dt><dd><strong>12800002948</strong></dd>
+                <dt>RUT</dt><dd>81.779.306-1</dd>
+                <dt>Correo</dt><dd><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></dd>
+                <dt>Asunto</dt><dd>«Regalo para Jesús»</dd>
+              </dl>
             </div>
           </div>
         </article>
@@ -292,29 +301,29 @@
             <p class="aviso__fecha">Sábados 5, 12 y 19 de diciembre</p>
             <h3 class="aviso__titulo">Misas de Aguinaldos</h3>
             <p>Las organizan la Pastoral Migrante y Aguinalditos Villancicos.</p>
-            <div class="aviso__dos" data-plegable="Horario, lugar y cómo ofrecer una Misa">
-              <div>
-                <p class="etiqueta-dato">Cuándo y dónde</p>
-                <ul class="datos-icono" style="margin-top:8px">
-                  <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span><strong>07:00 hrs.</strong></span></li>
-                  <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Templo parroquial · Av. Balmaceda 1596</span></li>
-                </ul>
-              </div>
-              <div>
-                <p class="etiqueta-dato">¿Tienes un emprendimiento?</p>
-                <p style="margin-top:8px">Puedes ofrecer una de estas Misas en acción de gracias por tu trabajo. Consulta y participa por WhatsApp al <a href="https://wa.me/56973963149" target="_blank" rel="noopener">+56 9 7396 3149</a>.</p>
-                <ol class="lista-pasos">
-                  <li>Ofrece tu empresa o emprendimiento en acción de gracias.</li>
-                  <li>Lleva en las ofrendas tu logo o estandarte y alguna donación o producto de tu trabajo.</li>
-                  <li>Lleva algo para compartir de comida al terminar la Misa.</li>
-                </ol>
-              </div>
+          </div>
+          <div class="aviso__dos">
+            <div>
+              <p class="etiqueta-dato">Cuándo y dónde</p>
+              <ul class="datos-icono" style="margin-top:8px">
+                <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span><strong>07:00 hrs.</strong></span></li>
+                <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Templo parroquial · Av. Balmaceda 1596</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="etiqueta-dato">¿Tienes un emprendimiento?</p>
+              <p style="margin-top:8px">Puedes ofrecer una de estas Misas en acción de gracias por tu trabajo. Consulta y participa por WhatsApp al <a href="https://wa.me/56973963149" target="_blank" rel="noopener">+56 9 7396 3149</a>.</p>
+              <ol class="lista-pasos">
+                <li>Ofrece tu empresa o emprendimiento en acción de gracias.</li>
+                <li>Lleva en las ofrendas tu logo o estandarte y alguna donación o producto de tu trabajo.</li>
+                <li>Lleva algo para compartir de comida al terminar la Misa.</li>
+              </ol>
             </div>
           </div>
         </article>
 
-        <article class="aviso" id="aviso-uno-por-ciento">
-          <img class="aviso__foto ampliable" src="assets/img/aviso-uno-por-ciento.jpg" alt="Templo parroquial lleno de fieles durante la Santa Misa, con la imagen de Nuestra Señora de Lourdes al fondo" width="600" height="800" loading="lazy">
+        <article class="aviso aviso--portada" id="aviso-uno-por-ciento">
+          <img class="aviso__portada ampliable" src="assets/img/aviso-uno-por-ciento-portada.webp" alt="Pieza de la campaña: sobre un crucifijo y un cirio encendido, el lema «1 % a mi Iglesia» y sus tres destinos, el sostén de la parroquia y las capillas, el apoyo a la labor pastoral y la evangelización" width="1600" height="800" loading="lazy">
           <div class="aviso__cuerpo">
             <p class="aviso__fecha">Inscripciones abiertas</p>
             <h3 class="aviso__titulo">¡Comenzó la campaña «1% a mi Iglesia»!</h3>
@@ -400,6 +409,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=c3e1a8b9"></script>
+<script src="assets/js/sitio.js?v=129b5315"></script>
 </body>
 </html>
