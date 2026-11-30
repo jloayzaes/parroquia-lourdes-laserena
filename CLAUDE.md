@@ -1150,6 +1150,19 @@ Bajo **760px la cuadrícula se esconde** y manda la agenda: siete columnas en
 un teléfono obligan a encoger el texto por debajo de lo legible, y la lista
 ahí se lee mejor de todas formas.
 
+**En la agenda, el día va en la primera columna y todo lo demás en la
+segunda, dicho explícitamente.** Antes el día llevaba `grid-row: span 3` y el
+resto se colocaba solo: con hasta tres piezas de contenido cuadraba, pero a
+la cuarta —una actividad con hora, título, lugar **y** texto— el colocador no
+encontraba sitio en la columna 2 y mandaba el texto a la columna 1, debajo
+del día, en una tira de 112px con el resto de la fila en blanco. Apareció con
+las Misas de Aguinaldo, las primeras en llevar las cuatro. Escrito con
+`grid-column` explícito aguanta cualquier número de piezas.
+
+**Y en el teléfono hay que deshacerlo**: con la actividad en una sola
+columna, dejarle `grid-column: 2` al contenido creaba una segunda columna
+implícita y volvía a partirla en dos.
+
 Las actividades con texto abren una **ventana de detalle** (`.detalle`), que
 sigue las mismas reglas que el visor de fotografías: Escape, botón o pinchar
 fuera, y el foco vuelve a donde se pinchó. **El foco se pide con

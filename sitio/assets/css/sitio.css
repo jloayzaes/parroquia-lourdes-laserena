@@ -2467,11 +2467,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   border-top: 1px solid var(--papel-linea);
 }
 .actividad:first-child { border-top: 0; padding-top: 0; }
+/* El día va en la primera columna y **todo lo demás en la segunda**, dicho
+   explícitamente. Antes el día llevaba `grid-row: span 3` y el resto se
+   colocaba solo: con hasta tres piezas de contenido cuadraba, pero a la
+   cuarta —una actividad con hora, título, lugar Y texto— el colocador no
+   encontraba sitio en la columna 2 y la mandaba a la columna 1, debajo del
+   día. El texto salía en una tira de 112px de ancho con el resto de la fila
+   vacío. Pasó con las Misas de Aguinaldo, las primeras en llevar las cuatro.
+   Escrito así aguanta cualquier número de piezas. */
 .actividad__dia {
-  grid-row: span 3;
+  grid-column: 1;
+  grid-row: 1;
   font: 600 13px/1.4 var(--fuente);
   color: var(--azul-medio);
 }
+.actividad > :not(.actividad__dia) { grid-column: 2; }
 .actividad__hora {
   font: 600 16px/1.3 var(--fuente);
   color: var(--azul);
@@ -2591,8 +2601,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (max-width: 760px) {
   .con-calendario .calendario { display: none; }
   .con-calendario .agenda { margin-top: 0; }
+  /* En una sola columna hay que **deshacer también la colocación explícita**
+     del escritorio: dejar `grid-column: 2` al contenido creaba una segunda
+     columna implícita y la actividad volvía a quedar en dos, con el día en
+     una tira de 44px. */
   .actividad { grid-template-columns: 1fr; gap: 4px; }
-  .actividad__dia { grid-row: auto; }
+  .actividad__dia { grid-column: auto; grid-row: auto; }
+  .actividad > :not(.actividad__dia) { grid-column: auto; }
   .detalle__panel { padding: 28px 24px 30px; }
 }
 
