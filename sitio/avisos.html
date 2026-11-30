@@ -45,7 +45,7 @@
       <!-- AVISO DE LA BARRA · se repite en las doce páginas.
            Para cambiarlo:  python3 herramientas/aviso-barra.py "Texto" "destino.html"
            Para quitarlo:   python3 herramientas/aviso-barra.py --quitar          -->
-      
+      <span class="barra-superior__dato barra-superior__aviso"><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-dots"></use></svg></i><a href="avisos.html#aviso-caja-navidena">Caja Navideña · hasta el 22 de diciembre</a></span>
       <span class="barra-superior__dato"><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><a href="tel:+56992803442">+56 9 9280 3442</a></span>
     </div>
   </div>
@@ -244,8 +244,10 @@
              cuenta van como TEXTO y no como la segunda imagen que entregó la
              parroquia: en imagen no se pueden copiar ni los lee un lector de
              pantalla, y un número de cuenta mal tecleado se pierde.
-             El monto del aporte NO se publica, por la regla de que en este
-             sitio no va ningún precio; la pieza sí lo trae. -->
+             El monto SÍ se publica, y es la única excepción a la regla de
+             que en este sitio no va ningún precio: lo autorizó la parroquia
+             el 30 de noviembre de 2026 porque la campaña tiene fecha de
+             término. Se va con el aviso el 22 de diciembre. -->
         <article class="aviso aviso--pieza" id="aviso-caja-navidena">
           <img class="aviso__foto ampliable" src="assets/img/aviso-caja-navidena.webp" alt="Afiche de la Campaña Caja Navideña 2026, con el pesebre, la lista de lo que lleva la caja y las fechas de la campaña" width="800" height="1422" loading="lazy">
           <div class="aviso__cuerpo">
@@ -270,6 +272,7 @@
             </ul>
             <p class="etiqueta-dato" style="margin-top:20px">O deposita el valor de una caja</p>
             <dl class="transferencia transferencia--aviso">
+              <dt>Monto</dt><dd><strong>$25.000</strong> por caja</dd>
               <dt>Banco</dt><dd>BancoEstado</dd>
               <dt>Tipo de cuenta</dt><dd>Cuenta corriente</dd>
               <dt>N.º de cuenta</dt><dd><strong>12800002948</strong></dd>

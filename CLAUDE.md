@@ -670,7 +670,20 @@ también el de la barra.
   la hamburguesa, no ahorra un solo píxel de alto, y el botón solo con el ícono
   se entiende peor.
 
-- **El aviso de la barra superior se cambia con una herramienta**, no a mano:
+- **El aviso de la barra superior se cambia con una herramienta**, no a mano.
+  Hoy lleva la Caja Navideña y **hay que quitarlo el 22 de diciembre**.
+
+  La herramienta estuvo rota desde la migración al sprite y nadie lo vio
+  porque la barra llevaba meses sin aviso: ponía `<i class="ph-thin
+  ph-calendar-dot">`, una clase de la tipografía de Phosphor que salió del
+  sitio en noviembre de 2026, así que habría dejado un ícono fantasma en las
+  trece páginas. Y solo sabía **reemplazar** un aviso existente, no
+  insertarlo donde no había ninguno, de modo que con la barra vacía no hacía
+  nada. Arreglada el 30 de noviembre: usa el símbolo del sprite y se ancla al
+  comentario del hueco.
+
+  En el teléfono el aviso se lleva una línea propia: la barra pasa de 71 a
+  91px y la cabecera de 270 a 289. Es otra razón para sacarlo a tiempo.
 
   ```bash
   python3 herramientas/aviso-barra.py "Misa de Navidad · 24 de diciembre 20:00" "avisos.html#aviso-navidad"
@@ -1017,14 +1030,20 @@ comprueba con un hash del bloque `<footer>` de cada una.
 
 ## Reglas de redacción que pidió la parroquia
 
-- **Ningún precio se publica.** Ni aranceles, ni valores, ni aportes
-  sugeridos, ni «desde $…», venga el dato de donde venga —incluso de un
-  documento oficial de la parroquia, como el reglamento de la sala
-  velatoria, que trae los valores de 24 y 48 horas—. Se dice **qué** hay que
-  pagar y **cuándo**, y que el valor se consulta en la Secretaría; el monto,
-  nunca. Lo pidió la parroquia el 29 de noviembre de 2026. Decir que algo
-  **no** tiene costo sí se puede —las intenciones por los enfermos—, porque
-  eso no es un precio.
+- **Ningún precio se publica.** Ni aranceles, ni valores, ni «desde $…»,
+  venga el dato de donde venga —incluso de un documento oficial de la
+  parroquia, como el reglamento de la sala velatoria, que trae los valores de
+  24 y 48 horas—. Se dice **qué** hay que pagar y **cuándo**, y que el valor
+  se consulta en la Secretaría; el monto, nunca. Lo pidió la parroquia el 29
+  de noviembre de 2026. Decir que algo **no** tiene costo sí se puede —las
+  intenciones por los enfermos—, porque eso no es un precio.
+
+  **La excepción son las campañas con fecha de término.** El aviso de la Caja
+  Navideña publica los $25.000 que vale una caja, autorizado por la parroquia
+  el 30 de noviembre de 2026. El motivo de la regla es que un precio en una
+  página web envejece solo; una campaña que termina el 22 de diciembre se va
+  con el aviso. **No extender la excepción a un servicio permanente**, que es
+  justo lo que la regla vino a impedir.
 - **«Parroquia», nunca «parroquia matriz».** Es una sola parroquia con un
   santuario y cinco capillas; la distinción entre ellos se mantiene, pero sin
   esa palabra.
