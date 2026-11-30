@@ -1269,38 +1269,22 @@ Hay **tres avisos vigentes**: la Campaña Caja Navideña 2026, las Misas de
 Aguinaldos y el 1%. Los dos primeros entraron el 30 de noviembre de 2026 con
 las piezas gráficas que entregó la parroquia.
 
-**El afiche no se pega entero: se recorta una portada y la información se
-reescribe en el idioma del sitio.** Lo pidió la parroquia el 30 de noviembre
-de 2026 y es la regla de estos avisos. Las piezas de campaña llegan
-verticales, de 9:16, con tipografías y colores que no son los del sitio;
-pegarlas enteras hacía que el aviso fuera de otro mundo gráfico.
+**La portada la hace la parroquia para el sitio, 1600×900.** No es el afiche
+de WhatsApp recortado: eso se probó el 30 de noviembre de 2026 y no sirvió.
+La tarjeta la enseña a 952px de ancho, así que una portada de 900 —el ancho
+al que WhatsApp baja las piezas— se veía estirada y la parroquia lo notó
+enseguida. Con 1600 de origen son 1,68 píxeles de imagen por cada uno de
+pantalla, y en el teléfono 4,7.
 
-Lo que se publica es:
+**Al incorporar una portada nueva hay que pedirla de 1600×900**, y nunca
+agrandarla al exportar: el primer intento la subió de 900×450 a 1.100×550,
+píxeles inventados sobre píxeles estirados.
 
-1. Una **portada recortada de la pieza** (`*-portada.webp`, 880×660), que
-   es su cabecera: el nombre de la parroquia, el título de la campaña y el
-   motivo. **El recorte se hace a mano al incorporar cada pieza**,
-   mirándola: dónde está el título cambia en cada afiche, y reencuadrar por
-   CSS con `object-position` a ojo es justo lo que ya falló una vez.
-
-   **Y se enseña a 440px, no más.** Es una medida, no un gusto: el archivo
-   que entrega la parroquia tiene **900px de ancho**, así que en una pantalla
-   retina —dos píxeles de dispositivo por cada uno de CSS— 440 es el límite
-   para que no se vea estirada. La primera versión la puso a todo el ancho de
-   la tarjeta, 952, **y encima la agrandó a 1.100 al exportarla**: píxeles
-   inventados sobre píxeles estirados. Se veía pixelada y la parroquia lo
-   dijo enseguida.
-
-   Hoy el archivo son 880×660 —2× de los 440×330 en que se ve— obtenidos
-   **reduciendo** un recorte de 899×674 del original. **La portada no se
-   agranda nunca.** Si algún día llega el archivo del diseñador, con unos
-   1.900px de ancho, la portada puede volver a ocupar la fila entera.
-2. La **información debajo**, con la tipografía, el color y los patrones de
-   siempre: el rótulo de fecha, el título de aviso, los íconos finos, la
-   tabla de transferencia, las listas a dos columnas.
-3. Un enlace discreto al final, **«Ver el afiche completo»**, para quien lo
-   quiera compartir por WhatsApp. Esa es la única forma en que la pieza
-   entera se publica.
+Debajo de la portada va la información **escrita con la tipografía, el color
+y los patrones del sitio**: el rótulo de fecha, el título de aviso, los
+íconos finos, la tabla de transferencia y las listas a dos columnas. Es lo
+que pidió la parroquia: que el aviso no fuera la pieza de WhatsApp pegada,
+que es de otro mundo gráfico.
 
 **Y una trampa de peso que costó un rato**: la regla que da una sola columna
 a un aviso sin imagen estaba escrita como `.aviso:not(:has(.aviso__foto))`, y
@@ -1308,13 +1292,11 @@ también atrapaba a los avisos con portada, que llevan `.aviso__portada`.
 Ganaba porque `:not(:has(.clase))` pesa como dos clases y `.aviso--portada`
 como una, aunque esta venga después en el archivo. Hoy pregunta por `img`.
 
-Piezas propias de estos avisos: `.aviso--portada` (portada 4:3 de 440px a la
-izquierda, entrada al lado y detalle a todo el ancho debajo),
-`.aviso__promesa` (el gancho de la campaña, destacado con la
-estrella del vestido navideño), `.aviso__dos` (el cuerpo a dos columnas, que
-a todo el ancho hace falta porque el párrafo se corta en 32em y dejaba media
-tarjeta en blanco), `.fechas-aviso` (las fechas con el número en 28px, el
-mismo trato que la hora de Misa) y `.lista-caja` (la lista con su visto).
+Piezas propias de estos avisos: `.aviso--portada` (una sola columna, portada
+16:9 arriba), `.aviso__dos` (el cuerpo a dos columnas, que a todo el ancho
+hace falta porque el párrafo se corta en 32em y dejaba media tarjeta en
+blanco), `.lista-caja` (las trece cosas en dos columnas, llenadas por columna
+y no por fila) y `.lista-pasos`.
 
 **Los datos de la cuenta van como texto, no como imagen.** La parroquia
 entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:
