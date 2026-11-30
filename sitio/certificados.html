@@ -187,6 +187,15 @@
 
         <form class="formulario" id="form-certificado" method="post">
           <input type="hidden" name="_subject" value="Solicitud de certificado · sitio web">
+          <!-- Ajustes de FormSubmit. _captcha apagado porque el envío es por
+               AJAX y la pantalla de captcha rompería la respuesta; _template
+               en tabla para que el correo llegue legible a la Secretaría. -->
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <!-- Trampa para robots: una casilla escondida que una persona nunca
+               ve ni puede tabular. Si llega llena, FormSubmit descarta el
+               envío. No se quita: es la única defensa contra el spam. -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <fieldset class="paso">
             <legend class="solo-lectores">El certificado</legend>
@@ -390,6 +399,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=4133f7ad"></script>
+<script src="assets/js/sitio.js?v=129b5315"></script>
 </body>
 </html>

@@ -1590,10 +1590,25 @@ escritorio y en un celular se come media pantalla.
 
 ## Formulario de certificados
 
-`certificados.html` envía a un servicio externo definido en la constante
-`ENDPOINT_CERTIFICADOS`, al inicio de `sitio/assets/js/sitio.js`. **Mientras esté
-vacía el formulario no envía nada** y avisa en pantalla — es deliberado, para no
-perder solicitudes en silencio. Las instrucciones de conexión están en `LEEME.md`.
+`certificados.html` envía a FormSubmit, en la constante
+`ENDPOINT_CERTIFICADOS` al inicio de `sitio/assets/js/sitio.js`. Si se deja
+vacía, el formulario no envía nada y lo avisa en pantalla — es deliberado,
+para no perder solicitudes en silencio. Las instrucciones están en `LEEME.md`.
+
+**No basta con que la respuesta sea 200.** FormSubmit contesta con éxito HTTP
+aunque la casilla no esté activada todavía, y en ese caso devuelve
+`success:"false"` con el motivo en el cuerpo. Por eso el manejador **lee el
+JSON** y trata ese caso como error: sin eso la página diría «Solicitud
+enviada» sin que hubiera llegado nada, que es el peor fallo posible en un
+formulario. Los tres caminos —enviado, casilla sin activar y sin red— se
+probaron con `fetch` simulado, sin mandar correo a la parroquia.
+
+El formulario lleva tres campos de FormSubmit: `_captcha` en `false` —el
+envío es por AJAX y su pantalla de captcha rompería la respuesta—, `_template`
+en `table` para que el correo llegue legible, y **`_honey`, una trampa para
+robots**: una casilla escondida que una persona no ve ni puede tabular, y que
+si llega llena hace que FormSubmit descarte el envío. **No quitarla**: es la
+única defensa antispam del formulario.
 
 ## Antes de dar por terminado un cambio
 

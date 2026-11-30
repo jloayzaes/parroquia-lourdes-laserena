@@ -150,24 +150,27 @@ un color ahí lo cambia en todo el sitio.
 
 ## Conectar el formulario de certificados
 
-Hoy el formulario **no envía nada**: al pulsar «Enviar solicitud» avisa en
-pantalla que aún no está conectado y pide escribir o llamar a la Secretaría.
-Es deliberado, para que ninguna solicitud se pierda en silencio.
+**Ya está conectado** a FormSubmit, contra `secretariaplourdes@gmail.com`
+(`sitio/assets/js/sitio.js`, primera línea).
 
-Para conectarlo con el correo de la Secretaría, sin servidor propio:
+**Falta un paso que no se puede dar desde el código y hay que dar una sola
+vez:**
 
-1. Abrir `sitio/assets/js/sitio.js` y escribir la dirección del servicio en la
-   línea del comienzo:
+1. Entrar a <https://plourdeslaserena.cl/certificados.html> y enviar el
+   formulario **una vez**, con datos cualquiera.
+2. Llegará un correo de FormSubmit a `secretariaplourdes@gmail.com` pidiendo
+   confirmar. **Hay que abrirlo y pulsar su enlace**, así que lo tiene que
+   hacer alguien con acceso a esa casilla.
+3. Desde ese momento cada solicitud llega a ese correo.
 
-   ```js
-   var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail.com";
-   ```
+Mientras no se confirme, FormSubmit responde que falta activar y **la página
+lo muestra como error**, no como enviado: nadie se queda creyendo que mandó
+una solicitud que no salió.
 
-2. Publicar el sitio y enviar el formulario **una vez**.
-3. Llegará un correo de confirmación a `secretariaplourdes@gmail.com`. Hay que
-   abrirlo y pulsar el enlace de activación.
-
-Desde ese momento cada solicitud llega a ese correo. FormSubmit es gratuito e
+Al confirmar, FormSubmit entrega además un **alias** —una dirección suya que
+reemplaza al correo en la URL—. Conviene cambiarlo en esa misma línea para no
+tener el correo escrito en el JavaScript. No es urgente, porque el correo ya
+está en el pie de las trece páginas, pero es mejor práctica. FormSubmit es gratuito e
 incluye protección antispam. Si más adelante se prefiere otro servicio
 (Formspree, Web3Forms o un backend propio), basta cambiar esa misma línea: el
 formulario envía todos los campos por `POST` y espera una respuesta correcta.

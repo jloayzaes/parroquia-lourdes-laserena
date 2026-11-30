@@ -17,15 +17,22 @@
    El sitio es estático, así que el formulario necesita un servicio externo
    que reenvíe los datos al correo de la Secretaría.
 
-   Opción recomendada (gratuita, sin cuenta): FormSubmit.
-     1. Escribe aquí:  https://formsubmit.co/ajax/secretariaplourdes@gmail.com
-     2. Envía el formulario una vez desde el sitio ya publicado.
-     3. Llegará un correo de confirmación a esa casilla: hay que abrirlo y
-        pulsar el enlace. Desde ese momento las solicitudes llegan solas.
+   Conectado a FormSubmit el 30 de noviembre de 2026, contra la casilla de
+   la Secretaría. **Falta el paso que no se puede hacer desde el código**:
+   enviar el formulario una vez desde el sitio publicado, abrir el correo de
+   confirmación que llega a esa casilla y pulsar su enlace. Hasta entonces
+   FormSubmit responde con `success:"false"` y la página lo muestra como
+   error, no como enviado.
 
-   Mientras esto esté vacío, el formulario NO envía nada y avisa en pantalla.
+   Si se deja esta línea vacía, el formulario vuelve a no enviar nada y a
+   avisarlo en pantalla, que es como estuvo hasta hoy.
+
+   Conviene cambiar la dirección por el alias de FormSubmit en cuanto esté
+   activada: lo entrega al confirmar y evita publicar el correo en el
+   JavaScript. No es urgente —el correo ya está en el pie de las trece
+   páginas— pero es mejor práctica.
    -------------------------------------------------------------------------- */
-var ENDPOINT_CERTIFICADOS = "";
+var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail.com";
 
 (function () {
   "use strict";
@@ -206,7 +213,20 @@ var ENDPOINT_CERTIFICADOS = "";
         headers: { Accept: "application/json" }
       })
         .then(function (r) {
-          if (!r.ok) throw new Error("Respuesta " + r.status);
+          /* **No basta con que la respuesta sea 200.** FormSubmit contesta
+             con éxito HTTP aunque la casilla no esté activada todavía, y en
+             ese caso devuelve success:"false" con el motivo. Sin leer el
+             cuerpo, la página diría «Solicitud enviada» y no habría llegado
+             nada: el peor fallo posible en un formulario. */
+          return r.json()
+            .catch(function () { return {}; })
+            .then(function (j) { return { ok: r.ok, datos: j }; });
+        })
+        .then(function (res) {
+          if (!res.ok) throw new Error("http");
+          if (res.datos && String(res.datos.success) === "false") {
+            throw new Error(res.datos.message || "servicio");
+          }
           mostrarExito();
         })
         .catch(function () {
