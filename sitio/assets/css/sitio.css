@@ -641,6 +641,37 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
 .hero__horario strong { font-weight: 600; }
 .hero__botones { display: flex; gap: 14px; flex-wrap: wrap; }
 
+/* --- Franja del Evangelio del día ---------------------------------------
+   Va justo bajo el hero porque es lo único del sitio que cambia TODOS los
+   días: quien entra por la mañana a ver el horario de Misa se la encuentra
+   sin buscarla.
+
+   El fondo es celeste claro y no arena ni crema, por la regla de la
+   portada: va entre el hero (fotografía) y la franja del 1 % (crema), y
+   ninguna sección contigua comparte fondo.
+
+   Es una banda baja a propósito —una sola fila— porque no tiene contenido
+   propio que mostrar: solo anuncia y manda fuera.
+   ------------------------------------------------------------------------ */
+.franja-palabra {
+  background: var(--celeste-claro);
+  padding: 26px var(--canaleta);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 40px;
+  flex-wrap: wrap;
+}
+.franja-palabra__titulo { font: 300 26px/1.3 var(--display); color: var(--azul); margin-top: 6px; }
+.franja-palabra__titulo strong { font-weight: 600; }
+/* La escribe sitio.js. Sin JavaScript se queda vacía y no ocupa nada. */
+.franja-palabra__fecha { font: 400 15px/1.5 var(--fuente); color: var(--texto-3); margin-top: 4px; }
+.franja-palabra__fecha:empty { display: none; }
+@media (max-width: 760px) {
+  .franja-palabra { padding: 22px var(--canaleta); }
+  .franja-palabra__titulo { font-size: 22px; }
+}
+
 /* --- Franja del 1% ------------------------------------------------------
    Vuelve a ser una BANDA de borde a borde sobre celeste claro, y no una
    tarjeta flotando sobre el papel. Se probó lo segundo y el problema no era

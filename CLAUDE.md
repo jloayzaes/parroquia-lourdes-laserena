@@ -676,6 +676,36 @@ también el de la barra.
 - En hover de menú y pestañas se engruesa con `text-shadow`, **nunca** con
   `font-weight`: cambiar el peso mueve el layout.
 
+## Evangelio del día
+
+Una franja baja justo bajo el hero (`.franja-palabra`) con el antetítulo
+«Palabra de Dios», la fecha de hoy y un botón a **Vatican News**
+(`vaticannews.va/es/evangelio-de-hoy.html`), cuya página se titula
+literalmente «Evangelio y lecturas del día».
+
+**Es un enlace, no una copia, y eso no es pereza.** Los textos litúrgicos
+tienen dueño: la traducción pertenece a una conferencia episcopal, y copiarla
+al sitio sería republicarla sin licencia. Es la misma regla por la que no se
+publicó la fotografía de Getty. **No reemplazar el enlace por el texto
+pegado** sin que la parroquia consiga permiso.
+
+**Si se prefiere la traducción que se usa en Chile**, la Conferencia
+Episcopal publica el suyo en `iglesia.cl/santo_evangelio.php`, y basta con
+cambiar el `href`. Se eligió Vatican News porque la parroquia lo propuso y
+porque su página trae el Evangelio **y** las lecturas, que es lo que se pidió.
+
+**La fecha la escribe `iniciarFechaHoy()` con el reloj del visitante**, así
+que la franja dice «hoy» de verdad y no hay nada que mantener —ni un archivo
+que caduque, ni un token que renovar—. Si el JavaScript no corre, el párrafo
+se queda vacío, `:empty` lo esconde, y quedan el título y el botón, que es lo
+que de verdad hace falta.
+
+**Va bajo el hero porque es lo único del sitio que cambia todos los días**:
+quien entra por la mañana a mirar el horario de Misa se la encuentra sin
+buscarla. Su fondo es celeste claro por la regla de la portada —va entre una
+fotografía y la franja crema del 1 %, y ninguna sección contigua comparte
+fondo—.
+
 ## El pie
 
 Tres columnas: **la marca** (logo, nombre, la línea de la Arquidiócesis e

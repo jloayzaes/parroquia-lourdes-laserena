@@ -666,6 +666,22 @@ var ENDPOINT_CERTIFICADOS = "";
   }
 
   /* ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     9. La fecha de hoy en la franja del Evangelio
+     Un solo dato, del reloj del visitante: así la franja dice «hoy» de
+     verdad sin que nadie tenga que mantenerla. Si el JavaScript no corre, el
+     elemento se queda vacío y la franja sigue teniendo su título y su
+     botón, que es lo que de verdad hace falta.
+     ------------------------------------------------------------------------ */
+  function iniciarFechaHoy() {
+    var caja = document.querySelector("[data-fecha-hoy]");
+    if (!caja) return;
+    var d = new Date();
+    var dia = DIAS_LARGOS[(d.getDay() + 6) % 7];
+    caja.textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + " " +
+      d.getDate() + " de " + MESES[d.getMonth()] + " de " + d.getFullYear();
+  }
+
   function iniciar() {
     iniciarMenu();
     iniciarPastorales();
@@ -675,6 +691,7 @@ var ENDPOINT_CERTIFICADOS = "";
     iniciarVisor();
     iniciarCalendario();
     iniciarProximas();
+    iniciarFechaHoy();
   }
 
   if (document.readyState === "loading") {
