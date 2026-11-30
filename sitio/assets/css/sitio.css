@@ -1181,9 +1181,14 @@ strong, .fuerte { font-weight: 600; }
   overflow: hidden;
   text-align: left;
 }
-/* Sin fotografía la tarjeta ocupa una sola columna: un hueco vacío al lado
-   del texto se lee como una imagen que no cargó. */
-.aviso:not(:has(.aviso__foto)) { grid-template-columns: 1fr; }
+/* Sin imagen la tarjeta ocupa una sola columna: un hueco vacío al lado del
+   texto se lee como una imagen que no cargó.
+   **Se pregunta por `img`, no por `.aviso__foto`**, y la diferencia costó un
+   rato: escrita como `:not(:has(.aviso__foto))` también atrapaba a los
+   avisos con portada, que llevan `.aviso__portada` y no `.aviso__foto`. Y
+   ganaba, porque `:not(:has(.clase))` pesa como dos clases y
+   `.aviso--portada` como una, aunque esta venga después. */
+.aviso:not(:has(img)) { grid-template-columns: 1fr; }
 /* object-fit recorta la foto al hueco sin deformarla. Alto mínimo para que
    un aviso corto no la deje en una franja. */
 .aviso__foto { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
@@ -1206,13 +1211,32 @@ strong, .fuerte { font-weight: 600; }
    archivo propio (`*-portada.webp`, 1100x550): no se recorta por CSS, porque
    dónde está el título cambia en cada afiche y `object-position` a ojo es
    justo lo que ya falló una vez. */
-.aviso--portada { grid-template-columns: 1fr; }
+/* **La portada se enseña a 440px y no más**, y eso es una medida, no un
+   gusto: el archivo que entrega la parroquia tiene 900px de ancho, así que
+   en una pantalla retina —dos píxeles de dispositivo por cada uno de CSS—
+   440 es el límite para que no se vea estirada. La primera versión la puso a
+   952 y además la agrandó a 1.100 al exportarla: píxeles inventados sobre
+   píxeles estirados, y se notaba.
+   Si algún día llega el archivo original del diseñador, con unos 1.900px de
+   ancho, la portada puede volver a ocupar la fila entera. */
+.aviso--portada { grid-template-columns: 440px minmax(0, 1fr); align-items: start; }
 .aviso__portada {
+  grid-column: 1; grid-row: 1;
   width: 100%; height: auto;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
+  border-radius: var(--radio) 0 0 0;
 }
+.aviso__entrada { grid-column: 2; grid-row: 1; padding: 26px 30px 22px; }
+/* El detalle cruza las dos columnas: la lista de la caja y la cuenta
+   necesitan el ancho entero, y así la portada no arrastra un hueco debajo. */
+.aviso__detalle {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px;
+  padding: 4px 30px 0; align-items: start;
+}
+.aviso--portada .aviso__afiche { grid-column: 1 / -1; margin: 20px 30px 26px; padding-top: 16px; }
 
 /* La promesa de la campaña, destacada con la estrella del vestido navideño:
    es el gancho del aviso y se lee antes que la lista. */
@@ -1227,9 +1251,7 @@ strong, .fuerte { font-weight: 600; }
 
 /* Con la portada arriba, el cuerpo tiene el ancho entero de la tarjeta: la
    lista de la caja y la cuenta caben una al lado de la otra. */
-.aviso__dos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; margin-top: 22px; align-items: start; }
-.aviso__dos .datos-icono { margin-top: 14px; }
-@media (max-width: 760px) { .aviso__dos { grid-template-columns: 1fr; } }
+
 
 /* Las tres fechas, con el número grande: es el dato que se viene a buscar,
    el mismo tratamiento de la hora de Misa en Capillas. */
@@ -1286,7 +1308,13 @@ strong, .fuerte { font-weight: 600; }
 @media (max-width: 940px) {
   .aviso { grid-template-columns: 1fr; }
   .aviso__foto { height: 220px; min-height: 0; }
-  .aviso--portada .aviso__cuerpo { padding: 20px 20px 24px; }
+  /* Apilado, la portada vuelve a ocupar el ancho de la tarjeta: en un
+     teléfono son 339px, muy por debajo del límite de 440. */
+  .aviso--portada { grid-template-columns: 1fr; }
+  .aviso__portada { grid-column: 1; border-radius: var(--radio) var(--radio) 0 0; }
+  .aviso__entrada { grid-column: 1; padding: 20px 20px 16px; }
+  .aviso__detalle { grid-template-columns: 1fr; padding: 0 20px; }
+  .aviso--portada .aviso__afiche { margin: 18px 20px 22px; }
 }
 
 .lugar__filas { display: flex; flex-direction: column; gap: 10px; font: 400 16px/1.65 var(--fuente); color: var(--texto); }
