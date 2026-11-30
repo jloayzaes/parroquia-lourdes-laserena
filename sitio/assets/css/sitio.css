@@ -311,7 +311,13 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
 }
 .menu__abrir { display: none; }
 
-.menu__lista { display: flex; gap: 30px; white-space: nowrap; }
+/* El hueco bajó de 30 a 24 al entrar el noveno botón. Con 30 la fila medía
+   954px y en 1024 quedaban 22 de holgura: cualquier rótulo que creciera la
+   partía. Con 24 mide 906 y sobran 70. **Se bajó el hueco en vez de subir el
+   quiebre a propósito**: el quiebre está en 1024 porque una tableta en
+   horizontal mide exactamente eso, y subirlo volvería a esconder el menú
+   justo ahí. Al agregar o renombrar un botón hay que volver a medir. */
+.menu__lista { display: flex; gap: 24px; white-space: nowrap; }
 .menu__item { position: relative; flex: none; }
 
 .menu__enlace {
@@ -1530,6 +1536,37 @@ strong, .fuerte { font-weight: 600; }
 .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--celeste); outline: 2px solid var(--celeste); outline-offset: -2px; }
 .campo__ayuda { font: 400 15px/1.65 var(--fuente); color: var(--texto-3); }
 
+/* --- Elegir entre pocas opciones: botones, no desplegable ----------------
+   Cuatro tipos de certificado caben a la vista, y es la pregunta para la que
+   existe la página. El desplegable que había gastaba un paso numerado entero
+   —231px— y traía debajo un texto de ayuda que repetía palabra por palabra
+   sus cuatro opciones.
+
+   El `input` sigue ahí y es el que manda: no se esconde con `display:none`,
+   que lo sacaría del tabulador, sino que se tapa dentro de la etiqueta. El
+   estado se pinta con `:has()`, como el resto del sitio. */
+.opciones { border: 0; padding: 0; margin: 0; }
+.opciones__rotulo { font: 600 13px/1.4 var(--fuente); color: var(--azul); padding: 0; margin-bottom: 10px; }
+.opciones__fila { display: flex; flex-wrap: wrap; gap: 10px; }
+.opcion {
+  position: relative;
+  display: inline-flex; align-items: center;
+  min-height: 48px; padding: 12px 20px;
+  border: 1px solid var(--borde-campo); border-radius: var(--radio);
+  background: var(--blanco);
+  font: 600 16px/1.3 var(--fuente); color: var(--azul);
+  cursor: pointer;
+  transition: border-color .15s var(--curva), background-color .15s var(--curva);
+}
+.opcion input {
+  position: absolute; width: 1px; height: 1px;
+  margin: 0; padding: 0; opacity: 0; pointer-events: none;
+}
+.opcion:hover { border-color: var(--celeste); }
+.opcion:has(:checked) { background: var(--celeste-claro); border-color: var(--celeste); box-shadow: inset 0 0 0 1px var(--celeste); }
+.opcion:has(:focus-visible) { outline: 2px solid var(--celeste); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .opcion { transition: none; } }
+
 .privacidad { display: flex; align-items: flex-start; gap: 14px; background: var(--celeste-claro); padding: 24px 26px; }
 .privacidad input { width: 24px; height: 24px; accent-color: var(--celeste); flex: none; margin: 2px 0 0; }
 .privacidad label { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
@@ -1546,7 +1583,12 @@ strong, .fuerte { font-weight: 600; }
   padding: 18px 22px;
 }
 
-.aparte { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 30px 30px 34px; display: flex; flex-direction: column; gap: 18px; }
+.aparte { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 16px; }
+/* Se queda arriba mientras se llena el formulario: son 1.345px de formulario
+   al lado de 480 de columna, así que el teléfono de Secretaría desaparecía de
+   la pantalla justo cuando aparecían las dudas. Bajo 960 la columna se apila
+   y el pegado sobra. */
+@media (min-width: 961px) { .aparte { position: sticky; top: 20px; } }
 .aparte__datos { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
 .aparte__datos--separado { border-top: 1px solid var(--borde); padding-top: 18px; }
 .aparte__nota { font: 400 16px/1.65 var(--fuente); color: var(--texto-3); }

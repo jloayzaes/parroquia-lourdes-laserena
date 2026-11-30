@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=a0f49605">
+<link rel="stylesheet" href="assets/css/sitio.css?v=4f571b15">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -144,15 +144,17 @@
           <a class="menu__sub" href="sacramentos.html#sac-uncion">Unción de los enfermos</a>
         </div>
       </li>
-      <li class="menu__item menu__item--activo">
+      <li class="menu__item">
         <a class="menu__enlace" href="servicios.html">Servicios y trámites</a>
         <button class="menu__desplegar" type="button" aria-expanded="false" aria-label="Mostrar servicios y trámites"><i class="ico" aria-hidden="true"><svg><use href="#i-caret-down"></use></svg></i></button>
         <div class="menu__panel">
-          <a class="menu__sub" href="certificados.html" aria-current="page">Certificados</a>
           <a class="menu__sub" href="servicios.html#ser-funerales">Funerales y velatorios</a>
           <a class="menu__sub" href="servicios.html#ser-intenciones">Intenciones de Misa</a>
           <a class="menu__sub" href="servicios.html#ser-coronas">Coronas de Caridad</a>
         </div>
+      </li>
+      <li class="menu__item menu__item--activo">
+        <a class="menu__enlace" href="certificados.html" aria-current="page">Certificados</a>
       </li>
       <li class="menu__item menu__item--derecha">
         <a class="menu__enlace" href="pastorales.html">Pastorales</a>
@@ -187,10 +189,76 @@
           <input type="hidden" name="_subject" value="Solicitud de certificado · sitio web">
 
           <fieldset class="paso">
-            <legend class="solo-lectores">Datos del solicitante</legend>
+            <legend class="solo-lectores">El certificado</legend>
             <div class="paso__encabezado">
               <span class="paso__numero" aria-hidden="true">1</span>
-              <h2 class="paso__titulo">Datos del solicitante</h2>
+              <h2 class="paso__titulo">¿Qué certificado necesitas?</h2>
+            </div>
+            <div class="paso__campos">
+              <!-- Botones y no un desplegable: son cuatro opciones, es la
+                   pregunta para la que existe la página, y el texto de ayuda
+                   que llevaba antes repetía palabra por palabra las cuatro
+                   opciones del propio desplegable. -->
+              <fieldset class="opciones campo--ancho">
+                <legend class="opciones__rotulo">Elige uno</legend>
+                <div class="opciones__fila">
+                  <label class="opcion"><input type="radio" name="tipo_certificado" value="Certificado de Bautismo" required><span>Bautismo</span></label>
+                  <label class="opcion"><input type="radio" name="tipo_certificado" value="Certificado de Primera Comunión"><span>Primera Comunión</span></label>
+                  <label class="opcion"><input type="radio" name="tipo_certificado" value="Certificado de Confirmación"><span>Confirmación</span></label>
+                  <label class="opcion"><input type="radio" name="tipo_certificado" value="Certificado de Matrimonio"><span>Matrimonio</span></label>
+                </div>
+              </fieldset>
+              <p class="campo campo--ancho">
+                <label for="sacramento-templo">¿Dónde se celebró?</label>
+                <select id="sacramento-templo" name="sacramento_templo" required>
+                  <option value="">Seleccione el templo</option>
+                  <option>Parroquia Nuestra Señora de Lourdes</option>
+                  <option>Santuario Santa Teresa de los Andes</option>
+                  <option>Capilla Sagrado Corazón de Jesús y María</option>
+                  <option>Capilla San Joaquín y Santa Ana</option>
+                  <option>Capilla Jesús de la Misericordia</option>
+                  <option>Capilla Corpus Christi</option>
+                  <option>Capilla Santiago Apóstol</option>
+                </select>
+              </p>
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend class="solo-lectores">Datos de la persona que recibió el sacramento</legend>
+            <div class="paso__encabezado">
+              <span class="paso__numero" aria-hidden="true">2</span>
+              <h2 class="paso__titulo">¿A nombre de quién?</h2>
+            </div>
+            <div class="paso__campos">
+              <p class="campo">
+                <label for="sacramento-nombre">Nombre completo</label>
+                <input type="text" id="sacramento-nombre" name="sacramento_nombre" placeholder="Nombre y apellidos" required>
+              </p>
+              <p class="campo">
+                <label for="sacramento-rut">RUT</label>
+                <input type="text" id="sacramento-rut" name="sacramento_rut" placeholder="12.345.678-9">
+              </p>
+              <p class="campo">
+                <label for="sacramento-nacimiento">Fecha de nacimiento</label>
+                <input type="text" id="sacramento-nacimiento" name="sacramento_nacimiento" placeholder="DD / MM / AAAA" inputmode="numeric">
+              </p>
+              <p class="campo">
+                <label for="sacramento-fecha">Fecha del sacramento</label>
+                <input type="text" id="sacramento-fecha" name="sacramento_fecha" placeholder="DD / MM / AAAA" inputmode="numeric">
+              </p>
+              <p class="campo campo--ancho">
+                <label for="sacramento-info">Información que ayude a la búsqueda (opcional)</label>
+                <textarea id="sacramento-info" name="sacramento_info" placeholder="Nombres de los padres o padrinos, año aproximado, cualquier dato que ayude a encontrar la partida…"></textarea>
+              </p>
+            </div>
+          </fieldset>
+
+          <fieldset class="paso">
+            <legend class="solo-lectores">Datos del solicitante</legend>
+            <div class="paso__encabezado">
+              <span class="paso__numero" aria-hidden="true">3</span>
+              <h2 class="paso__titulo">¿Cómo te contactamos?</h2>
             </div>
             <div class="paso__campos">
               <p class="campo">
@@ -212,70 +280,6 @@
             </div>
           </fieldset>
 
-          <fieldset class="paso">
-            <legend class="solo-lectores">Certificado solicitado</legend>
-            <div class="paso__encabezado">
-              <span class="paso__numero" aria-hidden="true">2</span>
-              <h2 class="paso__titulo">Certificado solicitado</h2>
-            </div>
-            <div class="paso__campos">
-              <p class="campo campo--ancho">
-                <label for="tipo-certificado">¿Qué certificado necesita?</label>
-                <select id="tipo-certificado" name="tipo_certificado" required>
-                  <option value="">Seleccione una opción</option>
-                  <option>Certificado de Bautismo</option>
-                  <option>Certificado de Primera Comunión</option>
-                  <option>Certificado de Confirmación</option>
-                  <option>Certificado de Matrimonio</option>
-                </select>
-                <span class="campo__ayuda">Bautismo · Primera Comunión · Confirmación · Matrimonio</span>
-              </p>
-            </div>
-          </fieldset>
-
-          <fieldset class="paso">
-            <legend class="solo-lectores">Datos de la persona que recibió el sacramento</legend>
-            <div class="paso__encabezado">
-              <span class="paso__numero" aria-hidden="true">3</span>
-              <h2 class="paso__titulo">Datos de la persona que recibió el sacramento</h2>
-            </div>
-            <div class="paso__campos">
-              <p class="campo">
-                <label for="sacramento-nombre">Nombre completo</label>
-                <input type="text" id="sacramento-nombre" name="sacramento_nombre" placeholder="Nombre y apellidos" required>
-              </p>
-              <p class="campo">
-                <label for="sacramento-rut">RUT</label>
-                <input type="text" id="sacramento-rut" name="sacramento_rut" placeholder="12.345.678-9">
-              </p>
-              <p class="campo">
-                <label for="sacramento-nacimiento">Fecha de nacimiento</label>
-                <input type="text" id="sacramento-nacimiento" name="sacramento_nacimiento" placeholder="DD / MM / AAAA" inputmode="numeric">
-              </p>
-              <p class="campo">
-                <label for="sacramento-fecha">Fecha del sacramento</label>
-                <input type="text" id="sacramento-fecha" name="sacramento_fecha" placeholder="DD / MM / AAAA" inputmode="numeric">
-              </p>
-              <p class="campo campo--ancho">
-                <label for="sacramento-templo">¿Dónde se celebró el sacramento?</label>
-                <select id="sacramento-templo" name="sacramento_templo" required>
-                  <option value="">Seleccione el templo</option>
-                  <option>Parroquia Nuestra Señora de Lourdes</option>
-                  <option>Santuario Santa Teresa de los Andes</option>
-                  <option>Capilla Sagrado Corazón de Jesús y María</option>
-                  <option>Capilla San Joaquín y Santa Ana</option>
-                  <option>Capilla Jesús de la Misericordia</option>
-                  <option>Capilla Corpus Christi</option>
-                  <option>Capilla Santiago Apóstol</option>
-                </select>
-              </p>
-              <p class="campo campo--ancho">
-                <label for="sacramento-info">Información que ayude a la búsqueda (opcional)</label>
-                <textarea id="sacramento-info" name="sacramento_info" placeholder="Parroquia o capilla donde se celebró, nombres de los padres o padrinos, año aproximado…"></textarea>
-              </p>
-            </div>
-          </fieldset>
-
           <p class="privacidad">
             <input type="checkbox" id="privacidad" name="autorizacion" value="Sí" required>
             <label for="privacidad">Autorizo el uso de estos datos únicamente para gestionar mi solicitud de certificado.</label>
@@ -290,8 +294,7 @@
         </form>
 
         <aside class="aparte" id="aparte-certificados">
-          <div class="badge" style="--tam:76px"><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i></div>
-          <h2 class="titulo-tarjeta titulo-tarjeta--grande">Secretaría Parroquial</h2>
+          <div class="acceso__cabeza"><div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i></div><h2 class="titulo-tarjeta titulo-tarjeta--grande">Secretaría Parroquial</h2></div>
           <ul class="datos-icono">
             <li><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-blank"></use></svg></i><span>Martes a sábado</span></li>
             <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span>10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</span></li>

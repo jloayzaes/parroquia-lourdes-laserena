@@ -47,19 +47,19 @@ sitio/
 precio de no tener build. Cualquier cambio en un elemento compartido —un dato de
 contacto, un ítem del menú, el pie— hay que aplicarlo en **las trece**, no en una.
 
-El menú tiene **ocho botones**: Inicio · Nuestra parroquia ▾ · Horarios ·
-**Calendario** · Sacramentos ▾ · Servicios y trámites ▾ · Pastorales ▾ ·
-**Avisos**. Calendario va detrás de Horarios a propósito: uno es lo que se
-repite cada semana y el otro lo que pasa este mes.
+El menú tiene **nueve botones**: Inicio · Nuestra parroquia ▾ · Horarios ·
+**Calendario** · Sacramentos ▾ · Servicios y trámites ▾ · **Certificados** ·
+Pastorales ▾ · **Avisos**. Calendario va detrás de Horarios a propósito: uno
+es lo que se repite cada semana y el otro lo que pasa este mes.
 
-**Eran diez hasta el 29 de noviembre de 2026**, y la parroquia pidió juntar
-los que se repetían. Se movieron dos, y los dos por la misma razón —ya
-pertenecían a otro—:
+**Eran diez hasta el 29 de noviembre de 2026** y la parroquia pidió juntar
+los que se repetían, así que bajaron a ocho. **El 30 volvió Certificados a
+botón propio**, por decisión de la parroquia: es un trámite que se busca por
+su nombre, no una subsección de Servicios. Capillas sí se quedó dentro:
 
 | Antes, botón propio | Ahora, dentro de |
 |---|---|
 | Capillas | **Nuestra parroquia**, bajo el rótulo «Capillas y Santuario» |
-| Certificados | **Servicios y trámites**, el primero de la lista |
 
 **Horarios y Calendario se quedaron fuera a propósito.** Se evaluó juntarlos
 en un «Celebraciones ▾» y se descartó: son las dos cosas que más se vienen a
@@ -82,9 +82,15 @@ fondo ni ícono. Es deliberadamente sutil —se probó como botón celeste y el 
 lo pidió más discreto—, así que no volver a agregarle caja, color propio ni ícono.
 Cuando está activo sigue la regla general: celeste con subrayado inset.
 
-**El menú es horizontal hasta 1024px, no hasta 1180.** Con ocho botones la
-fila mide **843px**, así que en 1024 quedan 976 de sitio y **133px de
-holgura**. El quiebre estaba en 1180 por costumbre, no por medida: incluso
+**El menú es horizontal hasta 1024px, no hasta 1180.** Con nueve botones y
+el hueco en 24px la fila mide **905px**, así que en 1024 quedan 976 de sitio
+y **71px de holgura**.
+
+**El hueco bajó de 30 a 24 al entrar el noveno botón**, y eso fue deliberado:
+con 30 la fila medía 954 y sobraban 22px, que cualquier rótulo un poco más
+largo se come. Se bajó el hueco **en vez de subir el quiebre** porque el
+quiebre está en 1024 justamente porque una tableta en horizontal mide eso, y
+subirlo volvería a esconder el menú ahí. El quiebre estaba en 1180 por costumbre, no por medida: incluso
 con los diez botones de antes la fila cabía desde 1014px, de modo que entre
 1015 y 1179 se escondía tras la hamburguesa un menú que cabía entero. Esa
 franja no es rara —una tableta en horizontal son 1024— y esconder los
@@ -926,6 +932,34 @@ El texto sigue al documento de cerca y **no se inventa nada**: al pasarlo a
 la web solo se cambió «Templo Santo» por «el templo» y se pasó el futuro
 jurídico («deberá mantenerse») al presente, que es como habla el resto del
 sitio.
+
+## Certificados
+
+**El formulario pregunta primero qué certificado, y con botones.** Tenía tres
+pasos en el orden «quién pide · qué · de quién», y el del medio era **un paso
+numerado entero, 231px, para un solo desplegable**, con un texto de ayuda
+debajo que repetía palabra por palabra las cuatro opciones de ese mismo
+desplegable.
+
+Hoy el orden es **qué · de quién · quién pide**, que es como lo cuenta una
+persona en el mesón, y los cuatro tipos son botones a la vista
+(`.opciones` / `.opcion`): caben en una fila de 48px y es la pregunta para la
+que existe la página.
+
+**El `input` de cada botón sigue ahí y es el que manda.** No se esconde con
+`display: none`, que lo sacaría del tabulador: se tapa dentro de su etiqueta
+y el estado se pinta con `:has(:checked)`. El `required` va **solo en el
+primero** del grupo, que es como se pide un grupo de radios.
+
+**El aparte de Secretaría se queda pegado arriba** sobre 960px
+(`position: sticky`). Son 1.305px de formulario al lado de 397 de columna, así
+que el teléfono desaparecía de la pantalla justo cuando aparecen las dudas.
+
+Medido a 1440: formulario de 1.345 a 1.305px, aparte de 480 a 397, página de
+2.414 a 2.373. **En el teléfono la página mide lo mismo** —4.040 contra
+4.014— porque los cuatro botones se reparten en tres filas y se comen lo que
+ahorró el paso que se fue. Ahí lo que cambia es el orden y que las opciones
+se ven, no el alto.
 
 ## El pie
 
