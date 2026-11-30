@@ -326,6 +326,14 @@ también el de la barra.
   pinchar. Ahora `herramientas/iconos.py` lee también `assets/js/*.js` y avisa
   si encuentra una clase `ph-`.
 
+  **Y se retiran los que dejan de usarse.** Al pasar el reglamento a una
+  ventana, su lista de seis puntos con ícono se convirtió en texto numerado y
+  dejó sin uso `flame`, `house-line`, `microphone`, `plant` y `prohibit`: 2,6
+  KB de los 13,3 del sprite, en las trece páginas. Son 21 íconos y el sprite
+  pesa **3,8 KB comprimidos** en vez de 4,7. `iconos.py` los lista como «sin
+  usar» y basta con borrar su SVG de `herramientas/iconos/` y volver a
+  correrlo; si alguna vez hacen falta, `--traer` los baja otra vez.
+
   **Para agregar un ícono:**
 
   ```bash
@@ -437,7 +445,14 @@ también el de la barra.
   580px y obligaban a desplazarse para leer seis frases que caben de un
   vistazo; en dos columnas son 285.
 
-  Para eso están `.ayuda-lista--dos` y `.datos-icono--dos`. **Dos columnas
+  Para eso están `.ayuda-lista--dos` y `.datos-icono--dos`, y
+  `.datos-icono--tres` para lo que de verdad es una línea corta: los cinco
+  datos de Secretaría en la ficha de funerales ocupaban tres filas de dos,
+  con la mitad de la última vacía; en tres son dos filas y el bloque bajó de
+  130 a 91px. Su corte está en **1100px**, no en 760, y su regla **va después
+  del bloque de 760**, que también fija `--tres` en dos columnas: los dos
+  pesan igual y gana el que va después. Escrito al revés se queda en dos
+  columnas a cualquier ancho, que es lo que pasó al montarlo. **Dos columnas
   fijas, no `auto-fit`**: con un mínimo de 300px, a 1440 salían tres columnas
   y la línea bajaba a unos 40 caracteres. Bajo 760px vuelven a una.
 
@@ -794,6 +809,59 @@ quien entra por la mañana a mirar el horario de Misa se la encuentra sin
 buscarla. Su fondo es celeste claro por la regla de la portada —va entre una
 fotografía y la franja crema del 1 %, y ninguna sección contigua comparte
 fondo—.
+
+## Ventanas de contenido
+
+**Un botón abre en una ventana un trozo de la propia página** (`[data-abre]`
+apunta por `id` a un `[class="ventana-fuente"]`). Es para lo que hay que
+poder consultar y no hay que leer de paso. Hoy lo usa una sola cosa, el
+reglamento de la sala velatoria en `servicios.html`.
+
+**La red de seguridad es la del calendario, al revés.** El contenido está en
+el HTML y **se ve**; solo cuando `iniciarVentanas()` ha podido montar la
+ventana lo esconde y enseña el botón, que nace con `hidden`. Si el
+JavaScript no corre, el reglamento se lee entero en la página y no falta
+nada. **No invertirlo**: un botón que no abre nada es peor que un texto
+largo.
+
+**El contenido se MUEVE a la ventana, no se copia.** Una copia duplicaría
+los `id` de dentro y dejaría dos textos que mantener. Un nodo comentario le
+guarda el sitio y lo devuelve al cerrar; se comprobó abriendo y cerrando
+tres veces que vuelve a su posición exacta entre hermanos.
+
+**La ventana es la misma pieza que la de detalle del calendario** —comparte
+`.detalle`, `.detalle__panel` y `.detalle__cerrar`, y por tanto el fondo, la
+equis, Escape, pinchar fuera y el foco de vuelta—. Lo propio es
+`.ventana__panel`, que es más ancho (760 contra 520), y que el contenido
+viene del HTML en vez de escribirse en el JavaScript. **Si se toca el
+aspecto de una, se toca el de las dos, y eso es lo correcto.**
+
+**`fondoQuieto()` detiene el fondo y ahora también le quita el foco.** Las
+tres ventanas del sitio paraban el scroll de detrás pero no el tabulador:
+con Tab se salía del diálogo hacia enlaces que el visitante no ve. `inert`
+sobre `.pagina` lo resuelve, y la ventana cuelga de `<body>`, fuera de
+`.pagina`, así que marcarla entera es seguro.
+
+### El reglamento de la sala velatoria
+
+Son **los quince puntos del documento que entregó la parroquia**, completos.
+Antes la ficha mostraba **seis** resumidos y aun así se llevaba la mitad de
+su alto: 496px de 1.071. En una ventana cabe entero y en la ficha queda un
+botón de 63.
+
+Lo que entró y antes no estaba: alimentos, estacionamiento, responsabilidad
+por daños y pertenencias, la colecta en las exequias y **el pago del salón**
+—$80.000 por 24 horas y $100.000 por 48—.
+
+**Los dos teléfonos del punto 15 NO se publican.** El documento da los
+contactos de coro de dos personas particulares; publicarlos en una página
+abierta es cosa de ellas, no de la parroquia, así que la ficha dice que se
+piden en Secretaría. Si alguna vez las dos lo autorizan, se agregan ahí.
+
+El texto sigue al documento de cerca y **no se inventa nada**: al pasarlo a
+la web solo se cambió «Templo Santo» por «el templo» y se pasó el futuro
+jurídico («deberá mantenerse») al presente, que es como habla el resto del
+sitio.
 
 ## El pie
 

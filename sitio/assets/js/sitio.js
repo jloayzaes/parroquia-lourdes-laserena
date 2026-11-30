@@ -281,7 +281,7 @@ var ENDPOINT_CERTIFICADOS = "";
       pie.textContent = foto.alt || "";
       pie.hidden = !foto.alt;
       visor.classList.add("visor--abierto");
-      document.body.style.overflow = "hidden";
+      fondoQuieto(true);
       // El foco va dos cuadros después. En el mismo tick la ventana sigue en
       // visibility:hidden y el navegador ignora el focus(), así que el teclado
       // se quedaba detrás del diálogo; y con un solo cuadro fallaba la primera
@@ -290,7 +290,7 @@ var ENDPOINT_CERTIFICADOS = "";
     }
     function ocultar() {
       visor.classList.remove("visor--abierto");
-      document.body.style.overflow = "";
+      fondoQuieto(false);
       if (origen) { origen.focus(); origen = null; }
     }
 
@@ -475,8 +475,19 @@ var ENDPOINT_CERTIFICADOS = "";
     }
   }
 
+  /* Detiene el fondo mientras hay una ventana abierta: ni se desplaza ni
+     recibe el foco. Lo segundo importa tanto como lo primero y faltaba: sin
+     `inert`, al pulsar Tab dentro del diálogo el foco se iba a los enlaces de
+     la página de detrás, que el visitante no ve. La ventana se cuelga de
+     <body>, fuera de .pagina, así que marcarla entera es seguro. */
+  function fondoQuieto(si) {
+    document.body.style.overflow = si ? "hidden" : "";
+    var p = document.querySelector(".pagina");
+    if (p && "inert" in p) p.inert = si;
+  }
+
   /* Pide el foco cuando el elemento ya está pintado y es enfocable. Lo usan
-     las dos ventanas modales del sitio. */
+     las tres ventanas modales del sitio. */
   function enfocarPronto(el) {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { el.focus(); });
@@ -516,7 +527,7 @@ var ENDPOINT_CERTIFICADOS = "";
 
     function ocultar() {
       v.classList.remove("detalle--abierto");
-      document.body.style.overflow = "";
+      fondoQuieto(false);
       if (origen) { origen.focus(); origen = null; }
     }
     cerrar.addEventListener("click", ocultar);
@@ -546,11 +557,96 @@ var ENDPOINT_CERTIFICADOS = "";
         cuerpo.textContent = acto.detalle || "";
         cuerpo.hidden = !acto.detalle;
         v.classList.add("detalle--abierto");
-        document.body.style.overflow = "hidden";
+        fondoQuieto(true);
         // Ver la nota del visor: el foco va dos cuadros después.
         enfocarPronto(cerrar);
       }
     };
+  }
+
+
+  /* ------------------------------------------------------------------------
+     7 bis. Ventanas de contenido
+     Un botón abre en una ventana un trozo de la propia página. Es para lo que
+     hay que poder consultar y no hay que leer de paso: el reglamento de la
+     sala velatoria son quince puntos, y en la ficha se llevaba la mitad del
+     alto para un texto que se consulta una vez en la vida.
+
+     La red de seguridad es la del calendario, al revés: **el contenido está
+     en el HTML y se ve**, y solo cuando el JavaScript ha podido montar la
+     ventana lo esconde y enseña el botón. Si no corre, el reglamento se lee
+     entero en la página y no falta nada.
+
+     El contenido se MUEVE a la ventana, no se copia: una copia duplicaría los
+     id de dentro y dejaría dos textos que mantener. Un comentario le guarda
+     el sitio para devolverlo al cerrar.
+     ------------------------------------------------------------------------ */
+  function iniciarVentanas() {
+    var botones = document.querySelectorAll("[data-abre]");
+    if (!botones.length) return;
+
+    var v = document.createElement("div");
+    v.className = "detalle ventana";
+    v.setAttribute("role", "dialog");
+    v.setAttribute("aria-modal", "true");
+    v.innerHTML =
+      '<div class="detalle__panel ventana__panel">' +
+      '<button class="detalle__cerrar" type="button" aria-label="Cerrar">' +
+      '<i class="ico" aria-hidden="true"><svg><use href="#i-x"></use></svg></i></button>' +
+      '<div class="ventana__cuerpo"></div>' +
+      "</div>";
+    document.body.appendChild(v);
+
+    var panel = v.querySelector(".ventana__panel");
+    var cuerpo = v.querySelector(".ventana__cuerpo");
+    var cerrar = v.querySelector(".detalle__cerrar");
+    var fuente = null, ancla = null, origen = null;
+
+    function ocultar() {
+      v.classList.remove("detalle--abierto");
+      fondoQuieto(false);
+      if (fuente) {
+        ancla.parentNode.insertBefore(fuente, ancla);
+        ancla.parentNode.removeChild(ancla);
+        fuente.hidden = true;
+        fuente = null;
+        ancla = null;
+      }
+      if (origen) { origen.focus(); origen = null; }
+    }
+    cerrar.addEventListener("click", ocultar);
+    v.addEventListener("click", function (e) { if (e.target === v) ocultar(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && v.classList.contains("detalle--abierto")) ocultar();
+    });
+
+    function montar(boton) {
+      var destino = document.getElementById(boton.getAttribute("data-abre"));
+      if (!destino) return;
+      // Hasta esta línea el contenido se veía: solo se esconde cuando ya hay
+      // ventana que lo enseñe.
+      destino.hidden = true;
+      boton.hidden = false;
+      boton.setAttribute("aria-haspopup", "dialog");
+      boton.addEventListener("click", function () {
+        fuente = destino;
+        ancla = document.createComment("ventana");
+        destino.parentNode.insertBefore(ancla, destino);
+        destino.hidden = false;
+        cuerpo.appendChild(destino);
+        var titulo = destino.querySelector(".ventana__titulo");
+        if (titulo) {
+          if (!titulo.id) titulo.id = destino.id + "-titulo";
+          v.setAttribute("aria-labelledby", titulo.id);
+        }
+        origen = boton;
+        panel.scrollTop = 0;
+        v.classList.add("detalle--abierto");
+        fondoQuieto(true);
+        enfocarPronto(cerrar);
+      });
+    }
+    for (var i = 0; i < botones.length; i++) montar(botones[i]);
   }
 
 
@@ -689,6 +785,7 @@ var ENDPOINT_CERTIFICADOS = "";
     iniciarMenuFijo();
     iniciarRevelado();
     iniciarVisor();
+    iniciarVentanas();
     iniciarCalendario();
     iniciarProximas();
     iniciarFechaHoy();
