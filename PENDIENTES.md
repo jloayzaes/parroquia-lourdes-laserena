@@ -24,10 +24,9 @@ Total pendiente: **39 datos**.
 - **Confirmación**: Documentos necesarios, Requisitos.
 - **Primera Comunión**: Documentos necesarios, Requisitos.
 
-## Servicios · `servicios.html` — 3 datos
+## Servicios · `servicios.html` — 2 datos
 
 - **Coronas de Caridad**: Forma de solicitud y coordinación., Qué son y en qué ocasiones se solicitan..
-- **Reglamento de la sala velatoria · punto 15**: si las dos personas que prestan el servicio de coro autorizan publicar su teléfono. El documento los trae; no se publicaron porque son contactos particulares, y la ficha remite a Secretaría.
 
 ## Pastorales · `pastorales.html` — 26 datos
 

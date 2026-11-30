@@ -644,26 +644,108 @@ strong, .fuerte { font-weight: 600; }
   padding-top: 24px;
 }
 
-/* Ficha con fotografía lateral (sacramentos, servicios) */
-.ficha { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); display: grid; grid-template-columns: var(--col-foto, 360px) 1fr; }
-.ficha--invertida { grid-template-columns: 1fr var(--col-foto, 360px); }
-/* Servicios ya no lleva fotografía: la ficha ocupa una sola columna. */
-.ficha--sin-foto { grid-template-columns: 1fr; }
-.ficha--invertida .ficha__foto { order: 2; }
-/* Ilustración del sacramento. Vienen sobre fondo blanco, igual que la ficha,
-   así que se muestran enteras con contain: recortarlas cortaría el cirio o la
-   rama que acompañan al símbolo, y el sobrante no se nota. */
-img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px; }
+/* Ficha de una sola columna. **Ya no existe la ficha con fotografía
+   lateral**: Servicios nunca la tuvo y Sacramentos pasó a la rejilla el 30 de
+   noviembre de 2026. Con ella se retiraron `.ficha--invertida`,
+   `.ficha--sin-foto`, `img.ficha__foto`, `.ficha__subtitulo` y la variable
+   `--col-foto`. Si alguna vez vuelve esa forma, hay que recuperarla del
+   historial, no reinventarla a medias. */
+.ficha { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); }
+/* --- Sacramentos: rejilla de siete con despliegue -------------------------
+   Eran siete fichas horizontales con la acuarela en una columna de 360px, y
+   la medida explica el cambio: **el dibujo es cuadrado y medía 336px dentro
+   de una columna de 680** —de 756 en Matrimonio—, así que entre 344 y 420px
+   de esa columna eran blanco. Las acuarelas son lo mejor que tiene la página
+   y eran lo más chico de ella.
+
+   Peor: con una columna de 360px **ninguna ficha puede medir menos de 360**,
+   por poco texto que tenga, y cinco de las siete tienen poco texto. El
+   dibujo le ponía el piso a la ficha. Arreglando la ficha horizontal por
+   dentro las siete solo bajaban de 3.374 a 3.075px.
+
+   | Forma | Las 7 | Lado del dibujo |
+   |---|---|---|
+   | Ficha horizontal | 3.374px | 336px |
+   | **Rejilla con despliegue** | **1.746px cerradas** | **413px** |
+
+   El detalle es hermano de las tarjetas y ocupa la fila entera. **Colocarlo
+   detrás de la última tarjeta de SU fila lo hace el JavaScript**, porque el
+   colocador automático de la rejilla lo pondría justo detrás de su propia
+   tarjeta y empujaría a la fila siguiente las que iban a su lado.
+   -------------------------------------------------------------------------- */
+.rejilla-sacramentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.sacramento {
+  position: relative;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+/* La acuarela llega a los tres cantos de arriba. Viene sobre fondo blanco,
+   el mismo de la tarjeta, así que `contain` la enseña entera sin costura: con
+   `cover` se cortaba el cirio o la rama que acompañan al símbolo. */
+.sacramento__foto {
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: contain;
+  display: block; background: var(--blanco);
+}
+.sacramento__nombre { font: 700 21px/1.25 var(--fuente); color: var(--azul); padding: 0 24px; text-wrap: balance; }
+.sacramento__sub { font: 400 15px/1.5 var(--fuente); color: var(--texto-3); padding: 6px 24px 0; }
+.sacramento__resumen { font: 400 16px/1.6 var(--fuente); color: var(--texto); padding: 10px 24px 22px; }
+.sacramento__boton {
+  display: block; width: 100%; padding: 0; margin: 0;
+  background: none; border: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left;
+}
+.sacramento__boton::after { content: ""; position: absolute; inset: 0; }
+.sacramento:hover .sacramento__nombre,
+.sacramento:focus-within .sacramento__nombre { color: var(--azul-medio); }
+/* La tarjeta abierta se queda marcada: si no, al desplegarse el panel no se
+   ve de cuál de las tres salió. */
+.sacramento--abierto { box-shadow: var(--sombra-alta), inset 0 0 0 2px var(--celeste); }
+.sacramento__flecha { position: absolute; top: 16px; right: 16px; font-size: 22px; color: var(--celeste); transition: transform .2s var(--curva); }
+.sacramento--abierto .sacramento__flecha { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .sacramento__flecha { transition: none; } }
+
+.sacramento__detalle {
+  grid-column: 1 / -1;
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 28px 32px 30px;
+  position: relative;
+}
+.sacramento__cabeza { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-right: 52px; }
+.sacramento__titulo { font: 700 21px/1.25 var(--fuente); color: var(--azul); }
+.sacramento__cerrar {
+  position: absolute; top: 14px; right: 14px;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 0; cursor: pointer;
+  color: var(--texto-3); font-size: 22px;
+}
+.sacramento__cerrar:hover { color: var(--azul); }
+/* A todo el ancho los campos son cortos y en dos columnas quedaban en 616px
+   para valores como «Certificado de nacimiento». */
+@media (min-width: 1100px) {
+  .sacramento__detalle .datos-2 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1023px) {
+  .rejilla-sacramentos { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 660px) {
+  .rejilla-sacramentos { grid-template-columns: 1fr; }
+  .sacramento__detalle { padding: 24px 22px 26px; }
+}
+
 .ficha__cuerpo { padding: 26px 32px 28px; }
 .ficha__encabezado { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-/* En la ficha sin fotografía el badge es quien fija el alto del encabezado,
-   así que a 64px cobraba 12 por nada. En Sacramentos se queda en 64: allí
-   manda la ilustración lateral y encogerlo no ahorraría un píxel. */
-.ficha--sin-foto .ficha__encabezado .badge { --tam: 52px; }
+/* El badge es quien fija el alto del encabezado, así que a 64px cobraba 12
+   por nada. */
+.ficha .ficha__encabezado .badge { --tam: 52px; }
 /* El botón y la línea que lo explica, en la misma fila mientras quepan. */
 .ficha__accion { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
 .ficha__accion .aclaracion { flex: 1 1 260px; margin: 0; }
-.ficha__subtitulo { font: 400 15px/1.65 var(--fuente); color: var(--texto-3); margin-top: 6px; }
 .ficha__descripcion { font: 400 16px/1.65 var(--fuente); color: var(--texto); margin-bottom: 24px; }
 
 /* --------------------------------------------------------------------------
@@ -1791,9 +1873,6 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
 
   .rejilla--con-lateral { grid-template-columns: 1fr; gap: 32px; }
 
-  .ficha, .ficha--invertida { grid-template-columns: 1fr; }
-  .ficha--invertida .ficha__foto { order: 0; }
-  .ficha__foto { min-height: 240px; height: 240px; }
   .ficha__cuerpo { padding: 28px 24px 30px; }
 
   .franja-uno { flex-direction: column; align-items: flex-start; }

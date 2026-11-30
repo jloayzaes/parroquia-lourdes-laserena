@@ -595,6 +595,133 @@ var ENDPOINT_CERTIFICADOS = "";
 
 
   /* ------------------------------------------------------------------------
+     Sacramentos: la rejilla que se despliega
+     Siete tarjetas con su acuarela, y el detalle a todo el ancho debajo de la
+     fila de la que salió.
+
+     **Colocar el panel es lo que no puede hacer el CSS solo.** El panel es
+     hermano de las tarjetas y ocupa la fila entera, pero el colocador
+     automático de la rejilla lo pone justo detrás de SU tarjeta, y entonces
+     las que iban a su lado se van a la fila siguiente y la rejilla se
+     reordena sola. Aquí se mide a qué fila pertenece la tarjeta —por su
+     offsetTop, con el panel fuera— y el panel se mueve detrás de la última
+     de esa fila. Hay que repetirlo al cambiar el ancho, porque la rejilla
+     pasa de tres columnas a dos y a una.
+
+     El botón lo monta este código: en el HTML no hay ninguno y todo está a la
+     vista, así que sin JavaScript la página se lee entera.
+
+     Y los enlaces del menú de las trece páginas apuntan a cada sacramento por
+     ancla, así que al llegar con #sac-bautismo se abre ese y no otro.
+     ------------------------------------------------------------------------ */
+  function iniciarSacramentos() {
+    var rejilla = document.querySelector(".rejilla-sacramentos");
+    if (!rejilla) return;
+    var tarjetas = rejilla.querySelectorAll(".sacramento");
+    if (!tarjetas.length) return;
+
+    var abierta = null;
+
+    function panelDe(t) { return document.getElementById("det-" + t.id); }
+
+    function colocar(t, panel) {
+      // Se mide con el panel fuera: dentro, él mismo mueve las filas.
+      if (panel.parentNode) panel.parentNode.removeChild(panel);
+      var fila = t.offsetTop, ultima = t;
+      Array.prototype.forEach.call(tarjetas, function (o) {
+        if (o.offsetTop === fila) ultima = o;
+      });
+      rejilla.insertBefore(panel, ultima.nextSibling);
+    }
+
+    function cerrar(t) {
+      var panel = panelDe(t);
+      t.classList.remove("sacramento--abierto");
+      t.querySelector(".sacramento__boton").setAttribute("aria-expanded", "false");
+      panel.hidden = true;
+      // Vuelve detrás de su propia tarjeta, que es donde lo escribe el HTML.
+      // Escondido no se ve, pero dejarlo donde cayó deja el documento con los
+      // paneles barajados y eso se paga al depurar.
+      rejilla.insertBefore(panel, t.nextSibling);
+      abierta = null;
+    }
+
+    function abrir(t, desplazar) {
+      if (abierta && abierta !== t) cerrar(abierta);
+      if (abierta === t) { cerrar(t); return; }
+      var panel = panelDe(t);
+      panel.hidden = false;
+      colocar(t, panel);
+      t.classList.add("sacramento--abierto");
+      t.querySelector(".sacramento__boton").setAttribute("aria-expanded", "true");
+      abierta = t;
+      if (desplazar) t.scrollIntoView({ block: "start" });
+    }
+
+    Array.prototype.forEach.call(tarjetas, function (t) {
+      var panel = panelDe(t);
+      var nombre = t.querySelector(".sacramento__nombre");
+      if (!panel || !nombre) return;
+
+      var boton = document.createElement("button");
+      boton.className = "sacramento__boton";
+      boton.type = "button";
+      boton.setAttribute("aria-expanded", "false");
+      boton.setAttribute("aria-controls", panel.id);
+      while (nombre.firstChild) boton.appendChild(nombre.firstChild);
+      nombre.appendChild(boton);
+
+      var flecha = document.createElement("i");
+      flecha.className = "ico sacramento__flecha";
+      flecha.setAttribute("aria-hidden", "true");
+      flecha.innerHTML = '<svg><use href="#i-caret-down"></use></svg>';
+      t.appendChild(flecha);
+
+      panel.hidden = true;
+      boton.addEventListener("click", function () { abrir(t, false); });
+
+      var cruz = document.createElement("button");
+      cruz.className = "sacramento__cerrar";
+      cruz.type = "button";
+      cruz.setAttribute("aria-label", "Cerrar " + boton.textContent.trim());
+      cruz.innerHTML = '<i class="ico" aria-hidden="true"><svg><use href="#i-x"></use></svg></i>';
+      cruz.addEventListener("click", function () {
+        cerrar(t);
+        boton.focus();
+      });
+      panel.insertBefore(cruz, panel.firstChild);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && abierta) {
+        var t = abierta;
+        cerrar(t);
+        t.querySelector(".sacramento__boton").focus();
+      }
+    });
+
+    // La rejilla cambia de columnas con el ancho: la fila del panel también.
+    var espera;
+    window.addEventListener("resize", function () {
+      if (!abierta) return;
+      clearTimeout(espera);
+      espera = setTimeout(function () {
+        if (abierta) colocar(abierta, panelDe(abierta));
+      }, 150);
+    });
+
+    function porAncla() {
+      var id = location.hash.slice(1);
+      if (!id) return;
+      var t = document.getElementById(id);
+      if (t && t.classList.contains("sacramento")) abrir(t, true);
+    }
+    window.addEventListener("hashchange", porAncla);
+    porAncla();
+  }
+
+
+  /* ------------------------------------------------------------------------
      7 bis. Ventanas de contenido
      Un botón abre en una ventana un trozo de la propia página. Es para lo que
      hay que poder consultar y no hay que leer de paso: el reglamento de la
@@ -815,6 +942,7 @@ var ENDPOINT_CERTIFICADOS = "";
     iniciarRevelado();
     iniciarVisor();
     iniciarVentanas();
+    iniciarSacramentos();
     iniciarCalendario();
     iniciarProximas();
     iniciarFechaHoy();

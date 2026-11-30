@@ -913,10 +913,14 @@ reglas de redacción. El punto conserva el tramo —que el valor depende de si
 son 24 o 48 horas— y remite a Secretaría, que es lo que de verdad le sirve a
 una familia.
 
-**Los dos teléfonos del punto 15 NO se publican.** El documento da los
-contactos de coro de dos personas particulares; publicarlos en una página
-abierta es cosa de ellas, no de la parroquia, así que la ficha dice que se
-piden en Secretaría. Si alguna vez las dos lo autorizan, se agregan ahí.
+**Los dos contactos de coro del punto 15 sí se publican**, y la razón es que
+**ya estaban publicados**: la ficha de Bautismo trae los mismos dos nombres y
+números desde antes. Se habían omitido aquí por ser contactos particulares, y
+al medir Sacramentos se vio que el sitio decía las dos cosas a la vez. La
+parroquia decidió el 30 de noviembre de 2026 dejarlos en los dos sitios.
+
+**Son el mismo dato en dos páginas**, así que si cambia un número hay que
+tocar `servicios.html` y `sacramentos.html`.
 
 El texto sigue al documento de cerca y **no se inventa nada**: al pasarlo a
 la web solo se cambió «Templo Santo» por «el templo» y se pasó el futuro
@@ -1180,20 +1184,73 @@ Las fotos van en `assets/img/aviso-*.jpg`, exportadas a **800px de ancho** y
 comprimidas (unos 150–200 KB). El hueco mide 200×152 en escritorio, así que la
 foto se recorta con `object-fit: cover`: conviene que el motivo esté al centro.
 
+## Sacramentos
+
+**Los siete sacramentos son una rejilla de tarjetas con despliegue, no siete
+fichas horizontales.** Cambió el 30 de noviembre de 2026, y lo que lo decidió
+fue medir la acuarela: **el dibujo es cuadrado y medía 336px dentro de una
+columna de 680** —de 756 en Matrimonio—, así que entre 344 y 420px de esa
+columna eran blanco. Las acuarelas son lo mejor que tiene la página y eran lo
+más chico de ella.
+
+Y había un techo: con una columna de 360px **ninguna ficha puede medir menos
+de 360**, por poco texto que tenga, y cinco de las siete tienen poco texto. El
+dibujo le ponía el piso a la ficha. Arreglando la ficha horizontal por dentro
+—datos a tres columnas, notas plegadas— las siete solo bajaban de 3.374 a
+3.075px.
+
+| | Escritorio (1440) | Teléfono (375) | Lado del dibujo |
+|---|---|---|---|
+| Siete fichas horizontales | 5.101px · 5,67 pantallas | 9.817px · 12,1 pantallas | 336px |
+| **Rejilla con despliegue** | **3.435px · 3,82** | **6.319px · 7,78** | **440px** |
+
+**El detalle es hermano de las tarjetas y ocupa la fila entera**, y colocarlo
+es lo único que el CSS no puede hacer solo: el colocador automático de la
+rejilla lo pondría justo detrás de SU tarjeta, y entonces las que iban a su
+lado se van a la fila siguiente y la rejilla se reordena sola. `sitio.js` mide
+a qué fila pertenece la tarjeta —por su `offsetTop`, **con el panel fuera**,
+porque dentro él mismo mueve las filas— y lo inserta detrás de la última de
+esa fila. **Hay que repetirlo al cambiar el ancho**, porque la rejilla pasa de
+tres columnas a dos (1023) y a una (660).
+
+Al cerrar, el panel **vuelve detrás de su propia tarjeta**. Escondido no se
+ve, pero dejarlo donde cayó deja el documento con los siete paneles barajados.
+
+**Solo uno abierto a la vez.** Con dos paneles a todo el ancho la rejilla se
+parte en trozos y deja de leerse como una.
+
+**El menú de las trece páginas enlaza cada sacramento por ancla**
+(`sacramentos.html#sac-bautismo`), así que `iniciarSacramentos()` abre el que
+pide la dirección, al cargar y al cambiar el `#`. Si se agrega un sacramento,
+hay que darle su `id` y sumarlo a los trece menús.
+
+**La ilustración ya no es `.ampliable`.** La tarjeta entera se pincha y el
+clic tiene dueño; es la misma regla de las tarjetas de aviso. A cambio el
+dibujo pasó de 336 a 440px, que es más de lo que daba el visor en la mayoría
+de las pantallas.
+
+**El badge se fue a la cabecera del panel**, en 48px. Dentro de la tarjeta
+competía con la acuarela, que es el mismo símbolo dibujado dos veces.
+
+**Con la ficha horizontal se retiraron `.ficha--invertida`,
+`.ficha--sin-foto`, `img.ficha__foto`, `.ficha__subtitulo` y `--col-foto`**,
+HTML y CSS. `.ficha` queda como caja de una columna, que es lo que usa
+Servicios. Si vuelve la ficha con fotografía lateral, hay que recuperarla del
+historial.
+
 ## Ilustraciones de los sacramentos
 
-Las siete fichas llevan ilustración (`assets/img/sacramento-*.jpg`): acuarelas
+Las siete llevan ilustración (`assets/img/sacramento-*.jpg`): acuarelas
 cuadradas sobre **fondo blanco**, entregadas por la parroquia, exportadas a
-720×720 y unos 55 KB. Van en `img.ficha__foto` con `object-fit: contain`, no
-`cover`: como el fondo de la ilustración es el mismo blanco de la ficha, se ven
-enteras sin costura, y recortarlas cortaba el cirio o la rama que acompañan al
-símbolo.
+720×720 y unos 55 KB. Van en `img.sacramento__foto` con `object-fit: contain`,
+no `cover`: como el fondo de la ilustración es el mismo blanco de la tarjeta,
+se ven enteras sin costura, y recortarlas cortaría el cirio o la rama que
+acompañan al símbolo.
 
-El orden de las fichas y del desplegable del menú lo fijó la parroquia:
+El orden de las tarjetas y del desplegable del menú lo fijó la parroquia:
 **Bautismo · Primera Comunión · Confirmación · Catequesis de adultos ·
-Matrimonio · Reconciliación · Unción**. Si se reordena, hay que recalcular la
-alternancia: las fichas impares son `.ficha` y las pares
-`.ficha ficha--invertida`, para que la ilustración vaya cambiando de lado.
+Matrimonio · Reconciliación · Unción**. Ya no hay alternancia que recalcular
+al reordenar: era de la ficha horizontal y se fue con ella.
 
 ## Coordinador, coordinadora, coordinadores
 
