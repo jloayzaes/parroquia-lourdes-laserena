@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=b4ddcaca">
+<link rel="stylesheet" href="assets/css/sitio.css?v=190a290a">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -145,6 +145,17 @@
         </div>
       </li>
       <li class="menu__item">
+        <a class="menu__enlace" href="pastorales.html">Pastorales</a>
+        <button class="menu__desplegar" type="button" aria-expanded="false" aria-label="Mostrar categorías de pastorales"><i class="ico" aria-hidden="true"><svg><use href="#i-caret-down"></use></svg></i></button>
+        <div class="menu__panel">
+          <a class="menu__sub" href="pastorales.html#catequesis">Catequesis y formación</a>
+          <a class="menu__sub" href="pastorales.html#juvenil">Pastoral juvenil y vocacional</a>
+          <a class="menu__sub" href="pastorales.html#ministerios">Ministerios y espiritualidad</a>
+          <a class="menu__sub" href="pastorales.html#servicio">Servicio y misión</a>
+          <a class="menu__sub" href="pastorales.html#musica">Música y expresión religiosa</a>
+        </div>
+      </li>
+      <li class="menu__item menu__item--derecha">
         <a class="menu__enlace" href="servicios.html">Servicios y trámites</a>
         <button class="menu__desplegar" type="button" aria-expanded="false" aria-label="Mostrar servicios y trámites"><i class="ico" aria-hidden="true"><svg><use href="#i-caret-down"></use></svg></i></button>
         <div class="menu__panel">
@@ -155,17 +166,6 @@
       </li>
       <li class="menu__item">
         <a class="menu__enlace" href="certificados.html">Certificados</a>
-      </li>
-      <li class="menu__item menu__item--derecha">
-        <a class="menu__enlace" href="pastorales.html">Pastorales</a>
-        <button class="menu__desplegar" type="button" aria-expanded="false" aria-label="Mostrar categorías de pastorales"><i class="ico" aria-hidden="true"><svg><use href="#i-caret-down"></use></svg></i></button>
-        <div class="menu__panel">
-          <a class="menu__sub" href="pastorales.html#catequesis">Catequesis y formación</a>
-          <a class="menu__sub" href="pastorales.html#juvenil">Pastoral juvenil y vocacional</a>
-          <a class="menu__sub" href="pastorales.html#ministerios">Ministerios y espiritualidad</a>
-          <a class="menu__sub" href="pastorales.html#servicio">Servicio y misión</a>
-          <a class="menu__sub" href="pastorales.html#musica">Música y expresión religiosa</a>
-        </div>
       </li>
       <li class="menu__item">
         <a class="menu__enlace menu__enlace--destacado" href="avisos.html">Avisos</a>
@@ -221,28 +221,35 @@
             <div class="badge" style="--tam:48px"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M128 30c-16 18-26 33-26 47a26 26 0 0 0 52 0c0-14-10-29-26-47z"/><path d="M128 102v16"/><rect x="88" y="118" width="80" height="104" rx="10"/><path d="M128 144v54M100 168h56"/></svg></div>
             <h4 class="sacramento__titulo">Bautismo</h4>
           </div>
-          <p class="sacramento__resumen">El Bautismo nos une a Jesucristo y nos da una vida nueva. Por el agua y el Espíritu Santo somos liberados del pecado, nacemos como hijos de Dios y formamos parte de la Iglesia.</p>
-            <div class="datos-2">
+          <p class="sacramento__resumen">El Bautismo es el primer sacramento de la iniciación cristiana. Por medio de él nacemos a una nueva vida en Cristo y pasamos a formar parte de la comunidad de la Iglesia.</p>
+          <div class="datos-2">
               <div>
-                <p class="etiqueta-dato">Duración de la catequesis</p>
-                <p class="valor-dato">Dos catequesis presenciales, martes y miércoles de 18:00 a 19:00 hrs.</p>
+                <p class="etiqueta-dato">Reserva del bautismo</p>
+                <p class="valor-dato">Se solicita con al menos un mes de anticipación. Uno de los padres o el tutor del niño o la niña acude presencialmente a la Secretaría Parroquial.</p>
               </div>
               <div>
-                <p class="etiqueta-dato">Requisitos</p>
-                <p class="valor-dato">Reservar la hora con al menos un mes de anticipación. La solicita uno de los padres o el tutor del niño o la niña.</p>
+                <p class="etiqueta-dato">Preparación prebautismal para padrinos</p>
+                <p class="valor-dato">Dos sesiones presenciales de catequesis, martes y miércoles de 18:00 a 19:00 hrs.</p>
               </div>
               <div>
-                <p class="etiqueta-dato">Documentos del bautizado</p>
+                <p class="etiqueta-dato">Documentos del niño o la niña</p>
                 <p class="valor-dato">Certificado de nacimiento.</p>
               </div>
               <div>
-                <p class="etiqueta-dato">Documentos de los padrinos</p>
+                <p class="etiqueta-dato">Documentos de cada padrino</p>
                 <p class="valor-dato">Certificado de nacimiento y certificado de confirmación o de matrimonio católico. Se piden los dos.</p>
               </div>
-            </div>
-            <p class="aclaracion" style="margin-top:20px">Si los padrinos viven en otra ciudad, pueden hacer la catequesis en la parroquia más cercana a su domicilio y traer el certificado firmado y timbrado.</p>
-            <p class="aclaracion">La celebración empieza puntualmente a la hora reservada. Si el bautizado llega con más de quince minutos de atraso, se suspende.</p>
-            <p class="aclaracion">Si la familia lo desea, puede contar con el coro para la celebración. Se coordina con Carmen Gallardo, <a href="tel:+56976999849">+56 9 7699 9849</a>, o con Pilar Ángel, <a href="tel:+56993527715">+56 9 9352 7715</a>.</p>
+              <div>
+                <p class="etiqueta-dato">Puntualidad de la celebración</p>
+                <p class="valor-dato">Comienza puntualmente a la hora reservada. Si el niño o la niña llega con más de quince minutos de atraso, se suspende.</p>
+              </div>
+          </div>
+          <p class="aclaracion" style="margin-top:20px">Si los padrinos viven en otra ciudad, pueden hacer la catequesis en la parroquia más cercana a su domicilio y presentar el certificado correspondiente, firmado y timbrado.</p>
+          <p class="aclaracion">Si la familia lo desea, puede contar con el coro para la celebración. Se coordina en la Secretaría Parroquial.</p>
+          <div class="sacramento__cierre">
+            <p>Para iniciar la inscripción y coordinar los detalles de la celebración, acércate presencialmente a la Secretaría Parroquial.</p>
+            <a class="boton boton--linea-azul boton--pequeno" href="horarios.html#hor-secretaria">Ver ubicación y horarios</a>
+          </div>
         </div>
 
         <article class="sacramento" id="sac-primera-comunion">
@@ -318,36 +325,38 @@
             <div class="badge" style="--tam:48px"><svg viewBox="0 0 256 256" aria-hidden="true" focusable="false"><mask id="anillo-matrimonio"><rect width="256" height="256" fill="#fff"/><circle cx="96" cy="150" r="54" fill="#000" stroke="#000" stroke-width="20"/></mask><circle cx="96" cy="150" r="54"/><g mask="url(#anillo-matrimonio)"><circle cx="162" cy="150" r="54"/></g><path d="M162 62l24 24-24 24-24-24z"/></svg></div>
             <h4 class="sacramento__titulo">Matrimonio</h4>
           </div>
-          <p class="sacramento__resumen">En el Matrimonio, un hombre y una mujer unen sus vidas ante Dios para amarse y ser fieles para siempre. Cristo fortalece su unión y los llama a formar una familia abierta a la vida.</p>
-            <div class="datos-2">
+          <p class="sacramento__resumen">El sacramento del Matrimonio celebra la unión de un hombre y una mujer ante Dios, quienes se comprometen a vivir su amor en fidelidad, entrega mutua y fe, construyendo juntos una familia cristiana.</p>
+          <div class="datos-2">
               <div>
-                <p class="etiqueta-dato">Duración de la catequesis</p>
-                <p class="valor-dato">Tres catequesis matrimoniales, más una entrevista con el párroco para el expediente matrimonial.</p>
+                <p class="etiqueta-dato">Reserva del matrimonio</p>
+                <p class="valor-dato">Se solicita con al menos dos meses de anticipación. Los novios acuden presencialmente a la Secretaría Parroquial.</p>
               </div>
               <div>
-                <p class="etiqueta-dato">Requisitos</p>
-                <p class="valor-dato">Reservar la hora con al menos dos meses de anticipación.</p>
+                <p class="etiqueta-dato">Preparación matrimonial</p>
+                <p class="valor-dato">Tres sesiones de catequesis matrimonial y una entrevista con el párroco para el expediente.</p>
               </div>
               <div>
-                <p class="etiqueta-dato">Documentos de los novios</p>
-                <p class="valor-dato">Certificado de nacimiento, certificado de bautismo y fotocopia del carnet de identidad de cada uno.</p>
+                <p class="etiqueta-dato">Documentos de cada novio</p>
+                <p class="valor-dato">Certificado de nacimiento, certificado de bautismo y fotocopia de la cédula de identidad.</p>
               </div>
               <div>
-                <p class="etiqueta-dato">Documentos de testigos y padrinos</p>
-                <p class="valor-dato">Los testigos del expediente presentan su certificado de nacimiento y no pueden ser parientes en línea recta. Los padrinos de la ceremonia, certificado de nacimiento y certificado de bautismo o de matrimonio católico.</p>
+                <p class="etiqueta-dato">Testigos del expediente · 2 personas</p>
+                <p class="valor-dato">Certificado de nacimiento de cada testigo. No pueden ser parientes en línea recta de los novios, como padres, abuelos o hijos.</p>
               </div>
               <div>
-                <p class="etiqueta-dato">Horarios de la ceremonia</p>
-                <p class="valor-dato">12:00 hrs. o 16:30 hrs.</p>
+                <p class="etiqueta-dato">Testigos de la ceremonia o padrinos · 2 personas</p>
+                <p class="valor-dato">Certificado de nacimiento y certificado de bautismo o de matrimonio católico de cada uno.</p>
               </div>
               <div>
-                <p class="etiqueta-dato">Llegada de los invitados</p>
-                <p class="valor-dato">Media hora antes: 11:30 hrs. o 16:00 hrs., según la ceremonia.</p>
+                <p class="etiqueta-dato">Novios extranjeros</p>
+                <p class="valor-dato">Sus certificados de bautismo deben venir visados por la diócesis a la que pertenece su parroquia.</p>
               </div>
-            </div>
-            <p class="aclaracion" style="margin-top:20px">Si los novios son extranjeros, sus certificados de bautismo deben venir visados por la diócesis a la que pertenece su parroquia.</p>
-            <p class="aclaracion">La celebración cuenta con el coro de la parroquia. Se coordina con Carmen Gallardo, <a href="tel:+56976999849">+56 9 7699 9849</a>, o con Pilar Ángel, <a href="tel:+56993527715">+56 9 9352 7715</a>.</p>
-            <p class="aclaracion">A la salida del templo solo se permiten pétalos naturales. No se puede arrojar papel picado, figuras de papel o plástico ni arroz.</p>
+          </div>
+          <p class="aclaracion" style="margin-top:20px">La celebración cuenta con el coro de la parroquia. Se coordina en la Secretaría Parroquial.</p>
+          <div class="sacramento__cierre">
+            <p>Para iniciar la inscripción y coordinar los detalles de la celebración, acércate presencialmente a la Secretaría Parroquial.</p>
+            <a class="boton boton--linea-azul boton--pequeno" href="horarios.html#hor-secretaria">Ver ubicación y horarios</a>
+          </div>
         </div>
 
         <article class="sacramento" id="sac-confesion">

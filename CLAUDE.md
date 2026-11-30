@@ -48,8 +48,15 @@ precio de no tener build. Cualquier cambio en un elemento compartido —un dato 
 contacto, un ítem del menú, el pie— hay que aplicarlo en **las trece**, no en una.
 
 El menú tiene **nueve botones**: Inicio · Nuestra parroquia ▾ · Horarios ·
-**Calendario** · Sacramentos ▾ · Servicios y trámites ▾ · **Certificados** ·
-Pastorales ▾ · **Avisos**. Calendario va detrás de Horarios a propósito: uno
+**Calendario** · Sacramentos ▾ · Pastorales ▾ · Servicios y trámites ▾ ·
+**Certificados** · Avisos.
+
+**El orden lo fijó la parroquia el 30 de noviembre de 2026**: Pastorales junto
+a Sacramentos —lo que se celebra y quiénes lo sostienen— y Certificados justo
+antes de Avisos. `.menu__item--derecha` pasó con ese cambio de Pastorales a
+**Servicios y trámites**, que es el desplegable que quedó más a la derecha:
+esa clase ancla el panel por su canto derecho para que no se salga, así que
+**al reordenar el menú hay que moverla al último desplegable**. Calendario va detrás de Horarios a propósito: uno
 es lo que se repite cada semana y el otro lo que pasa este mes.
 
 **Eran diez hasta el 29 de noviembre de 2026** y la parroquia pidió juntar
@@ -1322,6 +1329,40 @@ competía con la acuarela, que es el mismo símbolo dibujado dos veces.
 HTML y CSS. `.ficha` queda como caja de una columna, que es lo que usa
 Servicios. Si vuelve la ficha con fotografía lateral, hay que recuperarla del
 historial.
+
+### Bautismo y Matrimonio
+
+**Su contenido viene de un documento de propuesta que entregó la parroquia**
+el 30 de noviembre de 2026, y es el único de los siete sacramentos que lo
+tiene. Qué trajo de nuevo:
+
+- La catequesis prebautismal **es para los padrinos**, que antes no se decía.
+- La reserva se pide **presencialmente**, con un mes de anticipación en
+  Bautismo y dos en Matrimonio.
+- Los documentos de Matrimonio en **cuatro grupos** —cada novio, testigos del
+  expediente, testigos de la ceremonia o padrinos, novios extranjeros— en vez
+  de dos campos apretados.
+- Un cierre de **«Inscripción y reserva»** (`.sacramento__cierre`) con botón a
+  `horarios.html#hor-secretaria`. Lo llevan solo estas dos fichas: las otras
+  cinco no traen todavía su texto de inscripción.
+
+Y tres decisiones de la parroquia tomadas con ese documento a la vista:
+
+- **Los contactos de coro no se publican.** Salieron de Bautismo, de
+  Matrimonio y del punto 15 del reglamento de la sala velatoria. Es la
+  tercera vuelta de este dato en un día —se omitieron, luego se pusieron
+  porque Bautismo ya los traía, y ahora se quitan de los tres sitios porque
+  lo pide la nota del documento—, así que **no reponerlos sin que la
+  parroquia lo pida por escrito otra vez**.
+- **El sitio dice «Secretaría Parroquial», no «Oficina».** El documento usa
+  «Oficina»; se adaptó, porque «Secretaría» está en 53 lugares de las trece
+  páginas, menú y pie incluidos.
+- **De Matrimonio salieron tres datos que el documento no trae**: los
+  horarios de ceremonia (12:00 o 16:30), la llegada de los invitados media
+  hora antes, y la regla de que a la salida solo se permiten pétalos
+  naturales. Estaban publicados y eran reales; la parroquia optó por dejar la
+  ficha con lo que trae el documento. **Están en el historial**, en el commit
+  anterior a este, por si se quieren devolver.
 
 ## Ilustraciones de los sacramentos
 

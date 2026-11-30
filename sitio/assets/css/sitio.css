@@ -750,6 +750,16 @@ strong, .fuerte { font-weight: 600; }
   color: var(--texto-3); font-size: 22px;
 }
 .sacramento__cerrar:hover { color: var(--azul); }
+/* El cierre de la ficha: qué hacer ahora. Lo pidió el documento de propuesta
+   de Bautismo y Matrimonio, y por eso lo llevan solo esas dos: las otras
+   cinco no traen todavía su texto de inscripción. */
+.sacramento__cierre {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px 28px; flex-wrap: wrap;
+  margin-top: 22px; padding-top: 20px;
+  border-top: 1px solid var(--borde);
+}
+.sacramento__cierre p { font: 400 16px/1.65 var(--fuente); color: var(--texto); flex: 1 1 320px; margin: 0; max-width: 40em; }
 /* A todo el ancho los campos son cortos y en dos columnas quedaban en 616px
    para valores como «Certificado de nacimiento». */
 @media (min-width: 1100px) {
