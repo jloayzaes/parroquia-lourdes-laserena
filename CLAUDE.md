@@ -1269,11 +1269,33 @@ Hay **tres avisos vigentes**: la Campaña Caja Navideña 2026, las Misas de
 Aguinaldos y el 1%. Los dos primeros entraron el 30 de noviembre de 2026 con
 las piezas gráficas que entregó la parroquia.
 
-**Un afiche de campaña no es una fotografía de aviso**, y por eso existe
-`.aviso--pieza`: las piezas vienen verticales, de 9:16, y con el `cover` de
-siempre la tarjeta enseñaba una franja del medio, justo donde no está ni el
-título ni la información. Con esa clase se enseñan enteras y se quedan
-arriba si el texto es más largo.
+**El afiche no se pega entero: se recorta una portada y la información se
+reescribe en el idioma del sitio.** Lo pidió la parroquia el 30 de noviembre
+de 2026 y es la regla de estos avisos. Las piezas de campaña llegan
+verticales, de 9:16, con tipografías y colores que no son los del sitio;
+pegarlas enteras hacía que el aviso fuera de otro mundo gráfico.
+
+Lo que se publica es:
+
+1. Una **portada apaisada recortada de la pieza** (`*-portada.webp`,
+   1100×550), que es su cabecera: el nombre de la parroquia, el título de la
+   campaña y el motivo. **El recorte se hace a mano al incorporar cada
+   pieza**, mirándola: dónde está el título cambia en cada afiche, y
+   reencuadrar por CSS con `object-position` a ojo es justo lo que ya falló
+   una vez.
+2. La **información debajo**, con la tipografía, el color y los patrones de
+   siempre: el rótulo de fecha, el título de aviso, los íconos finos, la
+   tabla de transferencia, las listas a dos columnas.
+3. Un enlace discreto al final, **«Ver el afiche completo»**, para quien lo
+   quiera compartir por WhatsApp. Esa es la única forma en que la pieza
+   entera se publica.
+
+Piezas propias de estos avisos: `.aviso--portada` (una sola columna, portada
+2:1 arriba), `.aviso__promesa` (el gancho de la campaña, destacado con la
+estrella del vestido navideño), `.aviso__dos` (el cuerpo a dos columnas, que
+a todo el ancho hace falta porque el párrafo se corta en 32em y dejaba media
+tarjeta en blanco), `.fechas-aviso` (las fechas con el número en 28px, el
+mismo trato que la hora de Misa) y `.lista-caja` (la lista con su visto).
 
 **Los datos de la cuenta van como texto, no como imagen.** La parroquia
 entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:
