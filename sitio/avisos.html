@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=8d214b6e">
+<link rel="stylesheet" href="assets/css/sitio.css?v=44fb455f">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -238,6 +238,67 @@
       <div class="rejilla rejilla--avisos">
 
 
+
+        <!-- El afiche es una pieza vertical de campaña, así que la tarjeta lleva
+             `aviso--pieza`: se enseña entera y no recortada. Los datos de la
+             cuenta van como TEXTO y no como la segunda imagen que entregó la
+             parroquia: en imagen no se pueden copiar ni los lee un lector de
+             pantalla, y un número de cuenta mal tecleado se pierde.
+             El monto del aporte NO se publica, por la regla de que en este
+             sitio no va ningún precio; la pieza sí lo trae. -->
+        <article class="aviso aviso--pieza" id="aviso-caja-navidena">
+          <img class="aviso__foto ampliable" src="assets/img/aviso-caja-navidena.webp" alt="Afiche de la Campaña Caja Navideña 2026, con el pesebre, la lista de lo que lleva la caja y las fechas de la campaña" width="800" height="1422" loading="lazy">
+          <div class="aviso__cuerpo">
+            <p class="aviso__fecha"><time datetime="2026-12-22">Hasta el martes 22 de diciembre</time></p>
+            <h3 class="aviso__titulo">Campaña Caja Navideña 2026</h3>
+            <p>Prepararemos juntos la Navidad compartiendo con las familias que más lo necesitan. <strong>Por cada caja regalada ponemos una estrella por ti o por tu familia en el pesebre.</strong></p>
+            <p class="etiqueta-dato" style="margin-top:20px">Qué lleva la caja</p>
+            <ul class="lista-caja">
+              <li>1 kilo de arroz</li>
+              <li>1 litro de aceite</li>
+              <li>1 kilo de azúcar</li>
+              <li>2 tarros de atún</li>
+              <li>1 caja de té</li>
+              <li>1 tarro de arvejas</li>
+              <li>1 tarro de café</li>
+              <li>2 litros de bebida o jugo</li>
+              <li>1 caja de leche</li>
+              <li>1 pan de Pascua</li>
+              <li>1 tarro de crema</li>
+              <li>1 tarro de durazno o fruta en conserva</li>
+              <li>1 bolsa de caramelos o galletas</li>
+            </ul>
+            <p class="etiqueta-dato" style="margin-top:20px">O deposita el valor de una caja</p>
+            <dl class="transferencia transferencia--aviso">
+              <dt>Banco</dt><dd>BancoEstado</dd>
+              <dt>Tipo de cuenta</dt><dd>Cuenta corriente</dd>
+              <dt>N.º de cuenta</dt><dd><strong>12800002948</strong></dd>
+              <dt>RUT</dt><dd>81.779.306-1</dd>
+              <dt>Correo</dt><dd><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></dd>
+              <dt>Asunto</dt><dd>«Regalo para Jesús»</dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="aviso aviso--pieza" id="aviso-aguinaldos">
+          <img class="aviso__foto ampliable" src="assets/img/aviso-aguinaldos.webp" alt="Afiche de las Misas de Aguinaldos con las tres fechas de diciembre, el lugar y la hora" width="800" height="1423" loading="lazy">
+          <div class="aviso__cuerpo">
+            <p class="aviso__fecha">Sábados 5, 12 y 19 de diciembre</p>
+            <h3 class="aviso__titulo">Misas de Aguinaldos</h3>
+            <p>Ven a cantarle al Niño Jesús en la espera de su nacimiento. Las organizan la Pastoral Migrante y Aguinalditos Villancicos.</p>
+            <ul class="datos-icono" style="margin-top:16px">
+              <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span>07:00 hrs.</span></li>
+              <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Templo parroquial · Av. Balmaceda 1596</span></li>
+            </ul>
+            <p class="etiqueta-dato" style="margin-top:20px">¿Tienes un emprendimiento?</p>
+            <p>Puedes ofrecer una de estas Misas en acción de gracias por tu trabajo. Consulta y participa por WhatsApp al <a href="https://wa.me/56973963149" target="_blank" rel="noopener">+56 9 7396 3149</a>.</p>
+            <ol class="lista-pasos">
+              <li>Ofrece tu empresa o emprendimiento en acción de gracias.</li>
+              <li>Lleva en las ofrendas tu logo o estandarte y alguna donación o producto de tu trabajo.</li>
+              <li>Lleva algo para compartir de comida al terminar la Misa.</li>
+            </ol>
+          </div>
+        </article>
 
         <article class="aviso" id="aviso-uno-por-ciento">
           <img class="aviso__foto ampliable" src="assets/img/aviso-uno-por-ciento.jpg" alt="Templo parroquial lleno de fieles durante la Santa Misa, con la imagen de Nuestra Señora de Lourdes al fondo" width="600" height="800" loading="lazy">

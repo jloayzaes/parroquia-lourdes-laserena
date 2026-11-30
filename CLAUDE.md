@@ -1233,8 +1233,36 @@ la tarjeta de la portada lleve al aviso correcto.
 `avisos.html` lleva un comentario HTML con las instrucciones de copiar y pegar
 para quien edite sin ser programador: mantenerlo al día si cambia la estructura.
 
-Hay **tres avisos reales**, entregados por la parroquia con sus fotos: la kermés
-del 13 de septiembre, la inscripción de pymes y el inicio de la campaña del 1%.
+Hay **tres avisos vigentes**: la Campaña Caja Navideña 2026, las Misas de
+Aguinaldos y el 1%. Los dos primeros entraron el 30 de noviembre de 2026 con
+las piezas gráficas que entregó la parroquia.
+
+**Un afiche de campaña no es una fotografía de aviso**, y por eso existe
+`.aviso--pieza`: las piezas vienen verticales, de 9:16, y con el `cover` de
+siempre la tarjeta enseñaba una franja del medio, justo donde no está ni el
+título ni la información. Con esa clase se enseñan enteras y se quedan
+arriba si el texto es más largo.
+
+**Los datos de la cuenta van como texto, no como imagen.** La parroquia
+entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:
+un número de cuenta en una imagen no se puede copiar, no lo lee un lector de
+pantalla y se teclea mal. Va en una `.transferencia--aviso`, la misma tabla
+del 1% con el fondo celeste y el relleno apretado para caber en la tarjeta.
+
+**El monto del aporte no se publica**, aunque la pieza lo traiga: ver la
+primera de las reglas de redacción. El aviso dice «el valor de una caja», que
+es lo que dice el propio afiche entre paréntesis.
+
+**Ojo con la cuenta: no es la misma del 1%.** La Caja Navideña va a la
+12800002948 y el 1% a la 12800002921.
+
+**La rejilla de la portada tenía un tope de 440px que no dejaba caber tres.**
+Tres tarjetas más sus dos huecos de 26 medían 1.372px y la banda tiene 1.368:
+por cuatro píxeles la tercera se iba a una fila nueva. Bajó a 424. No se
+había visto nunca porque hasta ese día había un solo aviso.
+
+Antes de estos estuvieron la kermés del 13 de septiembre y la inscripción de
+pymes, que se retiraron al caducar.
 Los ejemplos que traía el handoff (catequesis, adulto mayor, misioneros del 1%)
 eran inventados y se sacaron: **no volver a poner avisos de muestra en el sitio
 publicado**. Si en algún momento no hay avisos vigentes, es preferible borrar la

@@ -1121,7 +1121,11 @@ strong, .fuerte { font-weight: 600; }
    pegados a la izquierda con el resto de la banda en blanco. Estaba declarado
    dos veces en esta misma regla, `center` primero y `start` después, y ganaba
    el de abajo; ojo con eso al editarla. */
-.avisos-portada { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 440px));
+/* El tope baja de 440 a 424: con 440, tres tarjetas más sus dos huecos de 26
+   median 1.372px y la banda tiene 1.368. **Por cuatro píxeles la tercera se
+   iba a una fila nueva**, y la rejilla quedaba 2+1 con un hueco a la derecha.
+   No se había visto nunca porque hasta hoy había un solo aviso. */
+.avisos-portada { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 424px));
   justify-content: center; gap: 26px; align-items: stretch; }
 .aviso-tarjeta {
   position: relative;
@@ -1134,6 +1138,9 @@ strong, .fuerte { font-weight: 600; }
 }
 .aviso-tarjeta:hover, .aviso-tarjeta:focus-within { border-color: var(--celeste); }
 .aviso-tarjeta__foto { width: 100%; height: 230px; object-fit: cover; display: block; }
+/* Un afiche vertical recortado al centro enseña cualquier cosa; recortado
+   desde arriba enseña su cabecera, que es donde está el título. */
+.aviso-tarjeta__foto--arriba { object-position: top; }
 .aviso-tarjeta__cuerpo { display: flex; flex-direction: column; flex: 1; gap: 9px; padding: 20px 24px 22px; }
 .aviso-tarjeta__meta {
   display: flex; align-items: flex-start; gap: 8px;
@@ -1184,6 +1191,54 @@ strong, .fuerte { font-weight: 600; }
 .aviso__titulo { font: 700 21px/1.25 var(--fuente); color: var(--azul); margin-bottom: 8px; }
 .aviso p { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 32em; }
 .aviso .enlace-flecha { margin-top: 16px; display: inline-block; }
+
+/* --- Un aviso cuya «foto» es una pieza de campaña ------------------------
+   Los afiches vienen verticales, de 9:16, y con `cover` la tarjeta enseñaba
+   una franja del medio: justo donde no está ni el título ni la información.
+   Aquí se enseñan enteros y se quedan arriba si el texto es más largo. */
+.aviso--pieza .aviso__foto {
+  height: auto; min-height: 0;
+  object-fit: contain;
+  align-self: start;
+  background: var(--celeste-claro);
+}
+
+/* Las trece cosas que lleva la caja, en dos columnas: en una sola medían
+   340px para trece frases de cuatro palabras. */
+.lista-caja {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 0 24px;
+  /* Se llena por columnas, no por filas: con trece ítems y relleno por filas
+     el decimotercero quedaba solo al final, debajo de un hueco que dejaba el
+     ítem largo de la fila anterior al partirse en dos líneas. Por columnas
+     quedan siete y seis, que es como lo ordena el propio afiche. */
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  font: 400 15px/1.85 var(--fuente); color: var(--texto);
+}
+.lista-caja li { display: flex; gap: 8px; }
+.lista-caja li::before { content: "·"; color: var(--celeste); font-weight: 700; }
+@media (max-width: 660px) {
+  .lista-caja { grid-template-rows: none; grid-auto-flow: row; grid-template-columns: 1fr; }
+}
+
+/* Los pasos del emprendedor: son frases, no etiquetas, así que van en una
+   columna y numerados. */
+.lista-pasos {
+  margin: 10px 0 0; padding-left: 20px;
+  font: 400 15px/1.6 var(--fuente); color: var(--texto-3);
+}
+.lista-pasos li { margin-bottom: 6px; }
+
+/* La tabla de transferencia dentro de una tarjeta de aviso: la tarjeta ya es
+   blanca, así que el fondo pasa al celeste y el relleno se aprieta. */
+.transferencia--aviso {
+  background: var(--celeste-claro);
+  padding: 16px 18px;
+  gap: 8px 18px;
+  font-size: 15px;
+}
 /* Se apila en 940 y no en el quiebre de teléfono. La cuenta: el párrafo
    necesita unos 450px para no bajar de 55 caracteres por línea, más 60 de
    relleno y 380 de foto son 890 de tarjeta, más 48 de canaleta, 938. Debajo
