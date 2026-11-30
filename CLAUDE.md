@@ -850,8 +850,13 @@ su alto: 496px de 1.071. En una ventana cabe entero y en la ficha queda un
 botón de 63.
 
 Lo que entró y antes no estaba: alimentos, estacionamiento, responsabilidad
-por daños y pertenencias, la colecta en las exequias y **el pago del salón**
-—$80.000 por 24 horas y $100.000 por 48—.
+por daños y pertenencias, la colecta en las exequias y el pago del salón.
+
+**Del pago se publica el cuándo, no el cuánto.** El documento trae los dos
+valores, de 24 y de 48 horas, y **no van al sitio**: ver la primera de las
+reglas de redacción. El punto conserva el tramo —que el valor depende de si
+son 24 o 48 horas— y remite a Secretaría, que es lo que de verdad le sirve a
+una familia.
 
 **Los dos teléfonos del punto 15 NO se publican.** El documento da los
 contactos de coro de dos personas particulares; publicarlos en una página
@@ -904,6 +909,14 @@ comprueba con un hash del bloque `<footer>` de cada una.
 
 ## Reglas de redacción que pidió la parroquia
 
+- **Ningún precio se publica.** Ni aranceles, ni valores, ni aportes
+  sugeridos, ni «desde $…», venga el dato de donde venga —incluso de un
+  documento oficial de la parroquia, como el reglamento de la sala
+  velatoria, que trae los valores de 24 y 48 horas—. Se dice **qué** hay que
+  pagar y **cuándo**, y que el valor se consulta en la Secretaría; el monto,
+  nunca. Lo pidió la parroquia el 29 de noviembre de 2026. Decir que algo
+  **no** tiene costo sí se puede —las intenciones por los enfermos—, porque
+  eso no es un precio.
 - **«Parroquia», nunca «parroquia matriz».** Es una sola parroquia con un
   santuario y cinco capillas; la distinción entre ellos se mantiene, pero sin
   esa palabra.

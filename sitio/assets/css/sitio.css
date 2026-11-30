@@ -2232,7 +2232,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .reglamento__titulo { grid-column: 2; font: 700 16px/1.4 var(--fuente); color: var(--azul); }
 .reglamento__texto { grid-column: 2; font: 400 16px/1.6 var(--fuente); color: var(--texto); }
 .reglamento__texto + .reglamento__texto { margin-top: 8px; }
-.reglamento__dato { font-weight: 600; color: var(--azul); }
 /* El pie de la ventana: lo que hay que hacer con todo esto. */
 .ventana__pie {
   margin-top: 20px; padding-top: 18px;
