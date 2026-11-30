@@ -1037,56 +1037,96 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
 /* --------------------------------------------------------------------------
    14. Horarios
    -------------------------------------------------------------------------- */
-/* --- Listado de horarios por templo --------------------------------------
-   Sustituyó el 29 de noviembre de 2026 a las siete fichas con fotografía.
-   Medidas de entonces: las fichas ocupaban 2.588px y 1.871 eran foto, el
-   47 % del alto de la página entera, para repetir las MISMAS seis imágenes
-   que ya están en Capillas, a un clic de aquí. Quien entra a Horarios viene
-   a ver una hora, y tenía que bajar 4,2 pantallas para verlas todas.
+/* --- Horarios: rejilla de cajas ------------------------------------------
+   Tercera forma de esta sección y la más liviana. Fueron siete fichas con
+   fotografía (2.588px, de los que 1.871 eran foto), luego un listado a todo
+   el ancho (1.521px) y ahora una rejilla de cajas.
 
-   La hora va en 24px arriba a la derecha, igual que en las fichas de
-   Capillas: es el dato que se viene a buscar y se lee sin leer. Encoger esa
-   cifra deshace la mejora.
+   El cambio de fondo no es de tamaño sino de reparto: **la caja no cuenta la
+   comunidad, la anuncia**. Nombre, hora y dónde queda; lo demás —la foto, la
+   historia, el mapa— está en Capillas, a un clic, y por eso la caja entera
+   es el enlace.
 
-   Las fotos NO se borraron del sitio: siguen en Capillas, que es la página
-   que existe para presentar cada comunidad. Aquí había duplicación, no
-   contenido.
+   La parroquia es la excepción y ocupa dos columnas: no tiene ficha en
+   Capillas, así que no enlaza, y lleva dentro sus celebraciones especiales.
+   Por eso tampoco se levanta al pasar por encima: una caja que se mueve
+   promete que se pincha.
    ------------------------------------------------------------------------ */
-.lista-horarios { display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
-.horario {
+.rejilla-horarios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.caja-horario {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--blanco);
   border-radius: var(--radio);
   box-shadow: var(--sombra);
-  padding: 20px 26px 22px;
+  padding: 22px 24px 24px;
 }
-.horario__encabezado {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 28px;
-  flex-wrap: wrap;
-}
-.horario__etiqueta { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); margin-bottom: 6px; }
-.horario__etiqueta--titulo { letter-spacing: .16em; margin-bottom: 14px; }
-.horario__nombre { font: 700 21px/1.25 var(--fuente); color: var(--azul); }
-/* Las horas, alineadas a la derecha y en columna cuando hay más de una. */
-.horario__misas { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-.horario__misa { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-.horario__dia { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); }
-.horario__hora {
+/* La parroquia ocupa la fila entera, no dos de tres columnas. Con `span 2`
+   la caja que le quedaba al lado se estiraba a su alto —398px para 148 de
+   contenido— porque las celdas de una misma fila igualan altura. Con la fila
+   para ella sola, las seis capillas quedan en dos filas parejas de tres. */
+.caja-horario--ancha { grid-column: 1 / -1; }
+.caja-horario__etiqueta { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); margin-bottom: 6px; }
+.caja-horario__etiqueta--titulo { letter-spacing: .16em; margin-bottom: 12px; }
+.caja-horario__nombre { font: 700 19px/1.3 var(--fuente); color: var(--azul); text-wrap: balance; }
+/* El ::after cubre la caja entera, así se pincha toda sin anidar enlaces.
+   Es el mismo recurso de las tarjetas de aviso. */
+.caja-horario__enlace { color: inherit; }
+.caja-horario__enlace::after { content: ""; position: absolute; inset: 0; border-radius: var(--radio); }
+.caja-horario__enlace:hover, .caja-horario__enlace:focus-visible { color: var(--azul-medio); }
+/* Las horas, debajo del nombre y con aire por delante: son el dato que se
+   viene a buscar y tienen que leerse sin leer. */
+.caja-horario__misas { display: flex; flex-direction: column; gap: 2px; margin-top: 14px; }
+.caja-horario__misa { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.caja-horario__dia { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); }
+.caja-horario__hora {
   font: 600 24px/1.1 var(--fuente);
   color: var(--azul);
   font-variant-numeric: lining-nums tabular-nums;
 }
-.horario__datos { margin-top: 12px; }
-.horario__especiales { margin-top: 18px; border-top: 1px solid var(--borde); padding-top: 18px; }
-.horario__especiales-lista { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
-.horario__acciones { margin-top: 16px; display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: center; }
+.caja-horario__lugar {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-top: 14px;
+  font: 400 15px/1.5 var(--fuente); color: var(--texto-3);
+}
+.caja-horario__lugar i { font-size: 20px; color: var(--celeste); line-height: 1.2; flex: none; }
+.caja-horario__especiales { margin-top: 18px; border-top: 1px solid var(--borde); padding-top: 18px; }
+.caja-horario__especiales-lista { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
+/* Dentro de la caja ancha, dos columnas: a la izquierda el horario y la
+   dirección, a la derecha las celebraciones especiales. Apiladas dejaban
+   los dos tercios derechos de una caja de 1368px en blanco. */
+@media (min-width: 1024px) {
+  .caja-horario--ancha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+  .caja-horario--ancha > :not(.caja-horario__especiales) { grid-column: 1; }
+  .caja-horario--ancha .caja-horario__especiales {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin-top: 0;
+    border-top: 0;
+    border-left: 1px solid var(--borde);
+    padding: 2px 0 2px clamp(28px, 3vw, 44px);
+  }
+}
+@media (max-width: 1023px) {
+  .rejilla-horarios { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 660px) {
-  /* Apilado, la hora vuelve a la izquierda: alineada a la derecha y sola en
-     su línea quedaba colgando lejos del nombre al que pertenece. */
-  .horario { padding: 18px 20px 20px; }
-  .horario__misas { align-items: flex-start; margin-top: 4px; }
+  /* En una columna, «ancha» ya no puede abarcar dos. */
+  .rejilla-horarios { grid-template-columns: 1fr; }
+  .caja-horario--ancha { grid-column: span 1; }
 }
 
 .tarjeta-horario { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
@@ -1766,11 +1806,11 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
    son personas de mediana edad y jóvenes. Eso permite movimiento, siempre que
    sea corto, con una sola curva y respetando a quien pide menos animación.
    -------------------------------------------------------------------------- */
-.tarjeta, .ficha, .acceso, .aviso-tarjeta, .sacerdote, .horario, .grupo, .paso, .aparte {
+.tarjeta, .ficha, .acceso, .aviso-tarjeta, .sacerdote, .caja-horario, .grupo, .paso, .aparte {
   transition: box-shadow .24s var(--curva), transform .24s var(--curva);
 }
 .tarjeta:hover, .ficha:hover, .acceso:hover, .aviso-tarjeta:hover,
-.sacerdote:hover, .horario:hover, .grupo:hover,
+.sacerdote:hover, .grupo:hover,
 .acceso:focus-within, .aviso-tarjeta:focus-within {
   box-shadow: var(--sombra-alta);
   transform: translateY(-3px);
@@ -2279,7 +2319,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
       abre. Ellos usan scale(1.02) con 300ms. Las piezas grandes solo suben,
       sin crecer: un bloque de media pantalla creciendo marea. */
 .acceso, .proxima, .aviso-tarjeta, .tarjeta, .grupo,
-.comunidad, .ficha, .sacerdote, .horario {
+.comunidad, .ficha, .sacerdote, .caja-horario {
   transition: transform .3s var(--curva), box-shadow .3s var(--curva);
 }
 .acceso:hover, .proxima:hover, .aviso-tarjeta:hover, .tarjeta:hover, .grupo:hover,
@@ -2287,7 +2327,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   transform: translateY(-4px) scale(1.02);
   box-shadow: var(--sombra-alta);
 }
-.comunidad:hover, .ficha:hover, .sacerdote:hover, .horario:hover {
+.comunidad:hover, .ficha:hover, .sacerdote:hover,
+.caja-horario:has(.caja-horario__enlace):hover,
+.caja-horario:has(.caja-horario__enlace:focus-visible) {
   transform: translateY(-4px);
   box-shadow: var(--sombra-alta);
 }

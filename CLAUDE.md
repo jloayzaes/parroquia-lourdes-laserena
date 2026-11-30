@@ -681,31 +681,42 @@ también el de la barra.
 
 ## Horarios
 
-**La sección «Horarios por templo» es un listado, no fichas con fotografía.**
-Cambió el 29 de noviembre de 2026, y los números del antes explican por qué:
-las siete fichas medían **2.588px**, de los que **1.871 eran fotografía** —el
-**47 % del alto de la página entera**— y la página pedía **4,2 pantallas** de
-desplazamiento. Quien entra a Horarios viene a ver una hora.
+**La sección «Horarios por templo» es una rejilla de cajas**
+(`.rejilla-horarios`), y cada caja **es un enlace entero** a su comunidad en
+Capillas. Ha tenido tres formas en un día, y las medidas explican por qué:
 
-Peor aún: **eran las mismas seis fotografías que ya están en Capillas**, a un
-clic de distancia. No era contenido, era duplicación.
+| Forma | Bloque | Página |
+|---|---|---|
+| Siete fichas con fotografía | 2.588px (1.871 de foto) | 4,2 pantallas |
+| Listado a todo el ancho | 1.521px | 3,2 pantallas |
+| **Rejilla de cajas** | **564px** | **2,2 pantallas** |
 
-Hoy el bloque mide **1.521px** y la página **3,2 pantallas**. Las fotos no se
-borraron del sitio: siguen en Capillas, que es la página que existe para
-presentar cada comunidad.
+**El cambio de fondo no es de tamaño sino de reparto: la caja no cuenta la
+comunidad, la anuncia.** Nombre, hora y dónde queda; la foto, la historia y
+el mapa están en Capillas, a un clic, y por eso la caja entera se pincha.
 
-**La hora va en 24px arriba a la derecha** (`.horario__hora`), el mismo
-tratamiento que en las fichas de Capillas: es el dato que se viene a buscar y
-así se lee sin leer. Como todas las filas lo alinean a la derecha, las siete
-horas quedan en columna y se recorren de un vistazo. **Encoger esa cifra
-deshace la mejora.**
+**La caja se pincha sin anidar enlaces**, con el `::after` del nombre
+cubriéndola, igual que las tarjetas de aviso. Si alguna vez se agrega otro
+enlace dentro de una caja, hay que levantarlo con `position: relative` o
+quedará debajo de esa capa.
 
-Bajo 660px la hora vuelve a la izquierda: alineada a la derecha y sola en su
-línea quedaba colgando lejos del nombre al que pertenece.
+**La parroquia es la excepción y ocupa la fila entera** (`grid-column: 1 /
+-1`). No tiene ficha en Capillas —esa página presenta el santuario y las
+cinco capillas—, así que **no enlaza y no se levanta al pasar por encima**:
+una caja que se mueve promete que se pincha. Lleva dentro sus celebraciones
+especiales, en una segunda columna a partir de 1024px; apiladas dejaban dos
+tercios de una caja de 1368px en blanco, y la caja bajó de 398 a 211px.
 
-**Las clases `.templo*` se retiraron enteras**, HTML y CSS: eran 28 reglas y
-ya no las usaba ninguna página. Si alguna vez vuelve la ficha con fotografía,
-hay que recuperarlas del historial, no reinventarlas a medias.
+Se probó darle `span 2` en vez de la fila entera y **no sirve**: las celdas
+de una misma fila igualan altura, así que la caja que le quedaba al lado se
+estiraba a 398px para 148 de contenido.
+
+**La hora va en 24px** (`.caja-horario__hora`), el mismo tratamiento que en
+Capillas: es el dato que se viene a buscar. Encogerlo deshace la mejora.
+
+**Las clases `.templo*` y `.horario*` se retiraron enteras**, HTML y CSS. Si
+alguna vez vuelve una de esas formas, hay que recuperarla del historial, no
+reinventarla a medias.
 
 ## Evangelio del día
 
