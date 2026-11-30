@@ -311,13 +311,17 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
 }
 .menu__abrir { display: none; }
 
-/* El hueco bajó de 30 a 24 al entrar el noveno botón. Con 30 la fila medía
-   954px y en 1024 quedaban 22 de holgura: cualquier rótulo que creciera la
-   partía. Con 24 mide 906 y sobran 70. **Se bajó el hueco en vez de subir el
-   quiebre a propósito**: el quiebre está en 1024 porque una tableta en
-   horizontal mide exactamente eso, y subirlo volvería a esconder el menú
-   justo ahí. Al agregar o renombrar un botón hay que volver a medir. */
-.menu__lista { display: flex; gap: 24px; white-space: nowrap; }
+/* El hueco volvió a 30. Había bajado a 24 el 30 de noviembre de 2026, cuando
+   entró el noveno botón y la fila llegó a 954px dejando 22 de holgura en
+   1024; ese mismo día «Servicios y trámites» pasó a llamarse «Servicios» y
+   la fila cayó a 833, así que el apretón ya no hacía falta. Con 30 mide
+   881px y en 1024 sobran 95.
+   **Al agregar o renombrar un botón hay que volver a medir**: se suma el
+   ancho de los `.menu__item` más los huecos y se compara con el ancho de
+   pantalla menos 48 de canaleta. Si deja de caber, lo primero que se toca es
+   este hueco, no el quiebre: el quiebre está en 1024 porque una tableta en
+   horizontal mide eso, y subirlo volvería a esconder el menú justo ahí. */
+.menu__lista { display: flex; gap: 30px; white-space: nowrap; }
 .menu__item { position: relative; flex: none; }
 
 .menu__enlace {
@@ -378,7 +382,7 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
 }
 /* Rótulo de grupo dentro de un desplegable. Nació al bajar el menú de diez
    botones a ocho: Capillas entró en «Nuestra parroquia» y Certificados en
-   «Servicios y trámites», y un desplegable con dos temas dentro necesita
+   «Servicios», y un desplegable con dos temas dentro necesita
    decir dónde empieza el segundo.
 
    Es un ENLACE de verdad —lleva a su página, que si no quedaría

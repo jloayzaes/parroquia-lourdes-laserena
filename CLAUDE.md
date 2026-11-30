@@ -48,13 +48,17 @@ precio de no tener build. Cualquier cambio en un elemento compartido —un dato 
 contacto, un ítem del menú, el pie— hay que aplicarlo en **las trece**, no en una.
 
 El menú tiene **nueve botones**: Inicio · Nuestra parroquia ▾ · Horarios ·
-**Calendario** · Sacramentos ▾ · Pastorales ▾ · Servicios y trámites ▾ ·
+**Calendario** · Sacramentos ▾ · Pastorales ▾ · **Servicios** ▾ ·
 **Certificados** · Avisos.
+
+**Se llama «Servicios», a secas.** Era «Servicios y trámites» hasta el 30 de
+noviembre de 2026 y la parroquia lo acortó. De paso la fila del menú bajó de
+905 a 834px, así que en 1024 hay 142px de holgura en vez de 71.
 
 **El orden lo fijó la parroquia el 30 de noviembre de 2026**: Pastorales junto
 a Sacramentos —lo que se celebra y quiénes lo sostienen— y Certificados justo
 antes de Avisos. `.menu__item--derecha` pasó con ese cambio de Pastorales a
-**Servicios y trámites**, que es el desplegable que quedó más a la derecha:
+**Servicios**, que es el desplegable que quedó más a la derecha:
 esa clase ancla el panel por su canto derecho para que no se salga, así que
 **al reordenar el menú hay que moverla al último desplegable**. Calendario va detrás de Horarios a propósito: uno
 es lo que se repite cada semana y el otro lo que pasa este mes.
@@ -90,14 +94,15 @@ lo pidió más discreto—, así que no volver a agregarle caja, color propio ni
 Cuando está activo sigue la regla general: celeste con subrayado inset.
 
 **El menú es horizontal hasta 1024px, no hasta 1180.** Con nueve botones y
-el hueco en 24px la fila mide **905px**, así que en 1024 quedan 976 de sitio
-y **71px de holgura**.
+el hueco en 30px la fila mide **881px**, así que en 1024 quedan 976 de sitio
+y **95px de holgura**.
 
-**El hueco bajó de 30 a 24 al entrar el noveno botón**, y eso fue deliberado:
-con 30 la fila medía 954 y sobraban 22px, que cualquier rótulo un poco más
-largo se come. Se bajó el hueco **en vez de subir el quiebre** porque el
-quiebre está en 1024 justamente porque una tableta en horizontal mide eso, y
-subirlo volvería a esconder el menú ahí. El quiebre estaba en 1180 por costumbre, no por medida: incluso
+El hueco llegó a bajar a 24 el día que entró el noveno botón, cuando la fila
+medía 954 y sobraban 22px. Al acortar «Servicios y trámites» a «Servicios»
+esa misma tarde la fila cayó a 833 y el apretón dejó de hacer falta, así que
+volvió a 30. **Si alguna vez deja de caber, lo primero que se toca es el
+hueco, no el quiebre**: el quiebre está en 1024 justamente porque una tableta
+en horizontal mide eso, y subirlo volvería a esconder el menú ahí. El quiebre estaba en 1180 por costumbre, no por medida: incluso
 con los diez botones de antes la fila cabía desde 1014px, de modo que entre
 1015 y 1179 se escondía tras la hamburguesa un menú que cabía entero. Esa
 franja no es rara —una tableta en horizontal son 1024— y esconder los
@@ -988,8 +993,8 @@ Las tres columnas usan ahora **155, 212 y 180** de los 212px de la fila, en
 vez de 111, 212 y 65.
 
 **Los rótulos de «En el sitio» van cortos a propósito** —«Servicios»,
-«Capillas»— aunque en el menú se llamen «Servicios y trámites» y «Capillas y
-Santuario»: la columna es angosta y ahí el nombre largo parte en dos líneas.
+«Capillas»— aunque en el menú el segundo se llame «Capillas y Santuario»: la
+columna es angosta y ahí el nombre largo parte en dos líneas.
 Y van en **dos columnas**, porque ocho enlaces en una sola estiraban el pie
 266px.
 
