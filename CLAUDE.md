@@ -1183,6 +1183,31 @@ portada se ojea, así que van tres **tarjetas verticales de la misma altura**
 líneas y el enlace anclado abajo con `margin-top: auto`. La ficha horizontal
 dejaba huecos grandes, porque los avisos tienen largos muy distintos.
 
+**Las dos páginas están hechas para que un solo aviso no deje un hueco**, que
+es lo normal: hoy hay uno vigente. En `avisos.html` la rejilla es de **una
+tarjeta por fila** —dos columnas dejaban 669px en blanco al lado— y en la
+portada la rejilla va **centrada**, no pegada a la izquierda. Ojo con eso
+último: `justify-content` estaba declarado **dos veces en la misma regla**,
+`center` primero y `start` después, y ganaba el de abajo.
+
+**La tarjeta de `avisos.html` se corta en 952px y no ocupa la fila entera**:
+380 de fotografía y 572 de columna de texto, que con los 60 de relleno dejan
+justo los 512px del tope de medida del párrafo —64 caracteres por línea—. A
+todo el ancho sobraban 500px de blanco a la derecha del texto, que es el
+hueco de la rejilla de dos columnas movido de sitio. **Si se ensancha la
+tarjeta hay que subir el tope de `.aviso p` a la vez.**
+
+Se apila en **940px**, antes que el quiebre de teléfono: la cuenta es 450 de
+párrafo para no bajar de 55 caracteres, más 60 de relleno y 380 de foto, más
+48 de canaleta.
+
+La fotografía pasó de 200×152 a **380 de ancho por el alto entero de la
+tarjeta**, y por eso la página creció de 1.813 a 2.045px: se exportan a 800px
+y se estaban enseñando a un cuarto de eso.
+
+**`.aviso-destacado` se retiró entero**, CSS incluido: no lo usaba ninguna
+página.
+
 La tarjeta entera se puede pinchar sin anidar enlaces: el enlace del pie lleva
 un `::after` que cubre la tarjeta. Si se agrega otro enlace dentro de la
 tarjeta, quedará tapado por ese `::after` — hay que dejarlo fuera o levantarlo
@@ -1375,6 +1400,15 @@ en una franja angosta, así que conviene centrarla en el elemento reconocible
 Peso: JPEG con calidad 80, entre 50 y 110 KB por archivo.
 
 Exportar al doble de la medida indicada (retina) y comprimir.
+
+**Y ojo con la orientación EXIF, que es un falso visto.**
+`aviso-uno-por-ciento.jpg` guardaba 800×600 con la etiqueta de orientación 6,
+así que Pillow leía 800×600 —y la comprobación daba por buena la medida
+declarada— mientras el navegador la rotaba y pintaba 600×800. La tarjeta se
+estiraba a 1.077px de alto sin que nada avisara. **La comprobación tiene que
+pasar la imagen por `ImageOps.exif_transpose()` antes de medirla**, y al
+incorporar una fotografía conviene hornear la rotación en los píxeles y
+borrar el EXIF, que es lo que se hizo con esa.
 
 **El `width`/`height` del `<img>` tiene que ser la medida REAL del archivo.**
 No es decoración: es lo que reserva el hueco mientras la foto carga, y si

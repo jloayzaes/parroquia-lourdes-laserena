@@ -1075,7 +1075,20 @@ strong, .fuerte { font-weight: 600; }
 
 /* Rejilla de avisos. Con dos columnas, cada ficha es foto de 200px + texto,
    así que necesita ancho: bajo 1180px pasa a una sola columna. */
-.rejilla--avisos { grid-template-columns: 1fr 1fr; gap: 30px; }
+/* --- Avisos: una tarjeta por fila ----------------------------------------
+   Eran dos columnas, y el día que queda un solo aviso vigente —que es hoy—
+   la rejilla deja **669px de hueco** al lado. Un aviso por fila no tiene ese
+   problema con uno ni con seis, y es además la maqueta que mejor se lee del
+   sitio: la misma de Capillas.
+
+   De paso la fotografía pasa de **200x152 a 340 de ancho por el alto entero
+   de la tarjeta**. Las fotos de aviso se exportan a 800px y se estaban
+   enseñando a un cuarto de eso.
+
+   **La tarjeta no se levanta al pasar por encima**, porque no se pincha
+   entera: el enlace es la flecha de abajo. Una caja que se mueve promete que
+   se pincha. */
+.rejilla--avisos { grid-template-columns: minmax(0, 952px); gap: 24px; }
 
 /* --- Avisos de la portada: tres tarjetas verticales parejas --------------
    En la portada los avisos no se leen enteros, se ojean. Por eso van en
@@ -1086,8 +1099,16 @@ strong, .fuerte { font-weight: 600; }
    aviso solo quedaba en un tercio del ancho con dos huecos al lado. Con el
    tope de 440px cada tarjeta conserva su medida y la fila se llena desde la
    izquierda, haya los que haya. */
+/* `justify-content: center` no es decorativo: con tres avisos la rejilla se
+   llena y no cambia nada, pero con uno o dos —que es lo normal— los deja
+   centrados en vez de pegados a la izquierda con el resto en blanco. */
+/* `justify-content: center` y no `start`: con tres avisos la rejilla se llena
+   y da igual, pero con uno o dos —que es lo normal— `start` los dejaba
+   pegados a la izquierda con el resto de la banda en blanco. Estaba declarado
+   dos veces en esta misma regla, `center` primero y `start` después, y ganaba
+   el de abajo; ojo con eso al editarla. */
 .avisos-portada { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 440px));
-  justify-content: start; gap: 26px; align-items: stretch; }
+  justify-content: center; gap: 26px; align-items: stretch; }
 .aviso-tarjeta {
   position: relative;
   display: flex;
@@ -1123,19 +1144,39 @@ strong, .fuerte { font-weight: 600; }
    La antigua es un escaneo de baja resolución, así que no se amplía más. */
 .par-historico { max-width: 900px; }
 .par-historico img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.aviso { display: flex; gap: 20px; text-align: left; }
-/* object-fit recorta la foto al hueco sin deformarla; los marcadores <div> lo ignoran. */
-.aviso__foto { width: 200px; height: 152px; flex: none; object-fit: cover; }
+.aviso {
+  display: grid;
+  /* 380 de foto y 572 de columna de texto, que con los 60 de relleno dejan
+     justo los 512px del tope de medida del párrafo. **La tarjeta se corta en
+     952px y no ocupa la fila entera**: a todo el ancho el párrafo dejaba
+     500px de blanco a su derecha, que es el mismo hueco de la rejilla de dos
+     columnas movido de sitio. Si se ensancha la tarjeta hay que subir el tope
+     de `.aviso p` a la vez, y sin pasar de 75 caracteres por línea. */
+  grid-template-columns: 380px minmax(0, 1fr);
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  text-align: left;
+}
+/* Sin fotografía la tarjeta ocupa una sola columna: un hueco vacío al lado
+   del texto se lee como una imagen que no cargó. */
+.aviso:not(:has(.aviso__foto)) { grid-template-columns: 1fr; }
+/* object-fit recorta la foto al hueco sin deformarla. Alto mínimo para que
+   un aviso corto no la deje en una franja. */
+.aviso__foto { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.aviso__cuerpo { padding: 26px 30px 28px; }
 .aviso__fecha { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); margin-bottom: 8px; }
 .aviso__titulo { font: 700 21px/1.25 var(--fuente); color: var(--azul); margin-bottom: 8px; }
 .aviso p { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 32em; }
-
-.aviso-destacado {
-  background: var(--celeste-claro);
-  padding: 34px 36px;
-  display: flex;
-  align-items: flex-start;
-  gap: 26px;
+.aviso .enlace-flecha { margin-top: 16px; display: inline-block; }
+/* Se apila en 940 y no en el quiebre de teléfono. La cuenta: el párrafo
+   necesita unos 450px para no bajar de 55 caracteres por línea, más 60 de
+   relleno y 380 de foto son 890 de tarjeta, más 48 de canaleta, 938. Debajo
+   de eso la columna de texto se estrecha más de la cuenta. */
+@media (max-width: 940px) {
+  .aviso { grid-template-columns: 1fr; }
+  .aviso__foto { height: 220px; min-height: 0; }
 }
 
 .lugar__filas { display: flex; flex-direction: column; gap: 10px; font: 400 16px/1.65 var(--fuente); color: var(--texto); }
@@ -2024,9 +2065,12 @@ strong, .fuerte { font-weight: 600; }
      mantiene a la izquierda en escritorio aquí lo dejaría en 156px. */
   .banda-patrona__contenido { max-width: none; }
 
-  .aviso { flex-direction: column; gap: 14px; }
-  .aviso__foto { width: 100%; height: 180px; }
-  .aviso-destacado { flex-direction: column; gap: 20px; padding: 28px 24px; }
+  /* La tarjeta era flex y ahora es rejilla: apilar es una columna, no una
+     dirección. Sin esto la columna de 380px de la foto se sale de un
+     teléfono de 343. */
+  .aviso { grid-template-columns: 1fr; }
+  .aviso__foto { width: 100%; height: 200px; min-height: 0; }
+  .aviso__cuerpo { padding: 20px 22px 24px; }
 
   .bloque--sup { padding-top: 48px; }
   .bloque--sup-corto { padding-top: 40px; }
