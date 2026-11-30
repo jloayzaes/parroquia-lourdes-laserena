@@ -10,7 +10,11 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **39 datos**.
+Total pendiente: **41 datos**.
+
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 40,
+más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
+ficha sino una pieza de diseño.)*
 
 ## Imágenes — 1 dato
 
@@ -57,9 +61,11 @@ Total pendiente: **39 datos**.
 - **Solista Pilar Ángel**: Descripción del grupo.
 - **Taller de Oración Ignacio Larrañaga**: Descripción del grupo.
 
-## Calendario · `calendario.html` — 4 datos
+## Calendario · `calendario.html` — 6 datos
 
+- **I Domingo de Adviento**: Lugar de la celebración.
 - **Inmaculada Concepción de la Virgen María**: Lugar de la celebración.
 - **Misa de Nochebuena**: Lugar de la celebración.
 - **Natividad del Señor**: Lugar de la celebración.
 - **Nuestra Señora de Guadalupe**: Lugar de la celebración.
+- **San Andrés Apóstol**: Lugar de la celebración.
