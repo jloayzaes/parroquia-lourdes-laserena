@@ -1228,21 +1228,46 @@ strong, .fuerte { font-weight: 600; }
    **Al incorporar una portada nueva hay que pedirla de 1600 de ancho.** La
    columna la enseña a 380, así que sobran píxeles para pantalla retina; lo
    que no se puede es agrandarla al exportar, que ya se probó y se notó. */
+/* **La pieza va enmarcada, no sangrada**, y eso se corrigió al verla: una
+   imagen a sangre tiene que llegar a un borde por cada lado que toca, y esta
+   sangraba por la izquierda y por arriba pero **terminaba a media tarjeta**,
+   de modo que su canto de abajo quedaba flotando y el listado le nacía
+   encima. Sangrarla entera no se puede —habría que recortarla al alto de la
+   columna— así que se enmarca: márgenes del mismo ritmo que el texto y un
+   filete que diga dónde acaba.
+
+   **El filete no es decoración.** Las dos piezas claras —la Caja y el 1 %—
+   son casi blancas por el canto, así que sobre la tarjeta blanca se
+   disolvían y no se veía dónde terminaba la imagen. (Es al revés que el
+   banner del 1 % de la portada, que se apoya en el crema de su propia
+   campaña y por eso va sin filete ni redondeo.)
+
+   **La columna mide 410 y la pieza 380, que es justo el ancho de la columna
+   izquierda del detalle**: así el canto derecho de la imagen cae en la misma
+   vertical que el de la lista de abajo. */
 .aviso__portada {
-  width: 100%;
+  width: calc(100% - 30px);
   height: auto;
+  margin: 26px 0 0 30px;
   align-self: start;
   display: block;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
 }
 
 /* El detalle es hermano del cuerpo, no hijo, y ocupa la fila entera por
    debajo de la portada y del encabezado. Dentro de `.aviso__cuerpo` habría
    quedado encerrado en la columna de texto, que es justo lo que no sirve:
    la lista de la caja y la cuenta necesitan ir una al lado de la otra. */
+/* Apilado, el relleno de abajo del cuerpo y el de arriba del detalle se
+   sumaban: 44px de hueco entre la bajada y el primer rótulo. Pesa dos clases
+   y le gana a la regla del quiebre de teléfono venga donde venga. */
+.aviso__cuerpo:has(+ .aviso__dos) { padding-bottom: 0; }
+.aviso--portada { grid-template-columns: 410px minmax(0, 1fr); }
 .aviso__dos {
   grid-column: 1 / -1;
   display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px;
-  padding: 0 30px 28px;
+  padding: 24px 30px 28px;
   align-items: start;
 }
 .aviso__dos .datos-icono { margin-top: 8px; }
@@ -1290,7 +1315,7 @@ strong, .fuerte { font-weight: 600; }
      apilada vuelve a ser la banda a todo el ancho que se quiso evitar.
      Va en porcentaje para que encoja con la tarjeta. Tiene que ir
      DESPUÉS de la regla de arriba: las dos pesan igual y gana la última. */
-  .aviso--portada { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
+  .aviso--portada { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); }
 }
 
 .lugar__filas { display: flex; flex-direction: column; gap: 10px; font: 400 16px/1.65 var(--fuente); color: var(--texto); }
@@ -2193,7 +2218,10 @@ strong, .fuerte { font-weight: 600; }
   .aviso { grid-template-columns: 1fr; }
   .aviso__foto { width: 100%; height: 200px; min-height: 0; }
   .aviso__cuerpo { padding: 20px 22px 24px; }
-  .aviso__dos { padding: 0 22px 24px; }
+  .aviso__dos { padding: 20px 22px 24px; }
+  /* Apilada, la pieza ya no tiene columna al lado: se enmarca por los dos
+     costados, con el mismo margen que el texto. */
+  .aviso__portada { width: calc(100% - 44px); margin: 22px 22px 0; }
 
   .bloque--sup { padding-top: 48px; }
   .bloque--sup-corto { padding-top: 40px; }

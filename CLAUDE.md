@@ -1292,7 +1292,9 @@ columna de 380 mide **214**.
 |---|---|---|---|---|
 | Portada como banda | 1.063 | 940 | 345 | 4.096px · 4,55 pantallas |
 | Detalle plegado *(descartado)* | 715 | 688 | 345 | 3.094 · 3,44 |
-| **Portada al costado** | **623** | **527** | **372** | **2.707 · 3,01** |
+| **Portada al costado** | **674** | **578** | **398** | **2.835 · 3,15** |
+
+En el teléfono, de 6,76 a **5,72 pantallas**.
 
 **Lo que se ahorra no es solo la diferencia de la imagen.** Al costado, el
 encabezado —fecha, título y bajada— comparte fila con ella en vez de ir
@@ -1308,6 +1310,26 @@ demasiado grande, conviene preguntar qué parte.**
 Tiene que serlo para poder ocupar la fila entera por debajo de la portada y
 del encabezado; dentro del cuerpo quedaría encerrado en la columna de texto,
 y sus dos columnas —los trece productos y la cuenta bancaria— no caben ahí.
+
+**La pieza va enmarcada, no sangrada**, y eso se corrigió al verla montada.
+Una imagen a sangre tiene que llegar a un borde por cada lado que toca, y
+esta sangraba por la izquierda y por arriba pero **terminaba a media
+tarjeta**: su canto de abajo quedaba flotando y el listado le nacía encima.
+Sangrarla entera obligaría a recortarla al alto de la columna, que es
+justamente lo que no se puede, así que se enmarca —márgenes del mismo ritmo
+que el texto y un filete que diga dónde acaba—.
+
+**El filete no es decoración.** Dos de las tres piezas, la Caja y el 1 %, son
+casi blancas por el canto, así que sobre la tarjeta blanca se disolvían y no
+se veía dónde terminaba la imagen. Es al revés que el banner del 1 % de la
+portada, que se apoya en el crema de su propia campaña y por eso va sin
+filete ni redondeo: **lo que decide no es la pieza, es el fondo sobre el que
+cae.**
+
+**La columna mide 410 y la pieza 380, que es justo el ancho de la columna
+izquierda del detalle**, de modo que el canto derecho de la imagen cae en la
+misma vertical que el de la lista de abajo. Apilada se enmarca por los dos
+costados, con el margen del texto.
 
 **La pieza se enseña entera, sin recortar**: `height: auto` y nada de
 `object-fit`, así que cada una manda su propia proporción. Las dos de
