@@ -737,6 +737,14 @@ así que no perdió un solo borde. El original sigue ahí por si se vuelve atrá
 Las tres llevan el mismo relieve que las cajas de horario —esquina redonda y
 sombra— y **no se levantan al pasar por encima**, porque no se pinchan.
 
+**Y usan por dentro el patrón de las tarjetas de acceso de la portada**: el
+ícono junto al título en vez de ocupando un renglón propio, y el día en línea
+compartida con la hora en vez de cada uno en su fila. Es exactamente la misma
+corrección que allá bajó la tarjeta de 338 a 220px, y aquí bajó las cajas de
+**377 a 257px sin quitar un solo dato**. Por eso `.acceso p.acceso__hora` y
+`.acceso p.acceso__lugar` llevan ahora también `.caja-otro`: es un patrón
+compartido, no dos parecidos.
+
 **Las clases `.templo*` y `.horario*` se retiraron enteras**, HTML y CSS. Si
 alguna vez vuelve una de esas formas, hay que recuperarla del historial, no
 reinventarla a medias.

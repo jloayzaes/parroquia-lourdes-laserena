@@ -615,11 +615,17 @@ strong, .fuerte { font-weight: 600; }
   background: var(--tono);
   border-radius: var(--radio);
   box-shadow: var(--sombra);
-  padding: 28px 28px 30px;
+  padding: 22px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
+/* Comparten el patrón de las tarjetas de acceso de la portada, y por el
+   mismo motivo por el que allá se adoptó: el ícono gastaba un renglón entero
+   para él solo y el día otro, encima de la hora. Junto al título y en línea
+   compartida, las tres cajas bajaron de 377 a 245px sin perder un dato. */
+.caja-otro .acceso__cabeza .titulo-tarjeta { font-size: 19px; }
+.caja-otro .acceso__lugar a { color: var(--azul-medio); font-weight: 600; }
 .caja-otro--crema { --tono: #F4EADA; }
 .caja-otro--oro { --tono: #F7EBCE; }
 .caja-otro--celeste { --tono: var(--celeste-claro); }
@@ -876,7 +882,8 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
   font: 600 13px/1.4 var(--fuente);
   color: var(--azul-medio);
 }
-.acceso p.acceso__hora {
+.acceso p.acceso__hora,
+.caja-otro p.acceso__hora {
   font: 600 24px/1.25 var(--fuente);
   color: var(--azul);
 }
@@ -885,7 +892,8 @@ img.ficha__foto { width: 100%; height: 100%; object-fit: contain; padding: 12px;
    se lee distinto del resto: con el rótulo arriba vuelve a alinearse. */
 .acceso__horario:has(br) { display: block; }
 /* El lugar acompaña al horario, no compite con él. */
-.acceso p.acceso__lugar {
+.acceso p.acceso__lugar,
+.caja-otro p.acceso__lugar {
   display: flex;
   align-items: center;
   gap: 9px;
