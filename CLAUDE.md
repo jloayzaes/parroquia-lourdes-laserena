@@ -1377,11 +1377,20 @@ por columna y no por fila) y `.lista-pasos`.
 Navidad traen su bajada impresa —«Prepararemos juntos la Navidad…», «Ven a
 cantarle al Niño Jesús…»— y estaban otra vez en el texto de la tarjeta.
 
-**En la portada del sitio el 1% conserva su fotografía**, no la pieza. Esa
-tarjeta recorta a 16/7 y la pieza perdería por los lados sus tres rótulos
-—«Sostén de nuestra parroquia y capillas», «Apoyo a la labor pastoral»,
-«Evangelización y vida comunitaria»—. Una pieza de campaña se enseña entera
-o no se enseña; para un recorte está la fotografía del templo.
+**En la portada del sitio las tres tarjetas llevan la pieza de su aviso**, y
+el 1% también desde el 1 de diciembre de 2026: se había quedado con la
+fotografía del templo y la parroquia lo notó. La `aviso-uno-por-ciento.jpg`
+ya no la usa ninguna página; se conserva en `assets/img/` por si vuelve a
+hacer falta.
+
+**Ahí sí se recorta, y hay que mirarlo pieza por pieza.** La tarjeta de la
+portada es un 16/7 de alto fijo, así que la pieza pierde por arriba y por
+abajo: **11 % de una 16:9** —la Caja y los Aguinaldos— y **6 % de una 2:1**
+—el 1 %—. Se comprobó recortándolas con Pillow a la proporción exacta de la
+tarjeta antes de publicarlas, y las tres conservan lo que hay que leer. Al
+entrar una pieza nueva conviene repetir esa comprobación: lo que esté muy
+pegado al canto de arriba o de abajo no sobrevive. **Es el único sitio donde
+la pieza se recorta**; en `avisos.html` se enseña entera.
 
 **Los datos de la cuenta van como texto, no como imagen.** La parroquia
 entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:
