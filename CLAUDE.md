@@ -681,7 +681,8 @@ también el de la barra.
   se entiende peor.
 
 - **El aviso de la barra superior se cambia con una herramienta**, no a mano.
-  Hoy lleva la Caja Navideña y **hay que quitarlo el 22 de diciembre**.
+  Hoy dice «Campaña Caja Navideña · hasta el 22 de diciembre» y **hay que
+  quitarlo el 22 de diciembre**.
 
   La herramienta estuvo rota desde la migración al sprite y nadie lo vio
   porque la barra llevaba meses sin aviso: ponía `<i class="ph-thin
@@ -692,8 +693,13 @@ también el de la barra.
   nada. Arreglada el 30 de noviembre: usa el símbolo del sprite y se ancla al
   comentario del hueco.
 
-  En el teléfono el aviso se lleva una línea propia: la barra pasa de 71 a
-  91px y la cabecera de 270 a 289. Es otra razón para sacarlo a tiempo.
+  **En el teléfono el aviso es caro.** La barra pasa de 71 a 110px y la
+  cabecera entera a 309, el 38 % de una pantalla de 812. Son 110 porque el
+  texto se parte en dos líneas: la parroquia pidió el 1 de diciembre de 2026
+  que dijera «Campaña Caja Navideña» y no solo «Caja Navideña», y esa palabra
+  cuesta 19px de alto en el teléfono (con el rótulo corto eran 91). **Antes
+  de alargar el aviso de la barra conviene medir el teléfono**, que es donde
+  se nota. Y es otra razón para sacarlo a tiempo.
 
   ```bash
   python3 herramientas/aviso-barra.py "Misa de Navidad · 24 de diciembre 20:00" "avisos.html#aviso-navidad"
