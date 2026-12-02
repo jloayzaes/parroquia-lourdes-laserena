@@ -1373,11 +1373,37 @@ como una, aunque esta venga después en el archivo. Hoy pregunta por `img`.
 que está en el menú y en el pie de las trece páginas. Se había puesto de
 relleno cuando la página tenía un solo aviso y se veía vacía.
 
+**El cuerpo de un aviso puede tener varios párrafos, y hasta el 1 de
+diciembre de 2026 ninguno lo tenía**: no había `margin` entre ellos y dos
+seguidos se leían como un bloque. Lo arregla `.aviso__cuerpo p + p`.
+
+**Un texto largo deja hueco bajo la pieza, y no hay manera limpia de
+evitarlo.** El texto de la Caja Navideña pasó a tres párrafos —462px— al
+lado de una pieza de 241, así que bajo la imagen quedan **221px de blanco**
+antes del detalle. Se probó **flotar la pieza** para que el texto la
+rodeara y **no sirve**: el párrafo lleva `max-width: 32em`, que fija su
+canto derecho, mientras la flotada le come el izquierdo, y la línea se
+quedaba en **108px**. Un texto que rodea una imagen necesita medida libre,
+y la medida libre de esta tarjeta son 111 caracteres por línea.
+
+Y agrandar la pieza tampoco cierra el hueco: cuanto más ancha es, más
+estrecha queda la columna de texto y más alto el texto. **No se cruzan a
+ningún ancho.** Si el hueco llega a molestar, lo que se toca es el largo
+del texto, no la maqueta.
+
 Piezas propias de estos avisos: `.aviso--portada`, `.aviso__portada` (la
 pieza entera, al costado), `.aviso__dos` (el detalle a dos columnas, que
 ocupa la fila entera porque el párrafo se corta en 32em y dejaría media
 tarjeta en blanco), `.lista-caja` (las trece cosas en dos columnas, llenadas
 por columna y no por fila) y `.lista-pasos`.
+
+**El texto de la Caja Navideña lo escribió la parroquia** y llegó el 1 de
+diciembre de 2026. Se publicó entero salvo tres cosas: los **emoji** —el
+sitio no usa ninguno, y los tres que traía ya los dicen sus propios
+patrones: la fecha es el rótulo celeste, la firma es el sitio entero—, la
+frase que repetía la bajada impresa en la pieza, y los dos rótulos, que
+pasaron de pregunta a etiqueta porque eso es `.etiqueta-dato`. El monto va
+publicado: es la excepción de las campañas con fecha de término.
 
 **Una frase que la portada ya dice no se repite debajo.** Las dos piezas de
 Navidad traen su bajada impresa —«Prepararemos juntos la Navidad…», «Ven a
@@ -1389,14 +1415,21 @@ fotografía del templo y la parroquia lo notó. La `aviso-uno-por-ciento.jpg`
 ya no la usa ninguna página; se conserva en `assets/img/` por si vuelve a
 hacer falta.
 
-**Ahí sí se recorta, y hay que mirarlo pieza por pieza.** La tarjeta de la
-portada es un 16/7 de alto fijo, así que la pieza pierde por arriba y por
-abajo: **11 % de una 16:9** —la Caja y los Aguinaldos— y **6 % de una 2:1**
-—el 1 %—. Se comprobó recortándolas con Pillow a la proporción exacta de la
-tarjeta antes de publicarlas, y las tres conservan lo que hay que leer. Al
-entrar una pieza nueva conviene repetir esa comprobación: lo que esté muy
-pegado al canto de arriba o de abajo no sobrevive. **Es el único sitio donde
-la pieza se recorta**; en `avisos.html` se enseña entera.
+**Y ahí tampoco se recorta, desde el 1 de diciembre de 2026.** La tarjeta
+era un 16/7 de alto fijo con `object-fit: cover`, así que la pieza perdía
+**el 11 % de una 16:9** —la Caja y los Aguinaldos— y **el 6 % de una 2:1**
+—el 1 %—, por arriba y por abajo. Se había comprobado con Pillow que las
+tres conservaban lo legible, y aun así la parroquia lo notó: «se ven
+cortados». Tenía razón, y el motivo es que **una pieza de campaña no es una
+fotografía**. En una foto se elige la franja y se acabó; una pieza lleva
+texto impreso hasta el canto, y el recorte se mete en lo que hay que leer.
+
+Hoy la regla es `aspect-ratio: auto; height: auto`, la misma de
+`avisos.html`: **cada pieza manda su propia proporción**. El precio son
+53px más de imagen en las dos 16:9 —de 185 a 238— y 27 en la 2:1, y que el
+título arranque 26px más abajo en unas tarjetas que en otras. El pie sí
+queda alineado, que lo ancla su `margin-top: auto`. Igualarlas obligaría a
+recortar otra vez o a dejar bandas.
 
 **Los datos de la cuenta van como texto, no como imagen.** La parroquia
 entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:

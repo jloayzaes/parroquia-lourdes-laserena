@@ -1202,6 +1202,10 @@ strong, .fuerte { font-weight: 600; }
 .aviso__fecha { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); margin-bottom: 8px; }
 .aviso__titulo { font: 700 21px/1.25 var(--fuente); color: var(--azul); margin-bottom: 8px; }
 .aviso p { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 32em; }
+/* Hasta el 1 de diciembre de 2026 ningún aviso tenía más de un párrafo, así
+   que esto no hacía falta y no estaba: dos seguidos se pegaban y se leían
+   como un bloque. */
+.aviso__cuerpo p + p { margin-top: 12px; }
 .aviso .enlace-flecha { margin-top: 16px; display: inline-block; }
 
 /* --- Aviso con portada ---------------------------------------------------
@@ -1245,6 +1249,12 @@ strong, .fuerte { font-weight: 600; }
    **La columna mide 410 y la pieza 380, que es justo el ancho de la columna
    izquierda del detalle**: así el canto derecho de la imagen cae en la misma
    vertical que el de la lista de abajo. */
+/* **Se probó flotarla para que el texto largo la rodeara y no dejara hueco
+   bajo ella, y no sirve.** El párrafo lleva `max-width: 32em`, que fija su
+   canto DERECHO, mientras la flotada le come el izquierdo: la línea se
+   quedaba en 108px. Un texto que rodea una imagen necesita medida libre, y
+   la medida libre de esta tarjeta son 111 caracteres por línea. Se queda en
+   rejilla, y el hueco que deje un texto largo es el precio. */
 .aviso__portada {
   width: calc(100% - 30px);
   height: auto;
@@ -2958,8 +2968,22 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 /* --- Avisos de la portada, más compactos ------------------------------- */
 /* La foto se llevaba la mitad de la tarjeta para tres líneas de texto, igual
-   que pasaba con las tarjetas de templo en Horarios. Baja de 16/10 a 16/7. */
-.aviso-tarjeta__foto { aspect-ratio: 16 / 7; height: auto; }
+   que pasaba con las tarjetas de templo en Horarios. Bajó de 16/10 a 16/7.
+
+   Y a partir del 1 de diciembre de 2026 **no recorta**: `16/7` con
+   `object-fit: cover` se comía el 11 % de una pieza 16:9 por arriba y por
+   abajo, y el 6 % de una 2:1. En una fotografía eso da igual —se elige la
+   franja y se acabó—, pero una pieza de campaña lleva TEXTO impreso hasta
+   el canto, así que el recorte se mete en lo que hay que leer. Es la misma
+   regla que en `avisos.html`: la pieza se enseña entera y **cada una manda
+   su propia proporción**.
+
+   El precio está medido y conviene tenerlo escrito: la tarjeta sube de 185
+   a 238px de imagen en las dos 16:9 y a 212 en la 2:1, así que el título
+   arranca 26px más abajo en unas que en otras. El pie sí queda alineado,
+   que lo ancla su `margin-top: auto`. Igualarlas obligaría a recortar o a
+   dejar bandas, que es justo lo que se vino a quitar. */
+.aviso-tarjeta__foto { aspect-ratio: auto; height: auto; }
 .aviso-tarjeta__cuerpo { padding: 18px 20px 20px; }
 .aviso-tarjeta__titulo { font-size: 17px; line-height: 1.3; margin-bottom: 8px; }
 .aviso-tarjeta__meta { margin-bottom: 8px; }
