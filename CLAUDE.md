@@ -1281,10 +1281,26 @@ la tarjeta de la portada lleve al aviso correcto.
 `avisos.html` lleva un comentario HTML con las instrucciones de copiar y pegar
 para quien edite sin ser programador: mantenerlo al día si cambia la estructura.
 
-Hay **tres avisos vigentes**: la Campaña Caja Navideña 2026, las Misas de
-Aguinaldos y el 1%. **Los tres llevan pieza de campaña**, entregada por la
-parroquia: las dos de Navidad el 30 de noviembre de 2026 y la del 1% ese
-mismo día, un poco más tarde.
+Hay **cuatro avisos vigentes**: la Solemnidad de la Inmaculada Concepción, la
+Campaña Caja Navideña 2026, las Misas de Aguinaldos y el 1%. **Los cuatro
+llevan pieza de campaña**, entregada por la parroquia: las dos de Navidad el
+30 de noviembre de 2026, la del 1% ese mismo día un poco más tarde, y la de
+la Inmaculada el 2 de diciembre.
+
+**Y la portada del sitio se queda en tres, porque la rejilla cabe tres.**
+`.avisos-portada` es `repeat(auto-fit, minmax(280px, 424px))` sobre una banda
+de 1.368px: con cuatro tarjetas el `auto-fit` sí abre cuatro columnas, pero de
+**322px**, y ahí la línea del texto baja a unos **34 caracteres**. Es justo lo
+que el cuerpo de 17px de esa tarjeta vino a evitar. Así que al entrar un
+cuarto aviso hay que sacar uno de la portada, y **el que sale es el 1 %**: de
+los cuatro es el único que ya tiene su propia franja a todo el ancho más
+arriba en esa misma página, así que no pierde presencia. Sigue entero en
+`avisos.html`. En el HTML quedó un comentario donde estaba su tarjeta.
+
+**La pieza de la Inmaculada es 2:1 y las dos de Navidad 16:9**, así que en la
+portada su imagen mide 212px y las otras 239: su título arranca **26px más
+arriba**. Es el precio ya documentado de no recortar las piezas, y el pie
+sigue alineado porque lo ancla su `margin-top: auto`.
 
 **La portada va al costado, en la columna de 380px**, la misma de la
 fotografía de un aviso normal. Estuvo unas horas como banda a todo el ancho
