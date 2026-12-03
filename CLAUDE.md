@@ -521,6 +521,35 @@ también el de la barra.
   dos columnas y bajaba un 25 %, pero es la página con mejor lectura del sitio
   y la parroquia prefirió conservarla. No reintentarlo.
 
+- **La parroquia va primera en Capillas, y no es una séptima comunidad.**
+  Entró el 3 de diciembre de 2026, a petición de la parroquia, y lo que lo
+  decidió fue algo que apareció solo: al enlazar los siete templos del aviso
+  de Navidad, seis fueron a su ficha de Capillas y el séptimo tuvo que irse a
+  una caja de Horarios. **Siete nombres y dos destinos** es la página diciendo
+  que faltaba una ficha; el `<h1>` de esa página, además, dice «Nuestras
+  comunidades», y la parroquia es una.
+
+  **La distinguen dos cosas, y ninguna es de color** —el sitio entero es un
+  azul en catorce claridades y repartirlo no crea jerarquía—: el rótulo
+  `.comunidad__rotulo` («Parroquia»), el mismo que lleva su caja en Horarios,
+  y sus **dos horarios de Misa** (`.comunidad__misas`), que no tiene ninguna
+  otra. Va arriba de las seis y con la misma caja: lo que la separa es lo que
+  dice, no una tarjeta distinta.
+
+  Su fotografía ya estaba: `templo-parroquia.jpg`, 920×600 —la medida exacta
+  de estas fichas—, sin uso desde que las fichas de Horarios perdieron la
+  foto. Su párrafo se resumió de `historia.html`, que es texto de la propia
+  parroquia, y el dato de contacto es **«Párroco»**, no «Coordinador».
+
+  **Con la ficha, dos enlaces cambiaron de destino**: el nombre de la
+  parroquia en el aviso de Navidad y en el calendario ya no va a Horarios sino
+  a `capillas.html#cap-parroquia`, y **la caja ancha de Horarios ya enlaza**,
+  que antes era la única que no lo hacía por no tener adónde. Con eso se fue
+  también el `id="hor-parroquia"`, que había durado un día.
+
+  Si alguna vez se quita, hay que deshacer esos dos enlaces: quedarían
+  apuntando a un ancla que no existe.
+
 - **Las seis comunidades son seis tarjetas iguales** (`.lista-comunidades` y
   `.comunidad`): caja blanca, fotografía a sangre por el lado izquierdo y la
   hora de Misa en 24px arriba a la derecha. Reemplazó en noviembre de 2026 a
@@ -774,9 +803,12 @@ enlace dentro de una caja, hay que levantarlo con `position: relative` o
 quedará debajo de esa capa.
 
 **La parroquia es la excepción y ocupa la fila entera** (`grid-column: 1 /
--1`). No tiene ficha en Capillas —esa página presenta el santuario y las
-cinco capillas—, así que **no enlaza y no se levanta al pasar por encima**:
-una caja que se mueve promete que se pincha. Lleva dentro sus celebraciones
+-1`). **Desde el 3 de diciembre de 2026 enlaza como las demás**, a
+`capillas.html#cap-parroquia`: hasta entonces era la única que no lo hacía,
+y el motivo era que no tenía ficha adonde llevar. Ya la tiene. El `::after`
+del nombre cubre la caja entera, columna de celebraciones especiales
+incluida, y el gesto de levantarse se enciende solo, porque lo gobierna
+`.caja-horario:has(.caja-horario__enlace)`. Lleva dentro sus celebraciones
 especiales, en una segunda columna a partir de 1024px; apiladas dejaban dos
 tercios de una caja de 1368px en blanco, y la caja bajó de 398 a 211px.
 
@@ -1376,9 +1408,10 @@ tocar los dos. Son siete templos el 24 —de 18:00 a 21:00— y uno solo el 25.
 **El nombre de cada templo lleva a su dirección**, en el aviso y en el
 calendario: `.enlace-lugar`, un enlace en azul medio con filete celeste.
 Las seis comunidades van a su ficha de Capillas (`capillas.html#cap-…`) y
-la parroquia a **`horarios.html#hor-parroquia`**, que es el `id` que se le
-puso a su caja ancha de Horarios —la parroquia no tiene ficha en Capillas,
-así que esa caja es su dirección—. **Va subrayado y no solo en azul**: con
+la parroquia a **`capillas.html#cap-parroquia`**, que es su ficha, la
+primera de esa página. *(Durante un día apuntó a un `id` de Horarios,
+porque la parroquia no estaba en Capillas; esa anomalía es justamente la
+que hizo que entrara.)* **Va subrayado y no solo en azul**: con
 catorce claridades del mismo azul, el color no alcanza a decir que algo se
 pincha. En el teléfono el relleno de `.misas-navidad` sube de 7 a 11 para
 que cada renglón llegue a los 44px táctiles.

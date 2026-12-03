@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=6b356b13">
+<link rel="stylesheet" href="assets/css/sitio.css?v=9da92038">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -179,13 +179,43 @@
     <section class="portada-seccion">
       <p class="antetitulo" style="margin-bottom:16px">Capillas y Santuario</p>
       <h1 class="titulo-portada">Nuestras <strong>comunidades</strong></h1>
-      <p class="bajada">La parroquia acompaña a un santuario y cinco capillas. Cada comunidad tiene su propia ficha con dirección, horarios y contacto.</p>
+      <p class="bajada">La parroquia, un santuario y cinco capillas. Cada comunidad tiene su propia ficha con dirección, horarios y contacto.</p>
     </section>
 
     <section class="bloque bloque--sup-corto">
       <h2 class="solo-lectores">Fichas de cada comunidad</h2>
 
       <div class="lista-comunidades">
+      <!-- La parroquia va primera y se distingue de las seis por el rótulo y
+           por sus dos horarios de Misa: es la parroquia, no una séptima
+           comunidad. Entró el 3 de diciembre de 2026, a petición de la
+           parroquia; hasta entonces esta página era solo del santuario y las
+           cinco capillas, y el nombre de la parroquia tenía que llevar a su
+           caja de Horarios porque aquí no había dónde. -->
+      <article class="comunidad" id="cap-parroquia">
+        <div class="comunidad__visual"><img class="comunidad__foto ampliable" src="assets/img/templo-parroquia.jpg" alt="Muro crema con alero de madera, un Cristo de metal y el nombre de la parroquia escritos sobre él, el campanario con su cruz a la izquierda y palmeras al costado" width="920" height="600"></div>
+        <div class="comunidad__cuerpo">
+          <div class="comunidad__encabezado">
+            <div>
+              <p class="comunidad__rotulo">Parroquia</p>
+              <h3 class="comunidad__nombre">Parroquia Nuestra Señora de Lourdes</h3>
+            </div>
+            <div class="comunidad__misas">
+              <p class="comunidad__misa"><span class="comunidad__dia">Martes a sábado</span><span class="comunidad__hora">19:00</span></p>
+              <p class="comunidad__misa"><span class="comunidad__dia">Domingos</span><span class="comunidad__hora">11:00</span></p>
+            </div>
+          </div>
+          <p class="comunidad__desc">Nació el 11 de mayo de 1961, en la entonces Población Juan Soldado, y su templo es desde 2014 la sede de la primera Capilla de Adoración Perpetua de la Arquidiócesis de La Serena. Aquí se celebra la Misa de martes a sábado y los domingos, y aquí funciona la Secretaría parroquial.</p>
+          <div class="comunidad__pie">
+            <ul class="datos-icono comunidad__datos">
+              <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Balmaceda 1596, La Serena</span></li>
+              <li><i class="ico" aria-hidden="true"><svg><use href="#i-user"></use></svg></i><span>Párroco: Pbro. Ariel Robledo Díaz</span></li>
+            </ul>
+            <a class="boton boton--pequeno" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Ver ubicación</a>
+          </div>
+        </div>
+      </article>
+
       <article class="comunidad" id="cap-santuario">
         <div class="comunidad__visual"><img class="comunidad__foto ampliable" src="assets/img/capilla-santuario.jpg" alt="Fachada clara con torre de techo cónico rojo, el nombre del santuario grabado sobre el pórtico y una palmera al costado" width="920" height="600" loading="lazy"></div>
         <div class="comunidad__cuerpo">

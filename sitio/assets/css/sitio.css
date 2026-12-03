@@ -1596,6 +1596,13 @@ strong, .fuerte { font-weight: 600; }
   gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--borde);
 }
 .comunidad__nombre { font: 700 21px/1.25 var(--fuente); color: var(--azul); }
+/* La parroquia va primera y tiene que leerse como la parroquia, no como una
+   séptima comunidad: es una sola parroquia con un santuario y cinco capillas.
+   La distinguen dos cosas, y ninguna es de color —el sitio entero es un azul
+   y repartirlo no crea jerarquía—: el rótulo de arriba, el mismo que lleva su
+   caja en Horarios, y sus DOS horarios de Misa, que no tiene ninguna otra. */
+.comunidad__rotulo { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); margin-bottom: 4px; }
+.comunidad__misas { display: grid; gap: 4px; justify-items: end; }
 .comunidad__misa { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
 .comunidad__dia { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); }
 .comunidad__hora { font: 600 24px/1.1 var(--fuente); color: var(--azul); }
@@ -2169,6 +2176,8 @@ strong, .fuerte { font-weight: 600; }
   .comunidad { grid-template-columns: 1fr; }
   .comunidad__foto, .comunidad__foto--sello { min-height: 0; height: min(220px, 46vw); }
   .comunidad__encabezado { flex-direction: column; gap: 8px; align-items: flex-start; }
+  /* Apilado, los dos horarios de la parroquia se alinean con el nombre. */
+  .comunidad__misas { justify-items: start; }
   .comunidad__cuerpo { padding: 22px 24px 20px; }
 
   /* La ficha de la parroquia deja de ocupar dos columnas, así que su foto
