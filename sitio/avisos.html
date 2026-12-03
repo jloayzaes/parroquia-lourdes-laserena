@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=50e4b9a0">
+<link rel="stylesheet" href="assets/css/sitio.css?v=c889ab95">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -274,6 +274,53 @@
           </div>
         </article>
 
+        <!-- Las Misas de Navidad. Va sin pieza de campaña —todavía no hay—, así
+             que la tarjeta se queda en una columna sola: lo hace la regla
+             .aviso:not(:has(img)). Si llega una pieza, se le agrega la clase
+             aviso--portada y la <img class="aviso__portada"> delante del
+             cuerpo, igual que en los tres de abajo. -->
+        <article class="aviso" id="aviso-misas-navidad">
+          <div class="aviso__cuerpo">
+            <p class="aviso__fecha"><time datetime="2026-12-24">Del 22 al 26 de diciembre</time></p>
+            <h3 class="aviso__titulo">Misas de Navidad</h3>
+            <p>La Nochebuena se celebra en los siete templos de la parroquia, cada uno a su hora, y el día de Navidad la Misa es una sola, en la parroquia. Aquí están todos los horarios.</p>
+          </div>
+          <div class="aviso__dos">
+            <div>
+              <p class="etiqueta-dato">Misas de Nochebuena · miércoles 24</p>
+              <ol class="misas-navidad">
+                <li><strong>18:00 hrs.</strong> Capilla Santiago Apóstol</li>
+                <li><strong>18:00 hrs.</strong> Capilla Sagrado Corazón de Jesús y María</li>
+                <li><strong>18:00 hrs.</strong> Capilla Jesús de la Misericordia</li>
+                <li><strong>19:00 hrs.</strong> Capilla San Joaquín y Santa Ana</li>
+                <li><strong>20:00 hrs.</strong> Santuario Santa Teresa de los Andes</li>
+                <li><strong>20:00 hrs.</strong> Capilla Corpus Christi</li>
+                <li><strong>21:00 hrs.</strong> Parroquia Nuestra Señora de Lourdes</li>
+              </ol>
+              <p class="aclaracion" style="margin-top:12px"><a href="capillas.html">Dónde queda cada templo <span aria-hidden="true">&rarr;</span></a></p>
+            </div>
+            <div>
+              <p class="etiqueta-dato">Navidad · jueves 25</p>
+              <ul class="datos-icono" style="margin-top:8px">
+                <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span><strong>11:00 hrs.</strong></span></li>
+                <li><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i><span>Parroquia Nuestra Señora de Lourdes</span></li>
+              </ul>
+              <p class="aclaracion" style="margin-top:10px">El día de Navidad no hay Misa en las capillas.</p>
+
+              <p class="etiqueta-dato" style="margin-top:22px">Retablo Navideño · martes 22</p>
+              <ul class="datos-icono" style="margin-top:8px">
+                <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span><strong>20:00 hrs.</strong> · Sede parroquial</span></li>
+                <li><i class="ico" aria-hidden="true"><svg><use href="#i-users-three"></use></svg></i><span>Lo presenta la Pastoral Juvenil Lourdes</span></li>
+              </ul>
+              <!-- FALTA: la fecha y la hora del Retablo en la Capilla Corpus Christi -->
+              <p class="aclaracion" style="margin-top:10px">Habrá una segunda presentación en la Capilla Corpus Christi, con fecha por confirmar.</p>
+
+              <p class="etiqueta-dato" style="margin-top:22px">Sábado 26</p>
+              <p class="aclaracion" style="margin-top:8px">Ese día no hay Misa en las comunidades: es la Fiesta de Nuestra Señora del Rosario de Andacollo.</p>
+            </div>
+          </div>
+        </article>
+
         <!-- AVISO CON PORTADA
              La portada la hace la parroquia para el sitio y va al costado, en
              la columna de 380px. Estuvo un dia como banda a todo el ancho de
@@ -441,6 +488,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=129b5315"></script>
+<script src="assets/js/sitio.js?v=eb2fc329"></script>
 </body>
 </html>

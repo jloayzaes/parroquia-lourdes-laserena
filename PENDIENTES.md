@@ -61,10 +61,9 @@ ficha sino una pieza de diseño.)*
 - **Solista Pilar Ángel**: Descripción del grupo.
 - **Taller de Oración Ignacio Larrañaga**: Descripción del grupo.
 
-## Calendario · `calendario.html` — 5 datos
+## Calendario · `calendario.html` — 4 datos
 
 - **I Domingo de Adviento**: Lugar de la celebración.
-- **Misa de Nochebuena**: Lugar de la celebración.
-- **Natividad del Señor**: Lugar de la celebración.
 - **Nuestra Señora de Guadalupe**: Lugar de la celebración.
 - **San Andrés Apóstol**: Lugar de la celebración.
+- **Retablo Navideño · Capilla Corpus Christi**: Fecha y hora de la segunda presentación.

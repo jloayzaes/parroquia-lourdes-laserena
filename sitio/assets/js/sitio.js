@@ -842,6 +842,17 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
   function iniciarProximas() {
     var caja = document.querySelector(".proximas[data-origen]");
     var pastilla = document.querySelector(".flotante");
+
+    /* Una píldora con data-fijo trae su texto escrito en el HTML —hoy, la de
+       las Misas de Navidad—, así que no espera a la lectura del calendario:
+       se vigila desde ya y sale de este camino. Si la petición falla, o si
+       no hay JavaScript, se queda visible, que es lo que tiene que pasar con
+       el aviso más importante del mes. */
+    if (pastilla && pastilla.hasAttribute("data-fijo")) {
+      vigilarPastilla(pastilla);
+      pastilla = null;
+    }
+
     if ((!caja && !pastilla) || typeof fetch !== "function") return;
     var origen = (caja && caja.getAttribute("data-origen")) || "calendario.html";
 
@@ -911,8 +922,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     caja.classList.add("proximas--con-datos");
   }
 
-  /* La píldora se esconde sobre el hero, donde taparía los botones de Misa, y
-     junto al pie, donde taparía los datos de contacto. */
+  /* Escribe en la píldora la actividad más próxima y la enciende. */
   function encenderPastilla(pastilla, acto) {
     var DIAS_BREVES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
     var MESES_BREVES = ["ene", "feb", "mar", "abr", "may", "jun",
@@ -921,7 +931,15 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
       DIAS_BREVES[(acto.fecha.getDay() + 6) % 7] + " " + acto.fecha.getDate() + " " +
       MESES_BREVES[acto.fecha.getMonth()] + " · " + acto.titulo;
     pastilla.hidden = false;
+    vigilarPastilla(pastilla);
+  }
 
+  /* La píldora se esconde sobre el hero, donde taparía los botones de Misa, y
+     junto al pie, donde taparía los datos de contacto.
+     Pone las dos clases a la vez porque las dos píldoras parten de sitios
+     opuestos: la de siempre nace apagada y se enciende con --visible, y la
+     de Navidad nace encendida y se apaga con --oculto. */
+  function vigilarPastilla(pastilla) {
     var pie = document.querySelector(".pie");
     var hero = document.querySelector(".hero");
     var pendiente = false;
@@ -930,7 +948,9 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
       var altoHero = hero ? hero.offsetHeight : 400;
       var pasadoHero = window.scrollY > altoHero * 0.6;
       var pieALaVista = pie && pie.getBoundingClientRect().top < window.innerHeight;
-      pastilla.classList.toggle("flotante--visible", pasadoHero && !pieALaVista);
+      var aLaVista = pasadoHero && !pieALaVista;
+      pastilla.classList.toggle("flotante--visible", aLaVista);
+      pastilla.classList.toggle("flotante--oculto", !aLaVista);
     }
     function alDesplazar() {
       if (pendiente) return;

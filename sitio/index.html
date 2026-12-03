@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=50e4b9a0">
+<link rel="stylesheet" href="assets/css/sitio.css?v=c889ab95">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -434,13 +434,31 @@
   </main>
 
 
-  <!-- Atajo flotante al calendario, solo en la portada. Lo rellena sitio.js
-       con la actividad más próxima; si no hay ninguna, no aparece nunca. -->
+  <!-- Atajo flotante, solo en la portada.
+       MIENTRAS DURE LA NAVIDAD lleva a las Misas de Navidad y no a la
+       actividad más próxima del calendario: lo pidió la parroquia el 3 de
+       diciembre de 2026. Con data-fijo el JavaScript no le escribe el texto
+       —lo trae aquí— y solo se encarga de esconderlo sobre el hero y junto
+       al pie. Nace VISIBLE, así que si el JavaScript no corre el aviso se ve
+       igual; es al revés que la píldora de siempre, que nace escondida
+       porque su texto se lo escribe el JavaScript.
+
+       EN ENERO: borrar este bloque y descomentar el de abajo, que es la
+       píldora de siempre. -->
+  <a class="flotante flotante--navidad" href="avisos.html#aviso-misas-navidad" data-fijo>
+    <span class="flotante__estrella" aria-hidden="true"></span>
+    <span class="flotante__rotulo">Navidad</span>
+    <span class="flotante__dato">Misas del 24 y 25 de diciembre</span>
+    <span class="flotante__flecha" aria-hidden="true">&rarr;</span>
+  </a>
+  <!-- La píldora de siempre, dormida mientras dure la Navidad. La rellena
+       sitio.js con la actividad más próxima de calendario.html.
   <a class="flotante" href="calendario.html" hidden>
     <span class="flotante__rotulo">Este mes</span>
     <span class="flotante__dato"></span>
     <span class="flotante__flecha" aria-hidden="true">&rarr;</span>
   </a>
+  -->
 
   <!-- Pie de página -->
   <footer class="pie">
@@ -514,6 +532,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=129b5315"></script>
+<script src="assets/js/sitio.js?v=eb2fc329"></script>
 </body>
 </html>

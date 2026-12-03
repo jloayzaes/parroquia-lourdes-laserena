@@ -1297,6 +1297,25 @@ strong, .fuerte { font-weight: 600; }
 .lista-caja li i { font-size: 17px; color: var(--celeste); flex: none; line-height: 1.3; }
 
 
+/* Las siete Misas de Nochebuena, una por fila.
+   **La hora NO va en 24px**, que es la medida que el sitio reserva para la
+   hora de Misa, y el motivo es que aquí hay siete: a 24px el bloque medía
+   280px y, sobre todo, destacar las siete es no destacar ninguna. Lo que
+   tiene que leerse de un vistazo es la columna de horas, y para eso basta el
+   peso 700 más las cifras tabulares que ya trae el `body`, que las dejan
+   alineadas en vertical.
+   El filete separa filas, como en `.ayuda-lista`, y no lo lleva la primera. */
+.misas-navidad {
+  list-style: none; margin: 10px 0 0; padding: 0;
+  font: 400 15px/1.5 var(--fuente); color: var(--texto);
+}
+.misas-navidad li {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 7px 0;
+}
+.misas-navidad li + li { border-top: 1px solid var(--borde); }
+.misas-navidad strong { font-weight: 700; color: var(--azul); flex: none; }
+
 /* Los pasos del emprendedor: son frases, no etiquetas, así que van en una
    columna y numerados. */
 .lista-pasos {
@@ -2581,7 +2600,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 }
 .actividad__titulo { font: 700 19px/1.3 var(--fuente); color: var(--azul); }
 .actividad__lugar { font: 400 15px/1.5 var(--fuente); color: var(--texto-3); }
-.actividad__texto { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 32em; }
+/* `pre-line` respeta los saltos de línea del HTML y colapsa el resto de los
+   espacios. Lo necesita una actividad que enumera varios horarios —las siete
+   Misas de Nochebuena, cada una en su templo—, que en un párrafo corrido se
+   leen como una tira. El JavaScript copia el texto con `textContent`, que
+   conserva los saltos del fuente, así que no hay nada más que hacer: basta
+   con escribir cada línea en su renglón.
+
+   No afecta a las demás: todas tienen su texto en una sola línea. Pero ojo
+   al editar, que ahora **el renglón del HTML se ve**. */
+.actividad__texto { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 32em; white-space: pre-line; }
 .agenda__vacio { font: 400 16px/1.65 var(--fuente); color: var(--texto-3); }
 
 /* --------------------------------------------------------------------------
@@ -2622,7 +2650,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .detalle__fecha { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); letter-spacing: .06em; text-transform: uppercase; }
 .detalle__titulo { font: 700 21px/1.3 var(--fuente); color: var(--azul); margin: 10px 0 16px; padding-right: 36px; }
 .detalle__datos { display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
-.detalle__texto { font: 400 16px/1.65 var(--fuente); color: var(--texto); margin-top: 18px; }
+.detalle__texto { font: 400 16px/1.65 var(--fuente); color: var(--texto); margin-top: 18px; white-space: pre-line; }
 
 /* --- Ventana de contenido ------------------------------------------------
    Comparte con la ventana de detalle del calendario el fondo, el panel, la
@@ -2805,6 +2833,32 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
      display:-webkit-box se convierte en bloque y el recorte no se aplica. */
   .flotante__dato { white-space: normal; max-height: 2.7em; overflow: hidden; }
 }
+/* --- La píldora durante la Navidad --------------------------------------
+   El fondo no cambia y no es casualidad: `--azul` y `--navidad-noche` son el
+   mismo #0A1729 desde que la parroquia cambió el azul de marca. Lo que la
+   viste es la estrella de ocho puntas de la barra superior —el mismo
+   clip-path, ni imagen ni glifo—, el rótulo en oro (8,00 sobre la noche) y
+   un filete dorado tenue.
+
+   **Nace visible y el JavaScript solo la esconde**, al revés que la píldora
+   de siempre. Esa nace apagada porque su texto se lo escribe el JavaScript y
+   enseñarla vacía sería un error; esta trae el texto en el HTML, así que lo
+   que hay que garantizar es justo lo contrario: que se vea pase lo que pase.
+   La regla de abajo lleva dos clases y por eso le gana a --visible, que
+   lleva una. */
+.flotante--navidad { opacity: 1; transform: none; pointer-events: auto; }
+.flotante--navidad.flotante--oculto { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.flotante--navidad { box-shadow: var(--sombra-alta), inset 0 0 0 1px rgba(217, 164, 65, .45); }
+.flotante--navidad:hover, .flotante--navidad:focus-visible {
+  box-shadow: var(--sombra-alta), inset 0 0 0 1px var(--navidad-oro);
+}
+.flotante--navidad .flotante__rotulo { color: var(--navidad-oro); }
+.flotante__estrella {
+  width: 16px; height: 16px; flex: none; align-self: center;
+  background: var(--navidad-oro);
+  clip-path: polygon(50% 0%, 59% 37%, 100% 50%, 59% 63%, 50% 100%, 41% 63%, 0% 50%, 41% 37%);
+}
+
 @media (prefers-reduced-motion: reduce) { .flotante { transition: none; } }
 @media print { .flotante { display: none; } }
 

@@ -1188,6 +1188,18 @@ que el teclado se quedaba detrás del diálogo; y con un solo cuadro fallaba la
 primera apertura, porque hasta entonces no se había pintado nunca. El visor de
 fotografías tenía el mismo fallo y se corrigió a la vez.
 
+**Una actividad puede enumerar varios horarios, y los saltos de línea se
+respetan.** `.actividad__texto` y `.detalle__texto` van en
+`white-space: pre-line` desde el 3 de diciembre de 2026, que es lo que
+permite que el 24 lleve dentro las siete Misas de Nochebuena, una por
+renglón, en vez de una tira corrida. El JavaScript copia el texto con
+`textContent`, que conserva los saltos del fuente, así que no hay nada que
+hacer salvo escribir cada línea en su renglón. **Ojo al editar**: desde
+ahora el renglón del HTML se ve.
+
+Es lo que evita siete filas en la casilla del 24. **La fila anuncia y el
+detalle enumera**: siete líneas en una casilla de calendario no se leen.
+
 `.actividad--destacada` va en **azul profundo, no en azul medio**:
 `--celeste-sobre-azul` está medido contra el azul profundo (7,52) y sobre el
 medio cae a **4,34**, por debajo del mínimo. Conviene reservarlo para dos o
@@ -1217,6 +1229,30 @@ Muestra la actividad más próxima y **se esconde en los dos sitios donde
 estorbaría**: sobre el hero, donde taparía los botones de Misa, y junto al pie,
 donde taparía los datos de contacto. Si no hay ninguna actividad próxima no
 aparece nunca, porque nace con `hidden` y solo se enseña al encontrar una.
+
+**Mientras dure la Navidad la píldora no es la del calendario.** Desde el 3
+de diciembre de 2026 lleva a las Misas de Navidad, con rótulo «Navidad» en
+oro y la estrella de ocho puntas de la barra superior —el mismo `clip-path`,
+ni imagen ni glifo—. El fondo no cambia y no es casualidad: `--azul` y
+`--navidad-noche` son el mismo `#0A1729` desde que la parroquia cambió el
+azul de marca, así que lo único que hay que vestir es el detalle. El oro da
+**8,00** sobre esa noche.
+
+**Y su red de seguridad va al revés.** La píldora de siempre nace con
+`hidden` porque su texto se lo escribe el JavaScript, y enseñarla vacía
+sería el error; la navideña trae el texto en el HTML, así que nace
+**visible** y el JavaScript solo la esconde sobre el hero y junto al pie. Si
+el JavaScript no corre, el aviso más importante del mes se ve igual.
+`.flotante--navidad.flotante--oculto` lleva dos clases y por eso le gana a
+`.flotante--visible`, que lleva una.
+
+El atributo es `data-fijo`: con él `iniciarProximas()` no le escribe nada y
+solo la pasa por `vigilarPastilla()`, sin esperar a la lectura de
+`calendario.html`. El bloque «Este mes en la parroquia» sigue leyéndolo
+igual que siempre.
+
+**EN ENERO:** en `index.html` la píldora de siempre está justo debajo,
+comentada. Se borra el bloque navideño y se descomenta.
 
 En el teléfono va **en una sola fila y con el texto a dos líneas como mucho**.
 Con `flex-wrap` el rótulo, el texto y la flecha caían en tres líneas y llegaba
@@ -1281,11 +1317,25 @@ la tarjeta de la portada lleve al aviso correcto.
 `avisos.html` lleva un comentario HTML con las instrucciones de copiar y pegar
 para quien edite sin ser programador: mantenerlo al día si cambia la estructura.
 
-Hay **cuatro avisos vigentes**: la Solemnidad de la Inmaculada Concepción, la
-Campaña Caja Navideña 2026, las Misas de Aguinaldos y el 1%. **Los cuatro
-llevan pieza de campaña**, entregada por la parroquia: las dos de Navidad el
-30 de noviembre de 2026, la del 1% ese mismo día un poco más tarde, y la de
-la Inmaculada el 2 de diciembre.
+Hay **cinco avisos vigentes**: la Solemnidad de la Inmaculada Concepción,
+las Misas de Navidad, la Campaña Caja Navideña 2026, las Misas de
+Aguinaldos y el 1%. **Cuatro llevan pieza de campaña**, entregada por la
+parroquia: las dos de Navidad el 30 de noviembre de 2026, la del 1% ese
+mismo día un poco más tarde, y la de la Inmaculada el 2 de diciembre. El de
+las Misas de Navidad va **sin pieza**, así que se queda en una columna sola
+por la regla `.aviso:not(:has(img))`; si llega una, basta con agregarle
+`aviso--portada` y la `<img class="aviso__portada">` delante del cuerpo.
+
+**Las Misas de Navidad están en DOS sitios y eso hay que saberlo**:
+`avisos.html#aviso-misas-navidad`, que es adonde lleva la píldora flotante,
+y la actividad del 24 en `calendario.html`. Si cambia un horario hay que
+tocar los dos. Son siete templos el 24 —de 18:00 a 21:00— y uno solo el 25.
+
+**En el aviso la hora NO va en 24px**, y es la excepción a la regla del
+sitio: aquí hay siete, a 24px el bloque medía 280px, y destacar las siete es
+no destacar ninguna. Van en peso 700 (`.misas-navidad`), que con las cifras
+tabulares del `body` deja la columna de horas alineada y legible de un
+vistazo.
 
 **Y la portada del sitio se queda en tres, porque la rejilla cabe tres.**
 `.avisos-portada` es `repeat(auto-fit, minmax(280px, 424px))` sobre una banda
