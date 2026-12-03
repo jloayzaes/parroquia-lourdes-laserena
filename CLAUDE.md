@@ -1327,12 +1327,23 @@ para quien edite sin ser programador: mantenerlo al día si cambia la estructura
 
 Hay **cinco avisos vigentes**: la Solemnidad de la Inmaculada Concepción,
 las Misas de Navidad, la Campaña Caja Navideña 2026, las Misas de
-Aguinaldos y el 1%. **Cuatro llevan pieza de campaña**, entregada por la
+Aguinaldos y el 1%. **Los cinco llevan pieza de campaña**, entregada por la
 parroquia: las dos de Navidad el 30 de noviembre de 2026, la del 1% ese
-mismo día un poco más tarde, y la de la Inmaculada el 2 de diciembre. El de
-las Misas de Navidad va **sin pieza**, así que se queda en una columna sola
-por la regla `.aviso:not(:has(img))`; si llega una, basta con agregarle
-`aviso--portada` y la `<img class="aviso__portada">` delante del cuerpo.
+mismo día un poco más tarde, la de la Inmaculada el 2 de diciembre y la de
+las Misas de Navidad el 3.
+
+**Las dos últimas son 2:1 y llegaron del mismo tamaño**, 1774x887, así que
+las dos se bajaron a 1600x800 sin agrandar nada. La de las Misas de Navidad
+es la única pieza oscura del sitio —noche azul con caligrafía dorada—, y por
+eso se comprobó el bandeado antes de elegir la calidad: el cielo y la
+caligrafía aguantan 80, que es la misma que la de la Inmaculada, y pesa 147
+KB.
+
+**Ya no queda ningún aviso sin pieza**, así que la regla
+`.aviso:not(:has(img))` —la que deja la tarjeta en una columna sola— no la
+usa hoy ninguno. Se conserva para el próximo aviso que llegue sin pieza; a
+uno que la reciba después basta con agregarle `aviso--portada` y la
+`<img class="aviso__portada">` delante del cuerpo.
 
 **Las Misas de Navidad están en DOS sitios y eso hay que saberlo**:
 `avisos.html#aviso-misas-navidad`, que es adonde lleva la píldora flotante,
