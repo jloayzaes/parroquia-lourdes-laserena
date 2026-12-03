@@ -529,6 +529,14 @@ también el de la barra.
   columnas y dos a una, y las seis no se leían como lo mismo. La hora, que es
   lo que se viene a buscar, era el segundo de tres datos en letra normal.
 
+  **Un nombre que llega de dos maneras**: la parroquia escribe a veces
+  «Capilla Los Sagrados Corazones», y es la misma que el sitio llama
+  **«Capilla Sagrado Corazón de Jesús y María»** (`cap-sagrado-corazon`).
+  Confirmado el 3 de diciembre de 2026, al publicar las Misas de Navidad.
+  **En el sitio va siempre el nombre largo**, que es el que usan las seis
+  fichas, el menú y los horarios; si llega en la forma corta, se traduce, no
+  se crea una comunidad nueva.
+
   **Las seis tienen fotografía desde el 29 de noviembre de 2026**, así que
   `.comunidad__foto--sello` ya no se usa en ninguna. La regla se conserva por
   si entra una comunidad nueva sin foto.
