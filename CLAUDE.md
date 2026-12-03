@@ -1350,6 +1350,13 @@ uno que la reciba después basta con agregarle `aviso--portada` y la
 y la actividad del 24 en `calendario.html`. Si cambia un horario hay que
 tocar los dos. Son siete templos el 24 —de 18:00 a 21:00— y uno solo el 25.
 
+**El Retablo Navideño NO va en ese aviso**, y se quitó de ahí el 3 de
+diciembre de 2026 a petición de la parroquia: el aviso es de Misas, y el
+Retablo es una presentación. Vive solo en el calendario, el 22. Por eso el
+aviso empieza «Del 24 al 26» y no «Del 22 al 26», y por eso el hueco de la
+segunda presentación en Corpus Christi —el `<!-- FALTA: -->`— se fue con él
+a `calendario.html`. **No reponerlo en el aviso.**
+
 **En el aviso la hora NO va en 24px**, y es la excepción a la regla del
 sitio: aquí hay siete, a 24px el bloque medía 280px, y destacar las siete es
 no destacar ninguna. Van en peso 700 (`.misas-navidad`), que con las cifras
