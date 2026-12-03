@@ -2138,6 +2138,33 @@ que dure el vestido navideño: se va con la clase `navidad` del `<body>`.
 El 25 ese rótulo pasa a decir «Tiempo de Navidad». Está anotado también como
 comentario en `index.html`, justo encima de la línea.
 
+**La estrella de Belén va en oro, y el resto del dibujo en azul.** La pidió
+la parroquia el 3 de diciembre de 2026. No contradice lo de más arriba: lo
+que se lavaba sobre el papel era el **dibujo entero** en oro, donde el trazo
+fino de las figuras perdía la forma; un solo punto de oro dentro de un
+dibujo azul se enciende, y le da al pesebre el centro que no tenía. Se
+comprobó a los tres tamaños reales —88px en escritorio, 56 en tableta y 44
+en el teléfono— y se lee en los tres.
+
+**Está pintada en los dos archivos, no en el CSS.** Se aísla por piezas
+sueltas: con un recorrido de los píxeles con alfa, la estrella es **la
+segunda pieza por tamaño** —la primera es el establo con las figuras y el
+suelo, y el resto son los puntos del cielo—, así que se le cambia el RGB
+dejando el alfa, igual que cuando el dibujo entero pasó al azul. Son 4.001
+píxeles en el archivo grande y 1.692 en el del teléfono.
+
+El oro es `--navidad-oro` (#D9A441), el mismo de la estrella de la barra
+superior y de la píldora de Navidad: las tres estrellas de la temporada son
+del mismo oro. **Sobre el papel da 2,05 de contraste y da igual**: es un
+dibujo, no un texto. Si alguna vez se le quiere poner texto en oro sobre el
+papel, eso sí hay que medirlo.
+
+**No hace falta renombrar el archivo al repintarlo.** Vercel sirve los
+estáticos con `cache-control: public, max-age=0, must-revalidate`, así que
+el navegador revalida en cada visita y el cambio se ve enseguida. Es la
+razón por la que `versionar-assets.py` solo versiona el CSS y el
+JavaScript.
+
 **La ilustración del pesebre la entregó la parroquia.** Venía con su fondo liso
 `#0A1729`, y se recortó a transparencia midiendo cuánto más claro es cada píxel
 que ese fondo, no con un recorte por color: así el resplandor del pesebre y el

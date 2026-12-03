@@ -2964,7 +2964,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
    probaron antes tres versiones con el dibujo dorado —sobre el blanco se
    lavaba, con placa quedaba un parche, y de noche entera pesaba demasiado—.
    Redibujado en el azul de marca el problema desaparece: ya no hace falta
-   fondo oscuro ninguno. */
+   fondo oscuro ninguno.
+
+   **La estrella de Belén sí va en oro**, desde el 3 de diciembre de 2026, y
+   no contradice lo de arriba: lo que se lavaba era el dibujo entero en oro,
+   donde el trazo fino de las figuras y del establo perdía la forma. Un solo
+   punto de oro dentro de un dibujo azul no se lava, se enciende, y le da al
+   pesebre el centro que no tenía. El oro es el del sitio, --navidad-oro, el
+   mismo de la estrella de la barra superior y de la píldora de Navidad.
+   Está pintado en los dos archivos, no en el CSS. */
 .marca__dibujo--blanco { display: none; }
 .marca__navidad { display: none; }
 .navidad .marca { justify-content: flex-start; gap: 24px clamp(28px, 4vw, 56px); }
