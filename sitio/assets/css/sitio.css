@@ -1314,7 +1314,41 @@ strong, .fuerte { font-weight: 600; }
   padding: 7px 0;
 }
 .misas-navidad li + li { border-top: 1px solid var(--borde); }
+/* En el teléfono cada renglón es un destino que se toca con el dedo, así que
+   el relleno sube de 7 a 11 y la fila llega a los 44px que pide la parroquia.
+   Va en los dos hijos y no en el <li>, para que el área que se toca sea la
+   del enlace y no la de la fila; y el nombre se estira con flex: 1 para
+   tomar todo el ancho que le sobra a la hora. En el escritorio se queda en 7:
+   ahí se pincha con el ratón y ocho píxeles por fila son 56 de tarjeta. */
+@media (max-width: 760px) {
+  .misas-navidad li { padding: 0; }
+  .misas-navidad strong { padding: 11px 0; }
+  .misas-navidad a { flex: 1; padding: 11px 0; }
+}
 .misas-navidad strong { font-weight: 700; color: var(--azul); flex: none; }
+
+/* El nombre de un templo que lleva a su dirección. Lo usan las siete Misas de
+   Nochebuena del aviso, la Misa del 25 y las actividades del calendario.
+
+   **Va subrayado y no solo en azul.** El sitio entero es un azul en catorce
+   claridades, así que aquí el color no alcanza a decir «esto se pincha»: el
+   nombre quedaría apenas un punto más vivo que el gris de al lado. El filete
+   celeste lo dice sin gritar, y al pasar por encima se oscurece y engorda.
+   Es la misma razón por la que los enlaces de lo navideño van subrayados
+   sobre la noche. El azul medio da 6,65 sobre la tarjeta blanca y 6,07 sobre
+   el papel, así que pasa AA en los dos sitios donde cae. */
+.enlace-lugar {
+  color: var(--azul-medio);
+  text-decoration: underline;
+  text-decoration-color: var(--celeste);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.enlace-lugar:hover, .enlace-lugar:focus-visible {
+  color: var(--azul);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
 
 /* Los pasos del emprendedor: son frases, no etiquetas, así que van en una
    columna y numerados. */

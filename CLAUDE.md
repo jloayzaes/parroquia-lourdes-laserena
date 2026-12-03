@@ -1208,6 +1208,29 @@ ahora el renglón del HTML se ve.
 Es lo que evita siete filas en la casilla del 24. **La fila anuncia y el
 detalle enumera**: siete líneas en una casilla de calendario no se leen.
 
+**Una actividad puede llevar enlaces dentro, y eso cambió dos cosas en el
+JavaScript.** La ventana de detalle copiaba el lugar y el texto con
+`textContent`, que aplanaba los enlaces; ahora los clona con `copiar()`,
+que conserva también los saltos de línea del fuente. Y **la fila de la
+agenda deja de ser un botón cuando lleva un enlace**: un `role="button"`
+vuelve decorativos a sus hijos para un lector de pantalla, así que el
+nombre del templo dejaría de ser alcanzable justo donde se puso para que se
+pinche. No se pierde nada —la fila ya enseña entero lo que la ventana
+repetiría—, y en la cuadrícula la casilla la sigue abriendo, que ahí sí hay
+algo que no se ve. **Si alguna vez se quiere la ventana también en esas
+filas, lo que hay que cambiar es el `role`, no volver a quitar los
+enlaces.**
+
+**El día de la semana lo escribe el JavaScript desde `data-fecha`**, en la
+agenda, en la cuadrícula y en la ventana, así que ahí no hay nada que
+equivocar. Donde sí se equivoca es **a mano, en los avisos**: el 3 de
+diciembre de 2026 el aviso decía «miércoles 24» y el 24 de diciembre de
+2026 es **jueves**. Al escribir una fecha a mano conviene comprobarla:
+
+```bash
+python3 -c "import datetime; print(datetime.date(2026,12,24).strftime('%A'))"
+```
+
 `.actividad--destacada` va en **azul profundo, no en azul medio**:
 `--celeste-sobre-azul` está medido contra el azul profundo (7,52) y sobre el
 medio cae a **4,34**, por debajo del mínimo. Conviene reservarlo para dos o
@@ -1349,6 +1372,20 @@ uno que la reciba después basta con agregarle `aviso--portada` y la
 `avisos.html#aviso-misas-navidad`, que es adonde lleva la píldora flotante,
 y la actividad del 24 en `calendario.html`. Si cambia un horario hay que
 tocar los dos. Son siete templos el 24 —de 18:00 a 21:00— y uno solo el 25.
+
+**El nombre de cada templo lleva a su dirección**, en el aviso y en el
+calendario: `.enlace-lugar`, un enlace en azul medio con filete celeste.
+Las seis comunidades van a su ficha de Capillas (`capillas.html#cap-…`) y
+la parroquia a **`horarios.html#hor-parroquia`**, que es el `id` que se le
+puso a su caja ancha de Horarios —la parroquia no tiene ficha en Capillas,
+así que esa caja es su dirección—. **Va subrayado y no solo en azul**: con
+catorce claridades del mismo azul, el color no alcanza a decir que algo se
+pincha. En el teléfono el relleno de `.misas-navidad` sube de 7 a 11 para
+que cada renglón llegue a los 44px táctiles.
+
+Con eso **salió el enlace «Dónde queda cada templo»** del pie de la lista:
+los siete nombres llevan ya cada uno al suyo, y el genérico era un paso de
+más al mismo sitio.
 
 **El Retablo Navideño NO va en ese aviso**, y se quitó de ahí el 3 de
 diciembre de 2026 a petición de la parroquia: el aviso es de Misas, y el

@@ -420,6 +420,13 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
         titulo: texto(li, ".actividad__titulo"),
         lugar: texto(li, ".actividad__lugar"),
         detalle: texto(li, ".actividad__texto"),
+        /* Los nodos, además del texto: desde diciembre de 2026 el lugar y el
+           detalle pueden traer enlaces —el nombre de cada templo lleva a su
+           dirección—, y la ventana los copia tal cual en vez de aplanarlos a
+           texto. El texto suelto se conserva porque lo usan el orden, la
+           cuadrícula y la portada. */
+        nodoLugar: li.querySelector(".actividad__lugar"),
+        nodoTexto: li.querySelector(".actividad__texto"),
         destacada: li.classList.contains("actividad--destacada"),
         indice: i
       });
@@ -509,6 +516,14 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     /* --- La agenda también abre la ventana -------------------------------- */
     actos.forEach(function (acto) {
       if (!acto.detalle) return;
+      /* Salvo que la fila lleve enlaces dentro. Un role="button" vuelve
+         decorativos a sus hijos para un lector de pantalla, así que el
+         nombre del templo dejaría de ser alcanzable justo donde se puso
+         para que se pinche. Y no se pierde nada: la fila de la agenda ya
+         enseña entero lo que la ventana repetiría —hora, lugar y texto—,
+         de modo que aquí la ventana sobraba. En la cuadrícula la casilla
+         sigue abriéndola, que ahí sí hay algo que no se ve. */
+      if (acto.nodo.querySelector("a")) return;
       acto.nodo.setAttribute("tabindex", "0");
       acto.nodo.setAttribute("role", "button");
       acto.nodo.style.cursor = "pointer";
@@ -541,6 +556,20 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { el.focus(); });
     });
+  }
+
+  /* Vuelca dentro de `destino` una copia de lo que hay en `origen`. Se usa
+     para la ventana de detalle del calendario: `textContent` aplanaba el
+     contenido y se llevaba por delante los enlaces a la dirección de cada
+     templo. Lo que se copia es HTML del propio sitio, no texto de nadie de
+     fuera, así que clonar los nodos es seguro; y los saltos de línea del
+     fuente se conservan igual, que es de lo que vive el `pre-line` de las
+     siete Misas de Nochebuena. */
+  function copiar(origen, destino) {
+    destino.innerHTML = "";
+    if (!origen) return;
+    var copia = origen.cloneNode(true);
+    while (copia.firstChild) destino.appendChild(copia.firstChild);
   }
 
   function escapar(t) {
@@ -599,11 +628,13 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
         }
         if (acto.lugar) {
           filas += '<p class="datos-icono__linea"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i>' +
-                   "<span>" + escapar(acto.lugar) + "</span></p>";
+                   "<span></span></p>";
         }
         datos.innerHTML = filas;
+        /* El lugar se copia del calendario, que puede traerlo enlazado. */
+        if (acto.lugar) copiar(acto.nodoLugar, datos.lastElementChild.querySelector("span"));
         datos.hidden = !filas;
-        cuerpo.textContent = acto.detalle || "";
+        copiar(acto.nodoTexto, cuerpo);
         cuerpo.hidden = !acto.detalle;
         v.classList.add("detalle--abierto");
         fondoQuieto(true);
