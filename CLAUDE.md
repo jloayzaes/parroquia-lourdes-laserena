@@ -51,6 +51,27 @@ El menú tiene **nueve botones**: Inicio · Nuestra parroquia ▾ · Horarios ·
 **Calendario** · Sacramentos ▾ · Pastorales ▾ · **Servicios** ▾ ·
 **Certificados** · Avisos.
 
+**El grupo de Capillas se llama «Nuestras comunidades» desde el 3 de
+diciembre de 2026**, y lleva siete destinos, no seis: la parroquia va
+primera. Se llamaba «Capillas y Santuario» y dejaba fuera justo a la
+parroquia, que ese mismo día entró en la página. El nombre nuevo es el
+`<h1>` de la propia página, y así no hay que enumerar. Cambió también el
+`<title>`, el `og:title`, las dos descripciones y el rótulo del pie, que
+pasó de «Capillas» a «Comunidades». El antetítulo de la página es ahora
+«Nuestra parroquia», que es la sección a la que pertenece —el mismo
+patrón de Avisos, con «Vida parroquial» encima de su título—.
+
+**Y el desplegable aprendió a desplazarse por dentro.** Con siete templos
+el panel mide 589px, y arriba del todo cuelga de una cabecera entera: en
+**1024x768**, que es justo el quiebre del menú y lo que mide una tableta
+en horizontal, se salía 110px por abajo y las dos últimas capillas no se
+alcanzaban —el menú va fijo, así que desplazar la página no mueve el
+panel—. Ya se salía antes de agregar la parroquia, 66px, y nadie lo había
+medido. Ahora `iniciarMenuAlto()` escribe en `--panel-alto` lo que queda
+hasta el borde y el CSS lo corta con `overflow-y`. **La regla va dentro
+del `@media (min-width: 1024px)`**: en el teléfono el panel es un acordeón
+de filas de 56px y un tope de alto se las comería.
+
 **Se llama «Servicios», a secas.** Era «Servicios y trámites» hasta el 30 de
 noviembre de 2026 y la parroquia lo acortó. De paso la fila del menú bajó de
 905 a 834px, así que en 1024 hay 142px de holgura en vez de 71.
@@ -70,7 +91,7 @@ su nombre, no una subsección de Servicios. Capillas sí se quedó dentro:
 
 | Antes, botón propio | Ahora, dentro de |
 |---|---|
-| Capillas | **Nuestra parroquia**, bajo el rótulo «Capillas y Santuario» |
+| Capillas | **Nuestra parroquia**, bajo el rótulo «Nuestras comunidades» |
 
 **Horarios y Calendario se quedaron fuera a propósito.** Se evaluó juntarlos
 en un «Celebraciones ▾» y se descartó: son las dos cosas que más se vienen a
@@ -83,7 +104,8 @@ inalcanzable desde el menú. Se lee como encabezado —13px en 700, azul medio,
 con un filete encima— y en el móvil va sin sangrar, para que los seis de
 abajo se lean colgando de él.
 
-Solo lo lleva «Nuestra parroquia», que mezcla dos temas. **No ponérselo a un
+Solo lo lleva «Nuestra parroquia», que mezcla dos temas: las tres páginas
+de la parroquia y las siete comunidades. **No ponérselo a un
 desplegable de un solo tema**: se probó un rótulo «Servicios» sobre los tres
 servicios y sobraba, porque esos cuatro ítems son todos lo mismo.
 
@@ -1062,8 +1084,9 @@ Las tres columnas usan ahora **155, 212 y 180** de los 212px de la fila, en
 vez de 111, 212 y 65.
 
 **Los rótulos de «En el sitio» van cortos a propósito** —«Servicios»,
-«Capillas»— aunque en el menú el segundo se llame «Capillas y Santuario»: la
-columna es angosta y ahí el nombre largo parte en dos líneas.
+«Comunidades»— aunque en el menú el segundo se llame «Nuestras
+comunidades»: la columna es angosta y ahí el nombre largo parte en dos
+líneas.
 Y van en **dos columnas**, porque ocho enlaces en una sola estiraban el pie
 266px.
 

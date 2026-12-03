@@ -257,6 +257,34 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     }).observe(testigo);
   }
 
+  /* Cuánto alto le queda al desplegable antes del borde de abajo.
+     El panel cuelga del menú, que va fijo, así que arriba del todo —con la
+     barra, la marca y la fila del menú por encima— puede no caber: en una
+     tableta en horizontal se salían las dos últimas capillas y no había
+     manera de alcanzarlas, porque desplazar la página no mueve el panel.
+     Se mide la fila del menú y se escribe el sobrante en --panel-alto; el
+     CSS hace el resto con overflow-y. Se recalcula al desplazar y al cambiar
+     el tamaño, que es cuando la fila cambia de sitio. */
+  function iniciarMenuAlto() {
+    var fila = document.querySelector(".menu");
+    if (!fila) return;
+    var pendiente = false;
+    function medir() {
+      pendiente = false;
+      var queda = window.innerHeight - fila.getBoundingClientRect().bottom - 16;
+      // Nunca menos de 240: un panel de dos renglones no sirve de nada.
+      document.documentElement.style.setProperty("--panel-alto", Math.max(240, queda) + "px");
+    }
+    function pedir() {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(medir);
+    }
+    medir();
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+  }
+
   /* ------------------------------------------------------------------------
      5. Aparición al entrar en pantalla
      Se marcan las secciones y las tarjetas, nunca el texto corrido: lo que se
@@ -1015,6 +1043,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     iniciarPastorales();
     iniciarCertificados();
     iniciarMenuFijo();
+    iniciarMenuAlto();
     iniciarRevelado();
     iniciarVisor();
     iniciarVentanas();

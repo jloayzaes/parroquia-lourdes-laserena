@@ -371,6 +371,25 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
 @media (min-width: 1024px) {
   .menu__item:hover > .menu__panel,
   .menu__item:focus-within > .menu__panel { display: block; }
+
+  /* Si no cabe de alto, el panel se desplaza por dentro en vez de dejar sus
+     últimos destinos fuera de la pantalla. Pasa arriba del todo, donde el
+     panel cuelga de una cabecera entera: en una tableta en horizontal
+     —1024x768, que es justo este quiebre— los siete templos pasaban el borde
+     de abajo y las dos últimas capillas no se alcanzaban, porque el menú va
+     fijo y el panel no se mueve al desplazar la página. El tope lo escribe
+     `iniciarMenuAlto()` en --panel-alto, midiendo lo que queda hasta el
+     borde; sin JavaScript se queda en el alto de la ventana, que es lo que
+     había antes.
+
+     **Va aquí dentro y no en la regla de arriba**: en el teléfono el panel
+     es un acordeón dentro del menú, con sus siete filas de 56px, y un tope
+     de alto se las comería. */
+  .menu__panel {
+    max-height: var(--panel-alto, 100vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 .menu__sub {
