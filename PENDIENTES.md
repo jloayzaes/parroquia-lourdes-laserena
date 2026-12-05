@@ -10,9 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **39 datos**.
+Total pendiente: **44 datos**.
 
-*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 38,
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 43,
 más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
 ficha sino una pieza de diseño.)*
 
@@ -22,11 +22,20 @@ ficha sino una pieza de diseño.)*
   cabecera y el pie escriben el nombre como texto al lado del dibujo, y el
   documento de tipografía pide que sea siempre la imagen oficial.
 
-## Sacramentos · `sacramentos.html` — 6 datos
+## Sacramentos · `sacramentos.html` — 11 datos
 
-- **Catequesis adultos**: Documentos necesarios, Requisitos.
-- **Confirmación**: Documentos necesarios, Requisitos.
-- **Primera Comunión**: Documentos necesarios, Requisitos.
+- **Catequesis de adultos**: Documentos necesarios, Requisitos, fecha de
+  inicio del próximo grupo.
+- **Confirmación**: Documentos necesarios, Requisitos, fecha de inicio de la
+  catequesis.
+- **Primera Comunión**: Documentos necesarios, Requisitos, fecha de inicio de
+  la catequesis.
+- **Unción de los enfermos**: los datos que pide Secretaría al solicitarla, y
+  qué hacer para una Unción urgente fuera del horario de Secretaría.
+
+Los Requisitos son la edad de ingreso y las condiciones para participar. Las
+cinco fechas y datos nuevos los pidió el documento de cambios del 5 de
+diciembre de 2026.
 
 ## Servicios · `servicios.html` — 2 datos
 

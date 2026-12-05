@@ -353,6 +353,10 @@ también el de la barra.
   para no tocar las dieciséis reglas de CSS que ya le daban tamaño y color.
   El SVG de dentro mide 1em, así que hereda el `font-size` de siempre.
 
+  *(La regla `.badge > svg` se retiró el 5 de diciembre de 2026 con los
+  dibujos a mano de Sacramentos. Lo que sigue explica por qué llevaba el `>`,
+  y vale si vuelve.)*
+
   **`.badge > svg` lleva el `>` a propósito, y quitarlo borra seis íconos.**
   Esa regla viste los dibujos hechos a mano —los anillos, el cirio, la
   paloma— con `fill: none; stroke: #fff; stroke-width: 8`. Los del sprite
@@ -410,8 +414,9 @@ también el de la barra.
   aquí, en SVG en línea** con el mismo trazo de 8 sobre un `viewBox` de 256: el
   calendario-con-reloj del horario de Secretaría en la cabecera, los **anillos**
   de Matrimonio —que usan una máscara para abrir el hueco donde uno cruza al
-  otro— y el **cirio** de Bautismo. Dentro de un `.badge` se dimensionan solas
-  con la regla `.badge svg`.
+  otro— y el **cirio** de Bautismo. **Los anillos y el cirio se retiraron el
+  5 de diciembre de 2026** con los badges de Sacramentos, igual que la paloma
+  y el cáliz: hoy solo queda el calendario-con-reloj.
 
   **Entregadas por la parroquia**: el ostensorio de Adoración
   (`assets/img/icono-adoracion.png`, que reemplaza al badge entero) y el
@@ -431,7 +436,8 @@ también el de la barra.
   *relleno*, no un trazo, y su línea es más fina que la de Phosphor, así que a
   tamaño de ícono se desvanecía. Se corrige con `.badge svg.paloma`, que le
   agrega `stroke` para engrosarla y le da un 69 % del badge en vez del 55 %,
-  porque es una figura ancha y con mucho aire.
+  porque es una figura ancha y con mucho aire. *(Retirada el 5 de diciembre
+  de 2026 con los badges de Sacramentos: la ficha lleva la acuarela.)*
 - **Esquinas: `--radio`, hoy 6px.** Esta línea decía «sin `border-radius` en
   tarjetas ni botones», heredado del documento de tipografía, y **era falso
   desde hacía tiempo**: el CSS aplica `var(--radio)` en 23 reglas. Corregido el
@@ -1783,83 +1789,84 @@ historial.
 
 ## Sacramentos
 
-**Los siete sacramentos son una rejilla de tarjetas con despliegue, no siete
-fichas horizontales.** Cambió el 30 de noviembre de 2026, y lo que lo decidió
-fue medir la acuarela: **el dibujo es cuadrado y medía 336px dentro de una
-columna de 680** —de 756 en Matrimonio—, así que entre 344 y 420px de esa
-columna eran blanco. Las acuarelas son lo mejor que tiene la página y eran lo
-más chico de ella.
+**Se rehízo el 5 de diciembre de 2026 con el punto 12 del documento de
+cambios**: un selector arriba y **una ficha a la vez** debajo. Reemplazó a
+la rejilla de cuatro columnas con despliegue, que a su vez había
+reemplazado el 30 de noviembre a siete fichas horizontales. De arriba
+abajo:
 
-Y había un techo: con una columna de 360px **ninguna ficha puede medir menos
-de 360**, por poco texto que tenga, y cinco de las siete tienen poco texto. El
-dibujo le ponía el piso a la ficha. Arreglando la ficha horizontal por dentro
-—datos a tres columnas, notas plegadas— las siete solo bajaban de 3.374 a
-3.075px.
+1. **Cabecera**: título y bajada, y a la derecha el atajo «Todo se
+   gestiona en Secretaría», que salta a la barra de abajo. Es la misma
+   pieza que «Cambios de horario» en Avisos (`.avisos-cabeza*`).
+2. **«¿Qué sacramento te interesa?»** (`.selector-sac`): siete botones con
+   la acuarela en un círculo de 72px y el nombre, con `aria-pressed`.
+3. **La ficha** (`.ficha-sac`): cabecera con la acuarela en 120px, el
+   nombre en Petrona 34 y la definición; la banda de pasos sobre
+   `--celeste-muy-claro` («Cómo empezar · Qué llevar · Dónde se
+   gestiona»); «Plazos y preparación» y «Bueno saber»; y las acciones.
+4. **«Inscripciones y consultas»** (`#inscripciones`), que es la misma
+   barra `.secretaria` de la portada.
 
-| | Escritorio (1440) | Teléfono (375) | Dibujo | Tarjeta |
-|---|---|---|---|---|
-| Siete fichas horizontales | 5.101px · 5,67 pantallas | 9.817px · 12,1 pantallas | 336px | — |
-| Rejilla de tres columnas | 3.435px · 3,82 | 6.319px · 7,78 | 440px | 601px |
-| **Rejilla de cuatro** | **2.401px · 2,67** | **3.529px · 4,35** | **327px** | **399px** |
+| | Escritorio (1440) | Teléfono (375) |
+|---|---|---|
+| Rejilla de cuatro, cerrada | 2.401px | 3.529px |
+| **Una ficha a la vez** | **1.879–2.220px** | **3.366–4.249px** |
 
-**Son cuatro columnas y no tres, y eso se corrigió sobre la marcha.** A tres
-el dibujo medía 440px y la tarjeta 601: en una pantalla de 900 cabía una fila
-y poco, y la parroquia lo dijo derecho, «quedaron muy grandes». A cuatro el
-dibujo queda en 327 —todavía más del doble que el motivo real de la ficha
-vieja, que dentro de sus 336px llevaba un 20 % de blanco alrededor— y la
-tarjeta baja a la mitad. En el teléfono son **dos columnas, no una**: en una
-sola el dibujo ocupaba 339 de los 812px de alto de la pantalla.
+En el teléfono la página es más larga que la rejilla cerrada, pero ya no
+hay que abrir nada para leer: la rejilla, abierta, medía bastante más.
 
-**Y la tarjeta lleva una línea que dice que se abre.** El galón suelto en la
-esquina no bastaba —«no es tan intuitivo que son desplegables», dijo la
-parroquia—; hoy va «Más información» con su flecha, abajo de la tarjeta, con
-el color y el peso de un enlace, y se enciende entera al pasar por encima.
-**No acortarla a un ícono**: es justo lo que ya falló una vez. El rótulo es
-genérico a propósito: Unción y Reconciliación no tienen requisitos, así que
-«Ver requisitos» sería mentira en dos de las siete.
+**Sin JavaScript se ven las siete fichas, una debajo de otra**, y el
+selector son enlaces a cada una: es un índice. `iniciarSacramentos()`
+cambia los enlaces por botones y esconde las fichas que no se eligieron.
+Es la red de seguridad de siempre. **No escribir los botones en el
+HTML**.
 
-**El resumen y el subtítulo viven en el panel, no en la tarjeta.** El resumen
-se llevaba 70px por tarjeta y abajo es lo primero que hay que leer del
-detalle. El subtítulo lo tiene **una sola** de las siete, y en la tarjeta
-estiraba su fila entera y dejaba un hueco blanco en la de al lado.
+**Los `id` siguen siendo `sac-bautismo`, `sac-confesion`…**, aunque el
+documento escribe `sacramentos.html#bautismo`: son los que enlazan los
+trece menús y la caja de Confesiones de Horarios. Al llegar con uno se
+elige esa ficha y se lleva la vista a ella. Al elegir con un botón, la
+dirección se reescribe con `replaceState`, así que «Compartir esta ficha»
+y un enlace copiado de la barra llevan a la ficha que se está viendo. **Si
+la ficha queda por debajo del 55 % de la pantalla, se baja hasta ella**:
+en el teléfono el selector mide 264px y, sin eso, tocar un botón no
+cambiaba nada a la vista.
 
-**El detalle es hermano de las tarjetas y ocupa la fila entera**, y colocarlo
-es lo único que el CSS no puede hacer solo: el colocador automático de la
-rejilla lo pondría justo detrás de SU tarjeta, y entonces las que iban a su
-lado se van a la fila siguiente y la rejilla se reordena sola. `sitio.js` mide
-a qué fila pertenece la tarjeta —por su `offsetTop`, **con el panel fuera**,
-porque dentro él mismo mueve las filas— y lo inserta detrás de la última de
-esa fila. **Hay que repetirlo al cambiar el ancho**, porque la rejilla pasa de
-tres columnas a dos (1023) y a una (660).
+**Los pasos se numeran solos**, con un contador de CSS. Cuatro fichas no
+tienen «Qué llevar» —tres porque faltan los documentos y dos porque no los
+llevan nunca—, y ahí «Dónde se gestiona» pasa a ser el 2. **Un paso sin
+dato se borra entero**: la regla de siempre, un rótulo sin valor no
+informa de nada. Lo mismo con «Plazos y preparación» y «Bueno saber»: la
+Unción no tiene ninguno de los dos.
 
-Al cerrar, el panel **vuelve detrás de su propia tarjeta**. Escondido no se
-ve, pero dejarlo donde cayó deja el documento con los siete paneles barajados.
+**Reconciliación y Unción no llevan «Qué llevar»**, aunque el documento le
+pone a Reconciliación «No necesitas documentos». Es la regla de la
+parroquia de que esas dos fichas no llevan Documentos, y «Cómo empezar» ya
+dice que no hace falta inscribirse. En Reconciliación el tercer paso se
+llama «Dónde se celebra», porque no se gestiona nada.
 
-**Solo uno abierto a la vez.** Con dos paneles a todo el ancho la rejilla se
-parte en trozos y deja de leerse como una.
+**«Solicitar un certificado», no «de bautismo» ni «de matrimonio».** El
+mockup ponía el del propio sacramento, pero no es el que le hace falta a
+quien lo pide: los padrinos traen el de confirmación o de matrimonio, y
+los novios el de bautismo. Va a `certificados.html`.
 
-**El menú de las trece páginas enlaza cada sacramento por ancla**
-(`sacramentos.html#sac-bautismo`), así que `iniciarSacramentos()` abre el que
-pide la dirección, al cargar y al cambiar el `#`. Si se agrega un sacramento,
-hay que darle su `id` y sumarlo a los trece menús.
+**La acuarela va en un círculo, pero entera.** Se midió hasta dónde llega
+el dibujo desde el centro, y en Catequesis de adultos alcanza 1,06 veces
+el medio lado: un círculo a sangre le comía el borde. Va con un 4 % de
+relleno y el blanco de la acuarela rellena el resto. **El relleno va en px
+—`calc(var(--lado) * .04)`—, no en %**: un `padding` en porcentaje se mide
+contra el ancho del contenedor, y en la cabecera de la ficha eran 44px que
+dejaban el dibujo en un punto.
 
-**La ilustración ya no es `.ampliable`.** La tarjeta entera se pincha y el
-clic tiene dueño; es la misma regla de las tarjetas de aviso.
+**En el teléfono el selector va en dos columnas y en horizontal**, con el
+dibujo a 36px. A 44 no cabía «Reconciliación», que mide 92px en 14/700 y
+se salía de la caja a 360; a 36 le quedan 94. Por debajo de eso se parte
+la palabra (`overflow-wrap: anywhere`) antes que salirse.
 
-**No se puede recortar la acuarela para ganar alto.** Se midió el motivo de
-las siete: ocupa entre el **76 y el 85 % del alto** del archivo, así que
-cualquier recorte a formato apaisado se mete en el dibujo. El cuadrado no es
-negociable, y por eso el único resorte para achicar la tarjeta es el número
-de columnas.
-
-**El badge se fue a la cabecera del panel**, en 48px. Dentro de la tarjeta
-competía con la acuarela, que es el mismo símbolo dibujado dos veces.
-
-**Con la ficha horizontal se retiraron `.ficha--invertida`,
-`.ficha--sin-foto`, `img.ficha__foto`, `.ficha__subtitulo` y `--col-foto`**,
-HTML y CSS. `.ficha` queda como caja de una columna, que es lo que usa
-Servicios. Si vuelve la ficha con fotografía lateral, hay que recuperarla del
-historial.
+**Se retiraron con la rejilla**: `.rejilla-sacramentos`, `.sacramento*`,
+el índice `.anclas` y los cuatro dibujos de los badges —el cirio, los
+anillos, la paloma y el cáliz—, con sus reglas `.badge > svg`,
+`.badge > svg.paloma` y `.badge__dibujo`. `icono-primera-comunion.png`
+sigue en `assets/img`, sin uso. Si vuelve alguno, está en el historial.
 
 ### Bautismo y Matrimonio
 
@@ -1873,9 +1880,9 @@ tiene. Qué trajo de nuevo:
 - Los documentos de Matrimonio en **cuatro grupos** —cada novio, testigos del
   expediente, testigos de la ceremonia o padrinos, novios extranjeros— en vez
   de dos campos apretados.
-- Un cierre de **«Inscripción y reserva»** (`.sacramento__cierre`) con botón a
-  `horarios.html#hor-secretaria`. Lo llevan solo estas dos fichas: las otras
-  cinco no traen todavía su texto de inscripción.
+- Que en la Secretaría «se inicia la inscripción y se coordinan los detalles
+  de la celebración». Era un cierre propio (`.sacramento__cierre`); desde el
+  5 de diciembre de 2026 es el paso «Dónde se gestiona» de estas dos fichas.
 
 Y tres decisiones de la parroquia tomadas con ese documento a la vista:
 
@@ -1899,12 +1906,13 @@ Y tres decisiones de la parroquia tomadas con ese documento a la vista:
 
 Las siete llevan ilustración (`assets/img/sacramento-*.jpg`): acuarelas
 cuadradas sobre **fondo blanco**, entregadas por la parroquia, exportadas a
-720×720 y unos 55 KB. Van en `img.sacramento__foto` con `object-fit: contain`,
-no `cover`: como el fondo de la ilustración es el mismo blanco de la tarjeta,
-se ven enteras sin costura, y recortarlas cortaría el cirio o la rama que
-acompañan al símbolo.
+720×720 y unos 55 KB. Van en un círculo (`.selector-sac__dibujo` y
+`.ficha-sac__dibujo`) con `object-fit: contain`, no `cover`: como el fondo
+de la ilustración es blanco, se ven enteras sin costura, y recortarlas
+cortaría el cirio o la rama que acompañan al símbolo. **No se recortan a
+formato apaisado**: el motivo ocupa entre el 76 y el 85 % del alto.
 
-El orden de las tarjetas y del desplegable del menú lo fijó la parroquia:
+El orden del selector y del desplegable del menú lo fijó la parroquia:
 **Bautismo · Primera Comunión · Confirmación · Catequesis de adultos ·
 Matrimonio · Reconciliación · Unción**. Ya no hay alternancia que recalcular
 al reordenar: era de la ficha horizontal y se fue con ella.

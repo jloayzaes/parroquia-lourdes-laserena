@@ -639,39 +639,12 @@ strong, .fuerte { font-weight: 600; }
   flex: none;
 }
 .badge i { color: #fff; line-height: 1; font-size: calc(var(--tam, 64px) * .55); }
-/* Íconos dibujados aquí, con el trazo de Phosphor Thin (8 sobre 256).
-   Se usan solo cuando la familia no tiene el símbolo: cáliz y anillos.
-
-   OJO CON EL `>`: tiene que ser HIJO DIRECTO del badge. Los dibujos a mano
-   cuelgan del badge; los del sprite van dentro de un <i class="ico">. Sin el
-   `>` esta regla alcanzaba también a los del sprite y les metía
-   `stroke: #fff; stroke-width: 8`. Como el trazo de Phosphor Thin mide
-   exactamente 8 sobre 256, el contorno blanco se comía la línea entera: el
-   ícono quedaba pintado de blanco sobre una tarjeta blanca y solo se veía un
-   fantasma. `fill` no hacía falta tocarlo —`i.ico svg` gana por peso— pero
-   `stroke` no lo pisaba nadie. */
-.badge > svg {
-  width: calc(var(--tam, 64px) * .55);
-  height: calc(var(--tam, 64px) * .55);
-  fill: none;
-  stroke: #fff;
-  stroke-width: 8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* La paloma de Confirmación la entregó la parroquia como contorno relleno, con
-   un trazo más fino que el de la familia: se engruesa con stroke y ocupa algo
-   más del badge, porque es una figura ancha y con mucho aire. */
-.badge > svg.paloma {
-  width: calc(var(--tam, 64px) * .69);
-  height: calc(var(--tam, 64px) * .69);
-  fill: #fff;
-  stroke-width: 16;
-}
+/* Los dibujos a mano dentro de un badge —el cirio, los anillos, la paloma
+   y el cáliz de Sacramentos— se retiraron con los badges de esa página el 5
+   de diciembre de 2026, y con ellos `.badge > svg`, `.badge > svg.paloma` y
+   `.badge__dibujo`. Si vuelve uno, recuperar las tres reglas del historial,
+   y OJO con el `>`: sin él, el trazo blanco borra los íconos del sprite. */
 .badge--imagen { width: var(--tam, 64px); height: var(--tam, 64px); display: block; flex: none; }
-/* Dibujo entregado por la parroquia, ya recortado y en blanco con
-   transparencia, para ir dentro del badge como los <i> de Phosphor. */
-.badge__dibujo { width: calc(var(--tam, 64px) * .60); height: calc(var(--tam, 64px) * .60); object-fit: contain; }
 
 /* --------------------------------------------------------------------------
    11. Rejillas y tarjetas genéricas
@@ -748,125 +721,137 @@ strong, .fuerte { font-weight: 600; }
    `--col-foto`. Si alguna vez vuelve esa forma, hay que recuperarla del
    historial, no reinventarla a medias. */
 .ficha { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); }
-/* --- Sacramentos: rejilla de siete con despliegue -------------------------
-   Eran siete fichas horizontales con la acuarela en una columna de 360px, y
-   la medida explica el cambio: **el dibujo es cuadrado y medía 336px dentro
-   de una columna de 680** —de 756 en Matrimonio—, así que entre 344 y 420px
-   de esa columna eran blanco. Las acuarelas son lo mejor que tiene la página
-   y eran lo más chico de ella.
+/* --- Sacramentos: un selector y una ficha a la vez -------------------------
+   Se rehízo el 5 de diciembre de 2026 con el punto 12 del documento de
+   cambios. Antes era una rejilla de siete tarjetas que se desplegaban; ahora
+   se elige el sacramento arriba y debajo se ve su ficha, que dice primero lo
+   que hace falta para actuar: cómo empezar, qué llevar y dónde se gestiona.
 
-   Peor: con una columna de 360px **ninguna ficha puede medir menos de 360**,
-   por poco texto que tenga, y cinco de las siete tienen poco texto. El
-   dibujo le ponía el piso a la ficha. Arreglando la ficha horizontal por
-   dentro las siete solo bajaban de 3.374 a 3.075px.
+   **La acuarela va en un círculo, pero no recortada.** Se midió hasta dónde
+   llega el dibujo desde el centro: en Catequesis de adultos alcanza 1,06
+   veces el medio lado, así que un círculo a sangre le comía el borde. Va con
+   un 4 % de relleno, que la deja en 0,98 del radio, y el blanco del fondo de
+   la acuarela rellena el resto del círculo sin costura.
 
-   | Forma | Las 7 | Lado del dibujo |
-   |---|---|---|
-   | Ficha horizontal | 3.374px | 336px |
-   | **Rejilla con despliegue** | **1.746px cerradas** | **413px** |
+   Sin JavaScript el selector son enlaces y se ven las siete fichas, una
+   debajo de otra: `.fichas-sac--una` solo existe cuando el código ha podido
+   montar los botones. */
+.sacramentos__pregunta { font: 700 19px/1.3 var(--fuente); color: var(--azul); margin-bottom: 14px; }
 
-   El detalle es hermano de las tarjetas y ocupa la fila entera. **Colocarlo
-   detrás de la última tarjeta de SU fila lo hace el JavaScript**, porque el
-   colocador automático de la rejilla lo pondría justo detrás de su propia
-   tarjeta y empujaría a la fila siguiente las que iban a su lado.
-   -------------------------------------------------------------------------- */
-/* Cuatro columnas, no tres. A tres la acuarela medía 440px y la tarjeta 601:
-   en una pantalla de 900 cabía una fila y poco, y la parroquia lo dijo
-   derecho, «quedaron muy grandes». A cuatro el dibujo queda en 307 —todavía
-   el doble que los 336 de la ficha vieja menos el blanco que la rodeaba— y la
-   tarjeta baja a la mitad. */
-.rejilla-sacramentos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.sacramento {
-  position: relative;
+.selector-sac {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px;
+  margin-bottom: 28px;
+}
+.selector-sac__opcion {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px;
+  min-height: 132px; padding: 14px 8px 12px;
   background: var(--blanco);
-  border-radius: var(--radio);
+  border: 2px solid var(--borde); border-radius: 14px;
+  font: inherit; color: inherit; text-align: center; cursor: pointer;
+  transition: border-color .2s var(--curva), box-shadow .2s var(--curva);
+}
+.selector-sac__opcion:hover { border-color: var(--borde-campo); box-shadow: var(--sombra); }
+.selector-sac__opcion[aria-pressed="true"] { background: var(--celeste-claro); border-color: var(--azul-medio); }
+.selector-sac__dibujo, .ficha-sac__dibujo {
+  display: block; flex: none;
+  width: var(--lado); height: var(--lado);
+  /* En px y no en %: un relleno en % se mide contra el ancho del
+     contenedor, no de la imagen, y en la cabecera eran 44px. */
+  border-radius: 50%; padding: calc(var(--lado) * .04);
+  background: var(--blanco); object-fit: contain;
+  box-shadow: 0 0 0 1px var(--borde);
+}
+.selector-sac__dibujo { --lado: 72px; }
+.selector-sac__nombre { font: 700 15px/1.25 var(--fuente); color: var(--azul); text-wrap: balance; }
+
+.fichas-sac { display: flex; flex-direction: column; gap: 28px; }
+.ficha-sac {
+  background: var(--blanco);
+  border: 1px solid var(--borde); border-radius: 18px;
   box-shadow: var(--sombra);
   overflow: hidden;
-  display: flex; flex-direction: column;
 }
-/* La acuarela llega a los tres cantos de arriba. Viene sobre fondo blanco,
-   el mismo de la tarjeta, así que `contain` la enseña entera sin costura: con
-   `cover` se cortaba el cirio o la rama que acompañan al símbolo. */
-.sacramento__foto {
-  width: 100%; height: auto; aspect-ratio: 1; object-fit: contain;
-  display: block; background: var(--blanco);
+.ficha-sac__cabeza {
+  display: flex; align-items: center; gap: 20px 32px;
+  padding: 28px 32px;
+  border-bottom: 1px solid var(--borde);
 }
-.sacramento__nombre { font: 700 18px/1.3 var(--fuente); color: var(--azul); padding: 0 18px; text-wrap: balance; }
-.sacramento__sub { font: 400 15px/1.5 var(--fuente); color: var(--texto-3); margin-top: -14px; margin-bottom: 16px; }
-/* El resumen vive en el panel, no en la tarjeta: en la tarjeta se llevaba 70px
-   por sacramento y ahí abajo es lo primero que hay que leer del detalle. */
-.sacramento__resumen { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 60em; margin-bottom: 20px; }
-/* **La señal de que la tarjeta se abre.** Un galón en la esquina no bastaba:
-   la parroquia dijo que no se entendía que fueran desplegables. Una línea que
-   dice lo que hay detrás, con el color y el peso de un enlace y su flecha al
-   lado, sí se lee como una acción. Va en la propia tarjeta, debajo del
-   nombre, y se enciende entera al pasar por encima. */
-.sacramento__accion {
-  display: flex; align-items: center; gap: 8px;
-  margin-top: auto; padding: 12px 18px 16px;
-  font: 600 15px/1.4 var(--fuente); color: var(--azul-medio);
-  white-space: nowrap;
-}
-.sacramento__accion i { font-size: 18px; transition: transform .2s var(--curva); }
-.sacramento:hover .sacramento__accion, .sacramento:focus-within .sacramento__accion { color: var(--azul); }
-.sacramento--abierto .sacramento__accion i { transform: rotate(180deg); }
-@media (prefers-reduced-motion: reduce) { .sacramento__accion i { transition: none; } }
-.sacramento__boton {
-  display: block; width: 100%; padding: 0; margin: 0;
-  background: none; border: 0; cursor: pointer;
-  font: inherit; color: inherit; text-align: left;
-}
-.sacramento__boton::after { content: ""; position: absolute; inset: 0; }
-.sacramento:hover .sacramento__nombre,
-.sacramento:focus-within .sacramento__nombre { color: var(--azul-medio); }
-/* La tarjeta abierta se queda marcada: si no, al desplegarse el panel no se
-   ve de cuál de las tres salió. */
-.sacramento--abierto { box-shadow: var(--sombra-alta), inset 0 0 0 2px var(--celeste); }
+.ficha-sac__dibujo { --lado: 120px; }
+.ficha-sac__nombre { font: 600 34px/1.15 var(--display); color: var(--azul); margin-bottom: 6px; }
+.ficha-sac__definicion { font: 400 16px/1.6 var(--fuente); color: var(--texto); max-width: 44em; }
 
-.sacramento__detalle {
-  grid-column: 1 / -1;
-  background: var(--blanco);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  padding: 28px 32px 30px;
-  position: relative;
+/* Los pasos se numeran solos con un contador: si a una ficha le falta «Qué
+   llevar», el paso se borra y «Dónde se gestiona» pasa a ser el 2. */
+.ficha-sac__pasos {
+  counter-reset: paso;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  background: var(--celeste-muy-claro);
 }
-.sacramento__cabeza { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-right: 52px; }
-.sacramento__titulo { font: 700 21px/1.25 var(--fuente); color: var(--azul); }
-.sacramento__cerrar {
-  position: absolute; top: 14px; right: 14px;
-  width: 44px; height: 44px;
-  display: flex; align-items: center; justify-content: center;
-  background: transparent; border: 0; cursor: pointer;
-  color: var(--texto-3); font-size: 22px;
+.ficha-sac__paso { padding: 22px 26px 24px; font: 400 15px/1.55 var(--fuente); color: var(--azul); }
+.ficha-sac__paso + .ficha-sac__paso { border-left: 1px solid var(--borde); }
+.ficha-sac__paso p { max-width: 32em; }
+.ficha-sac__paso a:not(.enlace-flecha) { color: var(--azul-medio); font-weight: 700; display: inline-block; padding: 11px 0; margin: -11px 0; }
+.ficha-sac__paso .lista-visto { color: var(--azul); }
+/* Rótulo en mayúsculas sostenidas, como las filas HORA / LUGAR de Avisos:
+   es la numeración de un procedimiento, no un título. */
+.ficha-sac__rotulo {
+  font: 700 13px/1.4 var(--fuente); color: var(--azul-medio);
+  text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 8px;
 }
-.sacramento__cerrar:hover { color: var(--azul); }
-/* El cierre de la ficha: qué hacer ahora. Lo pidió el documento de propuesta
-   de Bautismo y Matrimonio, y por eso lo llevan solo esas dos: las otras
-   cinco no traen todavía su texto de inscripción. */
-.sacramento__cierre {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 16px 28px; flex-wrap: wrap;
-  margin-top: 22px; padding-top: 20px;
-  border-top: 1px solid var(--borde);
+.ficha-sac__rotulo::before { counter-increment: paso; content: counter(paso) " · "; }
+.ficha-sac__llegar { font-size: 15px; padding: 12px 0; margin-bottom: -12px; }
+
+.ficha-sac__mas { display: flex; flex-wrap: wrap; gap: 24px 40px; padding: 24px 32px 26px; }
+.ficha-sac__bloque { flex: 1 1 360px; min-width: 0; }
+.ficha-sac__subtitulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); margin-bottom: 8px; }
+.ficha-sac__filas { margin: 0; }
+.ficha-sac__filas > div {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px;
+  padding: 10px 0; border-top: 1px solid var(--borde);
+  font: 400 15px/1.5 var(--fuente);
 }
-.sacramento__cierre p { font: 400 16px/1.65 var(--fuente); color: var(--texto); flex: 1 1 320px; margin: 0; max-width: 40em; }
-/* A todo el ancho los campos son cortos y en dos columnas quedaban en 616px
-   para valores como «Certificado de nacimiento». */
-@media (min-width: 1100px) {
-  .sacramento__detalle .datos-2 { grid-template-columns: repeat(3, 1fr); }
+.ficha-sac__filas dt { color: var(--texto-3); }
+.ficha-sac__filas dd { margin: 0; font-weight: 700; color: var(--azul); }
+.ficha-sac__notas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ficha-sac__notas li {
+  padding: 10px 14px; border-radius: 10px;
+  background: var(--papel);
+  font: 400 15px/1.5 var(--fuente); color: var(--texto);
 }
-@media (max-width: 1199px) {
-  .rejilla-sacramentos { grid-template-columns: repeat(3, 1fr); }
+
+.ficha-sac__acciones {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+  padding: 18px 32px; border-top: 1px solid var(--borde);
 }
-/* Dos columnas hasta el teléfono inclusive, no una. En una sola el dibujo
-   ocupaba 339px de los 812 de alto de la pantalla y las siete tarjetas
-   medían 3.823px; en dos, 1.242. */
-@media (max-width: 859px) {
-  .rejilla-sacramentos { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .sacramento__nombre { font-size: 16px; padding: 0 14px; }
-  .sacramento__accion { font-size: 14px; padding: 10px 14px 14px; gap: 6px; }
-  .sacramento__detalle { padding: 24px 22px 26px; }
+
+/* Entre 761 y 1099 los siete no caben en fila: van en cuatro columnas, que
+   dejan dos filas de 4 y 3. */
+@media (max-width: 1099px) {
+  .selector-sac { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* En el teléfono el selector va en dos columnas y en horizontal —el dibujo
+   a la izquierda, el nombre a la derecha—: siete botones verticales de 132px
+   en dos columnas eran 4 filas y 570px antes de la primera ficha. Así son
+   unos 290. */
+@media (max-width: 760px) {
+  .selector-sac { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
+  /* El dibujo baja a 36px por «Reconciliación», que en 700 y 14px mide
+     92px: a 360 el botón deja 94 para el texto. Por debajo de eso —un
+     teléfono de 320— la palabra se parte antes que salirse de la caja. */
+  .selector-sac__opcion { flex-direction: row; min-height: 60px; padding: 8px; gap: 8px; text-align: left; border-radius: 12px; }
+  .selector-sac__dibujo { --lado: 36px; }
+  .selector-sac__nombre { font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+  .ficha-sac__cabeza { flex-direction: column; align-items: flex-start; padding: 22px 20px; gap: 14px; }
+  .ficha-sac__dibujo { --lado: 96px; }
+  .ficha-sac__nombre { font-size: 27px; }
+  .ficha-sac__pasos { grid-template-columns: 1fr; }
+  .ficha-sac__paso { padding: 18px 20px 20px; }
+  .ficha-sac__paso + .ficha-sac__paso { border-left: 0; border-top: 1px solid var(--borde); }
+  .ficha-sac__mas { padding: 20px 20px 22px; }
+  .ficha-sac__bloque { flex-basis: 100%; }
+  .ficha-sac__filas > div { grid-template-columns: 1fr; gap: 2px; }
+  .ficha-sac__acciones { padding: 16px 20px 18px; }
 }
 
 .ficha__cuerpo { padding: 26px 32px 28px; }
@@ -2296,27 +2281,9 @@ a, .boton, .pestana, .menu__enlace, .indice__enlace {
 .menu { position: sticky; top: 0; z-index: 60; background: var(--blanco); }
 .menu--fijo { box-shadow: 0 1px 0 var(--borde), 0 8px 24px -16px rgba(27, 58, 97, .45); }
 
-/* --------------------------------------------------------------------------
-   22. Índice de anclas
-   Para las páginas largas: Sacramentos son siete fichas iguales en casi
-   5.000px, y llegar a la última son tres pantallas de scroll. El ancla activa
-   se marca sola con :target, sin JavaScript.
-   -------------------------------------------------------------------------- */
-.anclas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
-.anclas__enlace {
-  display: inline-block;
-  padding: 11px 18px;
-  background: var(--blanco);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  font: 600 13px/1.4 var(--fuente);
-  color: var(--azul-medio);
-}
-.anclas__enlace:hover {
-  color: var(--acento);
-  box-shadow: var(--sombra-alta);
-  transform: translateY(-2px);
-}
+/* 22. El índice de anclas (.anclas) se fue con la rejilla de Sacramentos el
+   5 de diciembre de 2026: lo reemplazó el selector, que sin JavaScript hace
+   lo mismo. */
 /* El desplazamiento deja aire bajo el menú fijo, que si no tapa el título. */
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -2736,7 +2703,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   gap: 8px 24px; margin-bottom: 22px;
 }
 .cabeza-seccion .antetitulo { margin-bottom: 10px; }
-.cabeza-seccion .enlace-flecha { display: inline-block; padding: 12px 0; }
+.cabeza-seccion .enlace-flecha { display: inline-block; padding: 13px 0; }
 
 /* --- 2. Las tres cajas sobre el frontis ---------------------------------- */
 .cajas-inicio {
@@ -3107,7 +3074,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   /* Cada enlace en su propia fila de 44px: con el margen negativo del
      escritorio el teléfono y el correo se pisaban el área táctil. */
   .secretaria__dato a + br { display: none; }
-  .secretaria__dato a { display: block; margin: 0; padding: 10px 0; }
+  .secretaria__dato a { display: block; margin: 0; padding: 11px 0; }
   .proxima__titulo .estado { display: table; margin: 4px 0 0; }
   .secretaria-inicio { padding-bottom: 48px; }
 }
