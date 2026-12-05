@@ -57,9 +57,16 @@ var COPIA_AL_SOLICITANTE = false;
     var lista = document.querySelector(".menu__lista");
     if (!boton || !lista) return;
 
-    boton.addEventListener("click", function () {
-      var abierto = lista.classList.toggle("menu__lista--abierta");
+    // La etiqueta dice lo que hará el botón. Lleva «menú» dentro, así que
+    // coincide con el texto visible y el control por voz lo encuentra igual.
+    function rotular(abierto) {
       boton.setAttribute("aria-expanded", abierto ? "true" : "false");
+      boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    }
+    rotular(false);
+
+    boton.addEventListener("click", function () {
+      rotular(lista.classList.toggle("menu__lista--abierta"));
     });
 
     // Cada botón "+" abre el submenú de su sección (solo en móvil)
@@ -76,8 +83,12 @@ var COPIA_AL_SOLICITANTE = false;
     // Escape cierra lo que esté abierto
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
+      // Si el panel del teléfono estaba abierto, el foco vuelve al botón que
+      // lo abrió: si no, se queda en un enlace que acaba de desaparecer.
+      var estaba = lista.classList.contains("menu__lista--abierta");
       lista.classList.remove("menu__lista--abierta");
-      boton.setAttribute("aria-expanded", "false");
+      rotular(false);
+      if (estaba && lista.contains(document.activeElement)) boton.focus();
       Array.prototype.forEach.call(
         document.querySelectorAll(".menu__item--abierto"),
         function (item) {
@@ -2627,9 +2638,106 @@ var COPIA_AL_SOLICITANTE = false;
       d.getDate() + " de " + MESES[d.getMonth()];
   }
 
+  /* ------------------------------------------------------------------------
+     Nuestra historia: el templo ayer y hoy
+     Sin JavaScript son dos fotos lado a lado. Aquí se superponen
+     (.comparador--vivo), se enseña el deslizador, que nace con hidden, y su
+     valor se escribe en --corte, que recorta la foto de los ochenta. Se puede
+     arrastrar también sobre la foto; el deslizador es el control de
+     verdad, el que se alcanza con el teclado y lee el lector de pantalla.
+     ------------------------------------------------------------------------ */
+  function iniciarComparador() {
+    var fig = document.querySelector(".comparador");
+    if (!fig) return;
+    var marco = fig.querySelector(".comparador__marco");
+    var control = fig.querySelector(".comparador__control");
+    var rango = document.getElementById("comparar");
+    if (!marco || !control || !rango) return;
+
+    function poner(v) { marco.style.setProperty("--corte", v + "%"); }
+    fig.classList.add("comparador--vivo");
+    control.hidden = false;
+    poner(rango.value);
+    rango.addEventListener("input", function () { poner(rango.value); });
+
+    var arrastrando = false;
+    function desde(e) {
+      var r = marco.getBoundingClientRect();
+      var v = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)));
+      rango.value = v;
+      poner(v);
+    }
+    marco.addEventListener("pointerdown", function (e) {
+      arrastrando = true;
+      if (marco.setPointerCapture) marco.setPointerCapture(e.pointerId);
+      desde(e);
+    });
+    marco.addEventListener("pointermove", function (e) { if (arrastrando) desde(e); });
+    marco.addEventListener("pointerup", function () { arrastrando = false; });
+    marco.addEventListener("pointercancel", function () { arrastrando = false; });
+  }
+
+  /* ------------------------------------------------------------------------
+     Comunidades: ¿qué día quieres ir a Misa?
+     Desde el 5 de diciembre de 2026, con el punto 21 del documento de
+     cambios. Cada ficha dice sus días en data-dias (semana, sab, dom). La
+     parroquia no se esconde nunca: se le resalta la casilla del día. Sin
+     JavaScript el filtro no aparece —nace con hidden— y se ven las siete.
+     ------------------------------------------------------------------------ */
+  function iniciarComunidades() {
+    var caja = document.querySelector(".filtro-dias");
+    var sede = document.getElementById("cap-parroquia");
+    var rotulo = document.getElementById("comunidades-rotulo");
+    if (!caja || !sede || !rotulo) return;
+    var botones = caja.querySelectorAll(".filtro[data-dia]");
+    var fichas = document.querySelectorAll(".ficha-comunidad[data-dias]");
+    var casillas = sede.querySelectorAll(".sede__misa[data-dias]");
+    var ROTULO = {
+      todos: "Santuario y capillas",
+      semana: "De martes a viernes, solo hay Misa en la parroquia",
+      sab: "Santuario y capillas con Misa el sábado",
+      dom: "Santuario y capillas con Misa el domingo"
+    };
+    function tiene(el, dia) {
+      return (" " + el.getAttribute("data-dias") + " ").indexOf(" " + dia + " ") >= 0;
+    }
+    function elegir(dia) {
+      Array.prototype.forEach.call(botones, function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-dia") === dia ? "true" : "false");
+      });
+      Array.prototype.forEach.call(fichas, function (f) {
+        f.hidden = dia !== "todos" && !tiene(f, dia);
+      });
+      Array.prototype.forEach.call(casillas, function (c) {
+        c.classList.toggle("sede__misa--elegida", dia !== "todos" && tiene(c, dia));
+      });
+      rotulo.textContent = ROTULO[dia] || ROTULO.todos;
+    }
+    Array.prototype.forEach.call(botones, function (b) {
+      b.addEventListener("click", function () { elegir(b.getAttribute("data-dia")); });
+    });
+
+    // Un enlace a una ficha que el filtro escondió vuelve a «Todos»: el
+    // enlace siempre llega, como en el calendario.
+    window.addEventListener("hashchange", function () {
+      var id = decodeURIComponent(location.hash.slice(1));
+      var destino = id && document.getElementById(id);
+      if (destino && destino.hidden) {
+        elegir("todos");
+        destino.scrollIntoView();
+      }
+    });
+
+    caja.hidden = false;
+    var invitacion = document.querySelector(".comunidades__invitacion");
+    if (invitacion) invitacion.hidden = false;
+  }
+
   function iniciar() {
     iniciarMenu();
     iniciarPastorales();
+    iniciarComparador();
+    iniciarComunidades();
     iniciarCertificados();
     iniciarMenuFijo();
     iniciarMenuAlto();

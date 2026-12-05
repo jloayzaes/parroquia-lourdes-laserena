@@ -417,6 +417,12 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
 
 .menu__desplegar { display: none; }
 
+/* Los dos atajos del final del menú en el teléfono —llamar a Secretaría y
+   el 1%— los pide el punto 22 del documento de cambios. En el escritorio no
+   hacen falta: el teléfono está en la barra de arriba y el 1% en la portada
+   y en el pie. */
+.menu__atajos { display: none; }
+
 .menu__panel {
   display: none;
   position: absolute;
@@ -467,27 +473,6 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
   color: var(--azul);
   white-space: nowrap;
 }
-/* Rótulo de grupo dentro de un desplegable. Nació al bajar el menú de diez
-   botones a ocho: Capillas entró en «Nuestra parroquia» y Certificados en
-   «Servicios», y un desplegable con dos temas dentro necesita
-   decir dónde empieza el segundo.
-
-   Es un ENLACE de verdad —lleva a su página, que si no quedaría
-   inalcanzable—, pero se lee como encabezado y no como un hermano más de la
-   lista: más chico, más pesado, en azul medio y con un filete encima. */
-.menu__grupo {
-  display: block;
-  margin-top: 8px;
-  padding: 12px 24px 8px;
-  border-top: 1px solid var(--borde);
-  font: 700 13px/1.4 var(--fuente);
-  color: var(--azul-medio);
-  white-space: nowrap;
-}
-.menu__grupo:hover,
-.menu__grupo:focus-visible { color: var(--azul); background: var(--celeste-claro); }
-/* Si abre el panel no separa nada, así que no lleva filete. */
-.menu__panel > .menu__grupo:first-child { margin-top: 0; border-top: 0; }
 
 .menu__sub:hover,
 .menu__sub:focus-visible {
@@ -526,7 +511,7 @@ strong, .fuerte { font-weight: 600; }
    así que una max-width más abajo la anula. Pasó con cuatro de ellas a la vez
    —.bajada 76ch, .categoria__bajada 62ch, .ficha__descripcion 62ch y .exito p
    60ch—: se saltaban este tope en silencio y nadie lo veía mirando. */
-.parrafo, .bajada, .ficha__descripcion, .comunidad__desc,
+.parrafo, .bajada, .ficha__descripcion,
 .exito p { max-width: 32em; }
 .parrafo--corto { font-size: 18px; line-height: 1.6; }
 .bajada { font: 400 16px/1.65 var(--fuente); color: var(--texto); text-wrap: pretty; }
@@ -1020,11 +1005,6 @@ strong, .fuerte { font-weight: 600; }
 .banda-patrona h2 strong { font-weight: 700; }
 .banda-patrona p { font: 400 16px/1.65 var(--fuente); color: var(--azul); margin-bottom: 26px; }
 
-/* Las dos fotos de la historia son el mismo ángulo con cuarenta años de
-   diferencia: van verticales, del mismo tamaño y juntas, para compararlas.
-   La antigua es un escaneo de baja resolución, así que no se amplía más. */
-.par-historico { max-width: 900px; }
-.par-historico img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 /* --- Avisos: la página --------------------------------------------------
    Se rehízo el 5 de diciembre de 2026 con el punto 8 del documento de
    cambios: una tarjeta por fila, la pieza a la izquierda recortada a 2:1 y,
@@ -1307,56 +1287,249 @@ strong, .fuerte { font-weight: 600; }
 /* --------------------------------------------------------------------------
    13. Nuestra parroquia
    -------------------------------------------------------------------------- */
-.pestanas { display: flex; border-bottom: 1px solid var(--papel-linea); flex-wrap: wrap; }
-.pestana {
-  padding: 16px 26px;
-  font: 600 13px/1.4 var(--fuente);
-  color: var(--texto);
+/* Se rehízo el 5 de diciembre de 2026 con los puntos 17 a 21 del documento
+   de cambios: cada página con su título, una sub-navegación común y
+   Comunidades dentro de ella.
+
+   El dorado de las cifras y los años es --adicional, no --acento ni --oro:
+   --acento es «dónde estás» y nada más, y --oro sobre blanco da 2,05. El
+   --adicional da 6,9 sobre blanco y es el mismo tono que pide el mockup. */
+
+/* --- La sub-navegación de las cuatro páginas ----------------------------- */
+.subnav {
+  background: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+  padding: 0 var(--canaleta);
 }
-.pestana:hover, .pestana:focus-visible { color: var(--azul); text-shadow: 0 0 .6px var(--azul), 0 0 .6px var(--azul); }
-.pestana--activa { color: var(--azul); font-weight: 700; box-shadow: inset 0 -3px 0 var(--acento); }
-
-.linea-tiempo {
-  border-top: 1px solid var(--papel-linea);
-  padding-top: 20px;
-  font: 400 16px/1.65 var(--fuente);
-  color: var(--texto);
+.ruta ol {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center;
+  font: 400 13px/1.4 var(--fuente); color: var(--texto-3);
 }
-.linea-tiempo strong { font-weight: 600; color: var(--azul); }
-
-.cita {
-  font-style: italic;
-  border-left: 3px solid var(--celeste);
-  padding: 6px 0 6px 24px;
-  font: 300 20px/1.35 var(--display);
-  color: var(--azul);
+.ruta li + li::before { content: "/"; margin: 0 8px; }
+/* 13 + 26 de relleno: 44 de alto, que es lo que pide el dedo. */
+.ruta a {
+  display: inline-block; padding: 13px 0;
+  color: var(--azul-medio); text-decoration: underline; text-underline-offset: 3px;
 }
-.cita__fuente { font: 600 13px/1.4 var(--fuente); color: var(--texto-3); margin-top: 12px; }
-
-.cierre-oracion {
-  font: 400 16px/1.65 var(--fuente);
-  font-style: italic;
-  color: var(--azul);
-  text-align: center;
-  border-top: 1px solid var(--papel-linea);
-  padding-top: 26px;
-  margin-top: 6px;
+.ruta [aria-current] { color: var(--azul); font-weight: 600; }
+.subnav__lista { display: flex; flex-wrap: wrap; gap: 0 28px; }
+/* Las cuatro van en 700 siempre, para que el activo no mueva la fila. */
+.subnav__enlace {
+  display: block; padding: 11px 0 12px;
+  font: 700 15px/1.4 var(--fuente); color: var(--azul);
 }
-.cierre-oracion strong { font-weight: 600; }
+.subnav__enlace:hover,
+.subnav__enlace:focus-visible { color: var(--azul); box-shadow: inset 0 -3px 0 var(--borde-campo); }
+/* --acento sobre blanco: 4,6. */
+.subnav__enlace[aria-current="page"] { color: var(--acento); box-shadow: inset 0 -3px 0 var(--acento); }
 
-.recuadro-dato { display: flex; align-items: center; gap: 14px; background: var(--celeste-claro); padding: 20px 26px; }
-.recuadro-dato i { font-size: 32px; color: var(--celeste); line-height: 1; flex: none; }
-.recuadro-dato__valor { font: 600 24px/1.25 var(--fuente); color: var(--azul); }
+/* --- Nuestra historia ------------------------------------------------------ */
+.historia { display: flex; flex-direction: column; gap: 56px; }
+.apertura {
+  display: grid; grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 32px 56px; align-items: center;
+}
+.apertura__texto { display: flex; flex-direction: column; gap: 12px; }
+.apertura__texto .antetitulo,
+.apertura__texto .titulo-portada { margin-bottom: 0; }
+.apertura__texto .titulo-portada { margin-bottom: 6px; }
+.apertura__entrada,
+.relato__entrada { font: 300 21px/1.45 var(--fuente); color: var(--azul); max-width: 30em; }
 
-.sacerdote { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); }
-.sacerdote__cuerpo { padding: 22px 26px 24px; }
-/* Mientras no lleguen los retratos, la ficha va sin foto y con más aire. El
-   marcador rayado que había —azul frío sobre el arena— se leía como una imagen
-   rota, y encima de una persona con nombre y apellido queda peor. */
-.sacerdote--sin-foto .sacerdote__cuerpo { padding: 34px 28px 36px; }
-.sacerdote__cargo { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); margin-bottom: 12px; }
-.sacerdote__nombre { font: 700 21px/1.25 var(--fuente); color: var(--azul); }
-.sacerdote__nota { font: 400 16px/1.65 var(--fuente); color: var(--texto); margin-top: 10px; }
+.cifras {
+  list-style: none; margin: 10px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.cifra {
+  background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: var(--radio); box-shadow: var(--sombra); padding: 14px 16px;
+}
+.cifra__n { display: block; font: 600 32px/1 var(--display); color: var(--adicional); margin-bottom: 6px; }
+.cifra__rotulo { display: block; font: 400 15px/1.4 var(--fuente); color: var(--texto); }
+
+/* El comparador. Sin JavaScript son dos fotos lado a lado con su rótulo
+   debajo. Con él (.comparador--vivo) la de hoy queda abajo y la de los
+   ochenta encima, recortada por la derecha hasta --corte, que escribe el
+   deslizador. Las dos fotos son 4:5. */
+.comparador { margin: 0; }
+.comparador__marco { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.comparador__foto img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5;
+  object-fit: cover; border-radius: var(--radio);
+}
+.comparador__etiqueta { display: block; margin-top: 8px; font: 600 13px/1.4 var(--fuente); color: var(--texto-3); }
+.comparador__linea { display: none; }
+
+.comparador--vivo .comparador__marco {
+  position: relative; display: block; aspect-ratio: 4 / 5;
+  border-radius: 16px; overflow: hidden; box-shadow: var(--sombra);
+  touch-action: pan-y; cursor: ew-resize;
+}
+.comparador--vivo .comparador__foto { position: absolute; inset: 0; }
+.comparador--vivo .comparador__foto img { height: 100%; aspect-ratio: auto; border-radius: 0; }
+.comparador--vivo .comparador__foto--antes {
+  z-index: 1; clip-path: inset(0 calc(100% - var(--corte, 50%)) 0 0);
+}
+.comparador--vivo .comparador__etiqueta {
+  position: absolute; top: 12px; margin: 0; padding: 4px 10px;
+  border-radius: 999px; background: color-mix(in srgb, var(--azul) 80%, transparent);
+  font: 700 13px/1.3 var(--fuente); color: var(--blanco);
+}
+.comparador--vivo .comparador__foto--antes .comparador__etiqueta { left: 12px; }
+.comparador--vivo .comparador__foto--hoy .comparador__etiqueta { right: 12px; }
+.comparador--vivo .comparador__linea {
+  display: block; position: absolute; z-index: 2; top: 0; bottom: 0;
+  left: var(--corte, 50%); width: 3px; margin-left: -1.5px;
+  background: var(--blanco); box-shadow: 0 0 6px rgba(0, 0, 0, .4); pointer-events: none;
+}
+.comparador__control { margin-top: 12px; }
+.comparador__control label { display: block; font: 700 15px/1.4 var(--fuente); color: var(--azul); }
+.comparador__control input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--azul-medio); }
+
+/* Los hitos: una fila de cinco tarjetas. El mínimo es 170 y no los 190 del
+   documento: con 190, a 1024 caben cuatro y la quinta queda sola debajo. */
+.hitos-seccion .titulo-medio { margin-bottom: 18px; }
+.hitos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 14px;
+}
+.hito {
+  background: var(--blanco); border: 1px solid var(--borde); border-top: 4px solid var(--azul-medio);
+  border-radius: var(--radio); box-shadow: var(--sombra); padding: 16px 18px 18px;
+}
+.hito__anio { font: 600 30px/1 var(--display); color: var(--adicional); margin-bottom: 8px; }
+.hito__titulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); margin-bottom: 6px; }
+.hito__texto { font: 400 15px/1.55 var(--fuente); color: var(--texto); }
+
+/* El cierre: la frase en 2/3 y, al lado, adónde seguir. */
+.cierre-parroquia { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; }
+.cierre-parroquia__frase {
+  display: flex; align-items: center;
+  background: var(--celeste-claro); border-radius: 16px; padding: 28px 32px;
+  font: italic 400 22px/1.45 var(--display); color: var(--azul);
+}
+.enlaces-siguientes { display: flex; flex-direction: column; gap: 10px; }
+.enlace-siguiente {
+  display: block; background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: var(--radio); box-shadow: var(--sombra); padding: 14px 18px;
+  font: 400 15px/1.45 var(--fuente); color: var(--texto);
+  transition: transform .24s var(--curva), box-shadow .24s var(--curva);
+}
+.enlace-siguiente strong { display: block; font: 700 16px/1.35 var(--fuente); color: var(--azul); margin-bottom: 2px; }
+.enlace-siguiente:hover { color: var(--texto); transform: translateY(-3px); box-shadow: var(--sombra-alta); }
+
+/* --- Nuestra Patrona ------------------------------------------------------- */
+.portada-foto--gruta {
+  background-image:
+    linear-gradient(105deg,
+      rgba(var(--papel-rgb), .97) 0%,
+      rgba(var(--papel-rgb), .90) 28%,
+      rgba(var(--papel-rgb), .45) 46%,
+      rgba(var(--papel-rgb), 0) 62%),
+    url("../img/banda-gruta.jpg");
+  background-size: cover; background-position: center 35%; background-repeat: no-repeat;
+}
+.patrona { display: flex; flex-direction: column; gap: 32px; }
+/* Dos columnas de igual alto: la foto se estira al alto del texto, y la
+   cita ocupa lo que le sobra a la columna de texto. */
+.relato { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 28px 44px; }
+.relato__texto { display: flex; flex-direction: column; gap: 14px; }
+.relato__texto .antetitulo { margin-bottom: -4px; }
+.relato__foto {
+  display: block; width: 100%; height: 100%; min-height: 440px;
+  object-fit: cover; border-radius: 16px;
+}
+.cita-tarjeta {
+  flex: 1; margin: 6px 0 0; padding: 24px 28px;
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px; box-shadow: var(--sombra);
+}
+/* La estrella de ocho puntas de la barra superior y del distintivo. */
+.cita-tarjeta__estrella {
+  width: 22px; height: 22px; margin-bottom: 12px; background: var(--oro);
+  clip-path: polygon(50% 0%, 59% 37%, 100% 50%, 59% 63%, 50% 100%, 41% 63%, 0% 50%, 41% 37%);
+}
+.cita-tarjeta blockquote { margin: 0; }
+.cita-tarjeta blockquote p { font: italic 400 30px/1.25 var(--display); color: var(--azul); }
+.cita-tarjeta figcaption { margin-top: 10px; font: 400 15px/1.5 var(--fuente); color: var(--texto-3); }
+
+.breves {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.breve {
+  background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: 16px; box-shadow: var(--sombra); padding: 20px 22px;
+}
+.breve--celeste { background: var(--celeste-claro); border-color: transparent; box-shadow: none; }
+/* Es un antetítulo: mayúsculas sostenidas y .25em, en dorado. */
+.breve__rotulo {
+  font: 600 13px/1.4 var(--fuente); letter-spacing: .25em; text-transform: uppercase;
+  color: var(--adicional); margin-bottom: 6px;
+}
+.breve--celeste .breve__rotulo { color: var(--azul-medio); }
+.breve__titulo { font: 700 18px/1.3 var(--fuente); color: var(--azul); margin-bottom: 6px; }
+.breve__texto { font: 400 15px/1.55 var(--fuente); color: var(--texto); }
+
+.visita {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: 16px; box-shadow: var(--sombra); overflow: hidden;
+}
+.visita__oracion {
+  display: flex; align-items: center; padding: 28px 32px;
+  background: var(--celeste-muy-claro);
+  font: italic 400 26px/1.3 var(--display); color: var(--azul);
+}
+.visita__datos {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 14px 20px; padding: 22px 28px;
+}
+.visita__titulo { font: 700 18px/1.3 var(--fuente); color: var(--azul); margin-bottom: 4px; }
+.visita__texto { font: 400 15px/1.5 var(--fuente); color: var(--texto); }
+
+/* --- Sacerdotes -------------------------------------------------------------
+   Sin fotografía mientras no llegue: no se dibuja un círculo vacío, que se
+   leería como una imagen que no cargó. Cuando llegue, .sacerdote__foto. */
+.sacerdotes {
+  list-style: none; margin: 32px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px;
+}
+.sacerdote {
+  background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: 16px; box-shadow: var(--sombra); padding: 26px 28px 28px; text-align: center;
+}
+.sacerdote__foto {
+  display: block; width: 112px; height: 112px; margin: 0 auto 16px;
+  border-radius: 50%; object-fit: cover;
+}
+.sacerdote__nombre { font: 700 21px/1.25 var(--fuente); color: var(--azul); margin-top: 12px; }
+.sacerdote__nota { font: 400 15px/1.55 var(--fuente); color: var(--texto); margin-top: 8px; }
+
+.hablar { margin-top: 48px; background: var(--celeste-claro); border-radius: 16px; padding: 32px; }
+.hablar .titulo-medio { margin-bottom: 20px; }
+.hablar__accesos {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+}
+.hablar__accesos > li { display: flex; }
+.hablar__acceso {
+  flex: 1; display: flex; flex-direction: column; gap: 4px;
+  background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 18px 20px; color: var(--texto);
+}
+a.hablar__acceso { transition: transform .24s var(--curva), box-shadow .24s var(--curva); }
+a.hablar__acceso:hover { color: var(--texto); transform: translateY(-3px); box-shadow: var(--sombra-alta); }
+.hablar__titulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); }
+.hablar__texto { font: 400 15px/1.5 var(--fuente); }
+a.hablar__acceso .hablar__texto { color: var(--azul-medio); }
+.hablar__contacto { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.hablar__contacto a {
+  display: inline-block; padding: 11px 0;
+  font: 600 15px/1.5 var(--fuente); color: var(--azul-medio);
+  text-decoration: underline; text-decoration-color: var(--celeste); text-underline-offset: 4px;
+}
 
 /* --------------------------------------------------------------------------
    14. Horarios
@@ -1482,72 +1655,113 @@ strong, .fuerte { font-weight: 600; }
 .tarjeta-horario strong { font-weight: 600; color: var(--azul-medio); }
 
 /* --------------------------------------------------------------------------
-   15. Capillas
+   15. Comunidades
    -------------------------------------------------------------------------- */
-/* Cada comunidad es una tarjeta blanca con la fotografía a sangre por el lado
-   izquierdo y la hora de Misa en grande, como en los accesos de la portada.
+/* Se rehízo el 5 de diciembre de 2026 con el punto 21 del documento de
+   cambios: la parroquia arriba, a todo el ancho y siempre visible, y el
+   santuario y las cinco capillas en una rejilla de tres, con un filtro por
+   día encima. Reemplazó a la lista de una comunidad por fila.
 
-   Antes eran fichas sin caja separadas por una línea, y la mitad iba a dos
-   columnas y la otra mitad a una, porque dos comunidades todavía no tienen
-   fotografía: las seis no se leían como lo mismo. Hoy todas tienen la misma
-   caja, y a las dos sin foto les va un panel celeste con el ícono de iglesia
-   —.comunidad__foto--sello—, que se lee como un dibujo y no como una imagen
-   que no cargó. Es el mismo motivo por el que se quitaron los marcadores
-   rayados; cuando lleguen las fotografías se cambia el panel por un <img>.
+   Las etiquetas de tipo son .estado, la misma pieza de los cambios de
+   horario: «Santuario» reutiliza los valores de «misa adicional», que son
+   el dorado que pide el documento, y «Capilla» los de «horario especial». */
+.estado--parroquia, .estado--parroco { color: var(--blanco); background: var(--azul); }
+.estado--santuario { color: var(--adicional); background: var(--adicional-fondo); }
+.estado--capilla, .estado--vicario { color: var(--azul-medio); background: var(--celeste-claro); }
 
-   La hora estaba escondida como el segundo de tres datos en letra normal, y es
-   justo lo que se viene a buscar. */
-.lista-comunidades { display: grid; gap: 20px; }
-.comunidad {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  background: var(--blanco);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  overflow: hidden;
-  transition: transform .25s var(--curva), box-shadow .25s var(--curva);
+.comunidades .titulo-portada { margin-bottom: 12px; }
+.filtro-dias { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 24px 0; }
+.filtro-dias__pregunta { font: 700 16px/1.4 var(--fuente); color: var(--azul); }
+.filtro-dias__botones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* La parroquia: foto a la izquierda, datos a la derecha. */
+.sede {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: 20px; box-shadow: var(--sombra); overflow: hidden; margin-bottom: 32px;
 }
-.comunidad:hover { transform: translateY(-3px); box-shadow: var(--sombra-alta); }
-.comunidad__visual { background: var(--celeste-claro); }
-.comunidad__foto { width: 100%; height: 100%; min-height: 236px; object-fit: cover; display: block; }
-.comunidad__foto--sello {
-  display: flex; align-items: center; justify-content: center;
-  height: 100%; min-height: 236px; background: var(--celeste-claro);
+.sede__foto {
+  display: block; width: 100%; height: 100%; min-height: 380px;
+  object-fit: cover; object-position: center 40%;
 }
-.comunidad__foto--sello i { font-size: 76px; color: var(--celeste); }
-.comunidad__cuerpo { padding: 26px 30px 24px; display: flex; flex-direction: column; }
-/* El nombre y la hora comparten línea base y los separa la línea de la caja. */
-.comunidad__encabezado {
-  display: flex; align-items: baseline; justify-content: space-between;
-  gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--borde);
+.sede__cuerpo { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px 32px; }
+.sede__nombre { font: 600 30px/1.15 var(--display); color: var(--azul); }
+.sede__misas { align-self: stretch; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sede__misa {
+  background: var(--papel); border: 1.5px solid transparent;
+  border-radius: var(--radio); padding: 10px 14px;
+  transition: background-color .2s var(--curva), border-color .2s var(--curva);
 }
-.comunidad__nombre { font: 700 21px/1.25 var(--fuente); color: var(--azul); }
-/* La parroquia va primera y tiene que leerse como la parroquia, no como una
-   séptima comunidad: es una sola parroquia con un santuario y cinco capillas.
-   La distinguen dos cosas, y ninguna es de color —el sitio entero es un azul
-   y repartirlo no crea jerarquía—: el rótulo de arriba, el mismo que lleva su
-   caja en Horarios, y sus DOS horarios de Misa, que no tiene ninguna otra. */
-.comunidad__rotulo { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); margin-bottom: 4px; }
-.comunidad__misas { display: grid; gap: 4px; justify-items: end; }
-.comunidad__misa { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-.comunidad__dia { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); }
-.comunidad__hora { font: 600 24px/1.1 var(--fuente); color: var(--azul); }
-.comunidad__desc { font: 400 16px/1.65 var(--fuente); color: var(--texto); margin: 16px 0 20px; }
-/* margin-top:auto deja el botón abajo aunque las descripciones midan distinto. */
-.comunidad__pie {
-  margin-top: auto; display: flex; align-items: center; justify-content: space-between;
-  gap: 28px; flex-wrap: wrap;
+/* La casilla del día elegido: celeste con filete azul. */
+.sede__misa--elegida { background: var(--celeste-claro); border-color: var(--azul-medio); }
+.sede__dia { display: block; font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); }
+.sede__hora { display: block; font: 600 24px/1.25 var(--fuente); color: var(--azul); }
+.sede__texto { font: 400 15px/1.6 var(--fuente); color: var(--texto); max-width: 34em; }
+.sede__datos { font: 400 15px/1.5 var(--fuente); color: var(--texto); }
+.sede__datos strong { color: var(--azul); font-weight: 700; }
+.sede__botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+
+.comunidades__rotulo { margin-bottom: 14px; }
+.rejilla-comunidades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ficha-comunidad {
+  display: flex; flex-direction: column;
+  background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: 18px; box-shadow: var(--sombra); overflow: hidden;
 }
-.comunidad__datos { gap: 6px; }
-/* Fotografías reales de los templos. Reemplazan al marcador <div class="foto">
-   y ocupan el mismo hueco: object-fit recorta al alto pedido sin deformar. */
-/* 46/18 y no 46/30: la foto se llevaba 438 de los 723px de la tarjeta, para
-   un nombre, una dirección y una hora. A 263 la capilla se sigue reconociendo
-   —campanario, cruz, tejado— y la página pierde media pantalla. */
-/* Vale también para el marcador <div class="foto">, que trae alto fijo. */
-/* La ficha de la parroquia ocupa las dos columnas, así que su foto es
-   una banda más ancha que la de las capillas. */
-.foto-gruta { width: 100%; height: auto; aspect-ratio: 44 / 42; object-fit: cover; }
+.ficha-comunidad__foto { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+.ficha-comunidad__cuerpo { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 8px; }
+.ficha-comunidad__cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+/* La hora en 24px, como en todo el sitio: es lo que se viene a buscar. */
+.ficha-comunidad__misa { text-align: right; }
+.ficha-comunidad__dia { display: block; font: 600 13px/1.3 var(--fuente); color: var(--azul-medio); }
+.ficha-comunidad__hora { display: block; font: 600 24px/1.15 var(--fuente); color: var(--azul); }
+.ficha-comunidad__nombre { font: 700 19px/1.3 var(--fuente); color: var(--azul); }
+.ficha-comunidad__texto { font: 400 15px/1.55 var(--fuente); color: var(--texto); }
+.ficha-comunidad__dir { margin-top: 4px; font: 700 15px/1.45 var(--fuente); color: var(--azul); }
+.ficha-comunidad__coord { font: 400 15px/1.45 var(--fuente); color: var(--texto-3); }
+.ficha-comunidad__enlaces { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0 20px; }
+/* 12 + 12 de relleno sobre 21 de línea: 45 de alto. */
+.ficha-comunidad__enlaces a {
+  display: inline-block; padding: 12px 0;
+  font: 700 15px/1.4 var(--fuente); color: var(--azul-medio);
+  text-decoration: underline; text-decoration-color: var(--celeste); text-underline-offset: 4px;
+}
+
+/* --- Quiebres de Nuestra parroquia y Comunidades ------------------------- */
+@media (max-width: 1100px) {
+  .rejilla-comunidades { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  /* El comparador baja debajo del texto, con su ancho de siempre. */
+  .apertura { grid-template-columns: 1fr; }
+  .comparador { width: 100%; max-width: 400px; }
+  .relato { grid-template-columns: 1fr; }
+  .relato__foto { height: auto; min-height: 0; aspect-ratio: 880 / 840; max-height: 460px; }
+  .sede { grid-template-columns: 1fr; }
+  .sede__foto { height: auto; min-height: 0; aspect-ratio: 920 / 600; }
+}
+@media (max-width: 860px) {
+  .cierre-parroquia, .visita, .breves, .hablar__accesos { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .historia { gap: 44px; }
+  .subnav__lista { gap: 0 20px; }
+  .apertura__entrada, .relato__entrada { font-size: 19px; }
+  .cifras { gap: 8px; }
+  .cifra { padding: 12px 12px; }
+  .cifra__n { font-size: 26px; }
+  .cifra__rotulo { font-size: 13px; }
+  .cierre-parroquia__frase { font-size: 19px; padding: 22px 24px; }
+  .cita-tarjeta { padding: 20px 22px; }
+  .cita-tarjeta blockquote p { font-size: 24px; }
+  .visita__oracion { font-size: 22px; padding: 22px 24px; }
+  .visita__datos { padding: 20px 24px; }
+  .hablar { padding: 24px 20px; margin-top: 40px; }
+  .rejilla-comunidades { grid-template-columns: 1fr; }
+  .sede__cuerpo { padding: 22px 22px 24px; }
+  .sede__nombre { font-size: 26px; }
+  .filtro-dias { margin: 20px 0; }
+}
 
 /* --------------------------------------------------------------------------
    16. Portada con fotografía, y Pastorales
@@ -2081,7 +2295,14 @@ legend.paso__encabezado + * { clear: both; }
    19. Pie de página
    -------------------------------------------------------------------------- */
 .pie { margin-top: 72px; background: var(--azul); color: #fff; padding: 56px var(--canaleta) 0; }
-.pie__rejilla { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; padding-bottom: 44px; }
+/* Cuatro columnas desde el 5 de diciembre de 2026, cuando entró «Nuestra
+   parroquia». La de la marca es la más ancha porque el nombre tiene que
+   caber en una línea al lado del dibujo: pide unos 265px. Bajo 1180 el pie
+   pasa a dos por dos. */
+.pie__rejilla { display: grid; grid-template-columns: 1.5fr 1.05fr .7fr 1fr; gap: 36px; padding-bottom: 44px; }
+@media (max-width: 1180px) {
+  .pie__rejilla { grid-template-columns: 1fr 1fr; gap: 36px 44px; }
+}
 .pie__marca { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
 .pie__dibujo { height: 54px; width: auto; display: block; opacity: .9; }
 .pie__lockup { border-left: 1px solid rgba(255, 255, 255, .25); padding-left: 16px; }
@@ -2109,8 +2330,15 @@ legend.paso__encabezado + * { clear: both; }
   gap: 12px 24px;
   font: 400 16px/1.65 var(--fuente);
 }
+/* «Nuestra parroquia» son cuatro enlaces y van en una columna; en el
+   teléfono vuelven a dos, como todos los del pie. */
+.pie__enlaces--una { grid-template-columns: 1fr; }
 
 .pie a { color: var(--celeste-sobre-azul); }
+/* El 1 % en el oro de la temporada: sobre --azul da 8,0. Subrayado, para
+   que el color no sea lo único que lo distinga. */
+.pie a.pie__uno { color: var(--oro); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pie a.pie__uno:hover { color: #fff; }
 .pie a:hover { color: #fff; text-decoration: underline; }
 .pie__credito {
   border-top: 1px solid rgba(255, 255, 255, .18);
@@ -2242,16 +2470,24 @@ legend.paso__encabezado + * { clear: both; }
   }
   .menu__item--abierto .menu__panel { display: block; }
   .menu__sub { padding: 16px var(--lateral) 16px calc(var(--lateral) + 14px); white-space: normal; border-bottom: 1px solid var(--borde); min-height: 56px; display: flex; align-items: center; }
-  /* El rótulo de grupo va sin sangrar, para que se lea como encabezado de
-     los que vienen debajo, que sí van sangrados. */
-  .menu__grupo {
-    margin-top: 0; border-top: 0;
-    padding: 14px var(--lateral);
-    border-bottom: 1px solid var(--borde);
-    min-height: 48px; display: flex; align-items: center;
-    white-space: normal;
-  }
   .menu__item .menu__panel a:last-child { border-bottom: 0; }
+
+  /* Dos botones a lo ancho al final del panel: azul para llamar y el rojo
+     de la campaña para el 1 %. 52px de alto, sobre los 48 que pide el
+     documento para cada fila. */
+  .menu__atajos {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 16px var(--lateral) 20px; background: var(--blanco);
+  }
+  .menu__atajo {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 10px 14px; border-radius: var(--radio);
+    font: 700 15px/1.25 var(--fuente); text-align: center;
+    color: var(--blanco); background: var(--azul-medio);
+  }
+  .menu__atajo i { font-size: 20px; flex: none; }
+  .menu__atajo--uno { background: var(--uno-rojo); }
+  .menu__atajo:hover, .menu__atajo:focus-visible { color: var(--blanco); filter: brightness(1.1); }
 
   /* --- El pie, con área táctil de verdad -------------------------------
      Los enlaces del pie medían 26px de alto: la dirección, el teléfono, el
@@ -2282,20 +2518,11 @@ legend.paso__encabezado + * { clear: both; }
 
   .certificados { grid-template-columns: 1fr; }
 
-  /* Bajo 960 la foto pasa arriba: 320px de columna dejarían el texto en 540. */
-  .comunidad { grid-template-columns: 1fr; }
-  .comunidad__foto, .comunidad__foto--sello { min-height: 0; height: min(220px, 46vw); }
-  .comunidad__encabezado { flex-direction: column; gap: 8px; align-items: flex-start; }
-  /* Apilado, los dos horarios de la parroquia se alinean con el nombre. */
-  .comunidad__misas { justify-items: start; }
-  .comunidad__cuerpo { padding: 22px 24px 20px; }
 
   /* La ficha de la parroquia deja de ocupar dos columnas, así que su foto
      tampoco es ya una banda: pasa a la proporción de las demás y muestra
      el frontis entero, con el Cristo. El archivo lo cambia <picture>. */
 
-  .pie__rejilla { grid-template-columns: 1fr 1fr; gap: 36px; }
-  .pie__rejilla > :first-child { grid-column: span 2; }
 }
 
 /* --- Hasta 860px: fichas y bloques a una columna -------------------------- */
@@ -2386,7 +2613,7 @@ legend.paso__encabezado + * { clear: both; }
   .portada-seccion { padding: 40px var(--lateral); }
   .pie { margin-top: 52px; padding-top: 44px; }
   .pie__rejilla { grid-template-columns: 1fr; gap: 32px; }
-  .pie__rejilla > :first-child { grid-column: span 1; }
+  .pie__enlaces--una { grid-template-columns: 1fr 1fr; }
 
   .panel-cierre { padding: 28px 24px; gap: 24px; }
 
@@ -2398,9 +2625,6 @@ legend.paso__encabezado + * { clear: both; }
   .transferencia dt:first-child { margin-top: 0; }
 
 
-  .cita { font-size: 18px; padding-left: 18px; }
-  .pestanas { gap: 0; }
-  .pestana { padding: 14px 18px; font-size: 14px; }
 
 }
 
@@ -2438,16 +2662,15 @@ legend.paso__encabezado + * { clear: both; }
    son personas de mediana edad y jóvenes. Eso permite movimiento, siempre que
    sea corto, con una sola curva y respetando a quien pide menos animación.
    -------------------------------------------------------------------------- */
-.tarjeta, .ficha, .sacerdote, .caja-horario, .paso, .aparte {
+.tarjeta, .ficha, .caja-horario, .paso, .aparte {
   transition: box-shadow .24s var(--curva), transform .24s var(--curva);
 }
-.tarjeta:hover, .ficha:hover,
-.sacerdote:hover {
+.tarjeta:hover, .ficha:hover {
   box-shadow: var(--sombra-alta);
   transform: translateY(-3px);
 }
 
-a, .boton, .pestana, .menu__enlace {
+a, .boton, .menu__enlace {
   transition: color .16s var(--curva), background-color .16s var(--curva),
               border-color .16s var(--curva), box-shadow .16s var(--curva);
 }
@@ -2845,29 +3068,20 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
       abre. Ellos usan scale(1.02) con 300ms. Las piezas grandes solo suben,
       sin crecer: un bloque de media pantalla creciendo marea. */
 .tarjeta,
-.comunidad, .ficha, .sacerdote, .caja-horario {
+.ficha, .caja-horario {
   transition: transform .3s var(--curva), box-shadow .3s var(--curva);
 }
 .tarjeta:hover {
   transform: translateY(-4px) scale(1.02);
   box-shadow: var(--sombra-alta);
 }
-.comunidad:hover, .ficha:hover, .sacerdote:hover,
+.ficha:hover,
 .caja-horario:has(.caja-horario__enlace):hover,
 .caja-horario:has(.caja-horario__enlace:focus-visible) {
   transform: translateY(-4px);
   box-shadow: var(--sombra-alta);
 }
 
-/* 3. La fotografía hace zoom DENTRO de la tarjeta, que no se sale gracias al
-      overflow. Es lo que hace que el gesto se sienta vivo y no rígido. */
-.comunidad { overflow: hidden; }
-.comunidad__foto { transition: transform .5s var(--curva); }
-/* Esta regla estuvo rota desde que se escribió: el selector quedaba colgando
-   de una coma y se tragaba el `.bloque--blanco` de abajo, así que el zoom no
-   se aplicaba nunca. Se vio el 5 de diciembre de 2026 al retirar las
-   tarjetas de aviso de la portada, que eran la otra mitad de la lista. */
-.comunidad:hover .comunidad__foto { transform: scale(1.04); }
 
 /* 4. Sobre una banda blanca una tarjeta blanca no se ve: la banda vuelve al
       papel. */
@@ -3070,7 +3284,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* --- 9. Nuestra Patrona --------------------------------------------------- */
 .banda-patrona .antetitulo { margin-bottom: 12px; }
 .banda-patrona h2 { text-wrap: balance; }
-.banda-patrona p.distintivo {
+p.distintivo {
   display: inline-flex; align-items: center; gap: 10px;
   margin: 0 0 24px; padding: 10px 16px;
   background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
@@ -3203,6 +3417,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
       url("../img/uno-asamblea.jpg") center 30% / cover no-repeat;
   }
+  .portada-foto--gruta::before {
+    background:
+      linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
+      url("../img/banda-gruta.jpg") center 40% / cover no-repeat;
+  }
   .portada-foto__contenido { max-width: 36em; margin-top: 4px; }
   .cajas-inicio { margin-top: 24px; }
 }
@@ -3240,6 +3459,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
       url("../img/uno-asamblea-movil.jpg") center 40% / cover no-repeat;
   }
+  .portada-foto--gruta::before {
+    background:
+      linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
+      url("../img/banda-gruta-movil.jpg") center 40% / cover no-repeat;
+  }
   /* Tres columnas compactas: el ícono arriba, el nombre abajo, sin línea de
      apoyo ni flecha. 88px de alto, sobre los 44 táctiles. */
   .cajas-inicio { margin-top: 20px; gap: 8px; }
@@ -3264,7 +3488,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   .comunidad-inicio { margin-top: 56px; }
   .comunidad-inicio__foto { min-height: 220px; }
 
-  .banda-patrona p.distintivo { margin-bottom: 20px; }
+  p.distintivo { margin-bottom: 20px; }
   .banda-patrona__botones .boton { width: 100%; }
 
   .donde { padding: 22px 18px 10px; }

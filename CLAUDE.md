@@ -51,26 +51,29 @@ El menú tiene **nueve botones**: Inicio · Nuestra parroquia ▾ · Horarios ·
 **Calendario** · Sacramentos ▾ · Pastorales ▾ · **Servicios** ▾ ·
 **Certificados** · Avisos.
 
-**El grupo de Capillas se llama «Nuestras comunidades» desde el 3 de
-diciembre de 2026**, y lleva siete destinos, no seis: la parroquia va
-primera. Se llamaba «Capillas y Santuario» y dejaba fuera justo a la
-parroquia, que ese mismo día entró en la página. El nombre nuevo es el
-`<h1>` de la propia página, y así no hay que enumerar. Cambió también el
-`<title>`, el `og:title`, las dos descripciones y el rótulo del pie, que
-pasó de «Capillas» a «Comunidades». El antetítulo de la página es ahora
-«Nuestra parroquia», que es la sección a la que pertenece —el mismo
-patrón de Avisos, con «Vida parroquial» encima de su título—.
+**«Nuestra parroquia» despliega cuatro opciones desde el 5 de diciembre
+de 2026**: Nuestra historia · Nuestra Patrona · Sacerdotes · Comunidades
+(punto 17 del documento de cambios). Hasta ese día llevaba además el rótulo
+«Nuestras comunidades» con los siete templos debajo; los templos están
+ahora a un clic, en la rejilla de `capillas.html`, y con ellos se fue el
+rótulo de grupo `.menu__grupo`, HTML y CSS.
 
-**Y el desplegable aprendió a desplazarse por dentro.** Con siete templos
-el panel mide 589px, y arriba del todo cuelga de una cabecera entera: en
-**1024x768**, que es justo el quiebre del menú y lo que mide una tableta
-en horizontal, se salía 110px por abajo y las dos últimas capillas no se
-alcanzaban —el menú va fijo, así que desplazar la página no mueve el
-panel—. Ya se salía antes de agregar la parroquia, 66px, y nadie lo había
-medido. Ahora `iniciarMenuAlto()` escribe en `--panel-alto` lo que queda
-hasta el borde y el CSS lo corta con `overflow-y`. **La regla va dentro
-del `@media (min-width: 1024px)`**: en el teléfono el panel es un acordeón
-de filas de 56px y un tope de alto se las comería.
+**`iniciarMenuAlto()` se queda aunque el motivo se fue.** Nació porque
+con siete templos el panel medía 589px y en **1024x768** se salía 110px
+por abajo: escribe en `--panel-alto` lo que queda hasta el borde y el CSS
+lo corta con `overflow-y`. Con cuatro opciones ya no hace falta, pero
+Sacramentos tiene siete y no cuesta nada. **La regla va dentro del
+`@media (min-width: 1024px)`**: en el teléfono el panel es un acordeón de
+filas de 56px y un tope de alto se las comería.
+
+**En el teléfono el menú termina en dos atajos** (`.menu__atajos`),
+«Llamar a Secretaría» en azul medio y «1% a mi Iglesia» en el rojo de la
+campaña, a lo ancho y de 52px o más. Los pide el punto 22. En el
+escritorio no se ven: el teléfono está en la barra de arriba y el 1 % en
+la portada y en el pie. El botón del menú dice «Abrir menú» o «Cerrar
+menú» en su `aria-label`, y **Escape devuelve el foco al botón** si estaba
+dentro del panel: antes lo dejaba en un enlace que acababa de
+desaparecer.
 
 **Se llama «Servicios», a secas.** Era «Servicios y trámites» hasta el 30 de
 noviembre de 2026 y la parroquia lo acortó. De paso la fila del menú bajó de
@@ -87,27 +90,14 @@ es lo que se repite cada semana y el otro lo que pasa este mes.
 **Eran diez hasta el 29 de noviembre de 2026** y la parroquia pidió juntar
 los que se repetían, así que bajaron a ocho. **El 30 volvió Certificados a
 botón propio**, por decisión de la parroquia: es un trámite que se busca por
-su nombre, no una subsección de Servicios. Capillas sí se quedó dentro:
-
-| Antes, botón propio | Ahora, dentro de |
-|---|---|
-| Capillas | **Nuestra parroquia**, bajo el rótulo «Nuestras comunidades» |
+su nombre, no una subsección de Servicios. Capillas sí se quedó dentro de
+«Nuestra parroquia», y desde el 5 de diciembre de 2026 se llama
+«Comunidades» ahí.
 
 **Horarios y Calendario se quedaron fuera a propósito.** Se evaluó juntarlos
 en un «Celebraciones ▾» y se descartó: son las dos cosas que más se vienen a
 buscar, y esconder el horario de Misa tras un toque es exactamente lo que no
 debe pasar.
-
-**El rótulo de grupo (`.menu__grupo`) es un enlace de verdad**, no un título
-muerto: «Capillas y Santuario» lleva a `capillas.html`, que si no quedaría
-inalcanzable desde el menú. Se lee como encabezado —13px en 700, azul medio,
-con un filete encima— y en el móvil va sin sangrar, para que los seis de
-abajo se lean colgando de él.
-
-Solo lo lleva «Nuestra parroquia», que mezcla dos temas: las tres páginas
-de la parroquia y las siete comunidades. **No ponérselo a un
-desplegable de un solo tema**: se probó un rótulo «Servicios» sobre los tres
-servicios y sobraba, porque esos cuatro ítems son todos lo mismo.
 
 **Avisos cierra la fila** y se distingue solo por el peso
 (`.menu__enlace--destacado`): mismo azul parroquial que los demás, en negrita, sin
@@ -194,7 +184,7 @@ también el de la barra.
   | `--exito` · `--exito-fondo` | Algo salió bien. Hoy: el visto y el recuadro de la confirmación de envío. **Y la etiqueta «INSCRIPCIONES ABIERTAS» de Avisos**, porque el documento pide justo esos dos valores. |
   | `--acento` | **Dónde estás**, y nada más. |
   | `--oro` | **Hoy**: la etiqueta «Hoy», la fecha de la actividad de hoy en «Este mes», y la caja del Evangelio. Es el mismo `#D9A441` de las estrellas de Navidad, y `--navidad-oro` apunta a él. Como fondo lleva texto `--azul` (8,0); como texto solo va sobre `--azul`. |
-  | `--adicional` · `--adicional-fondo` | La etiqueta «misa adicional» de un cambio de horario, **y la de «CAMPAÑA» en Avisos**, que el documento pide con los mismos valores. Las otras dos etiquetas reutilizan `--azul-medio`/`--celeste-claro` y `--error`/`--error-fondo`, que son exactamente los valores que pide el documento de cambios. |
+  | `--adicional` · `--adicional-fondo` | La etiqueta «misa adicional» de un cambio de horario, **y la de «CAMPAÑA» en Avisos**, que el documento pide con los mismos valores. **También el dorado de las cifras y los años de Nuestra parroquia** y la etiqueta «SANTUARIO» de Comunidades: el mockup los pide en dorado, `--oro` sobre blanco da 2,05 y `--acento` es «dónde estás»; `--adicional` da 6,9. Las otras dos etiquetas reutilizan `--azul-medio`/`--celeste-claro` y `--error`/`--error-fondo`, que son exactamente los valores que pide el documento de cambios. |
 
   `--acento` (`#9C6B2E`) es el **único color cálido del sitio** y la única
   excepción a que todo sea azul. Sale de la fotografía de la propia parroquia:
@@ -557,81 +547,40 @@ también el de la barra.
   inscripción estaba cinco veces en Sacramentos, además de la barra superior y
   de la bajada de esa misma página.
 
-  **Capillas se queda a todo el ancho, una comunidad por fila.** Se probó en
-  dos columnas y bajaba un 25 %, pero es la página con mejor lectura del sitio
-  y la parroquia prefirió conservarla. No reintentarlo.
+  **Comunidades pasó a una rejilla de tres el 5 de diciembre de 2026**, con
+  el punto 21 del documento de cambios. Hasta entonces esta línea decía «se
+  queda a todo el ancho, una comunidad por fila; no reintentarlo», y era
+  decisión de la parroquia; el documento de cambios es posterior y la
+  revierte. Ver el apartado «Nuestra parroquia».
 
-- **La parroquia va primera en Capillas, y no es una séptima comunidad.**
+- **La parroquia va primera en Comunidades, y no es una séptima comunidad.**
   Entró el 3 de diciembre de 2026, a petición de la parroquia, y lo que lo
   decidió fue algo que apareció solo: al enlazar los siete templos del aviso
   de Navidad, seis fueron a su ficha de Capillas y el séptimo tuvo que irse a
   una caja de Horarios. **Siete nombres y dos destinos** es la página diciendo
-  que faltaba una ficha; el `<h1>` de esa página, además, dice «Nuestras
-  comunidades», y la parroquia es una.
-
-  **La distinguen dos cosas, y ninguna es de color** —el sitio entero es un
-  azul en catorce claridades y repartirlo no crea jerarquía—: el rótulo
-  `.comunidad__rotulo` («Parroquia»), el mismo que lleva su caja en Horarios,
-  y sus **dos horarios de Misa** (`.comunidad__misas`), que no tiene ninguna
-  otra. Va arriba de las seis y con la misma caja: lo que la separa es lo que
-  dice, no una tarjeta distinta.
-
-  Su fotografía ya estaba: `templo-parroquia.jpg`, 920×600 —la medida exacta
-  de estas fichas—, sin uso desde que las fichas de Horarios perdieron la
-  foto. Su párrafo se resumió de `historia.html`, que es texto de la propia
-  parroquia, y el dato de contacto es **«Párroco»**, no «Coordinador».
+  que faltaba una ficha.
 
   **Con la ficha, dos enlaces cambiaron de destino**: el nombre de la
   parroquia en el aviso de Navidad y en el calendario ya no va a Horarios sino
-  a `capillas.html#cap-parroquia`, y **la caja ancha de Horarios ya enlaza**,
-  que antes era la única que no lo hacía por no tener adónde. Con eso se fue
-  también el `id="hor-parroquia"`, que había durado un día.
+  a `capillas.html#cap-parroquia`, y **la caja ancha de Horarios ya enlaza**.
+  Si alguna vez se quita la ficha, hay que deshacer esos dos enlaces:
+  quedarían apuntando a un ancla que no existe.
 
-  Si alguna vez se quita, hay que deshacer esos dos enlaces: quedarían
-  apuntando a un ancla que no existe.
-
-- **Las seis comunidades son seis tarjetas iguales** (`.lista-comunidades` y
-  `.comunidad`): caja blanca, fotografía a sangre por el lado izquierdo y la
-  hora de Misa en 24px arriba a la derecha. Reemplazó en noviembre de 2026 a
-  las fichas sin caja separadas por una línea, y el motivo no era de gusto:
-  **dos comunidades no tenían fotografía**, así que cuatro fichas iban a dos
-  columnas y dos a una, y las seis no se leían como lo mismo. La hora, que es
-  lo que se viene a buscar, era el segundo de tres datos en letra normal.
-
-  **Un nombre que llega de dos maneras**: la parroquia escribe a veces
+- **Un nombre que llega de dos maneras**: la parroquia escribe a veces
   «Capilla Los Sagrados Corazones», y es la misma que el sitio llama
   **«Capilla Sagrado Corazón de Jesús y María»** (`cap-sagrado-corazon`).
   Confirmado el 3 de diciembre de 2026, al publicar las Misas de Navidad.
-  **En el sitio va siempre el nombre largo**, que es el que usan las seis
-  fichas, el menú y los horarios; si llega en la forma corta, se traduce, no
-  se crea una comunidad nueva.
+  **En el sitio va siempre el nombre largo**; si llega en la forma corta, se
+  traduce, no se crea una comunidad nueva.
 
-  **Las seis tienen fotografía desde el 29 de noviembre de 2026**, así que
-  `.comunidad__foto--sello` ya no se usa en ninguna. La regla se conserva por
-  si entra una comunidad nueva sin foto.
-
-  **Ojo con la procedencia de las fotos.** La del Sagrado Corazón llegó a la
+- **Ojo con la procedencia de las fotos.** La del Sagrado Corazón llegó a la
   parroquia de terceros y hay motivo para dudar de que la tomara alguien: las
   tres versiones que se recibieron muestran el mismo lienzo de la Jornada
   Nacional de la Juventud **de 2023**, y la primera traía «© 2025 Google»
   repetido encima, es decir, era Street View. Se advirtió dos veces y **la
   parroquia decidió publicarla igual**; es su sitio y su riesgo. Si algún día
-  llega una foto propia, conviene reemplazarla.
-
-  El metadato no sirve para distinguirlas: las dos llegaron en PNG y ninguna
-  conserva EXIF, porque convertir a PNG lo borra.
-
-  A una comunidad sin fotografía le iría `.comunidad__foto--sello`, un panel celeste
-  con el ícono de iglesia. Es la misma regla de los marcadores rayados por el
-  otro lado: un dibujo deliberado se lee como un dibujo, un recuadro vacío se
-  lee como una imagen rota. **Cuando lleguen las fotos se cambia el panel por
-  un `<img class="comunidad__foto ampliable">` y nada más.**
-
-  La página pasó de 2.676 a 1.715px de fichas, un 36 % menos. Se probaron
-  también una rejilla de tarjetas (−56 %) y un directorio desplegable (−67 %),
-  y la parroquia eligió esta: las otras dos escondían las fotografías o la
-  historia de cada comunidad detrás de un clic, y esas historias son de lo
-  mejor que tiene el sitio.
+  llega una foto propia, conviene reemplazarla. El metadato no sirve para
+  distinguirlas: las dos llegaron en PNG y ninguna conserva EXIF.
 
 - **La portada se rehízo el 5 de diciembre de 2026** según el documento de
   cambios, y con eso se fueron el ritmo de superficies, la franja del 1 %
@@ -755,7 +704,9 @@ también el de la barra.
    de febrero. El botón «Programa de la fiesta» está comentado en el HTML
    hasta que el programa exista.
 7. **Dónde celebramos** y **el 1 %**, lado a lado (`.cierre-inicio`). Las
-   seis comunidades llevan a Google Maps. La caja del 1 % lleva el sello
+   seis comunidades llevan a su ficha de `capillas.html` desde el 5 de
+   diciembre de 2026 (punto 21; antes iban a Google Maps, que sigue a un
+   clic en «Cómo llegar»), y «Ver las siete comunidades» a la página. La caja del 1 % lleva el sello
    recortado de la pieza oficial (`uno-sello.webp`) sobre una franja en sus
    colores, y lleva al formulario de inscripción y a
    `uno-por-ciento.html#transferencia`.
@@ -1052,12 +1003,136 @@ badges se fueron tres íconos del sprite: `cross`, `hand-heart` y
 Medido: 2.122px a 1440 con Catequesis abierta, sin desbordes a 360 y todo lo
 que se pulsa en 44px o más.
 
+## Nuestra parroquia
+
+**Se rehízo el 5 de diciembre de 2026 con los puntos 17 a 21 del documento
+de cambios.** Son cuatro páginas —`historia.html`, `patrona.html`,
+`sacerdotes.html` y `capillas.html`— y hasta ese día las tres primeras
+compartían el mismo título, «Una comunidad de fe al servicio de La Serena»,
+y unas pestañas en las que Comunidades no estaba.
+
+**Una franja blanca común bajo el menú** (`.subnav`): la ruta de navegación
+(«Inicio / Nuestra parroquia / …», `nav.ruta`) y las cuatro páginas
+(`.subnav__lista`). La actual lleva `aria-current="page"` y el subrayado en
+`--acento`, que da 4,6 sobre blanco. Las cuatro van en 700 siempre, así que
+encender una no mueve la fila. **Es HTML repetido en las cuatro páginas**,
+como la cabecera: un cambio va en las cuatro. Las pestañas viejas
+(`.pestanas`, `.pestana`) se retiraron, HTML y CSS.
+
+**Los textos largos de la parroquia no se perdieron: van en un comentario.**
+El documento pide páginas compactas —tres párrafos en Historia, dos y una
+cita en la Patrona, una línea por comunidad—, así que el relato entero que
+entregó la parroquia quedó en un comentario al final del `<main>` de
+Historia y de la Patrona, y la historia de cada comunidad dentro de su
+ficha. Es el mismo trato que las descripciones de Pastorales. **Los
+resúmenes salen de esos textos y no agregan nada.**
+
+### Nuestra historia
+
+Apertura en dos columnas: el relato breve con **tres cifras** (1961 · 7
+templos · 29 grupos) y, al lado, **el templo ayer y hoy en un comparador**.
+Debajo, **los cinco hitos en una fila** (`.hitos`, `auto-fit` con mínimo
+de 170px y no los 190 del documento: con 190, a 1024 la quinta tarjeta
+quedaba sola debajo), y el cierre: la frase en Petrona cursiva sobre
+celeste y, al lado, adónde seguir.
+
+**El comparador (`.comparador`) tiene red de seguridad**: sin JavaScript
+son las dos fotos lado a lado con su rótulo debajo. `iniciarComparador()`
+las superpone (`.comparador--vivo`), enseña el deslizador —que nace con
+`hidden`— y escribe su valor en `--corte`, que recorta la de los ochenta
+con `clip-path`. También se puede arrastrar sobre la foto, pero **el
+control de verdad es el `<input type="range">`**: el que alcanza el
+teclado y lee el lector de pantalla. Las dos fotos son 4:5. **No les va
+`.ampliable`**: el clic de la foto es del comparador.
+
+**«Cuenta pública» no se enseña**: el mockup la dibuja con borde punteado
+y «[Se publica cuando esté aprobada]». Es un `FALTA` y va en
+`PENDIENTES.md`; cuando llegue, entra como tercer enlace del cierre.
+
+### Nuestra Patrona
+
+La portada es una `.portada-foto--gruta` (ver «La portada con
+fotografía»), con el distintivo del 11 de febrero —`p.distintivo`, que
+dejó de ser solo de la banda de la portada— y «Visitar la gruta», que baja
+a la franja de visita. **«Programa de la fiesta» está comentado**, igual
+que en la portada: se enciende cuando exista el programa. Medido con el
+degradado de verdad: 10,1–16 a 1440 y 13,8–16 a 1024.
+
+Debajo, el relato y la foto de la gruta en dos columnas de igual alto, con
+**la cita en una tarjeta** (`.cita-tarjeta`, `figure` + `blockquote` +
+`figcaption`) que ocupa el alto que le sobra a la columna. Después tres
+tarjetas breves (`.breves`) y la franja de cierre (`.visita`, `#visita`):
+la oración y «Visita la gruta de la parroquia». **Su horario de visita es
+un `FALTA`.**
+
+### Sacerdotes
+
+Tres tarjetas con el cargo en una etiqueta `.estado` —«PÁRROCO» en
+`--azul`, «VICARIO PARROQUIAL» en celeste— y el nombre. **Sin foto
+mientras no llegue: no se dibuja un círculo vacío**, por la misma razón
+por la que se quitaron los marcadores rayados. Cuando llegue va como
+`img.sacerdote__foto`, circular, de 112px; el comentario de la página dice
+cómo. La línea de presentación es opcional y también es un `FALTA`. La
+nota del Pbro. Juan Carlos Álvarez —párroco de La Higuera— se conserva.
+
+**Las tarjetas ya no se levantan al pasar por encima**: no se pinchan.
+`.sacerdote` salió de las dos listas de reglas del gesto.
+
+Debajo, **«¿Necesitas hablar con un sacerdote?»** (`.hablar`): Confesión
+y Unción llevan a su ficha de Sacramentos, y «Otras consultas» no es un
+enlace sino una caja con el teléfono y el correo, porque son dos acciones
+y una tarjeta-enlace solo puede hacer una.
+
+### Comunidades
+
+1. **El filtro por día** (`.filtro-dias`, con las píldoras `.filtro` del
+   calendario y de Avisos): Todos · Martes a viernes · Sábado · Domingo,
+   con `aria-pressed`. Nace con `hidden` y lo enciende
+   `iniciarComunidades()`; la segunda frase de la bajada, «Elige el día…»,
+   también, porque sin filtro no tiene sentido.
+2. **La parroquia** (`.sede`, `#cap-parroquia`), a todo el ancho y siempre
+   visible, con sus dos casillas de horario. **La del día elegido se
+   resalta** (`.sede__misa--elegida`); el sábado cae en «Martes a sábado».
+3. **El rótulo** (`#comunidades-rotulo`), que cambia con el filtro y se
+   anuncia con `aria-live`: «Santuario y capillas», «… con Misa el
+   domingo» o «De martes a viernes, solo hay Misa en la parroquia».
+4. **La rejilla** (`.rejilla-comunidades`): seis fichas de tres en fondo
+   —dos bajo 1100px, una bajo 760—, con la foto en 2:1, la etiqueta de
+   tipo, la hora en 24px, una línea de historia, la dirección, quién
+   coordina y «Cómo llegar →» y «Horario por día».
+
+**Cada ficha dice sus días en `data-dias`** (`semana`, `sab`, `dom`): si
+cambia el horario de una comunidad, se cambia el texto y ese atributo. **Un
+enlace a una ficha que el filtro escondió vuelve a «Todos»**, como en el
+calendario: el enlace siempre llega. **Los `id` no cambiaron**
+(`cap-parroquia`, `cap-santuario`…): los usan el aviso de Navidad, el
+calendario, Horarios y, desde ese mismo día, «Dónde celebramos» de la
+portada.
+
+**Las etiquetas de tipo son `.estado`**: «Santuario» con los valores de
+«misa adicional», que son el dorado que pide el documento, y «Capilla» con
+los de «horario especial». **Los días van en plural**, «Sábados» y
+«Domingos», aunque el mockup los escribe en singular: es la regla de
+redacción de los horarios que se repiten. Y la etiqueta de quién coordina
+sigue la de siempre —Coordinador, Coordinadora—, no el «Coordina:» del
+mockup.
+
+**«Ver las 7 en el mapa →» no está**: no existe un mapa con las siete, y
+un enlace a ninguna parte es peor que ninguno. Es un `FALTA`; cuando haya
+mapa, va a la derecha de los botones del filtro.
+
+**Se retiraron** `.lista-comunidades`, `.comunidad*` y su gesto de
+levantarse y de zoom, y el ícono `user`, que solo usaban esas fichas.
+
+Medido a 360: sin desbordes en las cuatro páginas y todo lo que se pulsa
+en 44px o más; sin JavaScript se ve todo y no queda ningún control.
+
 ## La portada con fotografía
 
 **`.portada-foto` es la portada de sección con foto y velo diagonal**, la
 misma receta del hero de Inicio y de la Patrona: papel casi opaco a la
 izquierda que se abre hacia la derecha a 105°. La usan Pastorales y el 1 %,
-y la esperan Historia, la Patrona y Comunidades. Cada foto es un
+la Patrona, con la gruta (`--gruta`), desde el 5 de diciembre de 2026. Cada foto es un
 modificador (`--asamblea`), porque la `url()` va escrita en el CSS; con
 `--alta` sube de 300 a 380px.
 
@@ -1300,26 +1375,26 @@ relleno vertical, sin pisar al de la fila siguiente.
 
 ## El pie
 
-Tres columnas: **la marca** (logo, nombre, la línea de la Arquidiócesis e
-Instagram), **Información de contacto** y **En el sitio**, que es la
-navegación. Debajo, la línea de crédito.
+Cuatro columnas desde el 5 de diciembre de 2026 (punto 23): **la marca**
+(logo, nombre, la línea de la Arquidiócesis e Instagram), **Información de
+contacto**, **Nuestra parroquia** —sus cuatro páginas— y **En el sitio**,
+que es el resto de la navegación. Debajo, la línea de crédito.
+
+**«Comunidades» salió de «En el sitio»** al entrar la columna de Nuestra
+parroquia, que es donde vive. Y **«1% a mi Iglesia» va en `--oro` y
+subrayado** (`.pie__uno`): sobre `--azul` da 8,0, y el subrayado es para que
+el color no sea lo único que lo distinga.
+
+**La columna de la marca es la más ancha** (`1.5fr`): el nombre tiene que
+caber en una línea al lado del dibujo y pide unos 265px. Con las cuatro
+columnas parejas se partía en «Nuestra Señora de / Lourdes». **Bajo 1180px
+el pie pasa a dos por dos**, y bajo 760 a una columna con los enlaces en
+dos.
 
 **La columna de Instagram se eliminó el 29 de noviembre de 2026.** Se llamaba
 «Redes sociales» y gastaba 388px de ancho y 212 de alto para **un solo
-enlace**: 147px de aire muerto, medidos. Instagram bajó con la marca, que es
-donde le corresponde —es identidad, no una sección—, y el hueco lo tomó la
-navegación, que era lo que de verdad faltaba: quien llegaba al final de la
-página no tenía adónde seguir, en un sitio de trece páginas.
-
-Las tres columnas usan ahora **155, 212 y 180** de los 212px de la fila, en
-vez de 111, 212 y 65.
-
-**Los rótulos de «En el sitio» van cortos a propósito** —«Servicios»,
-«Comunidades»— aunque en el menú el segundo se llame «Nuestras
-comunidades»: la columna es angosta y ahí el nombre largo parte en dos
-líneas.
-Y van en **dos columnas**, porque ocho enlaces en una sola estiraban el pie
-266px.
+enlace**. Instagram bajó con la marca, que es donde le corresponde —es
+identidad, no una sección—.
 
 **Los enlaces del pie eran los únicos del sitio por debajo del mínimo táctil.**
 Medían 26px de alto cuando la parroquia pidió 44, y son justo los que más se
@@ -1330,10 +1405,11 @@ correo pueda partirse por su `<wbr>`, y un `min-height` sobre un elemento en
 línea no hace nada. El hueco de la lista baja de 14 a 2px, porque ahora
 separa el relleno. Hoy los doce enlaces miden exactamente 44.
 
-El precio es que en el teléfono el pie pasó de 673 a **911px**: la navegación
-nueva se lleva unos 220 y el relleno táctil el resto. Es algo más de una
-pantalla, y se aceptó a cambio de tener los enlaces al alcance abajo, donde
-el menú queda lejísimos.
+El precio es que en el teléfono el pie pasó de 673 a 911px con la primera
+navegación, y a **1.144px** con la columna de Nuestra parroquia: casi una
+pantalla y media en un teléfono de 812. Se aceptó a cambio de tener los
+enlaces al alcance abajo, donde el menú queda lejísimos. Si molesta, lo
+primero que se toca es el relleno táctil, no la navegación.
 
 **El pie es idéntico en las trece páginas** y conviene que siga siéndolo: se
 comprueba con un hash del bloque `<footer>` de cada una.

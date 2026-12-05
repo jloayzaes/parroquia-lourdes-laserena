@@ -10,9 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **49 datos**.
+Total pendiente: **56 datos**.
 
-*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 48,
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 55,
 más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
 ficha sino una pieza de diseño.)*
 
@@ -83,6 +83,23 @@ diciembre de 2026.
 - **Solista Pilar Ángel**: a quién convoca, en una línea.
 - **Taller de Oración Ignacio Larrañaga**: a quién convoca, en una línea.
 
+## Nuestra parroquia · `historia.html`, `patrona.html`, `sacerdotes.html`, `capillas.html` — 7 datos
+
+- **Fotografía de cada sacerdote** (tres): Pbro. Marcelo Gálvez Húmeres,
+  Pbro. Ariel Robledo Díaz y Pbro. Juan Carlos Álvarez S. Van en un círculo
+  de 112px; mientras no lleguen, la tarjeta va sin foto.
+- **Una línea de presentación de cada sacerdote**, si la parroquia la
+  quiere: es opcional.
+- **Horario de visita de la gruta**, para la franja «Visita la gruta de la
+  parroquia» de `patrona.html`.
+- **Cuenta pública aprobada**, que entra como tercer enlace del cierre de
+  `historia.html`.
+- **Un mapa con las siete comunidades**, para el enlace «Ver las 7 en el
+  mapa» de `capillas.html`.
+
+Los pidió el documento de cambios del 5 de diciembre de 2026 (puntos 18 a
+21).
+
 ## 1% a mi Iglesia · `uno-por-ciento.html` — 1 dato
 
 - ~~**RUT de la parroquia** para la cuenta del 1%.~~ 81.779.306-1, entregado
@@ -115,6 +132,6 @@ apartado de Certificados en `CLAUDE.md`.
 
 ### Fuera de la cuenta: el programa de la fiesta patronal
 
-La banda de la Patrona en la portada tiene un botón «Programa de la fiesta»
-comentado en `index.html`. Se enciende cuando la parroquia publique el programa
+La banda de la Patrona en la portada y la portada de `patrona.html` tienen
+un botón «Programa de la fiesta» comentado. Se enciende cuando la parroquia publique el programa
 del 11 de febrero: se descomenta y se le cambia el `href` al aviso que lo traiga.
