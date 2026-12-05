@@ -205,7 +205,7 @@ vacía (`var ENDPOINT_CERTIFICADOS = "";`).
   visible, y se generó el favicon a partir del sello oficial. El logotipo no se
   alteró en color ni en proporción.
 - **Instagram**: la barra superior y el pie enlazan a
-  `instagram.com/lourdes_laserena`, en pestaña nueva.
+  `instagram.com/plourdes_laserena`, en pestaña nueva.
 - **Crédito de autoría**: «Desarrollado por QworkLab» (enlace a `qworklab.cl`)
   cierra el pie, a la derecha de la línea de copyright. En el celular se apila
   bajo ella.
