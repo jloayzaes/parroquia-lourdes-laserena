@@ -10,9 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **42 datos**.
+Total pendiente: **39 datos**.
 
-*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 41,
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 38,
 más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
 ficha sino una pieza de diseño.)*
 
@@ -61,29 +61,20 @@ ficha sino una pieza de diseño.)*
 - **Solista Pilar Ángel**: Descripción del grupo.
 - **Taller de Oración Ignacio Larrañaga**: Descripción del grupo.
 
-## Calendario · `calendario.html` — 7 datos
+## Calendario · `calendario.html` — 4 datos
 
 - **I Domingo de Adviento**: Lugar de la celebración.
 - **Nuestra Señora de Guadalupe**: Lugar de la celebración.
 - **San Andrés Apóstol**: Lugar de la celebración.
 - **Retablo Navideño · Capilla Corpus Christi**: Fecha y hora de la segunda presentación.
-- **Solemnidad de la Inmaculada · martes 8**: si la Misa habitual de las
-  19:00 se mantiene además de la de las 11:00.
-- **Misas de Nochebuena · jueves 24**: si la Misa habitual de las 19:00 en la
-  parroquia se mantiene además de la de las 21:00.
-- **Natividad del Señor · viernes 25**: si la Misa habitual de las 19:00 se
-  mantiene además de la de las 11:00.
-
-Las tres últimas son la misma pregunta a Secretaría, y de la respuesta sale la
-etiqueta de la barra azul: si la de 19:00 **se mantiene** es «misa adicional»;
-si **se reemplaza**, «horario especial». Hoy llevan `data-estado="por-confirmar"`,
-que las hace salir en la barra igual, pero sin etiqueta. Al confirmar se cambia
-ese valor por el bueno y se borra el comentario.
+- ~~Inmaculada, Nochebuena y Navidad: si la Misa de las 19:00 se
+  mantiene.~~ No se mantiene: en los días especiales se cambia. Resuelto el 5
+  de diciembre de 2026; los tres van como «horario especial».
 
 ### Fuera de la cuenta: la validación de Secretaría
 
-Los cambios de horario ya publicados —los tres Aguinaldos y la suspensión del
-26— no llevan `data-validado`, la fecha en que Secretaría los confirmó. No es un
+Los cambios de horario ya publicados —los tres Aguinaldos, la Inmaculada, la
+Nochebuena, la Navidad y la suspensión del 26— no llevan `data-validado`, la fecha en que Secretaría los confirmó. No es un
 hueco que se vea, pero sin él la caja de cambios de Horarios no dice
 «Validado por Secretaría · actualizado el…»: esa línea solo aparece cuando hay
 fecha. `python3 herramientas/registro.py` los lista.

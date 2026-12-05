@@ -1290,6 +1290,16 @@ Inmaculada del martes 8**. Con él, cuentan como cambio y salen sin etiqueta,
 porque no se sabe qué palabra ponerles. Llevan su `FALTA` y están en
 `PENDIENTES.md`.
 
+**Hoy no lo lleva ninguna entrada.** El 5 de diciembre de 2026 la parroquia
+respondió que en los días especiales la Misa de las 19:00 **no se
+mantiene, se cambia**, así que el 8, el 24 y el 25 pasaron a
+`horario-especial`. Cada uno lleva una `.actividad__nota` que lo dice
+—«Reemplaza a la Misa de las 19:00.»—, porque la etiqueta dice que el
+horario cambia pero no qué Misa se pierde. **Esa es la regla para los
+próximos días especiales**: horario especial, no misa adicional, salvo que
+la parroquia diga otra cosa. El estado se conserva para el próximo caso
+dudoso.
+
 **Una suspendida necesita `.actividad__nota`**, y la nota va **primero** en
 la barra. El título de una suspensión es la causa —«Fiesta Grande de
 Andacollo»—: sin nota se lee como si se suspendiera la fiesta, y con la nota
@@ -1750,9 +1760,9 @@ también se corrigió ese día: la nueva ya no trae «Gruta de la parroquia»
 ni ningún lugar. Conserva el dibujo de una gruta, que es la de Lourdes y
 no dice dónde es la Misa.
 
-Y depende de una pregunta pendiente: si la Misa de las 19:00 se mantiene
-ese día. El hueco está en `calendario.html`; en el aviso hay un comentario
-`OJO` con la fila que habría que sumar si se mantiene.
+La Misa de las 11:00 reemplaza a la de las 19:00 ese día: es horario
+especial, no misa adicional. Lo confirmó la parroquia el 5 de diciembre de
+2026.
 
 Antes de estos estuvieron la kermés del 13 de septiembre y la inscripción de
 pymes, que se retiraron al caducar. Los ejemplos que traía el handoff eran
