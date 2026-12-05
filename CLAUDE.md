@@ -706,11 +706,20 @@ también el de la barra.
   Está repetido en las doce páginas, que es exactamente cómo se termina con un
   aviso de septiembre en noviembre.
 
-- **La foto de la asamblea ya no lleva el velo blanco al 30 %.** Desde el 5
-  de diciembre de 2026 está en «Aquí hay un lugar para ti», y ahí lleva el
-  degradado que pide el documento de cambios: blanco hacia el texto,
-  transparente hacia el otro lado. Lo que el velo enseñó sigue siendo
+- **La foto de la asamblea ya no lleva el velo blanco al 30 %.** Sigue en
+  la portada del 1 % (`uno-asamblea.jpg`), y en la de Inicio la reemplazó
+  otra: ver el párrafo siguiente. Lo que el velo enseñó sigue siendo
   cierto: **para calmar una foto ruidosa se aclara, no se desatura**.
+
+- **«Aquí hay un lugar para ti» tiene foto propia desde el 5 de diciembre
+  de 2026**: `comunidad-inicio.jpg` (1448×1086) y `-movil.jpg` (900×675),
+  una celebración dentro del templo —el sacerdote, un acólito y un grupo
+  de mujeres con delantales rojos—, entregada por la parroquia. Lleva el
+  degradado que pide el documento de cambios: blanco hacia el texto,
+  transparente hacia el otro lado. Hasta ese día usaba la asamblea del 1 %,
+  una franja de 1600×506 que en esa caja perdía más de la mitad del ancho. **El
+  `alt` describe la escena y no nombra al grupo**: no se sabe cuál es, y
+  no se inventa.
 
 - **Visor de fotografías.** Cualquier `<img class="ampliable">` se abre en
   grande. El `alt` hace de pie de foto, así que no se escribe el texto dos
@@ -739,8 +748,8 @@ también el de la barra.
 3. **Avisos** (`.avisos-inicio`): uno destacado a la izquierda y hasta tres
    breves a la derecha.
 4. **Este mes en la parroquia** (`#este-mes`): ver «Calendario del mes».
-5. **Aquí hay un lugar para ti** (`.comunidad-inicio`): la foto de la
-   asamblea y las **cinco categorías de Pastorales** como píldoras, cada
+5. **Aquí hay un lugar para ti** (`.comunidad-inicio`): una celebración
+   dentro del templo (`comunidad-inicio.jpg`) y las **cinco categorías de Pastorales** como píldoras, cada
    una a su ancla de `pastorales.html`.
 6. **La Patrona** (`.banda-patrona`), con el distintivo de la fiesta del 11
    de febrero. El botón «Programa de la fiesta» está comentado en el HTML
@@ -2044,6 +2053,20 @@ versión chica para el teléfono** (`-movil.jpg`, 900px) que se cambia en el
 quiebre de 760px: pesan un tercio y en un celular no se nota la diferencia. Si
 se agrega otro fondo de sección, conviene repetir ese par.
 
+**Se reemplazaron el 5 de diciembre de 2026 por versiones más nítidas** de
+las mismas tomas, que entregó la parroquia en 1672×941. Las de escritorio
+siguen en 1600×900; las del teléfono pasaron de 900×600 a **900×506**,
+porque se conservó el cuadro 16:9 entero —el `::before` las recorta con
+`cover` igual—. **Y se volvió a medir el contraste, porque una foto nueva
+lo cambia aunque sea la misma toma**: el hero queda en 12,5–13,2 a 1440 y
+7,5–8,9 a 1024; la Patrona, con el párrafo a 1024 en **6,82** (antes 6,80).
+Ojo al medirlo: hay que tomar las cajas de **las líneas de texto**
+(`Range.getClientRects()`), no la del párrafo. La del párrafo llega al
+borde derecho de su `max-width`, donde ya no hay letras pero el velo ya se
+abrió, y ahí daba un falso 4,37. Y `medir-velos.py` trata el velo como
+horizontal: para estas dos bandas conviene componer el degradado a 105°
+de verdad, que es lo que se hizo esta vez.
+
 ## Accesibilidad (requisito del cliente, no opcional)
 
 - Cuerpo mínimo **17px**. Contraste AA (4.5:1) en todo texto pequeño.
@@ -2313,8 +2336,9 @@ dos tienen que coincidir siempre: si se agrega una página hay que ponerle los
 dos y sumarla a `sitemap.xml`, que es la lista de las doce.
 
 La vista previa al compartir usa `assets/img/og-portada.jpg`, de **1200×630**,
-que es la medida que piden WhatsApp, Facebook y X. Sale de recortar
-`portada-parroquia.jpg` soltando el pavimento de abajo, y por eso conserva la
+que es la medida que piden WhatsApp, Facebook y X. Sale de recortar la foto
+de la parroquia —desde el 5 de diciembre de 2026, el original nítido de
+1672×941— soltando el pavimento de abajo, y por eso conserva la
 cruz del campanario y el Cristo del frontis. **No usar el logo**: es casi
 cuadrado y con transparencia, y WhatsApp lo rellena de negro. Por la misma
 razón el `twitter:card` es `summary_large_image` y no `summary`.
