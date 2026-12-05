@@ -392,10 +392,21 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
 
   /* ------------------------------------------------------------------------
      7. Calendario del mes
-     Lee <ol class="agenda" data-mes="AAAA-MM"> y dibuja la cuadrícula del mes
-     en <div class="calendario">. La lista es la fuente: si esta función no
-     corre, el mes se sigue leyendo entero como agenda. Por eso la cuadrícula
-     nace oculta en el CSS y solo aparece cuando aquí se ha podido dibujar.
+     **La lista <ol class="agenda" data-mes="AAAA-MM"> es el registro de
+     todo el sitio y aquí no se copia: se reordena en su sitio.** Cada
+     actividad se mueve dentro de su semana —I, II, III y IV de Adviento,
+     Octava de Navidad, o «semana del … al …» en los demás meses—, y se viste
+     de ficha si es de la parroquia o lleva un cambio de horario, o de fila
+     liviana si es una fiesta de la Iglesia. Siguen siendo descendientes de
+     la lista, así que la barra y la portada la siguen leyendo igual.
+
+     Encima, desde la misma lista: lo próximo, los cambios del mes, los
+     filtros y, al costado, el mes de un vistazo. Todo eso nace con hidden;
+     si esta función no corre, el mes se lee entero como lista.
+
+     Lo que ya pasó se esconde y se resume en una línea al final, con un
+     botón para volver a verlo. Un enlace compartido a algo pasado lo abre
+     igual: se busca por el id y se enseña.
      ------------------------------------------------------------------------ */
   var DIAS_CORTOS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
   var DIAS_LARGOS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
@@ -404,7 +415,6 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
 
   function iniciarCalendario() {
     var agenda = document.querySelector(".agenda[data-mes]");
-    var rejilla = document.querySelector(".calendario");
     if (!agenda) return;
 
     var mes = agenda.getAttribute("data-mes") || "";
@@ -414,18 +424,19 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     var numMes = parseInt(partes[1], 10) - 1;
     if (isNaN(anio) || isNaN(numMes) || numMes < 0 || numMes > 11) return;
 
-    /* La cuadrícula va del día 1 al último del mes, salvo que data-desde
-       mande empezar antes: el Adviento arranca el 29 de noviembre y partir
-       el calendario el 1 de diciembre dejaba fuera el primer domingo, que es
-       justamente el que abre el tiempo. data-desde solo puede tirar hacia
-       atrás; el final lo fija siempre data-mes. */
-    var inicio = new Date(anio, numMes, 1);
-    var desde = (agenda.getAttribute("data-desde") || "").split("-");
-    if (desde.length === 3) {
-      var d = new Date(+desde[0], +desde[1] - 1, +desde[2]);
-      if (!isNaN(d.getTime()) && d < inicio) inicio = d;
-    }
-    var fin = new Date(anio, numMes + 1, 0);
+    /* El calendario va del día 1 al último del mes, salvo que data-desde
+       mande empezar antes: el Adviento arranca el 29 de noviembre. data-desde
+       solo tira hacia atrás; el final lo fija siempre data-mes. */
+    var primero = anio + "-" + dos(numMes + 1) + "-01";
+    var inicio = primero;
+    var desde = agenda.getAttribute("data-desde") || "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(desde) && desde < primero) inicio = desde;
+    var ultimo = anio + "-" + dos(numMes + 1) + "-" + dos(new Date(anio, numMes + 1, 0).getDate());
+
+    var ahora = ahoraChile();
+    var lista = entradasDe(agenda);
+    var porId = {};
+    lista.forEach(function (e) { porId[e.id] = e; });
 
     /* --- Leer las actividades y ordenarlas por fecha y hora --------------- */
     var actos = [];
@@ -436,136 +447,478 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
       var hora = texto(li, ".actividad__hora");
       actos.push({
         nodo: li,
+        fecha: fecha,
         dia: parseInt(t[2], 10),
         anio: parseInt(t[0], 10),
         mes: parseInt(t[1], 10) - 1,
-        /* La marca de tiempo, no el número de día: con el calendario a
-           caballo entre dos meses, ordenar por el día suelto manda el 29 de
-           noviembre detrás del 28 de diciembre. */
-        sello: new Date(parseInt(t[0], 10), parseInt(t[1], 10) - 1, parseInt(t[2], 10)).getTime(),
         hora: hora,
         orden: (hora.match(/\d{1,2}:\d{2}/) || ["99:99"])[0],
         titulo: texto(li, ".actividad__titulo"),
         lugar: texto(li, ".actividad__lugar"),
         detalle: texto(li, ".actividad__texto"),
-        /* Los nodos, además del texto: desde diciembre de 2026 el lugar y el
-           detalle pueden traer enlaces —el nombre de cada templo lleva a su
-           dirección—, y la ventana los copia tal cual en vez de aplanarlos a
-           texto. El texto suelto se conserva porque lo usan el orden, la
-           cuadrícula y la portada. */
+        tipo: li.getAttribute("data-tipo") || "",
+        estado: li.getAttribute("data-estado") || "",
+        /* Los nodos, además del texto: el lugar y el detalle pueden traer
+           enlaces —el nombre de cada templo lleva a su ficha—, y la ventana
+           los copia tal cual en vez de aplanarlos a texto. */
         nodoLugar: li.querySelector(".actividad__lugar"),
         nodoTexto: li.querySelector(".actividad__texto"),
         nodoNota: li.querySelector(".actividad__nota"),
         nodoTemplos: li.querySelector(".actividad__templos"),
-        destacada: li.classList.contains("actividad--destacada"),
+        registro: porId[li.id] || null,
         indice: i
       });
     });
     actos.sort(function (a, b) {
-      if (a.sello !== b.sello) return a.sello - b.sello;
+      if (a.fecha !== b.fecha) return a.fecha < b.fecha ? -1 : 1;
       if (a.orden !== b.orden) return a.orden < b.orden ? -1 : 1;
       return a.indice - b.indice;
     });
 
-    /* --- Poner cada actividad en su sitio dentro de la lista -------------- */
-    actos.forEach(function (acto) {
-      agenda.appendChild(acto.nodo);
-      if (!acto.nodo.querySelector(".actividad__dia")) {
-        var rotulo = document.createElement("p");
-        rotulo.className = "actividad__dia";
-        var d = new Date(acto.anio, acto.mes, acto.dia);
-        rotulo.textContent = DIAS_LARGOS[(d.getDay() + 6) % 7].replace(/^./, function (c) {
-          return c.toUpperCase();
-        }) + " " + acto.dia +
-          /* Si la actividad no es del mes del título hay que decir de cuál
-             es: «Domingo 29» a secas, bajo un <h1> que dice diciembre, se
-             lee como el 29 de diciembre. */
-          (acto.mes !== numMes ? " de " + MESES[acto.mes] : "");
-        acto.nodo.insertBefore(rotulo, acto.nodo.firstChild);
-      }
-    });
-
     var ventana = crearVentana();
 
-    /* --- Dibujar la cuadrícula ------------------------------------------- */
-    if (rejilla) {
-      // getDay() da 0 para domingo; la semana aquí empieza en lunes.
-      var huecoInicial = (inicio.getDay() + 6) % 7;
-      var hoy = new Date();
-      hoy.setHours(0, 0, 0, 0);
-      var selloHoy = hoy.getTime();
+    /* --- Las semanas ------------------------------------------------------ */
+    var semanas = semanasDe(inicio, ultimo);
+    semanas.forEach(function (s) {
+      var li = document.createElement("li");
+      li.className = "agenda__semana";
+      li.innerHTML = '<h2 class="agenda__titulo"><span>' + s.titulo + '</span> <span class="agenda__rango">' +
+        s.rango + '</span></h2><ol class="agenda__dias"></ol>';
+      agenda.appendChild(li);
+      s.nodo = li;
+      s.lista = li.querySelector(".agenda__dias");
+    });
+    actos.forEach(function (acto) {
+      var s = semanas[0];
+      semanas.forEach(function (x) { if (acto.fecha >= x.desde) s = x; });
+      s.lista.appendChild(acto.nodo);
+      acto.semana = s;
+      vestir(acto);
+    });
+    agenda.classList.add("agenda--viva");
 
-      var html = "";
-      DIAS_CORTOS.forEach(function (d) {
-        html += '<div class="calendario__rotulo">' + d + "</div>";
+    /* --- Lo pasado, los filtros y los saltos ----------------------------- */
+    actos.forEach(function (a) {
+      a.pasada = a.registro ? !sigueEnPie(a.registro, ahora) : a.fecha < ahora.fecha;
+    });
+    var pasadas = actos.filter(function (a) { return a.pasada; });
+    var verPasadas = false;
+    var filtro = "todo";
+    var senalada = null;
+
+    var FILTROS = [["todo", "Todo el mes"], ["parroquia", "En la parroquia"],
+                   ["liturgia", "Fiestas de la Iglesia"], ["cambios", "Cambios de horario"]];
+    var cajaFiltros = document.querySelector(".filtros");
+    var botonesFiltro = [];
+    if (cajaFiltros) {
+      FILTROS.forEach(function (f) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "filtro";
+        b.textContent = f[1];
+        b.addEventListener("click", function () { filtro = f[0]; pintarFiltro(); });
+        cajaFiltros.appendChild(b);
+        botonesFiltro.push([f[0], b]);
       });
-      for (var h = 0; h < huecoInicial; h++) {
-        html += '<div class="calendario__dia calendario__dia--fuera"></div>';
-      }
-      var celdas = 0;
-      var cursor = new Date(inicio.getTime());
-      while (cursor <= fin) {
-        var sello = cursor.getTime();
-        var clase = "calendario__dia";
-        if (sello === selloHoy) clase += " calendario__dia--hoy";
-        if (cursor.getMonth() !== numMes) clase += " calendario__dia--previo";
-        html += '<div class="' + clase + '"><span class="calendario__numero">' +
-          cursor.getDate() + "</span>";
-        actos.forEach(function (acto) {
-          if (acto.sello !== sello) return;
-          html += '<button type="button" class="calendario__acto' +
-            (acto.destacada ? " calendario__acto--destacada" : "") +
-            '" data-acto="' + acto.indice + '">' +
-            (acto.hora ? "<strong>" + escapar(acto.hora) + "</strong>" : "") +
-            escapar(acto.titulo) + "</button>";
-        });
-        html += "</div>";
-        celdas++;
-        cursor.setDate(cursor.getDate() + 1);
-      }
-      // Completar la última semana para que la caja no quede dentada.
-      var ocupadas = huecoInicial + celdas;
-      var sobran = (7 - (ocupadas % 7)) % 7;
-      for (var f = 0; f < sobran; f++) {
-        html += '<div class="calendario__dia calendario__dia--fuera"></div>';
-      }
-      rejilla.innerHTML = html;
-      rejilla.removeAttribute("aria-hidden");
-      // La sección solo se marca cuando la cuadrícula existe de verdad.
-      var seccion = rejilla.closest("section") || rejilla.parentNode;
-      seccion.classList.add("con-calendario");
+      cajaFiltros.hidden = false;
+    }
 
-      rejilla.addEventListener("click", function (e) {
-        var boton = e.target.closest(".calendario__acto");
-        if (!boton) return;
-        var acto = actos[parseInt(boton.getAttribute("data-acto"), 10)];
-        if (acto) ventana.abrir(acto, boton);
+    function coincide(a) {
+      if (filtro === "parroquia") return a.tipo === "parroquia";
+      if (filtro === "liturgia") return a.tipo === "liturgia";
+      if (filtro === "cambios") return !!a.estado;
+      return true;
+    }
+
+    var vacio = document.querySelector(".agenda__vacio");
+    var resumen = document.querySelector(".agenda__pasadas");
+
+    function pintarFiltro() {
+      botonesFiltro.forEach(function (x) { x[1].setAttribute("aria-pressed", x[0] === filtro ? "true" : "false"); });
+      var alguna = false;
+      actos.forEach(function (a) {
+        var ver = coincide(a) && (!a.pasada || verPasadas || a === senalada);
+        a.nodo.hidden = !ver;
+        if (ver) alguna = true;
+      });
+      semanas.forEach(function (s) {
+        s.nodo.hidden = !s.lista.querySelector(".actividad:not([hidden])");
+      });
+      if (vacio) {
+        vacio.textContent = "No quedan actividades con este filtro en " + MESES[numMes] + ".";
+        vacio.hidden = alguna;
+      }
+      pintarResumen();
+    }
+
+    function pintarResumen() {
+      if (!resumen) return;
+      var lasDelFiltro = pasadas.filter(coincide);
+      if (!lasDelFiltro.length) { resumen.hidden = true; return; }
+      var nombres = lasDelFiltro.map(function (a) {
+        var d = fechaDe(a.fecha);
+        return a.titulo + " (" + DIAS_BREVES[(d.getDay() + 6) % 7] + " " + a.dia + " " + MESES_BREVES[a.mes] + ")";
+      });
+      var frase = nombres.length > 4
+        ? nombres.slice(0, 3).join(" · ") + " y " + (nombres.length - 3) + " más"
+        : nombres.join(" · ");
+      resumen.innerHTML = "<strong>Ya pasaron:</strong> " + escapar(frase) + ' <button type="button" class="agenda__ver-pasadas">' +
+        (verPasadas ? "Esconderlas" : "Volver a verlas") + "</button>";
+      resumen.hidden = false;
+      resumen.querySelector("button").addEventListener("click", function () {
+        verPasadas = !verPasadas;
+        pintarFiltro();
       });
     }
 
-    /* --- La agenda también abre la ventana -------------------------------- */
-    actos.forEach(function (acto) {
-      if (!acto.detalle) return;
-      /* Salvo que la fila lleve enlaces dentro. Un role="button" vuelve
-         decorativos a sus hijos para un lector de pantalla, así que el
-         nombre del templo dejaría de ser alcanzable justo donde se puso
-         para que se pinche. Y no se pierde nada: la fila de la agenda ya
-         enseña entero lo que la ventana repetiría —hora, lugar y texto—,
-         de modo que aquí la ventana sobraba. En la cuadrícula la casilla
-         sigue abriéndola, que ahí sí hay algo que no se ve. */
-      if (acto.nodo.querySelector("a")) return;
-      acto.nodo.setAttribute("tabindex", "0");
-      acto.nodo.setAttribute("role", "button");
-      acto.nodo.style.cursor = "pointer";
-      acto.nodo.addEventListener("click", function () { ventana.abrir(acto, acto.nodo); });
-      acto.nodo.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ventana.abrir(acto, acto.nodo); }
-      });
+    /* Saltar a una actividad: desde un enlace compartido, desde la barra,
+       desde la portada o desde el mes de un vistazo. Si el filtro la
+       esconde, se vuelve a «Todo el mes»; si ya pasó, se enseña igual. */
+    function irA(id, enfocar) {
+      var acto = null;
+      actos.forEach(function (a) { if (a.nodo.id === id) acto = a; });
+      if (!acto) return false;
+      if (!coincide(acto)) filtro = "todo";
+      if (senalada) senalada.nodo.classList.remove("actividad--senalada");
+      senalada = acto;
+      acto.nodo.classList.add("actividad--senalada");
+      pintarFiltro();
+      acto.nodo.setAttribute("tabindex", "-1");
+      acto.nodo.scrollIntoView({ block: "start" });
+      if (enfocar !== false) acto.nodo.focus({ preventScroll: true });
+      return true;
+    }
+    function desdeDireccion() {
+      if (location.hash.length > 1) irA(decodeURIComponent(location.hash.slice(1)));
+    }
+    window.addEventListener("hashchange", desdeDireccion);
+    /* Un mismo enlace pinchado dos veces no cambia la dirección y no avisa:
+       los enlaces internos a una actividad saltan también al pincharlos. */
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute("href").length < 2) return;
+      var id = decodeURIComponent(a.getAttribute("href").slice(1));
+      if (location.hash === "#" + id && irA(id)) ev.preventDefault();
     });
+
+    pintarFiltro();
+
+    /* --- Lo de arriba, desde el mismo registro --------------------------- */
+    pintarProximo(document.querySelector(".proximo"), lista, ahora);
+    pintarCambiosMes(document.querySelector(".cambios-mes"), lista, ahora);
+    pintarVistazo(document.querySelector(".vistazo"), actos, anio, numMes, ahora);
+
+    desdeDireccion();
+
+    /* --- Cada actividad ---------------------------------------------------- */
+    function vestir(acto) {
+      var li = acto.nodo;
+      var ficha = acto.tipo === "parroquia" || !!acto.estado;
+      var d = fechaDe(acto.fecha);
+      var dsem = DIAS_BREVES[(d.getDay() + 6) % 7];
+      var esHoy = acto.fecha === ahora.fecha;
+      li.classList.add(ficha ? "actividad--ficha" : "actividad--liturgia");
+      if (esHoy) li.classList.add("actividad--hoy");
+
+      var fecha = document.createElement("p");
+      fecha.className = "actividad__fecha";
+      fecha.innerHTML = (esHoy ? '<span class="actividad__hoy">Hoy</span>' : "") +
+        '<span class="actividad__dsem">' + dsem + "</span>" +
+        '<span class="actividad__num">' + acto.dia + "</span>" +
+        '<span class="actividad__mes">' + MESES_BREVES[acto.mes] + "</span>";
+
+      var cuerpo = document.createElement("div");
+      cuerpo.className = "actividad__cuerpo";
+      while (li.firstChild) cuerpo.appendChild(li.firstChild);
+      li.appendChild(fecha);
+      li.appendChild(cuerpo);
+
+      if (!ficha) return;
+
+      var rotulo = ROTULO_ESTADO[acto.estado];
+      if (rotulo) {
+        var estados = document.createElement("p");
+        estados.className = "actividad__estados";
+        estados.innerHTML = '<span class="estado estado--' + acto.estado + '">' + rotulo + "</span>";
+        cuerpo.insertBefore(estados, cuerpo.firstChild);
+      }
+      /* La hora y el lugar en una línea, debajo del título. */
+      var titulo = cuerpo.querySelector(".actividad__titulo");
+      var datos = document.createElement("div");
+      datos.className = "actividad__datos";
+      [".actividad__hora", ".actividad__lugar"].forEach(function (sel) {
+        var el = cuerpo.querySelector(sel);
+        if (el) datos.appendChild(el);
+      });
+      if (datos.firstChild && titulo) titulo.parentNode.insertBefore(datos, titulo.nextSibling);
+
+      var acciones = document.createElement("p");
+      acciones.className = "actividad__acciones";
+      var e = acto.registro;
+      if (acto.detalle) {
+        var ver = document.createElement("button");
+        ver.type = "button";
+        ver.className = "actividad__accion";
+        ver.textContent = "Ver detalle";
+        ver.addEventListener("click", function () { ventana.abrir(acto, ver); });
+        acciones.appendChild(ver);
+      }
+      /* Una suspendida no es algo a lo que se vaya: no se agrega al
+         calendario de nadie. */
+      if (e && acto.estado !== "suspendida") {
+        var agregar = document.createElement("button");
+        agregar.type = "button";
+        agregar.className = "actividad__accion";
+        agregar.textContent = "Agregar a mi calendario";
+        agregar.addEventListener("click", function () { descargarIcs(e); });
+        acciones.appendChild(agregar);
+      }
+      var compartirB = document.createElement("button");
+      compartirB.type = "button";
+      compartirB.className = "actividad__accion";
+      compartirB.hidden = true;
+      compartirB.textContent = "Compartir";
+      compartirB.setAttribute("data-compartir", "calendario.html#" + li.id);
+      compartirB.setAttribute("data-titulo", acto.titulo);
+      compartirB.setAttribute("data-texto", dsem + " " + acto.dia + " " + MESES_BREVES[acto.mes] +
+        (acto.registro && acto.registro.hora ? " · " + acto.registro.hora + " hrs." : ""));
+      acciones.appendChild(compartirB);
+      cuerpo.appendChild(acciones);
+      activarCompartir(acciones);
+    }
 
     function texto(li, sel) {
       var el = li.querySelector(sel);
       return el ? el.textContent.trim() : "";
+    }
+  }
+
+  /* Las semanas van de domingo a sábado, como el año litúrgico. En
+     diciembre se nombran por el Adviento: el IV domingo es el último antes
+     del 25, y el I, tres semanas antes. La semana del 25 es «de Adviento y
+     Navidad», y la siguiente, la Octava. Los demás meses llevan su rango. */
+  function semanasDe(inicio, fin) {
+    var semanas = [];
+    var d = fechaDe(inicio);
+    d.setDate(d.getDate() - d.getDay());
+    var anio = fechaDe(fin).getFullYear();
+    var navidad = new Date(anio, 11, 25);
+    var adv4 = new Date(anio, 11, 24);
+    adv4.setDate(24 - adv4.getDay());
+    var adv1 = new Date(adv4.getTime());
+    adv1.setDate(adv1.getDate() - 21);
+    var ORD = ["1ª", "2ª", "3ª", "4ª"];
+    while (iso(d) <= fin) {
+      var sab = new Date(d.getTime());
+      sab.setDate(sab.getDate() + 6);
+      var a = iso(d) < inicio ? fechaDe(inicio) : new Date(d.getTime());
+      var b = iso(sab) > fin ? fechaDe(fin) : sab;
+      var titulo;
+      var n = Math.round((d - adv1) / 6048e5);
+      if (n >= 0 && n < 4) titulo = ORD[n] + " semana de Adviento" + (sab >= navidad ? " y Navidad" : "");
+      else if (d >= navidad && d <= new Date(anio, 11, 31)) titulo = "Octava de Navidad";
+      else titulo = "Semana del " + a.getDate() + (a.getMonth() !== b.getMonth() ? " de " + MESES[a.getMonth()] : "") +
+        " al " + b.getDate() + " de " + MESES[b.getMonth()];
+      var rango = a.getTime() === b.getTime()
+        ? a.getDate() + " " + MESES_BREVES[a.getMonth()]
+        : a.getDate() + (a.getMonth() !== b.getMonth() ? " " + MESES_BREVES[a.getMonth()] : "") +
+          " – " + b.getDate() + " " + MESES_BREVES[b.getMonth()];
+      semanas.push({ desde: iso(d), titulo: titulo, rango: rango });
+      d.setDate(d.getDate() + 7);
+    }
+    return semanas;
+  }
+
+  function iso(d) {
+    return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
+  }
+
+  /* «Lo próximo»: la siguiente celebración de la parroquia que sigue en
+     pie, en la banda de noche. El organizador sale del texto, de la frase
+     que empieza por «Organiza»: el registro no tiene un campo para él. */
+  function pintarProximo(caja, lista, ahora) {
+    if (!caja) return;
+    var e = lista.filter(function (x) { return x.tipo === "parroquia" && sigueEnPie(x, ahora); })[0];
+    if (!e) return;
+    var d = fechaDe(e.fecha);
+    var hoy = e.fecha === ahora.fecha;
+    var organiza = (/(Organiza[n]?\s[^.]+)\./.exec(e.texto || "") || [])[1];
+    var dato = [];
+    if (e.templos.length) dato.push(datoDe(e));
+    else {
+      if (e.horaTexto) dato.push("<strong>" + escapar(e.horaTexto) + "</strong>");
+      if (e.lugar) dato.push(escapar(e.lugar));
+    }
+    if (organiza) dato.push(escapar(organiza));
+    var url = "calendario.html#" + e.id;
+    caja.innerHTML =
+      '<p class="proximo__fecha">' + (hoy ? '<span class="proximo__hoy">Hoy</span>' : '<span>' + DIAS_BREVES[(d.getDay() + 6) % 7] + "</span>") +
+        '<span class="proximo__num">' + d.getDate() + "</span>" +
+        "<span>" + (hoy ? DIAS_BREVES[(d.getDay() + 6) % 7] : MESES_BREVES[d.getMonth()]) + "</span></p>" +
+      '<div class="proximo__texto">' +
+        '<p class="proximo__rotulo">Lo próximo</p>' +
+        '<h2 class="proximo__titulo">' + escapar(e.titulo) + "</h2>" +
+        (dato.length ? '<p class="proximo__dato">' + dato.join(" · ") + "</p>" : "") +
+      "</div>" +
+      '<p class="proximo__acciones">' +
+        '<a class="boton boton--blanco" href="#' + escapar(e.id) + '">Ver detalle</a>' +
+        '<button class="boton boton--linea-blanca" type="button" data-compartir="' + escapar(url) +
+          '" data-titulo="' + escapar(e.titulo) + '" data-texto="' +
+          escapar(DIAS_BREVES[(d.getDay() + 6) % 7] + " " + d.getDate() + " " + MESES_BREVES[d.getMonth()] +
+          (e.hora ? " · " + e.hora + " hrs." : "")) + '" hidden>Compartir</button>' +
+      "</p>";
+    caja.hidden = false;
+    activarCompartir(caja);
+  }
+
+  /* Los cambios del mes en tarjetas: la versión compacta de la caja de
+     Horarios, con la misma selección y la misma agrupación. */
+  function pintarCambiosMes(caja, lista, ahora) {
+    if (!caja) return;
+    var c = cambiosDelMes(lista, ahora);
+    var tarjetas = c.grupos.map(function (g) {
+      var e = g[0];
+      var rotulo = ROTULO_ESTADO[e.estado];
+      var que = (e.estado === "suspendida" && e.nota)
+        ? e.nota.replace(/\.$/, "") + " · " + e.titulo
+        : e.titulo + (e.templos.length ? " · por templo" : (e.horaTexto ? " · " + e.horaTexto : "")) +
+          (e.lugar && !e.templos.length ? " · " + e.lugar : "");
+      return '<li><a class="cambio-mes cambio-mes--' + e.estado + '" href="#' + escapar(e.id) + '">' +
+        '<strong class="cambio-mes__fecha">' + fechaCambio(g) + "</strong>" +
+        '<span class="cambio-mes__que">' + escapar(que) + "</span>" +
+        (rotulo ? '<span class="estado estado--' + e.estado + '">' + rotulo + "</span>" : "") +
+        "</a></li>";
+    }).join("");
+    caja.innerHTML =
+      '<div class="cambios-mes__cabeza">' +
+        '<h2 class="cambios-mes__titulo">Cambios de horario en ' + c.meses.join(" y ") + "</h2>" +
+        '<a class="enlace-flecha" href="horarios.html#por-dia">Horario habitual por día <span aria-hidden="true">→</span></a>' +
+      "</div>" +
+      (tarjetas ? '<ul class="cambios-mes__lista">' + tarjetas + "</ul>"
+                : '<p class="cambios__vacio">Este mes no hay cambios: rige el horario habitual.</p>');
+    caja.hidden = false;
+  }
+
+  /* El mes de un vistazo: de lunes a domingo, hoy en oro, y un punto por
+     día con algo. Azul, una celebración de la parroquia; celeste, una
+     fiesta de la Iglesia; rojo, un horario cambiado o suspendido. Cada día
+     con algo es un enlace a su primera actividad. */
+  function pintarVistazo(caja, actos, anio, numMes, ahora) {
+    if (!caja) return;
+    var porDia = {};
+    actos.forEach(function (a) {
+      if (a.anio !== anio || a.mes !== numMes) return;
+      (porDia[a.dia] = porDia[a.dia] || []).push(a);
+    });
+    var html = '<h2 class="vistazo__titulo">' + MESES[numMes].charAt(0).toUpperCase() + MESES[numMes].slice(1) +
+      ' de un vistazo</h2><div class="vistazo__rejilla">';
+    ["L", "M", "M", "J", "V", "S", "D"].forEach(function (l, i) {
+      html += '<span class="vistazo__rotulo" aria-hidden="true" title="' + DIAS_LARGOS[i] + '">' + l + "</span>";
+    });
+    var hueco = (new Date(anio, numMes, 1).getDay() + 6) % 7;
+    for (var h = 0; h < hueco; h++) html += '<span class="vistazo__dia vistazo__dia--fuera" aria-hidden="true"></span>';
+    var dias = new Date(anio, numMes + 1, 0).getDate();
+    for (var n = 1; n <= dias; n++) {
+      var f = anio + "-" + dos(numMes + 1) + "-" + dos(n);
+      var hoy = f === ahora.fecha ? " vistazo__dia--hoy" : "";
+      var del = porDia[n];
+      if (!del) {
+        html += '<span class="vistazo__dia' + hoy + '">' + n + "</span>";
+        continue;
+      }
+      var rojo = del.some(function (a) { return a.estado === "suspendida" || a.estado === "horario-especial"; });
+      var parroquia = del.some(function (a) { return a.tipo === "parroquia"; });
+      var tipo = rojo ? "cambio" : parroquia ? "parroquia" : "liturgia";
+      var etiqueta = n + " de " + MESES[numMes] + ": " + del.map(function (a) { return a.titulo; }).join(", ");
+      html += '<a class="vistazo__dia vistazo__dia--con' + hoy + '" href="#' + escapar(del[0].nodo.id) +
+        '" aria-label="' + escapar(etiqueta) + '">' + n + '<span class="vistazo__punto vistazo__punto--' + tipo + '"></span></a>';
+    }
+    html += '</div><ul class="vistazo__leyenda">' +
+      '<li><span class="vistazo__punto vistazo__punto--parroquia"></span>Celebración en la parroquia o las capillas</li>' +
+      '<li><span class="vistazo__punto vistazo__punto--liturgia"></span>Fiesta de la Iglesia</li>' +
+      '<li><span class="vistazo__punto vistazo__punto--cambio"></span>Horario cambiado o suspendido</li></ul>';
+    caja.innerHTML = html;
+    caja.hidden = false;
+  }
+
+  /* «Agregar a mi calendario»: un archivo .ics hecho con el registro, sin
+     servidor. La hora se pasa a UTC con la zona de La Serena, así que el
+     teléfono del visitante la pone bien esté donde esté. Sin hora, es un
+     evento de día entero. */
+  function descargarIcs(e) {
+    var url = new URL("calendario.html#" + e.id, location.href).href;
+    var ahora = new Date();
+    var lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Parroquia Nuestra Señora de Lourdes//Calendario//ES",
+                  "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+                  "UID:" + e.id + "@plourdeslaserena.cl", "DTSTAMP:" + sello(ahora)];
+    if (e.hora) {
+      var desde = aUTC(e.fecha, e.hora);
+      var finHora = e.fin && e.fin > e.hora ? e.fin : e.hora;
+      var hasta = new Date(aUTC(e.fecha, finHora).getTime() + 36e5);
+      lineas.push("DTSTART:" + sello(desde), "DTEND:" + sello(hasta));
+    } else {
+      var sig = fechaDe(e.fecha);
+      sig.setDate(sig.getDate() + 1);
+      lineas.push("DTSTART;VALUE=DATE:" + e.fecha.replace(/-/g, ""), "DTEND;VALUE=DATE:" + iso(sig).replace(/-/g, ""));
+    }
+    var descripcion = [];
+    if (e.nota) descripcion.push(e.nota);
+    if (e.texto) descripcion.push(e.texto);
+    e.templos.forEach(function (t) { descripcion.push(t.hora + " " + t.lugar); });
+    descripcion.push(url);
+    lineas.push("SUMMARY:" + icsTexto(e.titulo));
+    if (e.lugar) lineas.push("LOCATION:" + icsTexto(e.lugar + (/serena|andacollo/i.test(e.lugar) ? "" : ", La Serena")));
+    lineas.push("DESCRIPTION:" + icsTexto(descripcion.join("\n")), "URL:" + url, "END:VEVENT", "END:VCALENDAR");
+    var contenido = lineas.map(plegar).join("\r\n") + "\r\n";
+    var blob = new Blob([contenido], { type: "text/calendar;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = e.id + ".ics";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+
+    function sello(d) {
+      return d.getUTCFullYear() + dos(d.getUTCMonth() + 1) + dos(d.getUTCDate()) + "T" +
+        dos(d.getUTCHours()) + dos(d.getUTCMinutes()) + "00Z";
+    }
+  }
+
+  function icsTexto(t) {
+    return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+
+  /* Las líneas de un .ics no pasan de 75 bytes: se parten y la
+     continuación empieza con un espacio. Se cuenta en bytes, no en letras,
+     porque una tilde ocupa dos. */
+  function plegar(linea) {
+    var codificar = typeof TextEncoder !== "undefined" ? function (t) { return new TextEncoder().encode(t).length; }
+                                                       : function (t) { return unescape(encodeURIComponent(t)).length; };
+    var trozos = [], actual = "", limite = 75;
+    Array.prototype.forEach.call(Array.from ? Array.from(linea) : linea.split(""), function (c) {
+      if (codificar(actual + c) > limite) { trozos.push(actual); actual = " "; limite = 75; }
+      actual += c;
+    });
+    trozos.push(actual);
+    return trozos.join("\r\n");
+  }
+
+  /* Una fecha y hora de La Serena, como instante UTC. Se mira qué hora
+     marca La Serena en el instante supuesto y se corrige la diferencia:
+     así sirve con horario de verano y sin él. */
+  function aUTC(fecha, hora) {
+    var f = fecha.split("-"), h = hora.split(":");
+    var supuesto = Date.UTC(+f[0], +f[1] - 1, +f[2], +h[0], +h[1]);
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: ZONA, year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date(supuesto)).forEach(function (x) { p[x.type] = x.value; });
+      var visto = Date.UTC(+p.year, +p.month - 1, +p.day, p.hour === "24" ? 0 : +p.hour, +p.minute);
+      return new Date(supuesto - (visto - supuesto));
+    } catch (e) {
+      return new Date(supuesto + 3 * 36e5);
     }
   }
 
@@ -1033,6 +1386,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
         titulo: dato(li, ".actividad__titulo"),
         lugar: dato(li, ".actividad__lugar"),
         nota: dato(li, ".actividad__nota"),
+        texto: dato(li, ".actividad__texto"),
         templos: templos
       });
     });
@@ -1531,27 +1885,9 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     if (!pedido) return;
     pedido.then(function (lista) {
       var ahora = ahoraChile();
-      var hoy = numeroDia(ahora.fecha);
-      var mes = ahora.fecha.slice(0, 7);
-      var cambios = lista.filter(function (e) {
-        return PRIORIDAD.hasOwnProperty(e.estado) && sigueEnPie(e, ahora) &&
-          (e.fecha.slice(0, 7) === mes || numeroDia(e.fecha) - hoy <= 14);
-      });
-
-      var grupos = [], porClave = {};
-      cambios.forEach(function (e) {
-        var clave = [e.estado, e.titulo, e.horaTexto, e.lugar, e.nota].join("|");
-        if (porClave[clave]) { porClave[clave].push(e); return; }
-        porClave[clave] = [e];
-        grupos.push(porClave[clave]);
-      });
-
-      var meses = [MESES[+mes.slice(5, 7) - 1]];
-      cambios.forEach(function (e) {
-        var m = MESES[+e.fecha.slice(5, 7) - 1];
-        if (meses.indexOf(m) === -1) meses.push(m);
-      });
-      caja.querySelector(".cambios__titulo").textContent = "Cambios de horario en " + meses.join(" y ");
+      var c = cambiosDelMes(lista, ahora);
+      var cambios = c.cambios, grupos = c.grupos;
+      caja.querySelector(".cambios__titulo").textContent = "Cambios de horario en " + c.meses.join(" y ");
 
       /* «actualizado el…» solo si Secretaría dejó fecha. Sin ella no se dice
          que está validado: sería afirmar algo que nadie ha confirmado. */
@@ -1573,6 +1909,32 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
       irAlCambio();
       window.addEventListener("hashchange", irAlCambio);
     }, function () { /* se queda el enlace al calendario */ });
+  }
+
+  /* Lo que cuenta como cambio del mes, para Horarios y para el Calendario:
+     lo que tiene data-estado y sigue en pie, del mes en curso, más lo de
+     los próximos 14 días aunque caiga en el siguiente. Las entradas
+     repetidas —las Misas de Aguinaldo— van juntas. */
+  function cambiosDelMes(lista, ahora) {
+    var hoy = numeroDia(ahora.fecha);
+    var mes = ahora.fecha.slice(0, 7);
+    var cambios = lista.filter(function (e) {
+      return PRIORIDAD.hasOwnProperty(e.estado) && sigueEnPie(e, ahora) &&
+        (e.fecha.slice(0, 7) === mes || numeroDia(e.fecha) - hoy <= 14);
+    });
+    var grupos = [], porClave = {};
+    cambios.forEach(function (e) {
+      var clave = [e.estado, e.titulo, e.horaTexto, e.lugar, e.nota].join("|");
+      if (porClave[clave]) { porClave[clave].push(e); return; }
+      porClave[clave] = [e];
+      grupos.push(porClave[clave]);
+    });
+    var meses = [MESES[+mes.slice(5, 7) - 1]];
+    cambios.forEach(function (e) {
+      var m = MESES[+e.fecha.slice(5, 7) - 1];
+      if (meses.indexOf(m) === -1) meses.push(m);
+    });
+    return { cambios: cambios, grupos: grupos, meses: meses };
   }
 
   function fechaCambio(g) {

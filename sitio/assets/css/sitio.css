@@ -2322,129 +2322,26 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* --------------------------------------------------------------------------
    25. Calendario del mes
 
-   La cuadrícula la dibuja sitio.js a partir de la lista <ol class="agenda">,
-   que es lo único que se edita a mano. El orden importa: **la lista se ve por
-   defecto y la cuadrícula no**, así que si el JavaScript no corre el mes se
-   sigue leyendo entero como agenda. Es la misma red de seguridad del
-   revelado: una cuadrícula que no aparece es un detalle, un mes de
-   actividades que no aparece, no.
+   La lista <ol class="agenda"> es el registro del sitio y lo único que se
+   edita a mano. **Sin JavaScript se ve tal cual, como lista**: es la red de
+   seguridad. Con JavaScript, sitio.js la reparte en semanas y viste cada
+   actividad, y marca la lista con .agenda--viva: todo lo de esa clase en
+   adelante es la vista nueva, la del 5 de diciembre de 2026.
+
+   La cuadrícula grande del mes se retiró ese día, como pedía el documento
+   de cambios: tenía celdas vacías, textos cortados y no distinguía cambios
+   ni lugares. La reemplaza el mes de un vistazo de la columna lateral.
    -------------------------------------------------------------------------- */
-.calendario { display: none; }
-/* La nota al pie de la cuadrícula. Con cuadrícula va pegada a ella; sin
-   cuadrícula —en el teléfono, o sin JavaScript— encabeza la agenda y
-   necesita su propio aire abajo. */
-.calendario__nota { margin: 16px 0 0; }
-.con-calendario .calendario__nota { margin-bottom: 34px; }
-/* JS marca la sección cuando ha podido dibujar el mes. */
-.con-calendario .calendario {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  background: var(--blanco);
-  box-shadow: var(--sombra);
-  border-radius: var(--radio);
-  overflow: hidden;
-}
-.calendario__rotulo {
-  font: 600 13px/1.4 var(--fuente);
-  color: var(--azul-medio);
-  text-align: center;
-  padding: 14px 6px;
-  border-bottom: 1px solid var(--borde);
-}
-.calendario__dia {
-  min-height: 118px;
-  padding: 10px 10px 12px;
-  border-top: 1px solid var(--borde);
-  border-left: 1px solid var(--borde);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-/* Sin filete a la izquierda en la primera columna de cada semana, y sin
-   filete arriba en la primera fila: sobra contra el borde de la caja. */
-.calendario__dia:nth-child(7n + 1) { border-left: 0; }
-.calendario__dia:nth-child(-n + 7) { border-top: 0; }
-.calendario__numero {
-  font: 600 14px/1 var(--fuente);
-  color: var(--texto-3);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-/* Los huecos antes del primer día y después del último: ni número ni filete. */
-.calendario__dia--fuera { background: transparent; }
-/* Los días que vienen del mes anterior, cuando el calendario arranca antes
-   del día 1 —el Adviento empieza el 29 de noviembre—. Son días de verdad, con
-   sus actividades: solo se atenúa el número para que se vea de dónde salen. */
-.calendario__dia--previo { background: rgba(214, 201, 178, .12); }
-.calendario__dia--previo .calendario__numero { opacity: .62; }
-/* El día de hoy, cuando el mes mostrado es el mes en curso. */
-.calendario__dia--hoy { background: var(--celeste-claro); }
-.calendario__dia--hoy .calendario__numero {
-  color: var(--blanco);
-  background: var(--azul-medio);
-  width: 24px; height: 24px;
-  display: flex; align-items: center; justify-content: center;
-}
+.calendario__nota { margin: 0 0 22px; }
 
-/* Cada actividad dentro de su día. Es un botón de verdad, no un div con
-   onclick: así entra en el tabulador y el lector de pantalla la anuncia. */
-.calendario__acto {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: var(--celeste-claro);
-  border: 0;
-  border-radius: var(--radio);
-  padding: 7px 9px;
-  cursor: pointer;
-  font: 400 13px/1.35 var(--fuente);
-  color: var(--azul);
-  transition: background .16s var(--curva);
-}
-/* El realce al pasar por encima es un anillo, como en las tarjetas de
-   acceso: cambiar el fondo obligaba a un hex suelto fuera de la paleta. */
-.calendario__acto:hover, .calendario__acto:focus-visible {
-  box-shadow: inset 0 0 0 1px var(--celeste);
-}
-.calendario__acto strong {
-  display: block;
-  font: 600 13px/1.3 var(--fuente);
-  color: var(--azul-medio);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-/* Destacada: pesa más por relleno y grosor, no por color. En esta paleta el
-   color no crea jerarquía, porque todo es el mismo azul. */
-/* Azul profundo y no azul medio: --celeste-sobre-azul está medido contra el
-   azul profundo (7,52) y sobre el medio cae a 4,34, por debajo del mínimo.
-   El azul medio además es el color de los botones y competía con ellos. */
-.calendario__acto--destacada { background: var(--azul); color: var(--blanco); }
-.calendario__acto--destacada strong { color: var(--celeste-sobre-azul); }
-
-/* --- La agenda: lo que se edita, y lo que se ve sin JavaScript ----------- */
-.agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.con-calendario .agenda { margin-top: 40px; }
+/* --- La lista tal cual: lo que se ve sin JavaScript ---------------------- */
+.agenda { list-style: none; margin: 0; padding: 0; }
 .actividad {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 4px 26px;
-  padding: 22px 0;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 20px 0;
   border-top: 1px solid var(--papel-linea);
 }
 .actividad:first-child { border-top: 0; padding-top: 0; }
-/* El día va en la primera columna y **todo lo demás en la segunda**, dicho
-   explícitamente. Antes el día llevaba `grid-row: span 3` y el resto se
-   colocaba solo: con hasta tres piezas de contenido cuadraba, pero a la
-   cuarta —una actividad con hora, título, lugar Y texto— el colocador no
-   encontraba sitio en la columna 2 y la mandaba a la columna 1, debajo del
-   día. El texto salía en una tira de 112px de ancho con el resto de la fila
-   vacío. Pasó con las Misas de Aguinaldo, las primeras en llevar las cuatro.
-   Escrito así aguanta cualquier número de piezas. */
-.actividad__dia {
-  grid-column: 1;
-  grid-row: 1;
-  font: 600 13px/1.4 var(--fuente);
-  color: var(--azul-medio);
-}
-.actividad > :not(.actividad__dia) { grid-column: 2; }
 .actividad__hora {
   font: 600 16px/1.3 var(--fuente);
   color: var(--azul);
@@ -2452,23 +2349,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 }
 .actividad__titulo { font: 700 19px/1.3 var(--fuente); color: var(--azul); }
 .actividad__lugar { font: 400 15px/1.5 var(--fuente); color: var(--texto-3); }
-/* `pre-line` respeta los saltos de línea del HTML y colapsa el resto de los
-   espacios. Lo necesita una actividad que enumera varios horarios —las siete
-   Misas de Nochebuena, cada una en su templo—, que en un párrafo corrido se
-   leen como una tira. El JavaScript copia el texto con `textContent`, que
-   conserva los saltos del fuente, así que no hay nada más que hacer: basta
-   con escribir cada línea en su renglón.
-
-   No afecta a las demás: todas tienen su texto en una sola línea. Pero ojo
-   al editar, que ahora **el renglón del HTML se ve**. */
+/* `pre-line` respeta los saltos de línea del HTML. Ojo al editar: el
+   renglón del HTML se ve. */
 .actividad__texto { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 32em; white-space: pre-line; }
-/* La lista de templos de una actividad en varios sitios: la misma pieza del
-   aviso de Navidad. Sobre el papel su filete pasa a --papel-linea, que
-   --borde ahí no se ve. */
 .actividad__templos { max-width: 32em; margin-top: 4px; }
 .actividad__templos li + li { border-top-color: var(--papel-linea); }
-/* La nota: lo que hay que saber antes de venir. Va un peso más que el texto
-   porque es lo que se busca —en la suspendida del 26, que no hay Misa—. */
+/* La nota: lo que hay que saber antes de venir. */
 .actividad__nota { font: 600 16px/1.55 var(--fuente); color: var(--azul); max-width: 32em; }
 .agenda__vacio { font: 400 16px/1.65 var(--fuente); color: var(--texto-3); }
 
@@ -2572,24 +2458,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   .detalle, .detalle__panel { transition: none; }
 }
 
-@media (max-width: 1000px) {
-  .calendario__dia { min-height: 96px; padding: 8px 7px 10px; }
-  .calendario__acto { font-size: 12px; padding: 6px 7px; }
-  .calendario__acto strong { font-size: 12px; }
-}
-/* Bajo 760 la cuadrícula de siete columnas no cabe sin encoger el texto por
-   debajo de lo legible: se esconde y manda la agenda, que en el teléfono se
-   lee mejor de todas formas. */
 @media (max-width: 760px) {
-  .con-calendario .calendario { display: none; }
-  .con-calendario .agenda { margin-top: 0; }
-  /* En una sola columna hay que **deshacer también la colocación explícita**
-     del escritorio: dejar `grid-column: 2` al contenido creaba una segunda
-     columna implícita y la actividad volvía a quedar en dos, con el día en
-     una tira de 44px. */
-  .actividad { grid-template-columns: 1fr; gap: 4px; }
-  .actividad__dia { grid-column: auto; grid-row: auto; }
-  .actividad > :not(.actividad__dia) { grid-column: auto; }
   .detalle__panel { padding: 28px 24px 30px; }
 }
 
@@ -2816,8 +2685,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* 4. Sobre una banda blanca una tarjeta blanca no se ve: la banda vuelve al
       papel. */
 .bloque--blanco { background: transparent; }
-/* 5. Y el realce de las celdas del calendario, al mismo radio. */
-.calendario__acto { border-radius: 8px; }
 
 
 
@@ -3296,15 +3163,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* --- 5.3 El horario por día ---------------------------------------------- */
 .por-dia .titulo-grande { margin-bottom: 18px; }
 .dias { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.dia {
+.dia, .filtro {
   min-height: 44px; padding: 10px 18px;
   border-radius: 999px; border: 1.5px solid var(--borde-campo);
   background: var(--blanco); color: var(--azul);
   font: 600 15px/1.2 var(--fuente); cursor: pointer;
   transition: border-color .2s var(--curva), background-color .2s var(--curva);
 }
-.dia:hover { border-color: var(--azul-medio); }
-.dia[aria-pressed="true"] { background: var(--azul-medio); border-color: var(--azul-medio); color: var(--blanco); }
+.dia:hover, .filtro:hover { border-color: var(--azul-medio); }
+.dia[aria-pressed="true"], .filtro[aria-pressed="true"] { background: var(--azul-medio); border-color: var(--azul-medio); color: var(--blanco); }
 .dia__corto { display: none; }
 .por-dia__aviso { margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
 .por-dia__aviso[hidden] { display: none; }
@@ -3375,5 +3242,210 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   .tarjeta-dia { padding: 18px 20px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dia { transition: none; }
+  .dia, .filtro { transition: none; }
+}
+
+/* ==========================================================================
+   30. El calendario de diciembre de 2026
+   Documento de cambios del 5 de diciembre de 2026, punto 6. De arriba abajo:
+   lo próximo · cambios de horario del mes · y en dos columnas, la agenda por
+   semanas con sus filtros y, al costado, el mes de un vistazo y Secretaría.
+   Todo lo que arma el JavaScript nace con hidden.
+   ========================================================================== */
+.calendario-mes__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 40px;
+  align-items: start;
+  margin-top: 36px;
+}
+.calendario-mes__lateral { display: flex; flex-direction: column; gap: 18px; position: sticky; top: 96px; }
+
+/* --- Lo próximo: la banda de noche --------------------------------------- */
+/* Fondo --azul: el oro de la fecha da 8,0 con texto --azul encima, y el
+   texto claro va en --celeste-sobre-azul, que está medido contra este azul
+   (7,52) y no contra el medio. */
+.proximo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px;
+  background: var(--azul); color: var(--blanco);
+  border-radius: 18px; padding: 24px 28px;
+}
+.proximo__fecha {
+  flex: none; width: 76px; padding: 8px 0 10px;
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--oro); color: var(--azul); border-radius: 12px;
+  font: 700 13px/1.25 var(--fuente);
+}
+.proximo__num { font: 600 32px/1.1 var(--fuente); font-variant-numeric: lining-nums tabular-nums; }
+.proximo__hoy { text-transform: uppercase; letter-spacing: .04em; }
+.proximo__texto { flex: 1 1 320px; min-width: 0; }
+.proximo__rotulo {
+  font: 600 13px/1.4 var(--fuente); text-transform: uppercase; letter-spacing: .25em;
+  color: var(--celeste-sobre-azul); margin-bottom: 4px;
+}
+.proximo__titulo { font: 400 28px/1.2 var(--display); color: var(--blanco); text-wrap: balance; }
+.proximo__dato { font: 400 16px/1.6 var(--fuente); color: var(--celeste-sobre-azul); margin-top: 4px; }
+.proximo__dato strong { color: var(--blanco); font-weight: 700; }
+.proximo__acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.proximo__acciones .boton { color: var(--azul); }
+.proximo__acciones .boton--linea-blanca { color: var(--blanco); }
+
+/* --- Cambios de horario: la caja de Horarios en tarjetas ---------------- */
+.cambios-mes {
+  background: var(--blanco); border-radius: 18px; box-shadow: var(--sombra);
+  padding: 20px 26px 22px; margin-top: 20px;
+}
+.cambios-mes__cabeza {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px;
+  margin-bottom: 8px;
+}
+.cambios-mes__titulo { font: 700 19px/1.3 var(--fuente); color: var(--azul); }
+.cambios-mes__lista {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 14px;
+}
+/* El filo de arriba lleva el color del estado. La palabra está siempre en
+   la etiqueta: el color nunca es la única señal. */
+.cambio-mes {
+  display: flex; flex-direction: column; gap: 4px; height: 100%;
+  border-top: 3px solid var(--borde-campo); padding-top: 10px;
+  color: var(--texto); font: 400 15px/1.5 var(--fuente);
+}
+.cambio-mes--horario-especial { border-top-color: var(--azul-medio); }
+.cambio-mes--misa-adicional { border-top-color: var(--adicional); }
+.cambio-mes--suspendida { border-top-color: var(--error); }
+.cambio-mes:hover .cambio-mes__que, .cambio-mes:focus-visible .cambio-mes__que { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+.cambio-mes__fecha { font: 700 16px/1.35 var(--fuente); color: var(--azul); }
+.cambio-mes .estado { align-self: flex-start; margin-top: 2px; }
+
+/* --- Los filtros ---------------------------------------------------------- */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+/* --- La agenda viva ------------------------------------------------------ */
+.agenda--viva { display: flex; flex-direction: column; gap: 30px; }
+.agenda__titulo {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
+  margin-bottom: 12px;
+}
+.agenda__titulo > span:first-child { font: 600 22px/1.25 var(--display); color: var(--azul); }
+.agenda__rango { font: 600 15px/1.4 var(--fuente); color: var(--texto-3); }
+.agenda__dias { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.agenda--viva .actividad {
+  display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 0 18px;
+  align-items: start; padding: 0; border-top: 0;
+  scroll-margin-top: 110px;
+}
+.actividad__cuerpo { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.actividad__fecha {
+  display: flex; flex-direction: column; align-items: center;
+  font: 700 12px/1.25 var(--fuente); color: var(--azul-medio);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.actividad__hoy { text-transform: uppercase; letter-spacing: .04em; }
+
+/* La ficha: lo de la parroquia y todo lo que cambia el horario. */
+.agenda--viva .actividad--ficha {
+  background: var(--blanco); border-radius: 14px; box-shadow: var(--sombra);
+  padding: 18px 20px 10px;
+}
+.actividad--ficha .actividad__fecha {
+  background: var(--celeste-claro); border-radius: 10px; padding: 7px 0 8px;
+}
+.actividad--ficha .actividad__num { font: 600 26px/1.1 var(--fuente); color: var(--azul); }
+.actividad--hoy .actividad__fecha { background: var(--oro); color: var(--azul); }
+.actividad__estados { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+.actividad--ficha .actividad__titulo { font-size: 19px; }
+.actividad__datos { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+.actividad__datos > * + *::before { content: "·"; margin-right: 8px; color: var(--texto-3); }
+.actividad__datos .actividad__lugar { font-size: 16px; color: var(--texto); }
+/* El texto va a la ventana de «Ver detalle»: la ficha anuncia, la ventana
+   cuenta. Sin JavaScript no hay ventana, y por eso solo se esconde aquí. */
+.agenda--viva .actividad--ficha .actividad__texto { display: none; }
+.agenda--viva .actividad__nota { font-size: 15px; }
+/* Los siete templos de la Nochebuena, en rejilla: cada hora explícita. */
+.agenda--viva .actividad__templos {
+  max-width: none; margin-top: 8px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); column-gap: 24px;
+  background: var(--celeste-claro); border-radius: 10px; padding: 6px 14px;
+}
+.agenda--viva .actividad__templos li { border-top: 0; }
+.actividad__acciones { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 2px; }
+.actividad__accion {
+  background: none; border: 0; cursor: pointer;
+  min-height: 44px; padding: 10px 0;
+  font: 700 15px/1.2 var(--fuente); color: var(--azul-medio);
+  text-decoration: underline; text-decoration-color: var(--celeste);
+  text-underline-offset: 3px;
+}
+.actividad__accion:hover, .actividad__accion:focus-visible { color: var(--azul); text-decoration-color: currentColor; }
+
+/* La fila liviana: una fiesta de la Iglesia, sin caja. */
+.agenda--viva .actividad--liturgia { padding: 4px 20px; }
+.actividad--liturgia .actividad__fecha { flex-direction: row; gap: 4px; justify-content: center; padding-top: 3px; color: var(--texto-3); }
+.actividad--liturgia .actividad__num { font-weight: 700; color: var(--azul-medio); }
+.actividad--liturgia.actividad--hoy .actividad__fecha { border-radius: 999px; padding: 2px 0; }
+.actividad--liturgia .actividad__titulo { font-size: 16px; line-height: 1.5; }
+.actividad--liturgia .actividad__texto { font-size: 15px; line-height: 1.6; }
+.actividad--liturgia .actividad__hoy { display: none; }
+
+/* La que se abrió por un enlace: un anillo celeste. */
+.actividad--ficha.actividad--senalada { box-shadow: var(--sombra), inset 0 0 0 2px var(--celeste); outline: none; }
+.actividad--liturgia.actividad--senalada { background: var(--celeste-claro); border-radius: 10px; outline: none; }
+
+.agenda__vacio { margin-top: 6px; }
+.agenda__pasadas { margin-top: 26px; font: 400 15px/1.6 var(--fuente); color: var(--texto); }
+.agenda__pasadas strong { color: var(--azul); }
+.agenda__ver-pasadas {
+  background: none; border: 0; cursor: pointer; padding: 13px 0; margin: -13px 0;
+  font: 700 15px/1.2 var(--fuente); color: var(--azul-medio);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
+/* --- El mes de un vistazo ------------------------------------------------ */
+.vistazo, .dudas { border-radius: 16px; padding: 20px; }
+.vistazo { background: var(--blanco); box-shadow: var(--sombra); }
+.vistazo__titulo, .dudas__titulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); margin-bottom: 12px; }
+.vistazo__rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.vistazo__rotulo { text-align: center; font: 700 12px/1.4 var(--fuente); color: var(--texto-3); padding-bottom: 4px; }
+.vistazo__dia {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 40px; border-radius: 8px;
+  font: 600 14px/1 var(--fuente); color: var(--texto-3);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.vistazo__dia--con { background: var(--celeste-claro); color: var(--azul); font-weight: 700; }
+.vistazo__dia--con:hover, .vistazo__dia--con:focus-visible { box-shadow: inset 0 0 0 1.5px var(--azul-medio); }
+.vistazo__dia--hoy { background: var(--oro); color: var(--azul); font-weight: 700; }
+.vistazo__dia .vistazo__punto { position: absolute; left: 50%; bottom: 4px; margin-left: -3px; }
+.vistazo__punto { display: inline-block; width: 6px; height: 6px; border-radius: 999px; }
+.vistazo__punto--parroquia { background: var(--azul-medio); }
+.vistazo__punto--liturgia { background: var(--celeste); }
+.vistazo__punto--cambio { background: var(--error); }
+.vistazo__leyenda { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font: 400 14px/1.5 var(--fuente); color: var(--texto); }
+.vistazo__leyenda .vistazo__punto { width: 8px; height: 8px; margin-right: 8px; vertical-align: 1px; }
+
+.dudas { background: var(--celeste-claro); font: 400 15px/1.6 var(--fuente); color: var(--texto); }
+.dudas__datos { margin: 10px 0; }
+.dudas__datos a { color: var(--azul-medio); font-weight: 600; display: inline-block; padding: 10px 0; margin: -10px 0; }
+.dudas__falta { font-size: 14px; }
+
+/* --- Quiebres ------------------------------------------------------------ */
+@media (max-width: 960px) {
+  .calendario-mes__cuerpo { grid-template-columns: 1fr; gap: 32px; }
+  .calendario-mes__lateral { position: static; }
+}
+@media (max-width: 760px) {
+  .proximo { padding: 20px; border-radius: 14px; gap: 14px 18px; }
+  .proximo__fecha { width: 64px; }
+  .proximo__num { font-size: 26px; }
+  .proximo__titulo { font-size: 24px; }
+  .proximo__acciones { flex: 1 1 100%; }
+  .proximo__acciones .boton { flex: 1 1 auto; }
+  .cambios-mes { padding: 18px 18px 20px; border-radius: 14px; }
+  .agenda--viva .actividad { grid-template-columns: 52px minmax(0, 1fr); gap: 0 14px; }
+  .agenda--viva .actividad--ficha { padding: 16px 16px 8px; }
+  .agenda--viva .actividad--liturgia { padding: 4px 16px; }
+  .actividad--liturgia .actividad__fecha { flex-direction: column; gap: 0; align-items: center; }
+  .vistazo__dia { height: 44px; }
 }

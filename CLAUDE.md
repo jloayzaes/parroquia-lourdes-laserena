@@ -1236,8 +1236,9 @@ sin valor no informa de nada.
 el documento de cambios del 5 de diciembre de 2026 (punto 0): la barra azul,
 la portada, Horarios y el calendario muestran el mismo dato, y para que nunca
 se contradigan leen todos de una sola lista. Hoy la leen la barra de las
-trece páginas, «Este mes en la parroquia», los avisos de la portada y la
-caja de cambios de Horarios; Avisos se suma en la fase 5. **Con una sola petición por página**: `leerRegistro()` guarda la
+trece páginas, «Este mes en la parroquia», los avisos de la portada, la
+caja de cambios de Horarios y la propia página del calendario; Avisos se
+suma en la fase 5. **Con una sola petición por página**: `leerRegistro()` guarda la
 promesa y la reparte.
 
 **Está en HTML y no en `data/calendario.json`, a propósito.** El documento
@@ -1357,68 +1358,118 @@ atrapa los cuatro.
 ## Calendario del mes
 
 `calendario.html` publica las celebraciones, conmemoraciones y fiestas del mes
-en curso: lo que no cabe en Horarios porque no se repite cada semana.
+en curso: lo que no cabe en Horarios porque no se repite cada semana. Es,
+además, **el registro del sitio** (ver el apartado anterior).
 
-**La nota de los horarios por confirmar va al pie de la cuadrícula**
-(`.calendario__nota`), no en la portada de la página: es una advertencia
-sobre lo que se está mirando, así que se lee después de mirarlo. La portada
-se quedó solo con el antetítulo y el título. En el teléfono la cuadrícula se
-esconde y la nota encabeza la agenda, que sigue siendo el sitio correcto.
+**Se rehízo el 5 de diciembre de 2026 con el punto 6 del documento de
+cambios.** La cuadrícula de siete columnas se fue entera, HTML, CSS y
+JavaScript (`.calendario`, `.con-calendario`, `.actividad__dia`,
+`.calendario__dia--previo`). De arriba abajo:
+
+1. **Lo próximo** (`.proximo`): banda azul con la siguiente actividad de
+   tipo `parroquia` que sigue en pie, su fecha en oro —«Hoy» si es hoy—,
+   la hora, el lugar, quién la organiza, «Ver detalle» y «Compartir».
+2. **Cambios de horario este mes** (`.cambios-mes`): tarjetas con un filete
+   del color de su estado, cada una a su actividad, y un enlace a
+   `horarios.html#por-dia`. Usa `cambiosDelMes()`, la misma función de la
+   caja de Horarios, así que las dos dicen lo mismo.
+3. **La agenda por semanas**, con cuatro filtros encima, y al lado **el mes
+   de un vistazo** y la caja de dudas con Secretaría.
+
+**Quién organiza no tiene campo propio**: `pintarProximo()` lo saca del
+texto con `/(Organiza[n]?\s[^.]+)\./`. Si el texto de una actividad no
+empieza la frase con «Organiza» u «Organizan», la banda va sin esa línea, y
+no pasa nada más.
+
+**La agenda se reorganiza en su sitio.** El HTML sigue siendo la lista
+plana de `<li class="actividad">`, que es lo único que se edita;
+`iniciarCalendario()` crea las semanas (`.agenda__semana`, de domingo a
+sábado) y **mueve** cada `<li>` a la suya. Sin JavaScript se ve la lista
+plana, entera, en el orden escrito: es la red de seguridad de siempre. **Sin
+JavaScript la lista no enseña la fecha de cada actividad**, porque el día
+lo escribía y lo sigue escribiendo el código; venía de antes y no se tocó.
+
+**Las semanas se nombran por el Adviento** (`semanasDe()`): el IV domingo
+es el último antes del 25, y el I, tres semanas antes. La semana que
+contiene el 25 es «4ª semana de Adviento y Navidad» —si el 25 cae en
+domingo, la semana es de Navidad—, la que empieza después es «Octava de
+Navidad», y cualquier otra, «Semana del … al …». En enero no hay que
+cambiar nada: las semanas sin Adviento llevan su rango.
+
+**Dos formas de fila, y la decide el tipo.** Lo `parroquia` y todo lo que
+tiene `data-estado` es una **ficha**: caja blanca, etiqueta de estado, hora
+y lugar en una línea, y tres acciones —«Ver detalle», «Agregar a mi
+calendario», «Compartir»—. Su texto se esconde y sale en la ventana de
+detalle. Lo `liturgia` es una **fila sin caja** con su texto a la vista:
+son fiestas de la Iglesia, no algo a lo que haya que ir a una hora.
+`.actividad--destacada` ya no hace nada y puede quitarse del HTML.
+
+**«Agregar a mi calendario» baja un `.ics` hecho en el navegador**
+(`descargarIcs()`), sin servidor. La hora se pasa a UTC con la zona de La
+Serena (`aUTC()`), así que el teléfono la pone bien esté donde esté; dura
+una hora desde la última hora conocida, y una actividad sin hora es de día
+entero. **Una suspendida no lo lleva**: no es algo a lo que se vaya.
+
+**Lo que ya pasó se esconde y se resume** debajo de la agenda: «Ya pasaron:
+… y 12 más», con un botón para volver a verlas. «Pasó» es la regla de la
+barra (`sigueEnPie()`), no el cambio de día.
+
+**Los filtros** son cuatro —Todo el mes, En la parroquia, Fiestas de la
+Iglesia y Cambios de horario— y, como los días de Horarios, nacen con
+`hidden` dentro de `.filtros` y los monta el JavaScript.
+
+**Un enlace a una actividad siempre llega**: `irA()` atiende el `#id` de la
+dirección, también al cambiarlo, y si un filtro la esconde vuelve a «Todo
+el mes»; si ya pasó, la enseña igual. La señala con
+`.actividad--senalada` y le pasa el foco. Por eso «Ver detalle» de la
+portada y de la barra siguen yendo a `calendario.html#id`.
+
+**El mes de un vistazo** (`.vistazo`) es una rejilla de siete columnas
+**que empieza en lunes**, como cualquier calendario de pared en Chile,
+aunque la agenda vaya de domingo a sábado como el año litúrgico. Cada día
+con actividad es un enlace a la primera de ese día, y lleva un punto:
+
+| Punto | Cuándo |
+|---|---|
+| Rojo (`--cambio`) | alguna actividad del día está suspendida o en horario especial |
+| Azul (`--parroquia`) | si no, alguna es de la parroquia (misa adicional y por confirmar caen aquí) |
+| Celeste (`--liturgia`) | solo fiestas de la Iglesia |
+
+**Sus casillas miden 38px de ancho en un teléfono de 360**, por debajo de
+los 44 táctiles: siete columnas no dan más en esa caja. Llegan a 44 de alto,
+y cada día está también en la agenda, con su fila entera para pinchar.
+
+**La nota de los horarios por confirmar va encima de la agenda**
+(`.calendario__nota`), debajo de los filtros: es una advertencia sobre lo
+que se está mirando.
 
 **El calendario puede empezar antes del día 1, con `data-desde`.** Hoy vale
 `2026-11-29`, el primer domingo de Adviento: partir en el 1 de diciembre
 dejaba fuera el domingo que abre el tiempo. El atributo solo tira hacia atrás
 —el último día lo fija siempre `data-mes`— y si no hace falta, se borra y el
-calendario vuelve a empezar el día 1.
+calendario vuelve a empezar el día 1. La agenda **ordena por fecha completa y
+no por número de día**: con el mes a caballo entre noviembre y diciembre,
+ordenar por el día suelto manda el 29 de noviembre detrás del 28 de
+diciembre.
 
-Eso obligó a dos arreglos que no se ven pero importan: la agenda **ordena por
-fecha completa y no por número de día** (con el mes a caballo entre noviembre
-y diciembre, ordenar por el día suelto manda el 29 de noviembre detrás del 28
-de diciembre), y el rótulo de cada actividad **nombra el mes cuando no es el
-del título**, porque «Domingo 29» bajo un `<h1>` que dice diciembre se lee
-como el 29 de diciembre. Los días del mes anterior llevan
-`.calendario__dia--previo`, que solo atenúa el número.
+**Al cambiar de mes se tocan dos cosas y tienen que coincidir**: el `<h1>`
+y el `data-mes`. La página lleva un comentario con las instrucciones de
+copiar y pegar, como `avisos.html`; mantenerlo al día si cambia la
+estructura.
 
-**Lo único que se edita es la lista `<ol class="agenda" data-mes="AAAA-MM">`.**
-La cuadrícula del mes la dibuja `iniciarCalendario()` a partir de ella: no hay
-que contar días, ni escribir la tabla, ni acertar en qué día de la semana cae
-el 1. Al cambiar de mes se tocan dos cosas y tienen que coincidir: el `<h1>` y
-el `data-mes`. La página lleva un comentario con las instrucciones de copiar y
-pegar, como `avisos.html`; mantenerlo al día si cambia la estructura.
+**No hay flechas a noviembre ni a enero**, aunque el documento las dibuja:
+no existen esas páginas, y serían dos enlaces muertos arriba de todo. Si
+algún día se archivan los meses, se agregan.
 
-**El orden importa y es deliberado: la lista se ve por defecto y la cuadrícula
-no.** `.calendario` nace en `display: none` y solo aparece cuando el
-JavaScript ha podido dibujarla, momento en que marca la sección con
-`.con-calendario`. Si el JavaScript no corre, el mes se sigue leyendo entero
-como agenda y no queda ningún hueco. Es la misma regla de la red de seguridad
-del revelado: una cuadrícula que no aparece es un detalle, un mes de
-actividades que no aparece, no. **No invertirlo.**
-
-Bajo **760px la cuadrícula se esconde** y manda la agenda: siete columnas en
-un teléfono obligan a encoger el texto por debajo de lo legible, y la lista
-ahí se lee mejor de todas formas.
-
-**En la agenda, el día va en la primera columna y todo lo demás en la
-segunda, dicho explícitamente.** Antes el día llevaba `grid-row: span 3` y el
-resto se colocaba solo: con hasta tres piezas de contenido cuadraba, pero a
-la cuarta —una actividad con hora, título, lugar **y** texto— el colocador no
-encontraba sitio en la columna 2 y mandaba el texto a la columna 1, debajo
-del día, en una tira de 112px con el resto de la fila en blanco. Apareció con
-las Misas de Aguinaldo, las primeras en llevar las cuatro. Escrito con
-`grid-column` explícito aguanta cualquier número de piezas.
-
-**Y en el teléfono hay que deshacerlo**: con la actividad en una sola
-columna, dejarle `grid-column: 2` al contenido creaba una segunda columna
-implícita y volvía a partirla en dos.
-
-Las actividades con texto abren una **ventana de detalle** (`.detalle`), que
+Las fichas con texto abren una **ventana de detalle** (`.detalle`), que
 sigue las mismas reglas que el visor de fotografías: Escape, botón o pinchar
 fuera, y el foco vuelve a donde se pinchó. **El foco se pide con
 `enfocarPronto()`, que espera dos cuadros de pantalla**: en el mismo tick la
 ventana sigue en `visibility: hidden` y el navegador ignora el `focus()`, así
 que el teclado se quedaba detrás del diálogo; y con un solo cuadro fallaba la
-primera apertura, porque hasta entonces no se había pintado nunca. El visor de
-fotografías tenía el mismo fallo y se corrigió a la vez.
+primera apertura, porque hasta entonces no se había pintado nunca. La
+ventana clona el lugar y el texto con `copiar()`, que conserva los enlaces y
+los saltos de línea.
 
 **Una actividad en varios templos lleva su lista, `.actividad__templos`.**
 Desde el 5 de diciembre de 2026 las siete Misas de Nochebuena son una
@@ -1426,30 +1477,14 @@ Desde el 5 de diciembre de 2026 las siete Misas de Nochebuena son una
 y no siete renglones dentro del texto. El motivo es el registro: la barra
 necesita saber cuál es **la última** hora para no retirar el aviso a las
 20:00 con la Misa de las 21:00 por delante, y de un texto corrido no se
-puede sacar. La ventana de detalle la copia con sus enlaces.
+puede sacar. En la ficha se ve entera, en rejilla sobre celeste claro.
 
 `.actividad__texto` y `.detalle__texto` siguen en `white-space: pre-line`,
 por si un texto necesita un salto de línea. **Ojo al editar**: el renglón
 del HTML se ve.
 
-**La fila anuncia y el detalle enumera**: en la casilla del 24 de la
-cuadrícula va una sola línea, y los siete templos salen al pincharla.
-
-**Una actividad puede llevar enlaces dentro, y eso cambió dos cosas en el
-JavaScript.** La ventana de detalle copiaba el lugar y el texto con
-`textContent`, que aplanaba los enlaces; ahora los clona con `copiar()`,
-que conserva también los saltos de línea del fuente. Y **la fila de la
-agenda deja de ser un botón cuando lleva un enlace**: un `role="button"`
-vuelve decorativos a sus hijos para un lector de pantalla, así que el
-nombre del templo dejaría de ser alcanzable justo donde se puso para que se
-pinche. No se pierde nada —la fila ya enseña entero lo que la ventana
-repetiría—, y en la cuadrícula la casilla la sigue abriendo, que ahí sí hay
-algo que no se ve. **Si alguna vez se quiere la ventana también en esas
-filas, lo que hay que cambiar es el `role`, no volver a quitar los
-enlaces.**
-
 **El día de la semana lo escribe el JavaScript desde `data-fecha`**, en la
-agenda, en la cuadrícula y en la ventana, así que ahí no hay nada que
+agenda, en el vistazo y en la ventana, así que ahí no hay nada que
 equivocar. Donde sí se equivoca es **a mano, en los avisos**: el 3 de
 diciembre de 2026 el aviso decía «miércoles 24» y el 24 de diciembre de
 2026 es **jueves**. Al escribir una fecha a mano conviene comprobarla:
@@ -1457,11 +1492,6 @@ diciembre de 2026 el aviso decía «miércoles 24» y el 24 de diciembre de
 ```bash
 python3 -c "import datetime; print(datetime.date(2026,12,24).strftime('%A'))"
 ```
-
-`.actividad--destacada` va en **azul profundo, no en azul medio**:
-`--celeste-sobre-azul` está medido contra el azul profundo (7,52) y sobre el
-medio cae a **4,34**, por debajo del mínimo. Conviene reservarlo para dos o
-tres actividades del mes.
 
 **La portada no tiene copia de las actividades.** El bloque «Este mes en la
 parroquia» (`#este-mes`) y el atajo flotante las traen con **una sola** lectura
@@ -1525,10 +1555,10 @@ a 111px, el 14 % de una pantalla de 812; así se queda en 67. Y ojo:
 `display: -webkit-box` del hijo se convierte en bloque. El recorte va por
 `max-height`.
 
-**Lo que hay publicado son trece celebraciones reales**, del 29 de noviembre
-al 28 de diciembre de 2026. Ya no queda ninguna de muestra. Lo que sí falta
-son **los horarios y los lugares**: van como `<!-- FALTA: el lugar -->` y la
-portada de la página lo dice en una aclaración.
+**Lo que hay publicado son diecisiete entradas reales**, del 29 de
+noviembre al 28 de diciembre de 2026. Ya no queda ninguna de muestra. Lo
+que sí falta son **algunos horarios y lugares**: van como `<!-- FALTA: el
+lugar -->` y la nota de encima de la agenda lo dice.
 
 ## Avisos
 

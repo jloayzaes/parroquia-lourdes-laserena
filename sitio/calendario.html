@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=fefb37ba">
+<link rel="stylesheet" href="assets/css/sitio.css?v=c4c07e18">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -181,19 +181,23 @@
          de las trece páginas: en esta página salía dos veces, y la segunda
          se leía como un error. La portada vuelve a ocupar el ancho entero. -->
     <section class="portada-seccion">
-      <p class="antetitulo" style="margin-bottom:16px">Calendario</p>
-      <h1 class="titulo-portada">Diciembre de 2026 en la <strong>parroquia</strong></h1>
+      <!-- El antetítulo nombra el tiempo litúrgico del mes: se cambia a mano
+           con el mes, igual que el título. -->
+      <p class="antetitulo" style="margin-bottom:16px">Calendario · Tiempo de Adviento y Navidad</p>
+      <h1 class="titulo-portada">Diciembre 2026 <strong>en la parroquia</strong></h1>
     </section>
 
     <!-- ======================================================================
          CÓMO SE EDITA ESTE CALENDARIO  ·  instrucciones para quien lo mantenga
 
          1. EL MES. Cambia dos cosas y tienen que coincidir:
-            · El título de arriba: «Diciembre de 2026 en la parroquia».
+            · El título de arriba: «Diciembre 2026 en la parroquia», y el
+              antetítulo con el tiempo litúrgico.
             · El atributo data-mes de <ol class="agenda">, en formato AAAA-MM.
               Para enero de 2027 sería  data-mes="2027-01".
-            La cuadrícula del mes la dibuja sola el navegador a partir de ahí:
-            no hay que contar días ni escribir la tabla.
+            Las semanas de la agenda y el mes «de un vistazo» los dibuja solos
+            el navegador a partir de ahí: no hay que contar días ni escribir
+            ninguna tabla.
 
             · data-desde es OPCIONAL y sirve para que el calendario empiece
               antes del día 1, cuando algo arranca a fin del mes anterior
@@ -213,8 +217,9 @@
             </li>
 
             · ESTA LISTA ES EL REGISTRO DE TODO EL SITIO. La barra azul de
-              arriba de las trece páginas y el bloque «Este mes» de la portada
-              la leen de aquí. Lo que se corrige aquí se corrige en todas
+              arriba de las trece páginas, el bloque «Este mes» y los avisos
+              de la portada, y los cambios de horario de Horarios la leen de
+              aquí. Lo que se corrige aquí se corrige en todas
               partes, y no hay que tocar nada más.
             · id: la fecha y una o dos palabras, en minúscula y con guiones:
               2026-12-08-inmaculada. Es el enlace que se comparte, así que no
@@ -227,8 +232,11 @@
               «19:00 hrs.». De ahí la leen la barra y la portada.
             · Si la actividad dura todo el día y no tiene hora, borra la línea
               de actividad__hora entera.
-            · El texto es opcional: si lo borras, la actividad se muestra pero
-              no abre ventana al pincharla.
+            · El texto es opcional. En una celebración de la parroquia sale al
+              pulsar «Ver detalle»; si no hay texto, no hay botón. En una
+              fiesta de la Iglesia se ve en la misma fila.
+            · Si dice quién organiza («Organizan la Pastoral…»), esa frase
+              sale también en «Lo próximo», arriba de la página.
             · Las actividades pueden ir en cualquier orden: el calendario las
               ordena solo por fecha y hora.
 
@@ -274,33 +282,31 @@
             ?ahora=2026-12-24T17:00  al final de la dirección, y la barra y la
             portada se comportan como si fuera esa fecha y esa hora.
 
-         3. UNA ACTIVIDAD DESTACADA. Añádele  destacada  a la clase:
-            <li class="actividad actividad--destacada" data-fecha="...">
-            Sale con más peso en la cuadrícula. Conviene reservarlo para dos o
-            tres del mes: si se destaca todo, no destaca nada.
+         3. actividad--destacada YA NO HACE NADA. Daba más peso en la
+            cuadrícula del mes, que se retiró el 5 de diciembre de 2026. Se
+            puede dejar o borrar.
 
          4. AL CAMBIAR DE MES hay que vaciar la lista y escribir las del mes
             nuevo. Un calendario del mes pasado envejece el sitio más rápido
             que cualquier otra cosa.
          ====================================================================== -->
 
-    <section class="bloque bloque--sup-corto">
-      <h2 class="solo-lectores">Actividades del mes</h2>
+    <!-- Lo de arriba de la agenda —lo próximo, los cambios de horario, los
+         filtros y el mes de un vistazo— lo arma el JavaScript desde la
+         lista de abajo, y nace escondido. Sin JavaScript se ve la lista
+         entera, que es el registro, y la caja de Secretaría. -->
+    <section class="bloque bloque--sup-corto calendario-mes">
+      <div class="proximo" hidden></div>
+      <div class="cambios-mes" hidden></div>
+      <div class="calendario-mes__cuerpo">
+        <div class="calendario-mes__agenda">
+          <div class="filtros" role="group" aria-label="Filtrar actividades" hidden></div>
+          <p class="aclaracion calendario__nota">Los horarios y lugares de cada celebración se confirmarán en los próximos días.</p>
 
-      <!-- La cuadrícula se dibuja aquí. Si el navegador no ejecuta JavaScript
-           se queda vacía y la lista de abajo sigue leyéndose entera. -->
-      <div class="calendario" aria-hidden="true"></div>
-
-      <!-- La nota va aquí, al pie de la cuadrícula, y no en la portada: es una
-           advertencia sobre lo que se está mirando, así que se lee después de
-           mirarlo. En el teléfono la cuadrícula se esconde y la nota queda
-           encabezando la agenda, que sigue siendo el sitio correcto. -->
-      <p class="aclaracion calendario__nota">Los horarios y lugares de cada celebración se confirmarán en los próximos días.</p>
-
-      <!-- data-desde tira la cuadrícula hacia atrás, hasta el 29 de noviembre:
-           el Adviento empieza ese domingo y partir el calendario el 1 de
-           diciembre dejaba fuera el domingo que abre el tiempo. Solo sirve
-           para empezar antes del día 1; el final lo fija siempre data-mes. -->
+      <!-- data-desde tira el calendario hacia atrás, hasta el 29 de noviembre:
+           el Adviento empieza ese domingo y partir el 1 de diciembre dejaba
+           fuera el domingo que abre el tiempo. Solo sirve para empezar antes
+           del día 1; el final lo fija siempre data-mes. -->
       <ol class="agenda" data-mes="2026-12" data-desde="2026-11-29">
 
         <li class="actividad actividad--destacada" id="2026-11-29-adviento-1" data-fecha="2026-11-29" data-tipo="liturgia">
@@ -424,8 +430,23 @@
         </li>
 
       </ol>
+          <p class="agenda__vacio" hidden></p>
+          <p class="agenda__pasadas" hidden></p>
+        </div>
 
-      <p class="aclaracion" style="margin-top:28px">¿Falta alguna actividad? Escríbenos a <a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a> o llámanos a la Secretaría.</p>
+        <aside class="calendario-mes__lateral" aria-label="El mes de un vistazo y contacto">
+          <div class="vistazo" hidden></div>
+          <div class="dudas">
+            <h2 class="dudas__titulo">¿Dudas sobre una celebración?</h2>
+            <p>Secretaría atiende de martes a sábado, de 10:00 a 13:00 y de 16:00 a 19:00 hrs.</p>
+            <ul class="datos-icono dudas__datos">
+              <li><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><span><a href="tel:+56992803442">+56 9 9280 3442</a></span></li>
+              <li><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><span><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></span></li>
+            </ul>
+            <p class="dudas__falta">¿Falta alguna actividad? Avísanos por cualquiera de los dos.</p>
+          </div>
+        </aside>
+      </div>
     </section>
 
   </main>
@@ -502,6 +523,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=45896519"></script>
+<script src="assets/js/sitio.js?v=370de363"></script>
 </body>
 </html>
