@@ -67,6 +67,12 @@
   --error-fondo: #FBEDEB;
   --exito: #2A7354;
   --exito-fondo: #E9F3EE;
+  /* La «misa adicional» de los cambios de horario. Los otros dos estados no
+     necesitan token propio: «horario especial» es --azul-medio sobre
+     --celeste-claro y «suspendida» es --error sobre --error-fondo, los mismos
+     valores exactos que trae el documento de cambios. 5,82 de contraste. */
+  --adicional: #7A5222;
+  --adicional-fondo: #F6EBD9;
 
   /* Pie de página. El texto usa --celeste-sobre-azul. */
   --pie-credito: #8FA7C4;
@@ -265,6 +271,46 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
    es donde se buscan. */
 .barra-superior__misas strong { font-weight: 700; }
 .barra-superior__aviso a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* --- La etiqueta de estado de un cambio de horario ------------------------
+   La misma en todo el sitio: la barra azul, y desde las fases siguientes
+   Horarios, el calendario y los avisos. **El color nunca va solo**: la
+   palabra está siempre, porque en una paleta de un solo azul el color no
+   alcanza a decir nada por sí mismo.
+
+   Va en mayúsculas porque lo pide el documento de cambios, y es la segunda
+   excepción a que las mayúsculas sostenidas sean solo del antetítulo. El
+   cuerpo es 13 y no los 11–12 que pedía: 13 es el piso de los rótulos del
+   sitio. Y 700, no 800, que el sitio no carga. Medidos los tres: 5,92 ·
+   5,82 · 5,21, todos sobre AA. */
+.estado {
+  display: inline-block;
+  font: 700 13px/1 var(--fuente);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  padding: 5px 9px 4px;
+  border-radius: 999px;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.estado--horario-especial { color: var(--azul-medio); background: var(--celeste-claro); }
+.estado--misa-adicional   { color: var(--adicional);  background: var(--adicional-fondo); }
+.estado--suspendida       { color: var(--error);      background: var(--error-fondo); }
+
+/* --- La franja: el cambio más cercano, en el sitio del horario ---------- */
+.franja { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+.franja:hover { text-decoration: none; }
+.franja__linea strong { font-weight: 700; }
+.franja__ver {
+  color: var(--celeste-sobre-azul);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.franja:hover .franja__ver, .franja:focus-visible .franja__ver { color: #fff; }
+/* Si la barra se parte en dos filas, la campaña se retira: ver ajustarBarra()
+   en sitio.js. */
+.barra-superior--apretada .barra-superior__aviso { display: none; }
 
 .marca {
   padding: 22px var(--canaleta);
@@ -2262,6 +2308,26 @@ strong, .fuerte { font-weight: 600; }
      que es a lo que se entra. La palabra «Menú» también se queda: no ocupa
      alto propio y una hamburguesa sola se entiende peor. */
   .barra-superior__dato:not(.barra-superior__misas):not(.barra-superior__aviso) { display: none; }
+
+  /* Con la franja encendida el teléfono enseña solo el aviso: la barra ya
+     costaba dos líneas con el horario y la campaña, y una tercera se come la
+     cabecera. **La franja entera es el enlace**, así que «Ver detalle» sobra
+     y el texto va subrayado, que es como se marca un enlace en esta barra.
+     Dos líneas como mucho, recortadas con line-clamp en un hijo de bloque:
+     dentro de un flex no funciona, ver el apartado de la píldora. */
+  .barra-superior--franja .barra-superior__aviso { display: none; }
+  .barra-superior--franja .barra-superior__misas { flex: 1; min-width: 0; }
+  .franja { display: block; flex: 1; min-width: 0; padding: 4px 0; }
+  .franja__ver { display: none; }
+  .franja__linea {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-decoration: underline;
+    text-decoration-color: var(--celeste-sobre-azul);
+    text-underline-offset: 3px;
+  }
   .marca { padding: 13px var(--lateral); gap: 12px; }
   .marca__dibujo { height: 50px; }
   .marca__texto { padding-left: 13px; }
@@ -2672,6 +2738,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
    No afecta a las demás: todas tienen su texto en una sola línea. Pero ojo
    al editar, que ahora **el renglón del HTML se ve**. */
 .actividad__texto { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 32em; white-space: pre-line; }
+/* La lista de templos de una actividad en varios sitios: la misma pieza del
+   aviso de Navidad. Sobre el papel su filete pasa a --papel-linea, que
+   --borde ahí no se ve. */
+.actividad__templos { max-width: 32em; margin-top: 4px; }
+.actividad__templos li + li { border-top-color: var(--papel-linea); }
+/* La nota: lo que hay que saber antes de venir. Va un peso más que el texto
+   porque es lo que se busca —en la suspendida del 26, que no hay Misa—. */
+.actividad__nota { font: 600 16px/1.55 var(--fuente); color: var(--azul); max-width: 32em; }
 .agenda__vacio { font: 400 16px/1.65 var(--fuente); color: var(--texto-3); }
 
 /* --------------------------------------------------------------------------
@@ -2713,6 +2787,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .detalle__titulo { font: 700 21px/1.3 var(--fuente); color: var(--azul); margin: 10px 0 16px; padding-right: 36px; }
 .detalle__datos { display: grid; gap: 10px; padding: 16px 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
 .detalle__texto { font: 400 16px/1.65 var(--fuente); color: var(--texto); margin-top: 18px; white-space: pre-line; }
+.detalle__nota { font: 600 16px/1.55 var(--fuente); color: var(--azul); margin-top: 12px; }
+.detalle__templos { margin-top: 12px; }
 
 /* --- Ventana de contenido ------------------------------------------------
    Comparte con la ventana de detalle del calendario el fondo, el panel, la

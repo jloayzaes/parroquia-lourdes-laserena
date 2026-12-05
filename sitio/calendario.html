@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=e6b3a479">
+<link rel="stylesheet" href="assets/css/sitio.css?v=f88f7cf2">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -204,20 +204,75 @@
 
          2. UNA ACTIVIDAD. Copia este bloque dentro de <ol class="agenda">:
 
-            <li class="actividad" data-fecha="AAAA-MM-DD">
+            <li class="actividad" id="AAAA-MM-DD-nombre" data-fecha="AAAA-MM-DD"
+                data-tipo="parroquia">
               <p class="actividad__hora">LA HORA</p>
               <h3 class="actividad__titulo">EL TÍTULO</h3>
               <p class="actividad__lugar">EL LUGAR</p>
               <p class="actividad__texto">EL TEXTO QUE SALE AL PINCHARLA</p>
             </li>
 
+            · ESTA LISTA ES EL REGISTRO DE TODO EL SITIO. La barra azul de
+              arriba de las trece páginas y el bloque «Este mes» de la portada
+              la leen de aquí. Lo que se corrige aquí se corrige en todas
+              partes, y no hay que tocar nada más.
+            · id: la fecha y una o dos palabras, en minúscula y con guiones:
+              2026-12-08-inmaculada. Es el enlace que se comparte, así que no
+              se cambia una vez publicado. No puede repetirse.
             · data-fecha lleva siempre el formato AAAA-MM-DD: 2026-12-24.
+            · data-tipo es  parroquia  si la organizamos nosotros (una Misa,
+              un retablo) o  liturgia  si es una fiesta de la Iglesia sin
+              actividad propia (un santo, un domingo de Adviento).
+            · La hora se escribe UNA sola vez, en actividad__hora, como
+              «19:00 hrs.». De ahí la leen la barra y la portada.
             · Si la actividad dura todo el día y no tiene hora, borra la línea
               de actividad__hora entera.
             · El texto es opcional: si lo borras, la actividad se muestra pero
               no abre ventana al pincharla.
             · Las actividades pueden ir en cualquier orden: el calendario las
               ordena solo por fecha y hora.
+
+         2 bis. UN CAMBIO DE HORARIO. Se le añade data-estado al <li>, con uno
+            de estos tres valores, y data-validado con el día en que Secretaría
+            lo confirmó:
+
+              data-estado="horario-especial"   la Misa de siempre cambia de hora o de lugar
+              data-estado="misa-adicional"     se suma una Misa a las de siempre
+              data-estado="suspendida"         no hay Misa ese día
+              data-validado="2026-12-05"
+
+            Con eso sale en la barra azul de las trece páginas, con su
+            etiqueta, desde catorce días antes y hasta dos horas después de
+            empezar. Sin data-estado, una actividad de la parroquia con hora
+            sale solo siete días antes.
+
+            · Una SUSPENDIDA necesita su nota, que es lo que dice la barra:
+              <p class="actividad__nota">No hay Misa en las comunidades.</p>
+              Va PRIMERO en la barra, delante del motivo, y por eso se escribe
+              para leerse sola, sin «ese día»: en el teléfono la barra corta a
+              dos líneas, y lo que no puede perderse es que no hay Misa. Sin
+              nota diría «Suspendida · Fiesta de Andacollo», que se lee como
+              si se suspendiera la fiesta.
+            · data-estado="por-confirmar" es para un cambio que seguro lo es,
+              pero sin saber todavía cuál de los dos primeros: sale en la barra
+              igual, sin etiqueta. Lleva su comentario FALTA y se cambia por el
+              valor bueno en cuanto Secretaría responda.
+
+         2 ter. VARIOS TEMPLOS A DISTINTA HORA, como la Nochebuena. La hora de
+            arriba dice el tramo («18:00 a 21:00 hrs.») y debajo del texto va
+            la lista, un templo por renglón:
+
+              <ol class="actividad__templos misas-navidad">
+                <li><strong>18:00 hrs.</strong> NOMBRE DEL TEMPLO</li>
+              </ol>
+
+            La barra usa la última hora de la lista para saber cuándo retirar
+            el aviso: así no desaparece a las 20:00 con la Misa de las 21:00
+            todavía por delante.
+
+         PARA PROBAR, sin esperar al día: abre cualquier página con
+            ?ahora=2026-12-24T17:00  al final de la dirección, y la barra y la
+            portada se comportan como si fuera esa fecha y esa hora.
 
          3. UNA ACTIVIDAD DESTACADA. Añádele  destacada  a la clase:
             <li class="actividad actividad--destacada" data-fecha="...">
@@ -248,73 +303,75 @@
            para empezar antes del día 1; el final lo fija siempre data-mes. -->
       <ol class="agenda" data-mes="2026-12" data-desde="2026-11-29">
 
-        <li class="actividad actividad--destacada" data-fecha="2026-11-29">
+        <li class="actividad actividad--destacada" id="2026-11-29-adviento-1" data-fecha="2026-11-29" data-tipo="liturgia">
           <h3 class="actividad__titulo">I Domingo de Adviento</h3>
           <!-- FALTA: el lugar -->
           <p class="actividad__texto">Comienza el Adviento y, con él, el año litúrgico: cuatro domingos de preparación para la Navidad. Es el primer día del nuevo ciclo de lecturas.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-11-30">
+        <li class="actividad" id="2026-11-30-san-andres" data-fecha="2026-11-30" data-tipo="liturgia">
           <h3 class="actividad__titulo">San Andrés Apóstol</h3>
           <!-- FALTA: el lugar -->
           <p class="actividad__texto">Fiesta del apóstol, hermano de Simón Pedro y el primero en seguir a Jesús.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-05">
+        <li class="actividad" id="2026-12-05-aguinaldo" data-fecha="2026-12-05" data-tipo="parroquia" data-estado="misa-adicional">
           <p class="actividad__hora">07:00 hrs.</p>
           <h3 class="actividad__titulo">Misa de Aguinaldo</h3>
           <p class="actividad__lugar">Templo parroquial</p>
           <p class="actividad__texto">Organizan la Pastoral Migrante y Aguinalditos Villancicos. Ven a cantarle al Niño Jesús en la espera de su nacimiento. Si tienes un emprendimiento, puedes ofrecer esta Misa en acción de gracias por tu trabajo.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-06">
+        <li class="actividad" id="2026-12-06-adviento-2" data-fecha="2026-12-06" data-tipo="liturgia">
           <h3 class="actividad__titulo">II Domingo de Adviento</h3>
           <p class="actividad__texto">Segundo domingo del tiempo de Adviento, la preparación para la Navidad que comenzó el 29 de noviembre.</p>
         </li>
 
-        <li class="actividad actividad--destacada" data-fecha="2026-12-08">
+        <!-- FALTA: confirmar con Secretaría si es «horario especial» o «misa adicional»:
+             la Misa habitual de las 19:00, ¿se mantiene además de la de las 11:00 en la gruta? -->
+        <li class="actividad actividad--destacada" id="2026-12-08-inmaculada" data-fecha="2026-12-08" data-tipo="parroquia" data-estado="por-confirmar">
           <p class="actividad__hora">11:00 hrs.</p>
           <h3 class="actividad__titulo">Solemnidad de la Inmaculada Concepción</h3>
           <p class="actividad__lugar">Gruta de la parroquia</p>
           <p class="actividad__texto">Santo Rosario y Misa en la gruta. Es solemnidad y feriado en Chile, y ese mismo día se cierra el Mes de María, que en Chile se reza del 8 de noviembre al 8 de diciembre. Como la Misa es al aire libre, conviene venir con sombrero o jockey, agua y bloqueador solar.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-12">
+        <li class="actividad" id="2026-12-12-guadalupe" data-fecha="2026-12-12" data-tipo="liturgia">
           <h3 class="actividad__titulo">Nuestra Señora de Guadalupe</h3>
           <!-- FALTA: el lugar -->
           <p class="actividad__texto">Fiesta de la patrona de América, aparecida en el Tepeyac.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-12">
+        <li class="actividad" id="2026-12-12-aguinaldo" data-fecha="2026-12-12" data-tipo="parroquia" data-estado="misa-adicional">
           <p class="actividad__hora">07:00 hrs.</p>
           <h3 class="actividad__titulo">Misa de Aguinaldo</h3>
           <p class="actividad__lugar">Templo parroquial</p>
           <p class="actividad__texto">Organizan la Pastoral Migrante y Aguinalditos Villancicos. Ven a cantarle al Niño Jesús en la espera de su nacimiento. Si tienes un emprendimiento, puedes ofrecer esta Misa en acción de gracias por tu trabajo.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-13">
+        <li class="actividad" id="2026-12-13-adviento-3" data-fecha="2026-12-13" data-tipo="liturgia">
           <h3 class="actividad__titulo">III Domingo de Adviento · Gaudete</h3>
           <p class="actividad__texto">El domingo de la alegría, a mitad del Adviento, cuando los ornamentos pueden ser de color rosado.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-14">
+        <li class="actividad" id="2026-12-14-san-juan-de-la-cruz" data-fecha="2026-12-14" data-tipo="liturgia">
           <h3 class="actividad__titulo">San Juan de la Cruz</h3>
           <p class="actividad__texto">Memoria del presbítero y doctor de la Iglesia, maestro de la oración contemplativa.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-19">
+        <li class="actividad" id="2026-12-19-aguinaldo" data-fecha="2026-12-19" data-tipo="parroquia" data-estado="misa-adicional">
           <p class="actividad__hora">07:00 hrs.</p>
           <h3 class="actividad__titulo">Misa de Aguinaldo</h3>
           <p class="actividad__lugar">Templo parroquial</p>
           <p class="actividad__texto">Organizan la Pastoral Migrante y Aguinalditos Villancicos. Ven a cantarle al Niño Jesús en la espera de su nacimiento. Si tienes un emprendimiento, puedes ofrecer esta Misa en acción de gracias por tu trabajo.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-20">
+        <li class="actividad" id="2026-12-20-adviento-4" data-fecha="2026-12-20" data-tipo="liturgia">
           <h3 class="actividad__titulo">IV Domingo de Adviento</h3>
           <p class="actividad__texto">Último domingo antes de la Navidad.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-22">
+        <li class="actividad" id="2026-12-22-retablo" data-fecha="2026-12-22" data-tipo="parroquia">
           <p class="actividad__hora">20:00 hrs.</p>
           <h3 class="actividad__titulo">Retablo Navideño</h3>
           <p class="actividad__lugar">Sede parroquial</p>
@@ -322,40 +379,46 @@
           <p class="actividad__texto">Lo presenta la Pastoral Juvenil Lourdes. Hay una segunda presentación en la <a class="enlace-lugar" href="capillas.html#cap-corpus">Capilla Corpus Christi</a>, con fecha por confirmar.</p>
         </li>
 
-        <li class="actividad actividad--destacada" data-fecha="2026-12-24">
+        <!-- FALTA: confirmar con Secretaría si es «horario especial» o «misa adicional»:
+             la Misa habitual de las 19:00 en la parroquia, ¿se mantiene además de la de las 21:00? -->
+        <li class="actividad actividad--destacada" id="2026-12-24-nochebuena" data-fecha="2026-12-24" data-tipo="parroquia" data-estado="por-confirmar">
           <p class="actividad__hora">18:00 a 21:00 hrs.</p>
           <h3 class="actividad__titulo">Misas de Nochebuena</h3>
           <p class="actividad__lugar">En los siete templos</p>
-          <p class="actividad__texto">La Misa de la Vigilia en la noche del nacimiento del Señor. Se celebra en los siete templos, a distinta hora:
-18:00 hrs. · <a class="enlace-lugar" href="capillas.html#cap-santiago">Capilla Santiago Apóstol</a>
-18:00 hrs. · <a class="enlace-lugar" href="capillas.html#cap-sagrado-corazon">Capilla Sagrado Corazón de Jesús y María</a>
-18:00 hrs. · <a class="enlace-lugar" href="capillas.html#cap-misericordia">Capilla Jesús de la Misericordia</a>
-19:00 hrs. · <a class="enlace-lugar" href="capillas.html#cap-san-joaquin">Capilla San Joaquín y Santa Ana</a>
-20:00 hrs. · <a class="enlace-lugar" href="capillas.html#cap-santuario">Santuario Santa Teresa de los Andes</a>
-20:00 hrs. · <a class="enlace-lugar" href="capillas.html#cap-corpus">Capilla Corpus Christi</a>
-21:00 hrs. · <a class="enlace-lugar" href="capillas.html#cap-parroquia">Parroquia Nuestra Señora de Lourdes</a></p>
+          <p class="actividad__texto">La Misa de la Vigilia en la noche del nacimiento del Señor. Se celebra en los siete templos, a distinta hora.</p>
+          <ol class="actividad__templos misas-navidad">
+            <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-santiago">Capilla Santiago Apóstol</a></li>
+            <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-sagrado-corazon">Capilla Sagrado Corazón de Jesús y María</a></li>
+            <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-misericordia">Capilla Jesús de la Misericordia</a></li>
+            <li><strong>19:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-san-joaquin">Capilla San Joaquín y Santa Ana</a></li>
+            <li><strong>20:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-santuario">Santuario Santa Teresa de los Andes</a></li>
+            <li><strong>20:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-corpus">Capilla Corpus Christi</a></li>
+            <li><strong>21:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-parroquia">Parroquia Nuestra Señora de Lourdes</a></li>
+          </ol>
         </li>
 
-        <li class="actividad actividad--destacada" data-fecha="2026-12-25">
+        <!-- FALTA: confirmar con Secretaría si es «horario especial» o «misa adicional»:
+             la Misa habitual de las 19:00, ¿se mantiene además de la de las 11:00? -->
+        <li class="actividad actividad--destacada" id="2026-12-25-navidad" data-fecha="2026-12-25" data-tipo="parroquia" data-estado="por-confirmar">
           <p class="actividad__hora">11:00 hrs.</p>
           <h3 class="actividad__titulo">Natividad del Señor</h3>
           <p class="actividad__lugar"><a class="enlace-lugar" href="capillas.html#cap-parroquia">Parroquia Nuestra Señora de Lourdes</a></p>
           <p class="actividad__texto">Solemnidad de la Navidad, y feriado irrenunciable en Chile. La Misa del día de Navidad se celebra solo en la parroquia.</p>
         </li>
 
-        <li class="actividad actividad--destacada" data-fecha="2026-12-26">
+        <li class="actividad actividad--destacada" id="2026-12-26-andacollo" data-fecha="2026-12-26" data-tipo="liturgia" data-estado="suspendida">
           <h3 class="actividad__titulo">Fiesta Grande de Andacollo</h3>
           <p class="actividad__lugar">Santuario de Andacollo</p>
-          <p class="actividad__texto">Día central de la fiesta en honor a Nuestra Señora del Rosario de Andacollo, a poco más de una hora de La Serena. Este año se conmemoran los 125 años de su Coronación Canónica. La Fiesta Grande se desarrolla entre el 23 y el 27 de diciembre.
-Ese día no hay Misa en las comunidades.</p>
+          <p class="actividad__texto">Día central de la fiesta en honor a Nuestra Señora del Rosario de Andacollo, a poco más de una hora de La Serena. Este año se conmemoran los 125 años de su Coronación Canónica. La Fiesta Grande se desarrolla entre el 23 y el 27 de diciembre.</p>
+          <p class="actividad__nota">No hay Misa en las comunidades.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-27">
+        <li class="actividad" id="2026-12-27-sagrada-familia" data-fecha="2026-12-27" data-tipo="liturgia">
           <h3 class="actividad__titulo">Sagrada Familia de Jesús, María y José</h3>
           <p class="actividad__texto">Fiesta del domingo siguiente a la Navidad.</p>
         </li>
 
-        <li class="actividad" data-fecha="2026-12-28">
+        <li class="actividad" id="2026-12-28-santos-inocentes" data-fecha="2026-12-28" data-tipo="liturgia">
           <h3 class="actividad__titulo">Los Santos Inocentes</h3>
           <p class="actividad__texto">Fiesta de los niños de Belén, los primeros mártires.</p>
         </li>
@@ -439,6 +502,6 @@ Ese día no hay Misa en las comunidades.</p>
 
 </div>
 
-<script src="assets/js/sitio.js?v=82db851d"></script>
+<script src="assets/js/sitio.js?v=a2c91096"></script>
 </body>
 </html>

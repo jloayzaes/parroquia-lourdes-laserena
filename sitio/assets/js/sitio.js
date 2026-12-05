@@ -455,6 +455,8 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
            cuadrícula y la portada. */
         nodoLugar: li.querySelector(".actividad__lugar"),
         nodoTexto: li.querySelector(".actividad__texto"),
+        nodoNota: li.querySelector(".actividad__nota"),
+        nodoTemplos: li.querySelector(".actividad__templos"),
         destacada: li.classList.contains("actividad--destacada"),
         indice: i
       });
@@ -621,6 +623,8 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
       '<h2 class="detalle__titulo" id="detalle-titulo"></h2>' +
       '<div class="detalle__datos"></div>' +
       '<p class="detalle__texto"></p>' +
+      '<p class="detalle__nota"></p>' +
+      '<ol class="detalle__templos misas-navidad"></ol>' +
       "</div>";
     document.body.appendChild(v);
 
@@ -628,6 +632,8 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     var titulo = v.querySelector(".detalle__titulo");
     var datos = v.querySelector(".detalle__datos");
     var cuerpo = v.querySelector(".detalle__texto");
+    var nota = v.querySelector(".detalle__nota");
+    var templos = v.querySelector(".detalle__templos");
     var cerrar = v.querySelector(".detalle__cerrar");
     var origen = null;
 
@@ -664,6 +670,13 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
         datos.hidden = !filas;
         copiar(acto.nodoTexto, cuerpo);
         cuerpo.hidden = !acto.detalle;
+        /* La nota y los templos se copian como el texto, con sus enlaces: la
+           Nochebuena se abre desde la cuadrícula, y sin su lista la ventana
+           diría «a distinta hora» sin decir a cuál. */
+        copiar(acto.nodoNota, nota);
+        nota.hidden = !acto.nodoNota;
+        copiar(acto.nodoTemplos, templos);
+        templos.hidden = !acto.nodoTemplos;
         v.classList.add("detalle--abierto");
         fondoQuieto(true);
         // Ver la nota del visor: el foco va dos cuadros después.
@@ -898,6 +911,280 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
      septiembre en noviembre. Si la petición falla, el bloque se queda con su
      título y su botón y la píldora no aparece: nunca un hueco ni un error.
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     El registro: una sola lista de celebraciones y cambios para todo el sitio
+     Es la agenda de calendario.html, y no hay otra. La barra azul de las
+     trece páginas, «Este mes en la parroquia» y la píldora de la portada la
+     leen de aquí, con UNA sola petición por página aunque la lean tres.
+
+     **Está en el HTML y no en un JSON a propósito.** Así el mes se lee sin
+     JavaScript, se lee al abrir el archivo con doble clic —un fetch de un
+     archivo local lo bloquea el navegador— y lo ven Google y WhatsApp. Es
+     la misma red de seguridad del revelado y de la cuadrícula: el dato está
+     en la página, y el código solo lo reparte.
+
+     Lo que cada entrada aporta, y de dónde:
+       id, data-fecha, data-tipo, data-estado, data-validado  · atributos
+       hora, título, lugar, nota                              · .actividad__*
+       templos                                                · .actividad__templos
+
+     **La hora se escribe una sola vez**, en .actividad__hora, y de ahí se
+     saca. Tenerla además en un atributo sería el mismo dato en dos sitios
+     de la misma entrada, que es justo lo que el registro vino a impedir.
+     ------------------------------------------------------------------------ */
+  var ZONA = "America/Santiago";
+  var MESES_BREVES = ["ene", "feb", "mar", "abr", "may", "jun",
+                      "jul", "ago", "sep", "oct", "nov", "dic"];
+
+  function dos(n) { return (n < 10 ? "0" : "") + n; }
+
+  /* «9:30» y «09:30» tienen que ordenar igual, y se comparan como texto. */
+  function normalHora(h) {
+    var t = h.split(":");
+    return dos(+t[0]) + ":" + t[1];
+  }
+
+  /* La fecha y la hora de La Serena, no las del visitante: quien entra desde
+     fuera de Chile tiene que ver el día de la parroquia, no el suyo.
+
+     Con  ?ahora=2026-12-24T17:00  en la dirección se finge otro momento. Es
+     para probar qué dirá la barra un día cualquiera sin esperar a ese día, y
+     no hace nada más: no se guarda ni se propaga a los enlaces. */
+  function ahoraChile() {
+    var prueba = /[?&]ahora=(\d{4}-\d{2}-\d{2})(?:T(\d{1,2}:\d{2}))?/.exec(location.search);
+    if (prueba) return { fecha: prueba[1], hora: normalHora(prueba[2] || "00:00") };
+    var d = new Date();
+    try {
+      var p = {};
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: ZONA, year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+      // Algún navegador escribe la medianoche como «24».
+      return { fecha: p.year + "-" + p.month + "-" + p.day,
+               hora: (p.hour === "24" ? "00" : p.hour) + ":" + p.minute };
+    } catch (e) {
+      // Sin zonas horarias: el reloj del visitante, que en La Serena es el mismo.
+      return { fecha: d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate()),
+               hora: dos(d.getHours()) + ":" + dos(d.getMinutes()) };
+    }
+  }
+
+  /* Un número por día, para restar fechas. Date.UTC no tiene horario de
+     verano, así que entre dos fechas no se cuela nunca una hora de más. */
+  function numeroDia(fecha) {
+    var t = fecha.split("-");
+    return Math.round(Date.UTC(+t[0], +t[1] - 1, +t[2]) / 864e5);
+  }
+
+  var registroPedido = null;
+  function leerRegistro() {
+    if (registroPedido) return registroPedido;
+    if (typeof Promise === "undefined") return null;
+    /* En la propia página del calendario no hace falta pedir nada. */
+    var aqui = document.querySelector(".agenda[data-mes]");
+    if (aqui) {
+      registroPedido = Promise.resolve(entradasDe(aqui));
+    } else if (typeof fetch === "function") {
+      registroPedido = fetch("calendario.html", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var agenda = doc.querySelector(".agenda[data-mes]");
+          return agenda ? entradasDe(agenda) : [];
+        });
+    } else {
+      return null;
+    }
+    return registroPedido;
+  }
+
+  function entradasDe(agenda) {
+    var lista = [];
+    Array.prototype.forEach.call(agenda.querySelectorAll(".actividad"), function (li) {
+      var fecha = li.getAttribute("data-fecha") || "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return;
+      var horaTexto = dato(li, ".actividad__hora");
+      var horas = (horaTexto.match(/\d{1,2}:\d{2}/g) || []).map(normalHora);
+      var templos = [];
+      Array.prototype.forEach.call(li.querySelectorAll(".actividad__templos li"), function (t) {
+        var negrita = t.querySelector("strong");
+        var h = negrita ? (negrita.textContent.match(/\d{1,2}:\d{2}/) || [""])[0] : "";
+        templos.push({
+          hora: h ? normalHora(h) : "",
+          lugar: t.textContent.replace(negrita ? negrita.textContent : "", "").trim()
+        });
+      });
+      /* Hasta cuándo sigue en pie: la última hora que se nombra, sea la del
+         tramo de arriba o la del último templo de la lista. */
+      var fin = horas.length ? horas[horas.length - 1] : "";
+      templos.forEach(function (t) { if (t.hora > fin) fin = t.hora; });
+      lista.push({
+        id: li.id,
+        fecha: fecha,
+        hora: horas.length ? horas[0] : "",
+        fin: fin,
+        horaTexto: horaTexto,
+        tipo: li.getAttribute("data-tipo") || "",
+        estado: li.getAttribute("data-estado") || "",
+        validado: li.getAttribute("data-validado") || "",
+        titulo: dato(li, ".actividad__titulo"),
+        lugar: dato(li, ".actividad__lugar"),
+        nota: dato(li, ".actividad__nota"),
+        templos: templos
+      });
+    });
+    lista.sort(function (a, b) {
+      if (a.fecha !== b.fecha) return a.fecha < b.fecha ? -1 : 1;
+      var ha = a.hora || "99:99", hb = b.hora || "99:99";
+      return ha < hb ? -1 : ha > hb ? 1 : 0;
+    });
+    return lista;
+
+    /* [POR COMPLETAR] es el marcador del sitio para un dato que la parroquia
+       todavía no confirma. En el calendario se ve, que es donde lo tiene que
+       ver quien lo mantiene; fuera de él se omite, porque ahí solo sería
+       ruido para el visitante. */
+    function dato(li, sel) {
+      var el = li.querySelector(sel);
+      var t = el ? el.textContent.trim() : "";
+      return t.indexOf("[POR COMPLETAR]") !== -1 ? "" : t;
+    }
+  }
+
+  /* ¿Sigue en pie? Lo de un día pasado, no. Lo de hoy, hasta dos horas
+     después de empezar —de empezar la última, si son varios templos— y nunca
+     más allá de la medianoche. Lo que no tiene hora, hasta que acaba el día. */
+  function sigueEnPie(e, ahora) {
+    if (e.fecha !== ahora.fecha) return e.fecha > ahora.fecha;
+    if (!e.fin) return true;
+    var t = e.fin.split(":");
+    return ahora.hora < dos(Math.min(+t[0] + 2, 24)) + ":" + t[1];
+  }
+
+  /* ------------------------------------------------------------------------
+     La barra azul: el cambio de horario más cercano
+     **Nace con el horario de siempre escrito en el HTML** de las trece
+     páginas, y este código solo lo sustituye cuando encuentra algo más
+     cercano. Sin JavaScript, sin red o abriendo el archivo con doble clic,
+     se queda el horario habitual: un dato verdadero, no un hueco. Es la
+     regla 3 del documento de cambios, y por eso no hay que escribirla aquí.
+
+     Regla 1: un cambio de horario (data-estado) en los próximos 14 días. Si
+     dos caen el mismo día manda el más grave: suspendida, horario especial,
+     por confirmar y misa adicional.
+     Regla 2: si no hay ninguno, la próxima actividad de la parroquia con
+     hora en los próximos 7 días.
+
+     «por-confirmar» es un cambio que seguro lo es pero sin saber cuál: el
+     8, el 24 y el 25 de diciembre de 2026, mientras Secretaría no dice si la
+     Misa de las 19:00 se mantiene. Cuenta como cambio —sea cual sea la
+     respuesta, lo es— y sale sin etiqueta, porque no se sabe qué palabra
+     ponerle. Sin él, la regla 1 se saltaba la Inmaculada del martes 8 y
+     anunciaba el Aguinaldo del sábado 12.
+     ------------------------------------------------------------------------ */
+  var PRIORIDAD = { "suspendida": 0, "horario-especial": 1, "por-confirmar": 2, "misa-adicional": 3 };
+  var ROTULO_ESTADO = { "suspendida": "Suspendida", "horario-especial": "Horario especial",
+                        "misa-adicional": "Misa adicional" };
+
+  function iniciarFranja() {
+    var hueco = document.querySelector(".barra-superior__misas");
+    if (!hueco) return;
+    var pedido = leerRegistro();
+    if (!pedido) return;
+    pedido.then(function (lista) {
+      var ahora = ahoraChile();
+      var hoy = numeroDia(ahora.fecha);
+      function dentroDe(dias) {
+        return function (e) { return numeroDia(e.fecha) - hoy <= dias; };
+      }
+      var vivas = lista.filter(function (e) { return sigueEnPie(e, ahora); });
+
+      var cambio = vivas
+        .filter(function (e) { return PRIORIDAD.hasOwnProperty(e.estado); })
+        .filter(dentroDe(14))
+        .sort(function (a, b) {
+          if (a.fecha !== b.fecha) return a.fecha < b.fecha ? -1 : 1;
+          return PRIORIDAD[a.estado] - PRIORIDAD[b.estado];
+        })[0];
+      var elegida = cambio || vivas
+        .filter(function (e) { return e.tipo === "parroquia" && e.hora; })
+        .filter(dentroDe(7))[0];
+
+      if (elegida) pintarFranja(hueco, elegida, numeroDia(elegida.fecha) - hoy);
+    }, function () { /* se queda el horario de siempre */ });
+  }
+
+  function pintarFranja(hueco, e, faltan) {
+    var cuando;
+    if (faltan === 0) cuando = "Hoy";
+    else if (faltan === 1) cuando = "Mañana";
+    else {
+      var t = e.fecha.split("-");
+      var dia = new Date(Date.UTC(+t[0], +t[1] - 1, +t[2])).getUTCDay();
+      cuando = DIAS_CORTOS[(dia + 6) % 7] + " " + (+t[2]) + " " + MESES_BREVES[+t[1] - 1];
+    }
+    /* Título, hora y lugar, con el punto medio de la barra de siempre: es el
+       orden del documento, y en el teléfono, que corta a dos líneas, lo que
+       se pierde es el final del lugar.
+
+       **Una suspendida va al revés: primero la nota, después el motivo.** El
+       título de una suspensión es la causa —«Fiesta Grande de Andacollo»—, y
+       con el orden de siempre el teléfono cortaba justo en «no hay Misa», lo
+       único que importa. La nota se escribe para leerse sola, y aquí va con
+       minúscula porque sigue a los dos puntos de «Mañana:». */
+    var partes;
+    if (e.estado === "suspendida" && e.nota) {
+      partes = [e.nota.charAt(0).toLowerCase() + e.nota.slice(1).replace(/\.$/, ""), e.titulo];
+    } else {
+      partes = [e.titulo];
+      if (e.horaTexto) partes.push(e.horaTexto);
+      if (e.lugar) partes.push(e.lugar);
+    }
+
+    var rotulo = ROTULO_ESTADO[e.estado];
+    hueco.innerHTML =
+      '<i class="ico" aria-hidden="true"><svg><use href="#i-calendar-dots"></use></svg></i>' +
+      '<a class="franja" href="calendario.html' + (e.id ? "#" + escapar(e.id) : "") + '">' +
+        '<span class="franja__linea">' +
+          (rotulo ? '<span class="estado estado--' + e.estado + '">' + rotulo + "</span> " : "") +
+          "<strong>" + cuando + ":</strong> " + escapar(partes.join(" · ")) +
+        "</span>" +
+        '<span class="franja__ver">Ver detalle <span aria-hidden="true">→</span></span>' +
+      "</a>";
+    var barra = hueco.closest(".barra-superior");
+    if (!barra) return;
+    barra.classList.add("barra-superior--franja");
+    ajustarBarra(barra);
+  }
+
+  /* La campaña de la derecha se queda **solo si cabe**, como pide el
+     documento de cambios. Un aviso de la franja largo —la suspendida del 26,
+     con su nota— parte la barra en dos filas a 1280px, y una barra que dobla
+     su alto en las trece páginas cuesta más que lo que aporta la campaña,
+     que sigue en la portada y en Avisos. El teléfono no se toca. Se mide
+     en vez de suponerlo porque depende del texto de ese día, y se vuelve a
+     medir al cargar la tipografía, que cambia el ancho de todo. */
+  function ajustarBarra(barra) {
+    var grupos = barra.querySelectorAll(".barra-superior__grupo");
+    if (grupos.length < 2) return;
+    var pendiente = false;
+    function medir() {
+      pendiente = false;
+      barra.classList.remove("barra-superior--apretada");
+      if (grupos[1].offsetTop > grupos[0].offsetTop + 4) {
+        barra.classList.add("barra-superior--apretada");
+      }
+    }
+    medir();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
+    window.addEventListener("resize", function () {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(medir);
+    }, { passive: true });
+  }
+
   function iniciarProximas() {
     var caja = document.querySelector(".proximas[data-origen]");
     var pastilla = document.querySelector(".flotante");
@@ -912,46 +1199,26 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
       pastilla = null;
     }
 
-    if ((!caja && !pastilla) || typeof fetch !== "function") return;
-    var origen = (caja && caja.getAttribute("data-origen")) || "calendario.html";
+    if (!caja && !pastilla) return;
+    var pedido = leerRegistro();
+    if (!pedido) return;
 
-    fetch(origen, { credentials: "same-origin" })
-      .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
-      .then(function (html) {
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        var hoy = new Date();
-        hoy.setHours(0, 0, 0, 0);
-
-        var actos = [];
-        Array.prototype.forEach.call(doc.querySelectorAll(".actividad"), function (li) {
-          var t = (li.getAttribute("data-fecha") || "").split("-");
-          if (t.length !== 3) return;
-          var f = new Date(+t[0], +t[1] - 1, +t[2]);
-          if (f < hoy) return;              // lo que ya pasó no se anuncia
-          actos.push({
-            fecha: f,
-            hora: texto(li, ".actividad__hora"),
-            titulo: texto(li, ".actividad__titulo"),
-            lugar: texto(li, ".actividad__lugar")
-          });
+    pedido.then(function (lista) {
+      /* La misma regla de «ya pasó» que la barra, a la hora y no al día: si
+         no, a las 09:30 la barra ya anunciaba la Inmaculada mientras este
+         bloque, en la misma pantalla, seguía con el Aguinaldo de las 07:00. */
+      var ahora = ahoraChile();
+      var actos = lista
+        .filter(function (e) { return sigueEnPie(e, ahora); })
+        .map(function (e) {
+          var t = e.fecha.split("-");
+          return { fecha: new Date(+t[0], +t[1] - 1, +t[2]), hora: e.horaTexto,
+                   titulo: e.titulo, lugar: e.lugar };
         });
-        actos.sort(function (a, b) { return a.fecha - b.fecha; });
-        if (!actos.length) return;
-
-        if (caja) pintarTarjetas(caja, actos);
-        if (pastilla) encenderPastilla(pastilla, actos[0]);
-      })
-      .catch(function () { /* se queda el título y el botón */ });
-
-    /* [POR COMPLETAR] es el marcador del sitio para un dato que la parroquia
-       todavía no confirma. En el calendario se ve, que es donde lo tiene que
-       ver quien lo mantiene; en la portada y en la píldora se omite, porque
-       ahí solo sería ruido para el visitante. */
-    function texto(li, sel) {
-      var el = li.querySelector(sel);
-      var t = el ? el.textContent.trim() : "";
-      return t.indexOf("[POR COMPLETAR]") !== -1 ? "" : t;
-    }
+      if (!actos.length) return;
+      if (caja) pintarTarjetas(caja, actos);
+      if (pastilla) encenderPastilla(pastilla, actos[0]);
+    }, function () { /* se queda el título y el botón */ });
   }
 
   function pintarTarjetas(caja, actos) {
@@ -960,8 +1227,6 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
       var dia = DIAS_LARGOS[(a.fecha.getDay() + 6) % 7];
       // La fecha va en bloque vertical, como la hoja de un calendario: ocupa
       // mucho menos que escrita «Domingo 6 de diciembre» y se lee de un golpe.
-      var MESES_BREVES = ["ene","feb","mar","abr","may","jun",
-                          "jul","ago","sep","oct","nov","dic"];
       html += '<article class="proxima">' +
         '<p class="proxima__fecha"><span class="proxima__dia-semana">' +
           escapar(dia.slice(0, 3)) + '</span>' +
@@ -984,8 +1249,6 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
   /* Escribe en la píldora la actividad más próxima y la enciende. */
   function encenderPastilla(pastilla, acto) {
     var DIAS_BREVES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
-    var MESES_BREVES = ["ene", "feb", "mar", "abr", "may", "jun",
-                        "jul", "ago", "sep", "oct", "nov", "dic"];
     pastilla.querySelector(".flotante__dato").textContent =
       DIAS_BREVES[(acto.fecha.getDay() + 6) % 7] + " " + acto.fecha.getDate() + " " +
       MESES_BREVES[acto.fecha.getMonth()] + " · " + acto.titulo;
@@ -1049,6 +1312,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     iniciarVentanas();
     iniciarSacramentos();
     iniciarCalendario();
+    iniciarFranja();
     iniciarProximas();
     iniciarFechaHoy();
   }

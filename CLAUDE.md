@@ -193,6 +193,7 @@ también el de la barra.
   | `--error` · `--error-fondo` | Algo salió mal. Hoy: el aviso del formulario de certificados. |
   | `--exito` · `--exito-fondo` | Algo salió bien. Hoy: el visto y el recuadro de la confirmación de envío. |
   | `--acento` | **Dónde estás**, y nada más. |
+  | `--adicional` · `--adicional-fondo` | La etiqueta «misa adicional» de un cambio de horario. Las otras dos etiquetas reutilizan `--azul-medio`/`--celeste-claro` y `--error`/`--error-fondo`, que son exactamente los valores que pide el documento de cambios. |
 
   `--acento` (`#9C6B2E`) es el **único color cálido del sitio** y la única
   excepción a que todo sea azul. Sale de la fotografía de la propia parroquia:
@@ -309,6 +310,11 @@ también el de la barra.
 
   El `letter-spacing` solo sobrevive en tres sitios: el antetítulo (`.25em`),
   los títulos mayores (`-.01em`) y los dos lockups de marca.
+
+  **La etiqueta de estado (`.estado`) es la excepción a las dos reglas**:
+  va en mayúsculas y con `.04em`, porque así la pide el documento de
+  cambios del 5 de diciembre de 2026 —«HORARIO ESPECIAL», «MISA
+  ADICIONAL», «SUSPENDIDA»—. Ver el apartado del registro.
 
   `body` lleva `font-variant-numeric: lining-nums tabular-nums`, para que los
   horarios y los teléfonos queden alineados en columna.
@@ -738,6 +744,14 @@ también el de la barra.
   mínimo táctil de 44. **No quitar la palabra «Menú»**: va en la misma fila que
   la hamburguesa, no ahorra un solo píxel de alto, y el botón solo con el ícono
   se entiende peor.
+
+- **La barra superior tiene dos mitades y cada una tiene su dueño.** La
+  izquierda —el horario de Misa— la reescribe sola la franja del registro
+  desde el 5 de diciembre de 2026, con el cambio de horario más cercano:
+  ver el apartado del registro. La derecha —la campaña— sigue siendo de
+  `aviso-barra.py`, y se retira sola cuando la franja la empuja a una
+  segunda fila (`.barra-superior--apretada`). **Una celebración no se pone
+  con `aviso-barra.py`**: se pone en el calendario y la barra la encuentra.
 
 - **El aviso de la barra superior se cambia con una herramienta**, no a mano.
   Hoy dice «Campaña Caja Navideña · hasta el 22 de diciembre» y **hay que
@@ -1174,7 +1188,7 @@ comentario en el HTML, que solo lee quien edita el archivo:
 <!-- FALTA: el lugar -->
 ```
 
-Y **todos están listados en `PENDIENTES.md`**, en la raíz. Son 38. Ese archivo
+Y **todos están listados en `PENDIENTES.md`**, en la raíz. Son 41. Ese archivo
 es el único sitio donde queda constancia, así que **al abrir un hueco nuevo hay
 que ponerle su comentario y sumarlo ahí**, y al completarlo, borrar el
 comentario y tacharlo en la lista. La clase `.pendiente` del CSS se conserva
@@ -1184,6 +1198,128 @@ para los marcadores de fotografía, que siguen usándola.
 si el dato no está, se deja el hueco. Cuando quitar el dato deja una etiqueta
 sola —un «Coordinador/a» sin nombre—, se quita también la etiqueta: un rótulo
 sin valor no informa de nada.
+
+## Registro de celebraciones y cambios de horario
+
+**La agenda de `calendario.html` es el registro único del sitio.** Lo pidió
+el documento de cambios del 5 de diciembre de 2026 (punto 0): la barra azul,
+la portada, Horarios y el calendario muestran el mismo dato, y para que nunca
+se contradigan leen todos de una sola lista. Hoy la leen la barra de las
+trece páginas y «Este mes en la parroquia»; Horarios y Avisos se suman en las
+fases 3 y 5. **Con una sola petición por página**: `leerRegistro()` guarda la
+promesa y la reparte.
+
+**Está en HTML y no en `data/calendario.json`, a propósito.** El documento
+decía «por ejemplo», y el JSON rompía cuatro cosas medidas: el mes no se
+veía sin JavaScript, **ni al abrir el archivo con doble clic** —un `fetch` de
+un archivo local lo bloquea el navegador—, una coma de más borraba el mes
+entero en silencio, y Google y WhatsApp dejaban de ver las celebraciones. Es
+la red de seguridad de siempre: el dato está en la página y el código solo lo
+reparte. **No pasarlo a JSON** sin resolver esas cuatro.
+
+Los campos del documento, y dónde viven:
+
+| Campo | Dónde |
+|---|---|
+| `id` | `id` del `<li>`: `2026-12-08-inmaculada`. Es el enlace que se comparte |
+| `fecha` · `tipo` · `estado` · `validado` | `data-fecha` · `data-tipo` · `data-estado` · `data-validado` |
+| `hora` | **solo** en `.actividad__hora`, como texto. El lector saca la primera hora con una expresión regular |
+| `titulo` · `lugar` · `nota` | `.actividad__titulo` · `.actividad__lugar` · `.actividad__nota` |
+| `templos` | `<ol class="actividad__templos misas-navidad">`, un `<li>` por templo con la hora en `<strong>` |
+
+**`data-hora` no existe, y se propuso.** La hora ya estaba escrita en el
+texto, y tenerla además en un atributo era el mismo dato dos veces en la
+misma entrada: justo la contradicción que el registro vino a impedir.
+
+**Un `id` que empieza por un dígito no se puede buscar con
+`querySelector("#2026-…")`**: lanza un error de selector. Hay que usar
+`getElementById`, que es lo que hace el sitio. Mordió en la primera prueba.
+
+### Los estados
+
+| `data-estado` | Etiqueta | Colores | Contraste |
+|---|---|---|---|
+| `horario-especial` | HORARIO ESPECIAL | `--azul-medio` sobre `--celeste-claro` | 5,92 |
+| `misa-adicional` | MISA ADICIONAL | `--adicional` sobre `--adicional-fondo` | 5,82 |
+| `suspendida` | SUSPENDIDA | `--error` sobre `--error-fondo` | 5,21 |
+| `por-confirmar` | *(ninguna)* | — | — |
+
+La etiqueta va en 13px/700 y no en los 11–12/800 del documento: 13 es el piso
+de los rótulos y el sitio no carga el 800.
+
+**`por-confirmar` no está en el documento y hace falta.** El 8, el 24 y el 25
+de diciembre son cambios seguros con etiqueta dudosa: sea cual sea la
+respuesta de Secretaría sobre la Misa de las 19:00, los tres son «horario
+especial» o «misa adicional». Sin estado, la regla 1 de la barra se los
+saltaba, y **la barra anunciaba el Aguinaldo del sábado 12 por encima de la
+Inmaculada del martes 8**. Con él, cuentan como cambio y salen sin etiqueta,
+porque no se sabe qué palabra ponerles. Llevan su `FALTA` y están en
+`PENDIENTES.md`.
+
+**Una suspendida necesita `.actividad__nota`**, y la nota va **primero** en
+la barra. El título de una suspensión es la causa —«Fiesta Grande de
+Andacollo»—: sin nota se lee como si se suspendiera la fiesta, y con la nota
+al final el teléfono la cortaba justo en «no hay Misa». Por eso la nota se
+escribe para leerse sola, sin «ese día».
+
+### La franja de la barra superior
+
+**Nace con el horario de siempre escrito en el HTML** de las trece páginas,
+y `iniciarFranja()` solo lo sustituye si encuentra algo más cercano. Sin
+JavaScript, sin red o con doble clic se queda el horario habitual, que es
+verdad, y que además es la regla 3 del documento. **No vaciar ese texto del
+HTML** para que lo escriba el JavaScript.
+
+1. Un cambio (`data-estado`) en los próximos **14 días**. El mismo día manda
+   el más grave: suspendida, horario especial, por confirmar, misa adicional.
+2. Si no hay, una actividad `parroquia` **con hora** en los próximos **7 días**.
+3. Si tampoco, el horario de siempre.
+
+Una entrada sigue en pie **hasta dos horas después de empezar la última de
+sus horas**, nunca más allá de la medianoche. «La última» importa: la
+Nochebuena empieza a las 18:00 pero la parroquia celebra a las 21:00, y con
+la primera hora la barra la retiraba a las 20:00 con cuatro templos por
+delante. El lector toma el máximo entre el tramo de `.actividad__hora` y la
+lista de templos.
+
+**La hora es la de La Serena**, no la del visitante: `ahoraChile()` usa
+`Intl.DateTimeFormat` con `America/Santiago`. «Este mes en la parroquia» usa
+la misma función y el mismo `sigueEnPie()`; antes iba por días y a las 09:30
+seguía anunciando el Aguinaldo de las 07:00 mientras la barra, en la misma
+pantalla, ya había pasado a la Inmaculada.
+
+**Para probar cualquier fecha, `?ahora=2026-12-24T17:00`** al final de la
+dirección. Es la única implementación de la regla —`registro.py` valida el
+registro pero no la repite, para no tener dos que se contradigan—. Se
+comprobó así, el 5 de diciembre de 2026: los bordes de 14 y 7 días por los
+dos lados, el minuto exacto de las 13:00 del día 8 y las 23:00 del 24.
+
+**En el escritorio la campaña de la derecha se queda «si cabe»**, como dice
+el documento: `ajustarBarra()` mide si la barra se partió en dos filas y, si
+es así, la retira. Con la suspendida del 26 a 1280px pasaba.
+
+**En el teléfono la franja sustituye a la campaña**, y la barra mide 79–82px
+en vez de los 110 que medía con la campaña. Toda la franja es el enlace
+—47–50px de alto, sobre los 44 táctiles—, «Ver detalle» se esconde y el
+texto se corta a dos líneas con `line-clamp` en un hijo de bloque, no en el
+flex. Medido a 360, 375 y 390: lo que se pierde es siempre el final del
+lugar o del motivo, nunca la fecha, la hora ni el «no hay Misa».
+
+**Pendiente de la fase 3**: el documento pide que una suspendida o un
+horario especial lleven a Horarios y no al calendario. Hoy todo va al
+calendario, porque la caja de cambios de Horarios todavía no existe y
+mandar ahí una suspensión dejaría al visitante frente al horario de siempre.
+
+### Antes de subir un cambio al registro
+
+```bash
+python3 herramientas/registro.py
+```
+
+Termina con error ante un `id` repetido o que no empieza por su fecha, una
+fecha imposible, un estado mal escrito o una suspendida sin nota, y avisa de
+los cambios sin `data-validado`. Se probó con un registro roto a propósito:
+atrapa los cuatro.
 
 ## Calendario del mes
 
@@ -1251,17 +1387,20 @@ que el teclado se quedaba detrás del diálogo; y con un solo cuadro fallaba la
 primera apertura, porque hasta entonces no se había pintado nunca. El visor de
 fotografías tenía el mismo fallo y se corrigió a la vez.
 
-**Una actividad puede enumerar varios horarios, y los saltos de línea se
-respetan.** `.actividad__texto` y `.detalle__texto` van en
-`white-space: pre-line` desde el 3 de diciembre de 2026, que es lo que
-permite que el 24 lleve dentro las siete Misas de Nochebuena, una por
-renglón, en vez de una tira corrida. El JavaScript copia el texto con
-`textContent`, que conserva los saltos del fuente, así que no hay nada que
-hacer salvo escribir cada línea en su renglón. **Ojo al editar**: desde
-ahora el renglón del HTML se ve.
+**Una actividad en varios templos lleva su lista, `.actividad__templos`.**
+Desde el 5 de diciembre de 2026 las siete Misas de Nochebuena son una
+`<ol>` con la hora en `<strong>` —la misma pieza `.misas-navidad` del aviso—
+y no siete renglones dentro del texto. El motivo es el registro: la barra
+necesita saber cuál es **la última** hora para no retirar el aviso a las
+20:00 con la Misa de las 21:00 por delante, y de un texto corrido no se
+puede sacar. La ventana de detalle la copia con sus enlaces.
 
-Es lo que evita siete filas en la casilla del 24. **La fila anuncia y el
-detalle enumera**: siete líneas en una casilla de calendario no se leen.
+`.actividad__texto` y `.detalle__texto` siguen en `white-space: pre-line`,
+por si un texto necesita un salto de línea. **Ojo al editar**: el renglón
+del HTML se ve.
+
+**La fila anuncia y el detalle enumera**: en la casilla del 24 de la
+cuadrícula va una sola línea, y los siete templos salen al pincharla.
 
 **Una actividad puede llevar enlaces dentro, y eso cambió dos cosas en el
 JavaScript.** La ventana de detalle copiaba el lugar y el texto con
