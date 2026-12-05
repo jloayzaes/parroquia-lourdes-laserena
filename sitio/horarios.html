@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=edbedf83">
+<link rel="stylesheet" href="assets/css/sitio.css?v=4c98eec2">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -184,14 +184,17 @@
     <section class="bloque bloque--sup-corto">
       <div class="cambios" id="cambios" aria-labelledby="titulo-cambios">
         <div class="cambios__cabeza">
-          <h2 class="cambios__titulo" id="titulo-cambios">Cambios de horario</h2>
-          <p class="cambios__validado" hidden></p>
+          <div class="cambios__encabezado">
+            <span class="cambios__estrella" aria-hidden="true"></span>
+            <h2 class="cambios__titulo" id="titulo-cambios">Cambios de horario</h2>
+            <p class="cambios__validado" hidden></p>
+          </div>
+          <ul class="cambios__leyenda" hidden>
+            <li><span class="cambios__punto cambios__punto--horario-especial" aria-hidden="true"></span><strong>Horario especial:</strong> cambia la hora o el lugar</li>
+            <li><span class="cambios__punto cambios__punto--misa-adicional" aria-hidden="true"></span><strong>Misa adicional:</strong> se suma a las de siempre</li>
+            <li><span class="cambios__punto cambios__punto--suspendida" aria-hidden="true"></span><strong>Suspendida:</strong> ese día no hay Misa</li>
+          </ul>
         </div>
-        <ul class="cambios__leyenda" hidden>
-          <li><span class="cambios__punto cambios__punto--horario-especial" aria-hidden="true"></span><strong>Horario especial:</strong> cambia la hora o el lugar</li>
-          <li><span class="cambios__punto cambios__punto--misa-adicional" aria-hidden="true"></span><strong>Misa adicional:</strong> se suma a las de siempre</li>
-          <li><span class="cambios__punto cambios__punto--suspendida" aria-hidden="true"></span><strong>Suspendida:</strong> ese día no hay Misa</li>
-        </ul>
         <div class="cambios__lista">
           <p class="cambios__vacio">Las celebraciones especiales y los cambios de horario de este mes están en el <a href="calendario.html">calendario de la parroquia</a>.</p>
         </div>

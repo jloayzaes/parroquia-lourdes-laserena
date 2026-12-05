@@ -183,7 +183,8 @@ también el de la barra.
   | `--error` · `--error-fondo` | Algo salió mal. Hoy: el aviso del formulario de certificados. |
   | `--exito` · `--exito-fondo` | Algo salió bien. Hoy: el visto y el recuadro de la confirmación de envío. **Y la etiqueta «INSCRIPCIONES ABIERTAS» de Avisos**, porque el documento pide justo esos dos valores. |
   | `--acento` | **Dónde estás**, y nada más. |
-  | `--oro` | **Hoy**: la etiqueta «Hoy», la fecha de la actividad de hoy en «Este mes», y la caja del Evangelio. Es el mismo `#D9A441` de las estrellas de Navidad, y `--navidad-oro` apunta a él. Como fondo lleva texto `--azul` (8,0); como texto solo va sobre `--azul`. |
+  | `--oro` | **Hoy**: la etiqueta «Hoy», la fecha de la actividad de hoy en «Este mes», y la caja del Evangelio. Es el mismo `#D9A441` de las estrellas de Navidad, y `--navidad-oro` apunta a él. Como fondo lleva texto `--azul` (8,0); como texto solo va sobre `--azul`. **Y el filete de la caja de cambios de Horarios**, con la estrella de su cabecera. |
+  | `--oro-fondo` · `--oro-linea` · `--sombra-oro` | **Solo la caja «Cambios de horario» de Horarios**: el fondo de su cabecera, la línea bajo ella y su sombra cálida. El documento de cambios (versión 12) reserva el dorado para ese bloque. |
   | `--adicional` · `--adicional-fondo` | La etiqueta «misa adicional» de un cambio de horario, **y la de «CAMPAÑA» en Avisos**, que el documento pide con los mismos valores. **También el dorado de las cifras y los años de Nuestra parroquia** y la etiqueta «SANTUARIO» de Comunidades: el mockup los pide en dorado, `--oro` sobre blanco da 2,05 y `--acento` es «dónde estás»; `--adicional` da 6,9. Las otras dos etiquetas reutilizan `--azul-medio`/`--celeste-claro` y `--error`/`--error-fondo`, que son exactamente los valores que pide el documento de cambios. |
 
   `--acento` (`#9C6B2E`) es el **único color cálido del sitio** y la única
@@ -783,7 +784,17 @@ el título en 14px, sin apoyo ni flecha. Miden 108px de alto y entre 89 y
 **Se rehízo el 5 de diciembre de 2026 con el punto 5 del documento de
 cambios.** De arriba abajo:
 
-1. **Cambios de horario en {mes}** (`.cambios`). Es una caja blanca que se
+1. **Cambios de horario en {mes}** (`.cambios`). **Destacada en dorado**
+   desde la versión 12 del documento de cambios (punto 5.1, 5 de
+   diciembre de 2026): filete de 2px en `--oro`, sombra `--sombra-oro`, y
+   una cabecera en `--oro-fondo` con línea `--oro-linea` que lleva la
+   estrella de ocho puntas —el mismo `clip-path` de la barra y de la
+   píldora—, el título, «Validado por Secretaría…» a la derecha y la
+   leyenda. Las filas van sobre blanco. **La estrella va fuera del `<h2>`**:
+   `iniciarCambios()` le reescribe el `textContent` al título y la
+   borraría. En el teléfono el título lleva `flex: 1 1 0` para quedarse
+   al lado de la estrella cuando parte en dos líneas. Contraste en la
+   cabecera: título 16,8, leyenda 7,3, «Validado» 5,3. La caja se
    llena sola desde el registro: entra todo lo que tiene `data-estado` y
    sigue en pie, del mes en curso, más lo de los próximos 14 días. Si eso
    cruza de mes, el título dice «en diciembre y enero». Las entradas
@@ -948,8 +959,10 @@ cambios**: cinco áreas desplegables, una abierta a la vez, con un buscador
 arriba. Reemplazó a la lista completa con índice lateral que saltaba entre
 categorías. De arriba abajo:
 
-1. **Portada con la asamblea** (`.portada-foto--asamblea`): ver «La portada
-   con fotografía», más abajo.
+1. **Portada con la celebración de Inicio** (`.portada-foto--comunidad`),
+   la misma foto de «Aquí hay un lugar para ti», desde el 5 de diciembre
+   de 2026 a petición de la parroquia. Antes llevaba la asamblea, que se
+   queda en el 1 %. Ver «La portada con fotografía», más abajo.
 2. **El buscador** (`.buscador`), que filtra por el nombre del grupo —o del
    área: «música» trae los siete— mientras se escribe, sin tildes ni
    mayúsculas, y abre todas las áreas donde hay algo. Dice cuántos encontró
@@ -1137,10 +1150,19 @@ en 44px o más; sin JavaScript se ve todo y no queda ningún control.
 
 **`.portada-foto` es la portada de sección con foto y velo diagonal**, la
 misma receta del hero de Inicio y de la Patrona: papel casi opaco a la
-izquierda que se abre hacia la derecha a 105°. La usan Pastorales y el 1 %,
-la Patrona, con la gruta (`--gruta`), desde el 5 de diciembre de 2026. Cada foto es un
-modificador (`--asamblea`), porque la `url()` va escrita en el CSS; con
-`--alta` sube de 300 a 380px.
+izquierda que se abre hacia la derecha a 105°. La usan el 1 % con la asamblea
+(`--asamblea`), Pastorales con la celebración de Inicio (`--comunidad`) y
+la Patrona con la gruta (`--gruta`). Cada foto es un modificador porque la
+`url()` va escrita en el CSS, y lleva **tres reglas**: la de escritorio, la
+del `::before` apilado bajo 961px y la de `-movil` bajo 761. Con `--alta`
+sube de 300 a 380px. Si cambia la foto, cambian también los dos
+`<link rel="preload">` de la página.
+
+**`--comunidad` es 4:3 en una banda de 300px**, así que se recorta mucho:
+`center 48%` deja las caras del grupo de delantales rojos, y el sacerdote
+y el acólito quedan bajo el velo de la izquierda; en el teléfono, apilada,
+se ven enteros. Medido con el degradado de verdad: 7,4–16,4 a 1440 y
+7,3–16,5 a 1024.
 
 **El texto va atado al 38 %, no al 42 % del hero**: la asamblea es una
 foto más cargada y a 1024 la bajada de Pastorales caía a 4,72. En el 38 %
@@ -2284,7 +2306,8 @@ Sobre las **tres** fotos de fondo va un **velo blanco**, no azul: la parroquia l
 pidió así para que la fotografía se vea. Por eso el texto de esas bandas va
 en `--azul` y `--azul-medio`, y sus botones son el relleno normal y
 `.boton--linea-azul`. Son el hero de la portada, la banda de la Patrona y la
-portada de Pastorales y del 1 %, estas dos con la asamblea del domingo. *(La
+portada de Pastorales y del 1 %: la de Pastorales con la celebración de
+Inicio y la del 1 % con la asamblea del domingo. *(La
 del 1 % llevaba un velo blanco parejo hasta el 5 de diciembre de 2026; hoy
 es la `.portada-foto` diagonal y sus botones son los de la campaña.)*
 

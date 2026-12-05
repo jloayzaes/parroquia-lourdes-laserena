@@ -83,6 +83,13 @@
      valores exactos que trae el documento de cambios. 5,82 de contraste. */
   --adicional: #7A5222;
   --adicional-fondo: #F6EBD9;
+  /* La caja «Cambios de horario» de Horarios, y nada más: el documento de
+     cambios (punto 5.1, versión 12) reserva el dorado para ese bloque.
+     El filete es --oro; esto es la cabecera y su sombra, con el mismo
+     cálido de --acento al 12 %. */
+  --oro-fondo: #FFF6E5;
+  --oro-linea: #EFD9A6;
+  --sombra-oro: 0 10px 30px rgba(156, 107, 46, .12);
 
   /* La campaña del 1%: los colores de su propia pieza
      (uno-por-ciento-banner.jpg), solo para la caja del 1% de la portada. El
@@ -1790,6 +1797,20 @@ a.hablar__acceso .hablar__texto { color: var(--azul-medio); }
     url("../img/uno-asamblea.webp");
   background-size: cover; background-position: center 30%; background-repeat: no-repeat;
 }
+/* Pastorales, desde el 5 de diciembre de 2026: la misma celebración de
+   «Aquí hay un lugar para ti» de Inicio. Es 4:3 y la banda es muy apaisada,
+   así que el 48 % deja a la vista las caras del grupo; el sacerdote y el
+   acólito quedan bajo el velo, a la izquierda. */
+.portada-foto--comunidad {
+  background-image:
+    linear-gradient(105deg,
+      rgba(var(--papel-rgb), .97) 0%,
+      rgba(var(--papel-rgb), .90) 28%,
+      rgba(var(--papel-rgb), .45) 46%,
+      rgba(var(--papel-rgb), 0) 62%),
+    url("../img/comunidad-inicio.webp");
+  background-size: cover; background-position: center 48%; background-repeat: no-repeat;
+}
 /* 38 % y no el 42 % del hero: la asamblea es una foto más cargada y, a
    1024, la bajada de Pastorales caía a 4,72 en el 42 %. En el 38 % da 7,55. */
 .portada-foto__contenido { position: relative; max-width: min(540px, 38%); }
@@ -3428,6 +3449,11 @@ p.distintivo {
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
       url("../img/banda-gruta.webp") center 40% / cover no-repeat;
   }
+  .portada-foto--comunidad::before {
+    background:
+      linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
+      url("../img/comunidad-inicio.webp") 62% 50% / cover no-repeat;
+  }
   .portada-foto__contenido { max-width: 36em; margin-top: 4px; }
   .cajas-inicio { margin-top: 24px; }
 }
@@ -3469,6 +3495,11 @@ p.distintivo {
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
       url("../img/banda-gruta-movil.webp") center 40% / cover no-repeat;
+  }
+  .portada-foto--comunidad::before {
+    background:
+      linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
+      url("../img/comunidad-inicio-movil.webp") 62% 50% / cover no-repeat;
   }
   /* Tres columnas compactas: el ícono arriba, el nombre abajo, sin línea de
      apoyo ni flecha. 88px de alto, sobre los 44 táctiles. */
@@ -3525,20 +3556,32 @@ p.distintivo {
    ========================================================================== */
 
 /* --- 5.1 La caja de cambios ----------------------------------------------- */
+/* Destacada en dorado (documento de cambios, versión 12): filete de 2px en
+   --oro, sombra cálida y una cabecera en --oro-fondo con su estrella. Las
+   filas van sobre blanco. Es el único dorado de la página. */
 .cambios {
   background: var(--blanco);
+  border: 2px solid var(--oro);
   border-radius: 18px;
-  box-shadow: var(--sombra);
-  padding: 30px 32px 14px;
+  box-shadow: var(--sombra-oro);
+  overflow: hidden;
 }
 .cambios__cabeza {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  justify-content: space-between; gap: 6px 24px;
+  background: var(--oro-fondo);
+  border-bottom: 1px solid var(--oro-linea);
+  padding: 24px 32px 18px;
+}
+.cambios__encabezado { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+/* La estrella de ocho puntas de la barra y de la píldora de Navidad: el
+   mismo clip-path, ni imagen ni glifo. Es dibujo, no texto. */
+.cambios__estrella {
+  flex: none; width: 22px; height: 22px; background: var(--oro);
+  clip-path: polygon(50% 0%, 59% 37%, 100% 50%, 59% 63%, 50% 100%, 41% 63%, 0% 50%, 41% 37%);
 }
 .cambios__titulo { font: 300 32px/1.2 var(--display); color: var(--azul); text-wrap: balance; }
-.cambios__validado { font: 600 13px/1.4 var(--fuente); color: var(--texto-3); }
+.cambios__validado { margin-left: auto; font: 600 13px/1.4 var(--fuente); color: var(--texto-3); }
 .cambios__leyenda {
-  list-style: none; margin: 14px 0 6px; padding: 0;
+  list-style: none; margin: 12px 0 0; padding: 0;
   display: flex; flex-wrap: wrap; gap: 6px 22px;
   font: 400 15px/1.5 var(--fuente); color: var(--texto);
 }
@@ -3550,8 +3593,9 @@ p.distintivo {
 .cambios__punto--horario-especial { background: var(--azul-medio); }
 .cambios__punto--misa-adicional { background: var(--adicional); }
 .cambios__punto--suspendida { background: var(--error); }
-.cambios__lista { margin-top: 10px; }
-.cambios__vacio { font: 400 16px/1.65 var(--fuente); color: var(--texto); padding: 6px 0 18px; max-width: 32em; }
+.cambios__lista { padding: 0 32px 12px; }
+.cambios__lista > .cambio:first-child { border-top: 0; }
+.cambios__vacio { font: 400 16px/1.65 var(--fuente); color: var(--texto); padding: 18px 0 8px; max-width: 32em; }
 .cambios__vacio a { color: var(--azul-medio); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Una fila: fecha · qué pasa · etiqueta. La etiqueta va en su columna para
@@ -3654,8 +3698,16 @@ p.distintivo {
   .por-dia__tarjetas { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .cambios { padding: 22px 20px 8px; border-radius: 14px; }
+  .cambios { border-radius: 14px; }
+  .cambios__cabeza { padding: 18px 20px 14px; }
+  .cambios__lista { padding: 0 20px 6px; }
   .cambios__titulo { font-size: 26px; }
+  /* El título parte en dos líneas: con base 0 se queda al lado de la
+     estrella en vez de bajar entero a la fila siguiente. */
+  .cambios__encabezado { align-items: flex-start; }
+  .cambios__titulo { flex: 1 1 0; min-width: 0; }
+  .cambios__estrella { width: 18px; height: 18px; margin-top: 7px; }
+  .cambios__validado { margin-left: 0; flex-basis: 100%; }
   .cambio {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "fecha estados" "cuerpo cuerpo";
