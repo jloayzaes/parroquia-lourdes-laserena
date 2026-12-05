@@ -1079,7 +1079,15 @@ las superpone (`.comparador--vivo`), enseña el deslizador —que nace con
 `hidden`— y escribe su valor en `--corte`, que recorta la de los ochenta
 con `clip-path`. También se puede arrastrar sobre la foto, pero **el
 control de verdad es el `<input type="range">`**: el que alcanza el
-teclado y lee el lector de pantalla. Las dos fotos son 4:5. **No les va
+teclado y lee el lector de pantalla. Las dos fotos son 4:5. **Mide el 40 %
+del ancho, entre 400 y 560px** (`clamp()` en la columna de `.apertura`),
+**y 500 de alto, que no cambia**: eran 400x500 y la parroquia lo pidió
+más ancho, no más alto, el 5 de diciembre de 2026. Así que a 1440 la foto
+se recorta un poco por arriba y por abajo (`cover`). A 1024 sigue en
+400x500, para no dejar el texto en 360, y bajo 961px vuelve al 4:5 con
+400 como máximo. **La foto de
+los ochenta mide 465px de ancho**, así que a 547 ya se agranda: si llega
+un escaneo mejor, conviene reemplazarla. **No les va
 `.ampliable`**: el clic de la foto es del comparador.
 
 **«Cuenta pública» no se enseña**: el mockup la dibuja con borde punteado
