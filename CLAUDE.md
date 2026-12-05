@@ -193,6 +193,7 @@ también el de la barra.
   | `--error` · `--error-fondo` | Algo salió mal. Hoy: el aviso del formulario de certificados. |
   | `--exito` · `--exito-fondo` | Algo salió bien. Hoy: el visto y el recuadro de la confirmación de envío. |
   | `--acento` | **Dónde estás**, y nada más. |
+  | `--oro` | **Hoy**: la etiqueta «Hoy», la fecha de la actividad de hoy en «Este mes», y la caja del Evangelio. Es el mismo `#D9A441` de las estrellas de Navidad, y `--navidad-oro` apunta a él. Como fondo lleva texto `--azul` (8,0); como texto solo va sobre `--azul`. |
   | `--adicional` · `--adicional-fondo` | La etiqueta «misa adicional» de un cambio de horario. Las otras dos etiquetas reutilizan `--azul-medio`/`--celeste-claro` y `--error`/`--error-fondo`, que son exactamente los valores que pide el documento de cambios. |
 
   `--acento` (`#9C6B2E`) es el **único color cálido del sitio** y la única
@@ -228,9 +229,10 @@ también el de la barra.
   hasta noviembre de 2026. Bajó a 16, el secundario a 15 y los rótulos a 13, y
   el sitio pasó de 40,8 a 37,6 pantallas.
 
-  **Tres excepciones a 17px, y tienen motivo medido**: `.acceso p`,
-  `.aviso-tarjeta__texto` y `.texto-tarjeta` viven en columnas estrechas, y a
-  16 su línea bajaba a 47–53 caracteres, por debajo del rango cómodo.
+  **Dos excepciones a 17px, y tienen motivo medido**: `.acceso p` y
+  `.texto-tarjeta` viven en columnas estrechas, y a 16 su línea bajaba a
+  47–53 caracteres, por debajo del rango cómodo. (Eran tres hasta que
+  `.aviso-tarjeta` se fue con la portada vieja.)
 
   **Bajar el cuerpo obliga a acotar la medida.** Hay `max-width: 32em` en el
   texto de lectura y 34em en `.aclaracion`, que va en 15px y por eso necesita
@@ -314,7 +316,9 @@ también el de la barra.
   **La etiqueta de estado (`.estado`) es la excepción a las dos reglas**:
   va en mayúsculas y con `.04em`, porque así la pide el documento de
   cambios del 5 de diciembre de 2026 —«HORARIO ESPECIAL», «MISA
-  ADICIONAL», «SUSPENDIDA»—. Ver el apartado del registro.
+  ADICIONAL», «SUSPENDIDA»—. Ver el apartado del registro. **La fecha de
+  un aviso de la portada (`.aviso-inicio__fecha`) es la otra**, por el
+  mismo documento: 13px/700 en mayúsculas con `.04em`.
 
   `body` lleva `font-variant-numeric: lining-nums tabular-nums`, para que los
   horarios y los teléfonos queden alineados en columna.
@@ -621,111 +625,23 @@ también el de la barra.
   historia de cada comunidad detrás de un clic, y esas historias son de lo
   mejor que tiene el sitio.
 
-- **La portada tiene ritmo de superficies: ninguna sección contigua comparte
-  fondo.** El orden es foto · celeste claro · blanco · arena · foto · celeste
-  claro · arena. Antes la primera mitad alternaba y la segunda no: Avisos y
-  Dónde celebramos iban las dos sobre el arena y encima **pegadas**, porque
-  `.bloque + .bloque { padding-top: 0 }` lleva dos clases y le gana a
-  cualquier selector de una. Por eso existen ahora `.bloque--blanco` y
-  `.bloque--celeste`, y una regla justo detrás —misma especificidad, gana por
-  ir después— que le devuelve el aire al bloque siguiente.
-
-  Las bandas llevan **72px de relleno y no 56**: en una sección transparente el
-  título flota sobre la página, pero en una banda el canto está ahí y a 56 lo
-  roza. En el teléfono bajan a 52, que es lo que usa el resto.
-
-  `.banda-comunidad` pasó a transparente. Era blanca, y al convertir los
-  accesos en banda blanca las dos se fundían: el mismo problema, movido de
-  sitio. Sobre el arena la fotografía marca el canto y el texto sigue pasando
-  AA (antetítulo 5,6 · título 9,7 · cuerpo 6,57).
-
-- **La franja del 1% es una banda de borde a borde sobre el crema de la
-  campaña** (`--uno-crema: #F5D99C`, el mismo color del marco de la pieza),
-  con
-  el texto y el botón a la izquierda y **la pieza oficial de la campaña** a la
-  derecha (`assets/img/uno-por-ciento-banner.jpg`, entregada por la parroquia:
-  es el material que reparte la arquidiócesis). **No se recorta ni se le
-  cambia el color.**
-
-  El fondo es el del propio marco del dibujo, así que la pieza **se apoya en
-  la banda** en vez de quedar como una estampilla pegada sobre un color que
-  no tiene nada que ver con ella. Por lo mismo va **sin sombra y sin
-  redondeo**: cualquiera de las dos le dibujaría un borde a algo que no lo
-  tiene y la delataría como un recorte. Contra el papel da 1,25 de contraste
-  —más salto que el celeste que tenía antes, que daba 1,02—, así que la
-  sección conserva sus cantos.
-
-  **La pieza es el enlace**: sustituyó al botón «Conoce más» que había a la
-  izquierda. Por eso lleva caja, y la caja está copiada de la del
-  arzobispado, **medida en su página y no a ojo**: `rounded-[2rem]` → **32px
-  de radio** (casi el triple de nuestro `--radio` de 12), filete de 1px y una
-  sombra larga y baja, `0 30px 60px -36px` al 38 %. Su tinta de sombra es
-  `rgba(15,23,42)` y la nuestra `#0A1729`, prácticamente el mismo color.
-
-  **Su gesto al pasar por encima tampoco es el nuestro**: la caja no se
-  mueve, se apaga al 95 %, y la imagen de dentro crece un 2 % en medio
-  segundo, recortada por el `overflow: hidden` contra la esquina redonda. Por
-  eso esta pieza **no entra** en las listas del apartado 26 bis, que suben la
-  tarjeta 4px.
-
-  El título va en la serif a **30px y sin tope de medida**. A 21px y con tope
-  de 24em se quedaba corto y dejaba 280px de banda vacíos a su derecha; sin
-  tope llena su columna de 752px en dos líneas.
-
-  Antes de eso se montó como una tarjeta dorada flotando sobre el papel, con
-  un sello dibujado aquí, y la parroquia la rechazó. **El problema de fondo no
-  era el dorado**: una pieza con márgenes a los lados deja la sección sin
-  cantos, así que entre el hero y los accesos no quedaba ninguna línea que
-  dijera dónde termina una cosa y empieza la otra. La portada tiene ritmo de
-  superficies y una banda sin fondo propio se lo salta. **Si algún día se
-  vuelve a tocar esta sección, lo que no puede perder es el fondo.**
-
-  Y una trampa del quiebre de móvil: `.franja-uno` pasa a `flex-direction:
-  column`, y ahí **`flex-basis` deja de ser ancho y pasa a ser alto**. El
-  `flex: 1 1 360px` del escritorio le daba 360px de alto a un bloque de 168, y
-  entre el botón y la pieza quedaba casi media pantalla en blanco. En el
-  quiebre va `flex: 0 0 auto`.
-
-- **Los accesos de la portada son seis celdas con filete, no seis tarjetas**
-  (`.accesos`). Y aquí hay una lección que costó ocho intentos: se probaron
-  **ocho fondos de color** bajo esas tarjetas —azul profundo, azul medio, azul
-  intermedio, con grano, con degradado interno, con degradado hacia el arena,
-  con escalón de tono, celeste claro— y ninguno convencía. **El problema no
-  era el tono.** La sección era la única de la portada **sin encabezado
-  visible**: su `<h2>` estaba en `.solo-lectores`, así que después de la franja
-  del 1% aparecían seis tarjetas sin que nada las anunciara, y el color se
-  estaba usando para tapar un hueco estructural. Con su antetítulo y su título
-  —«En la parroquia» · «Horarios y **contacto**»— y la sección en blanco, las
-  tarjetas ya no necesitan caja: la rejilla sola ordena.
-
-  **Antes de darle color a un bloque que no se separa, comprobar que tiene
-  encabezado.**
-
-  Los filetes se recolocan en los tres quiebres, porque la rejilla pasa de tres
-  columnas a dos (960px) y a una (760px). Si se tocan, hay que tocar los tres o
-  quedan líneas sueltas a mitad de fila.
-
-- **La tarjeta de acceso bajó de 338 a 220px sin quitar contenido.** De aquellos
-  338, **46 eran el ícono ocupando un renglón para él solo** y 118 los dos
-  horarios, que gastaban dos renglones cada uno porque el día iba encima de la
-  hora. Hoy el ícono va junto al título (`.acceso__cabeza`) y el día comparte
-  línea base con la hora, el mismo patrón de las fichas de Capillas. El bloque
-  pasó de 901 a 722px.
-
-  **La hora sigue en 24px y eso no se toca**: es lo que hace que se lea sin
-  leer. Encoger la hora deshace la mejora, no la continúa.
-
-  La Secretaría es la excepción: tiene dos tramos de hora separados por `<br>`
-  y en línea compartida el segundo caía sangrado bajo el primero. La atrapa
-  `.acceso__horario:has(br)`, que le devuelve el rótulo arriba.
+- **La portada se rehízo el 5 de diciembre de 2026** según el documento de
+  cambios, y con eso se fueron el ritmo de superficies, la franja del 1 %
+  con el banner de la campaña, los seis accesos «Horarios y contacto» y la
+  franja del Evangelio. Ver el apartado «La portada», más abajo. **Las
+  lecciones que dejaron siguen valiendo**: antes de darle color a un bloque
+  que no se separa, comprobar que tiene encabezado; la hora se queda en
+  24px; y en un `flex-direction: column` el `flex-basis` pasa a ser alto.
+  Las clases `.acceso*` siguen en el CSS porque Horarios las usa en sus
+  cajas de «Otros horarios».
 
 - **Los avisos caducan, y nadie avisa.** En noviembre de 2026 el sitio seguía
   anunciando la kermés del 13 de septiembre en la barra de las doce páginas,
   en la portada y en Avisos, más una inscripción de pymes cerrada el 11 de
   septiembre. Al quitar un aviso hay que mirar **los tres sitios**: la barra
   (`herramientas/aviso-barra.py`), la tarjeta de la portada y la ficha de
-  `avisos.html`. La rejilla de la portada aguanta uno, dos o tres avisos sin
-  descuadrarse.
+  `avisos.html`. **Desde el 5 de diciembre de 2026 la portada se retira
+  sola**: cada aviso lleva `data-registro` o `data-hasta`. Ver «La portada».
 
 - **El fondo lleva grano, no líneas.** `.pagina` combina el arena con un ruido
   fractal en SVG al 5,5 % de opacidad. Un plano liso se lee frío por más cálido
@@ -782,25 +698,11 @@ también el de la barra.
   Está repetido en las doce páginas, que es exactamente cómo se termina con un
   aviso de septiembre en noviembre.
 
-- **La foto de la asamblea lleva velo, no filtro.** Es la más ruidosa del
-  sitio —parkas amarillas, rojas y fucsias a pleno sol y un cartel comercial
-  rojo al fondo— y al lado de una página de crema y azul se leía como un
-  recorte pegado encima. Se probó primero con `saturate()` y **no es lo
-  mismo**: quitarle color la deja apagada, como una foto vieja. El velo
-  blanco al 30 % la aclara sin desteñirla —los rojos siguen siendo rojos,
-  solo que más lejos— y además es el gesto que el sitio ya usa en sus tres
-  fotos de fondo.
-
-  Va en el `::after` de `.banda-comunidad`, no en la foto: un velo es una
-  capa encima, no un ajuste de la imagen. Lleva `pointer-events: none` para
-  no comerse el clic que abre el visor, y **no se pierde nada**, porque el
-  visor pinta en `.visor__imagen`, fuera de la banda: al ampliarla se ve con
-  su color de verdad.
-
-  **Trampa de la rejilla:** ese `::after` es un hijo más. Al mandarlo a la
-  celda 1/1 el colocador automático empujó la foto a la columna 2 y el texto
-  a una fila nueva, y la banda se dio vuelta sola. Las tres piezas van
-  colocadas a mano, y en el quiebre de móvil el texto baja a la fila 2.
+- **La foto de la asamblea ya no lleva el velo blanco al 30 %.** Desde el 5
+  de diciembre de 2026 está en «Aquí hay un lugar para ti», y ahí lleva el
+  degradado que pide el documento de cambios: blanco hacia el texto,
+  transparente hacia el otro lado. Lo que el velo enseñó sigue siendo
+  cierto: **para calmar una foto ruidosa se aclara, no se desatura**.
 
 - **Visor de fotografías.** Cualquier `<img class="ampliable">` se abre en
   grande. El `alt` hace de pie de foto, así que no se escribe el texto dos
@@ -816,6 +718,91 @@ también el de la barra.
   commit que toque esos dos archivos**; la versión se calcula sola.
 - En hover de menú y pestañas se engruesa con `text-shadow`, **nunca** con
   `font-weight`: cambiar el peso mueve el layout.
+
+## La portada
+
+**Se rehízo el 5 de diciembre de 2026, con el documento de cambios** (fase
+2, puntos 2, 3, 4, 7, 9, 10 y 11). El orden es:
+
+1. **Hero** (`.hero`): fotografía con un velo de papel en diagonal y el
+   horario de siempre, con la línea «Templo parroquial · Av. Balmaceda 1596».
+2. **Tres cajas** (`.cajas-inicio`) que montan sobre el canto del hero:
+   Confesiones, Secretaría y el Evangelio del día.
+3. **Avisos** (`.avisos-inicio`): uno destacado a la izquierda y hasta tres
+   breves a la derecha.
+4. **Este mes en la parroquia** (`#este-mes`): ver «Calendario del mes».
+5. **Aquí hay un lugar para ti** (`.comunidad-inicio`): la foto de la
+   asamblea y las **cinco categorías de Pastorales** como píldoras, cada
+   una a su ancla de `pastorales.html`.
+6. **La Patrona** (`.banda-patrona`), con el distintivo de la fiesta del 11
+   de febrero. El botón «Programa de la fiesta» está comentado en el HTML
+   hasta que el programa exista.
+7. **Dónde celebramos** y **el 1 %**, lado a lado (`.cierre-inicio`). Las
+   seis comunidades llevan a Google Maps. La caja del 1 % lleva el sello
+   recortado de la pieza oficial (`uno-sello.webp`) sobre una franja en sus
+   colores, y lleva al formulario de inscripción y a
+   `uno-por-ciento.html#transferencia`.
+8. **Secretaría** (`#contacto`): horario, teléfono, correo y cómo llegar.
+   La caja «Secretaría» de arriba salta aquí.
+
+**Salieron de la portada** la franja del Evangelio, la franja del 1 % con su
+banner, los seis accesos «Horarios y contacto» y la rejilla vieja de avisos.
+Con los accesos se fue la Adoración de la portada; sigue en Horarios.
+
+### Los avisos se ordenan y se retiran solos
+
+Cada `<article class="aviso-inicio">` dice de dónde saca sus fechas:
+
+- **`data-registro`** lleva los `id` de sus entradas del calendario,
+  separados por espacio. El aviso sigue en pie mientras alguna siga en pie
+  (`sigueEnPie()`, la misma regla de la barra) y toma de ellas su estado.
+- **`data-hasta="AAAA-MM-DD"`**, para una campaña que no está en el
+  calendario: se va al día siguiente.
+
+`iniciarAvisosInicio()` quita los pasados y ordena por fecha. Si dos
+coinciden, va primero el que tiene estado y después el de hora más
+temprana. **El primero pasa a ser el destacado.** Si no queda ninguno, la
+sección se esconde entera. Un aviso que es hoy lleva la etiqueta «Hoy» en
+oro, más la del estado si tiene.
+
+**Sin JavaScript se ve el orden escrito en el HTML**, con el primero
+destacado: por eso se escribe en el orden en que deberían verse hoy.
+`registro.py` avisa si un `data-registro` nombra un `id` que no está en el
+calendario. Pasa en dos casos: una errata, o un mes que ya se fue.
+
+«Ver todos los avisos (N)» **se cambia a mano**: N son los avisos de
+`avisos.html`.
+
+**Las miniaturas se recortan a 2:1** (`object-fit: cover`). Ver el apartado
+de Avisos: es un cambio de regla, y las piezas nuevas se piden en
+1600×800.
+
+### El hero y la Patrona, apilados bajo 961px
+
+El velo ya no es parejo: es un **degradado a 105°** que pasa de papel casi
+opaco a transparente hacia el 62 % del ancho. El texto se ata a ese ancho
+con `max-width: min(…, 42%)`, porque si pasa del 46 % cae sobre la
+fotografía sin velo. Medido con un script que compone el degradado sobre la
+foto con la geometría del navegador:
+
+- Hero: 12,4–13,2 a 1440 y 7,6–8,2 a 1024.
+- Patrona: el párrafo a 1024 es lo más justo, con 4,57.
+
+**Por debajo de 961px no hay manera de que pase**: la columna del 42 % es
+tan estrecha que el texto parte en cinco líneas, y al ensancharla el
+párrafo de la Patrona cae a 2,7. Así que **se apilan**. La foto va arriba,
+en un `::before` de `clamp(240px, 40vw, 380px)` con un fundido vertical
+al papel, y el texto va debajo, sobre el papel liso. A 760 o menos el
+`::before` cambia a las fotos `-movil.jpg`.
+
+`.hero__lugar` va en `--azul` y no en `--texto`: a 1024 el gris daba 3,55
+sobre el velo.
+
+### Las tres cajas en el teléfono
+
+Bajo 761px son **tres columnas compactas**, no tres filas: solo el ícono y
+el título en 14px, sin apoyo ni flecha. Miden 108px de alto y entre 89 y
+113 de ancho, y la primera pantalla sigue enseñando el horario de Misa.
 
 ## Horarios
 
@@ -892,8 +879,10 @@ reinventarla a medias.
 
 ## Evangelio del día
 
-Una franja baja justo bajo el hero (`.franja-palabra`) con el antetítulo
-«Palabra de Dios», la fecha de hoy y un botón a **Vatican News**
+**Desde el 5 de diciembre de 2026 es la tercera caja bajo el hero**
+(`.caja-inicio--palabra`), junto a Confesiones y Secretaría, en el azul de
+marca con el ícono y la flecha en oro. Antes era una franja propia
+(`.franja-palabra`), que se retiró con el CSS. Lleva a **Vatican News**
 (`vaticannews.va/es/evangelio-de-hoy.html`), cuya página se titula
 literalmente «Evangelio y lecturas del día».
 
@@ -908,11 +897,10 @@ Episcopal publica el suyo en `iglesia.cl/santo_evangelio.php`, y basta con
 cambiar el `href`. Se eligió Vatican News porque la parroquia lo propuso y
 porque su página trae el Evangelio **y** las lecturas, que es lo que se pidió.
 
-**La fecha la escribe `iniciarFechaHoy()` con el reloj del visitante**, así
-que la franja dice «hoy» de verdad y no hay nada que mantener —ni un archivo
-que caduque, ni un token que renovar—. Si el JavaScript no corre, el párrafo
-se queda vacío, `:empty` lo esconde, y quedan el título y el botón, que es lo
-que de verdad hace falta.
+**La fecha la escribe `iniciarFechaHoy()` con la hora de La Serena**
+(`ahoraChile()`, así que también obedece a `?ahora=`): «Sábado 5 de
+diciembre». No hay nada que mantener. Sin JavaScript la caja dice «Lecturas
+de hoy», que es verdad igual.
 
 **Y en el pie de las trece páginas**, al final de «En el sitio», para que se
 alcance desde cualquier parte y no solo desde la portada. Es el único enlace
@@ -932,9 +920,7 @@ una cabecera que costó bajar de 280 a 226px.
 
 **Va bajo el hero porque es lo único del sitio que cambia todos los días**:
 quien entra por la mañana a mirar el horario de Misa se la encuentra sin
-buscarla. Su fondo es celeste claro por la regla de la portada —va entre una
-fotografía y la franja crema del 1 %, y ninguna sección contigua comparte
-fondo—.
+buscarla.
 
 ## Pastorales
 
@@ -1438,15 +1424,21 @@ septiembre. Si la petición falla, el bloque se queda con su título y su botón
 que es lo que de verdad hace falta, `.proximas` sin hijos no ocupa alto y la
 píldora no aparece: nunca un hueco ni un error.
 
-**El bloque va a dos columnas**: el encabezado y el botón a la izquierda, la
-agenda a la derecha (`.este-mes`). Apilado y centrado medía casi una pantalla
-para tres líneas de contenido, porque el título, la bajada y el botón se
-llevaban tres bandas horizontales que no hacían falta. Bajo 860px se apila.
+**El bloque es una caja celeste a dos columnas** (`.este-mes`): título,
+bajada y botón a la izquierda, tres tarjetas `.proxima` a la derecha. Bajo
+960px se apila. Va detrás de los avisos, a mitad de portada.
 
-**El bloque va en banda celeste y detrás de los accesos.** Estaba al final, a
-**2,7 pantallas de scroll**, donde no llega casi nadie; hoy empieza a 1,8. El
-fondo celeste no es decorativo: sobre arena quedaba pegado a Comunidad, que
-también lo es.
+**Qué tres actividades enseña lo decide `elegirProximas()`**: primero las de
+tipo `parroquia` que siguen en pie, **agrupadas por título** —las tres Misas
+de Aguinaldo son una tarjeta con «también sáb 12 y 19»—; si no llegan a
+tres, se completan con las de `liturgia` del mes. Una suspendida pone su nota
+delante del lugar, por la misma razón que en la barra.
+
+Cada tarjeta lleva «Ver detalle», que va a `calendario.html#id` (el `id` del
+`<li>`), y **«Compartir»**, que nace con `hidden` y la enciende
+`activarCompartir()`. Usa `navigator.share` en el teléfono; donde no existe,
+copia el enlace y lo dice en una región `aria-live`; si tampoco se puede
+copiar, lo enseña en un `prompt()`.
 
 **El atajo flotante (`.flotante`) va solo en la portada**, nunca en las otras
 doce: una píldora fija en trece páginas tapa contenido más de lo que ayuda.
@@ -1497,22 +1489,18 @@ portada de la página lo dice en una aclaración.
 especiales e inscripciones. **No hay noticias en este sitio, solo avisos** —
 decisión del cliente. No reintroducir la palabra «noticias» en ningún texto.
 
-La portada repite los **tres avisos más recientes**; la lista completa vive en
-`avisos.html`. Al agregar un aviso importante hay que tocar los dos archivos.
-
-Los dos usan maquetas distintas a propósito. En `avisos.html` la ficha es
-horizontal —foto al lado del texto— porque ahí el aviso se lee entero. En la
-portada se ojea, así que van tres **tarjetas verticales de la misma altura**
-(`.avisos-portada` y `.aviso-tarjeta`): foto arriba, texto recortado a tres
-líneas y el enlace anclado abajo con `margin-top: auto`. La ficha horizontal
-dejaba huecos grandes, porque los avisos tienen largos muy distintos.
+La portada repite **hasta cuatro avisos**: uno destacado y tres breves. La
+lista completa vive en `avisos.html`, y al agregar un aviso importante hay
+que tocar los dos archivos. Cómo se ordenan y cuándo se retiran está en el
+apartado «La portada».
 
 **Las dos páginas están hechas para que un solo aviso no deje un hueco**, que
 es lo normal: hoy hay uno vigente. En `avisos.html` la rejilla es de **una
 tarjeta por fila** —dos columnas dejaban 669px en blanco al lado— y en la
 portada la rejilla va **centrada**, no pegada a la izquierda. Ojo con eso
 último: `justify-content` estaba declarado **dos veces en la misma regla**,
-`center` primero y `start` después, y ganaba el de abajo.
+`center` primero y `start` después, y ganaba el de abajo. *(Esa rejilla de
+la portada, `.avisos-portada`, se retiró el 5 de diciembre de 2026.)*
 
 **La tarjeta de `avisos.html` se corta en 952px y no ocupa la fila entera**:
 380 de fotografía y 572 de columna de texto, que con los 60 de relleno dejan
@@ -1595,20 +1583,9 @@ no destacar ninguna. Van en peso 700 (`.misas-navidad`), que con las cifras
 tabulares del `body` deja la columna de horas alineada y legible de un
 vistazo.
 
-**Y la portada del sitio se queda en tres, porque la rejilla cabe tres.**
-`.avisos-portada` es `repeat(auto-fit, minmax(280px, 424px))` sobre una banda
-de 1.368px: con cuatro tarjetas el `auto-fit` sí abre cuatro columnas, pero de
-**322px**, y ahí la línea del texto baja a unos **34 caracteres**. Es justo lo
-que el cuerpo de 17px de esa tarjeta vino a evitar. Así que al entrar un
-cuarto aviso hay que sacar uno de la portada, y **el que sale es el 1 %**: de
-los cuatro es el único que ya tiene su propia franja a todo el ancho más
-arriba en esa misma página, así que no pierde presencia. Sigue entero en
-`avisos.html`. En el HTML quedó un comentario donde estaba su tarjeta.
-
-**La pieza de la Inmaculada es 2:1 y las dos de Navidad 16:9**, así que en la
-portada su imagen mide 212px y las otras 239: su título arranca **26px más
-arriba**. Es el precio ya documentado de no recortar las piezas, y el pie
-sigue alineado porque lo ancla su `margin-top: auto`.
+**La pieza de la Inmaculada es 2:1 y las dos de Navidad 16:9.** En
+`avisos.html` se ven enteras; en la portada se recortan a 2:1 (ver «La
+portada»).
 
 **La portada va al costado, en la columna de 380px**, la misma de la
 fotografía de un aviso normal. Estuvo unas horas como banda a todo el ancho
@@ -1733,27 +1710,15 @@ publicado: es la excepción de las campañas con fecha de término.
 Navidad traen su bajada impresa —«Prepararemos juntos la Navidad…», «Ven a
 cantarle al Niño Jesús…»— y estaban otra vez en el texto de la tarjeta.
 
-**En la portada del sitio las tres tarjetas llevan la pieza de su aviso**, y
-el 1% también desde el 1 de diciembre de 2026: se había quedado con la
-fotografía del templo y la parroquia lo notó. La `aviso-uno-por-ciento.jpg`
-ya no la usa ninguna página; se conserva en `assets/img/` por si vuelve a
-hacer falta.
-
-**Y ahí tampoco se recorta, desde el 1 de diciembre de 2026.** La tarjeta
-era un 16/7 de alto fijo con `object-fit: cover`, así que la pieza perdía
-**el 11 % de una 16:9** —la Caja y los Aguinaldos— y **el 6 % de una 2:1**
-—el 1 %—, por arriba y por abajo. Se había comprobado con Pillow que las
-tres conservaban lo legible, y aun así la parroquia lo notó: «se ven
-cortados». Tenía razón, y el motivo es que **una pieza de campaña no es una
-fotografía**. En una foto se elige la franja y se acabó; una pieza lleva
-texto impreso hasta el canto, y el recorte se mete en lo que hay que leer.
-
-Hoy la regla es `aspect-ratio: auto; height: auto`, la misma de
-`avisos.html`: **cada pieza manda su propia proporción**. El precio son
-53px más de imagen en las dos 16:9 —de 185 a 238— y 27 en la 2:1, y que el
-título arranque 26px más abajo en unas tarjetas que en otras. El pie sí
-queda alineado, que lo ancla su `margin-top: auto`. Igualarlas obligaría a
-recortar otra vez o a dejar bandas.
+**En la portada la pieza sí se recorta, y es una regla que cambió.** Del 1
+al 5 de diciembre de 2026 la portada enseñaba cada pieza entera, porque la
+parroquia notó que «se ven cortados»: una pieza de campaña lleva texto
+impreso hasta el canto. El documento de cambios del 5 de diciembre pide
+miniaturas 2:1 iguales, y en una lista de avisos breves las proporciones
+distintas descuadraban las filas. **Las piezas nuevas se piden en
+1600×800**, con lo importante dentro del 80 % central; entonces el recorte
+no se come nada. Las 16:9 que hay hoy pierden un 11 % por arriba y por
+abajo. En `avisos.html` se siguen viendo enteras.
 
 **Los datos de la cuenta van como texto, no como imagen.** La parroquia
 entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:
@@ -1767,11 +1732,6 @@ es lo que dice el propio afiche entre paréntesis.
 
 **Ojo con la cuenta: no es la misma del 1%.** La Caja Navideña va a la
 12800002948 y el 1% a la 12800002921.
-
-**La rejilla de la portada tenía un tope de 440px que no dejaba caber tres.**
-Tres tarjetas más sus dos huecos de 26 medían 1.372px y la banda tiene 1.368:
-por cuatro píxeles la tercera se iba a una fila nueva. Bajó a 424. No se
-había visto nunca porque hasta ese día había un solo aviso.
 
 Antes de estos estuvieron la kermés del 13 de septiembre y la inscripción de
 pymes, que se retiraron al caducar.
@@ -2197,7 +2157,6 @@ Qué viste:
 |---|---|
 | `.barra-superior` | pasa a `--navidad-noche` y le sale una estrella de ocho puntas, hecha con `clip-path`: ni imagen ni glifo |
 | `.marca` (la cabecera) | lleva el pesebre y el rótulo «Tiempo de Adviento», en **las trece páginas** |
-| `#este-mes` (portada) | el bloque del calendario, a dos columnas |
 
 **El pesebre va en la cabecera de las TRECE páginas, no solo en la portada.**
 La cabecera es la misma en todo el sitio y el pesebre es parte de ella

@@ -31,8 +31,17 @@
   --acento: #9C6B2E;
   /* Navidad, temporal. Es --acento aclarado: el ocre de marca sobre el azul
      profundo da 2,50 y no se puede leer; este llega a 5,12. */
-  --navidad-oro: #D9A441;
 
+  /* El oro de lo de HOY. Lo trajo el documento de cambios del 5 de
+     diciembre de 2026 y no es temporal: marca la fecha de hoy en «Este mes»,
+     la etiqueta HOY de un aviso, la caja del Evangelio del día y la estrella
+     de la fiesta patronal. Nació como oro navideño, de ahí --navidad-oro, que
+     sigue existiendo y vale lo mismo. Sobre --azul da 8,00; sobre el papel,
+     2,05, así que NUNCA lleva texto encima del papel: va de fondo con texto
+     --azul encima, o como dibujo. --acento sigue siendo «dónde estás» y nada
+     más; este es «hoy». */
+  --oro: #D9A441;
+  --navidad-oro: var(--oro);
   /* Texto */
   --texto: #44536B;             /* absorbió a --texto-2, que era indistinguible */
   --texto-3: #566881;           /* secundario. Subido al pasar la página a arena: #5C6F8A daba 4,32 ahí */
@@ -56,6 +65,7 @@
      canto de las tarjetas blancas, que baja de 1,19 a 1,10: por eso la
      tarjeta se apoya en la sombra y no en el salto de tono. */
   --papel: #F8F4EE;             /* fondo de página */
+  --papel-rgb: 248, 244, 238;   /* el mismo, para los velos con transparencia */
   --papel-linea: #D6C9B2;       /* separador sobre el crema (1,49) y sobre blanco (1,63) */
   --blanco: #FFFFFF;            /* superficie de tarjeta */
   --borde: #E4EDF5;
@@ -73,6 +83,18 @@
      valores exactos que trae el documento de cambios. 5,82 de contraste. */
   --adicional: #7A5222;
   --adicional-fondo: #F6EBD9;
+
+  /* La campaña del 1%: los colores de su propia pieza
+     (uno-por-ciento-banner.jpg), solo para la caja del 1% de la portada. El
+     rojo es el del sello oscurecido hasta que el texto blanco llega a 4,5. */
+  --uno-papel: #F2D599;
+  --uno-amarillo: #FFCB00;
+  --uno-rojo: #B5302A;
+  --uno-oro: #D9B860;
+  --uno-borde: #E8CF8E;
+  --uno-tinta: #2B2B2B;
+  --uno-tinta-suave: #3D3424;
+  --uno-boton-claro: #FFFDF7;
 
   /* Pie de página. El texto usa --celeste-sobre-azul. */
   --pie-credito: #8FA7C4;
@@ -860,134 +882,34 @@ strong, .fuerte { font-weight: 600; }
 /* --------------------------------------------------------------------------
    12. Inicio
    -------------------------------------------------------------------------- */
+/* El velo va solo detrás del texto y se desvanece en diagonal: el frontis, el
+   campanario y las palmeras quedan nítidos. Es la misma regla de la Patrona,
+   y el color es el del papel, no blanco, para que el texto se apoye en la
+   página y no en un recuadro. El tope del texto va en porcentaje por la misma
+   razón que en la Patrona: atado al 42 % no cruza nunca el tramo
+   transparente del velo, a ningún ancho. */
 .hero {
   position: relative;
-  min-height: 530px;
-  background: url("../img/portada-parroquia.jpg") center 48% / cover no-repeat;
+  min-height: 520px;
+  background:
+    linear-gradient(105deg,
+      rgba(var(--papel-rgb), .97) 0%,
+      rgba(var(--papel-rgb), .90) 28%,
+      rgba(var(--papel-rgb), .45) 46%,
+      rgba(var(--papel-rgb), 0) 62%),
+    url("../img/portada-parroquia.jpg") center 40% / cover no-repeat;
   display: flex;
   align-items: center;
-  padding: 56px var(--canaleta);
+  /* Abajo sobra aire: las tres cajas montan 44px sobre la foto. */
+  padding: 56px var(--canaleta) 92px;
 }
-.hero__velo {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .78) 46%, rgba(255, 255, 255, .38) 100%);
-}
-.hero__contenido { position: relative; max-width: 700px; }
+.hero__contenido { position: relative; max-width: min(520px, 42%); }
 .hero__titulo { font: 300 44px/1.1 var(--display); color: var(--azul); letter-spacing: -.01em; margin-bottom: 24px; }
 .hero__titulo strong { font-weight: 600; }
-.hero__horario { font: 600 24px/1.25 var(--fuente); color: var(--azul); margin-bottom: 32px; }
+.hero__horario { font: 600 24px/1.25 var(--fuente); color: var(--azul); margin-bottom: 10px; }
+.hero__lugar { font: 400 15px/1.5 var(--fuente); color: var(--azul); margin-bottom: 28px; }
 .hero__horario strong { font-weight: 600; }
 .hero__botones { display: flex; gap: 14px; flex-wrap: wrap; }
-
-/* --- Franja del Evangelio del día ---------------------------------------
-   Va justo bajo el hero porque es lo único del sitio que cambia TODOS los
-   días: quien entra por la mañana a ver el horario de Misa se la encuentra
-   sin buscarla.
-
-   El fondo es celeste claro y no arena ni crema, por la regla de la
-   portada: va entre el hero (fotografía) y la franja del 1 % (crema), y
-   ninguna sección contigua comparte fondo.
-
-   Es una banda baja a propósito —una sola fila— porque no tiene contenido
-   propio que mostrar: solo anuncia y manda fuera.
-   ------------------------------------------------------------------------ */
-.franja-palabra {
-  background: var(--celeste-claro);
-  padding: 26px var(--canaleta);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px 40px;
-  flex-wrap: wrap;
-}
-.franja-palabra__titulo { font: 300 26px/1.3 var(--display); color: var(--azul); margin-top: 6px; }
-.franja-palabra__titulo strong { font-weight: 600; }
-/* La escribe sitio.js. Sin JavaScript se queda vacía y no ocupa nada. */
-.franja-palabra__fecha { font: 400 15px/1.5 var(--fuente); color: var(--texto-3); margin-top: 4px; }
-.franja-palabra__fecha:empty { display: none; }
-@media (max-width: 760px) {
-  .franja-palabra { padding: 22px var(--canaleta); }
-  .franja-palabra__titulo { font-size: 22px; }
-}
-
-/* --- Franja del 1% ------------------------------------------------------
-   Vuelve a ser una BANDA de borde a borde sobre celeste claro, y no una
-   tarjeta flotando sobre el papel. Se probó lo segundo y el problema no era
-   el dorado: una pieza con márgenes a los lados deja la sección sin cantos,
-   así que entre el hero y los accesos no quedaba ninguna línea que dijera
-   dónde termina una cosa y empieza la otra. La portada tiene ritmo de
-   superficies —ninguna sección contigua comparte fondo— y una banda sin
-   fondo propio se salta ese ritmo.
-
-   El dorado ya no lo pone el CSS: lo trae la pieza de la campaña. Por eso
-   aquí no hay ningún token de color nuevo.
-   ------------------------------------------------------------------------ */
-.franja-uno {
-  /* El fondo es el crema del propio marco de la pieza, no el celeste de las
-     otras franjas: así el dibujo se apoya en la banda en vez de quedar como
-     una estampilla pegada sobre un fondo que no tiene nada que ver con él.
-     El token vive aquí dentro, igual que el oro: es el color de la campaña.
-     Contra el papel da 1,25 —más salto que el celeste, que da 1,02—, así que
-     la sección sigue teniendo cantos, que era lo que faltaba. */
-  --uno-crema: #F5D99C;
-  background: var(--uno-crema);
-  padding: 26px var(--canaleta);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px clamp(32px, 4vw, 56px);
-  flex-wrap: wrap;
-}
-.franja-uno__texto { flex: 1 1 400px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-/* Título de sección de verdad, en la serif y a 30px: a 21px y con tope de
-   24em se quedaba corto y dejaba 280px de banda vacíos a su derecha. Sin
-   tope, llena su columna en dos líneas. */
-.franja-uno__titulo { font: 300 30px/1.3 var(--display); color: var(--azul); }
-.franja-uno__titulo strong { font-weight: 600; }
-/* La pieza oficial de la campaña. No se recorta ni se le toca el color: es
-   material de la arquidiócesis, no una ilustración del sitio. El redondeo y
-   la sombra son del sitio y se pueden quitar; el dibujo, no. */
-/* La pieza oficial de la campaña, y a la vez el enlace: sustituyó al botón
-   «Conoce más». Por eso SÍ lleva caja —redondeo, sombra y el mismo gesto al
-   pasar por encima que las demás tarjetas del sitio—: si se pincha, tiene
-   que parecer que se pincha. Antes iba a ras, sin caja, para fundirse con el
-   crema de la banda; eso valía mientras era solo un dibujo.
-
-   El dibujo en sí no se recorta ni se le toca el color: es material de la
-   arquidiócesis, no una ilustración del sitio. */
-/* La caja es la del arzobispado, medida en su propia página y no a ojo:
-   `rounded-[2rem]` → 32px de radio (casi el triple de nuestro --radio de 12),
-   filete de 1px, y una sombra larga y baja, `0 30px 60px -36px` al 38 %. Su
-   tinta de sombra es rgba(15,23,42) y la nuestra es #0A1729: prácticamente
-   el mismo color, así que va con nuestro token.
-
-   El gesto también es el suyo y NO el de las demás tarjetas del sitio: la
-   caja no se mueve, se apaga al 95 %, y la imagen de dentro crece un 2 % en
-   medio segundo. Por eso esta pieza no entra en las listas del apartado 26
-   bis. El `overflow: hidden` es lo que hace que ese crecimiento se recorte
-   contra la esquina redonda. */
-.franja-uno__pieza {
-  flex: 0 1 460px;
-  width: 100%; max-width: 460px;
-  display: block;
-  overflow: hidden;
-  border-radius: 32px;
-  border: 1px solid var(--borde);
-  background: var(--blanco);
-  box-shadow: 0 30px 60px -36px rgba(10, 23, 41, .38);
-}
-.franja-uno__pieza img { width: 100%; height: auto; display: block; }
-@media (prefers-reduced-motion: no-preference) {
-  .franja-uno__pieza { transition: opacity .2s var(--curva); }
-  .franja-uno__pieza img { transition: transform .5s var(--curva); }
-  .franja-uno__pieza:hover, .franja-uno__pieza:focus-visible { opacity: .95; }
-  .franja-uno__pieza:hover img, .franja-uno__pieza:focus-visible img { transform: scale(1.02); }
-}
-@media (max-width: 860px) {
-  .franja-uno { padding: 24px var(--canaleta); gap: 20px; }
-  .franja-uno__pieza { flex-basis: auto; max-width: none; }
-}
 
 /* Accesos prioritarios de la portada.
    Eran seis bloques de texto centrado flotando en blanco, sin caja ni borde.
@@ -1008,39 +930,6 @@ strong, .fuerte { font-weight: 600; }
   
 }
 .acceso:hover, .acceso:focus-within { box-shadow: inset 0 0 0 1px var(--celeste); }
-
-/* Sobre la banda blanca la caja sobra. Eran seis tarjetas blancas flotando
-   sobre el fondo y se probó ponerles un campo de color debajo —ocho tonos de
-   azul, ninguno convencía—; el problema no era el tono. A la sección le
-   faltaba encabezado, que era la única de la portada sin uno, y a las
-   tarjetas les sobraba la caja. Ahora la rejilla sola ordena.
-   Los filetes se recolocan en cada quiebre porque la rejilla pasa de tres
-   columnas a dos y a una: si no, quedan líneas sueltas a mitad de fila. */
-/* El relleno es igual en las seis celdas y la rejilla se sale hacia los lados
-   lo mismo que ese relleno, así que el texto de la primera columna sigue
-   alineado con el margen de la página. Antes se le quitaba el relleno a la
-   primera columna y a la primera fila, y al pasar el ratón el fondo quedaba
-   pegado al texto justo en esas celdas. El min() con --lateral evita que el
-   margen negativo se salga de la pantalla cuando la canaleta se estrecha. */
-.accesos {
-  gap: 0;
-  --relleno-celda: min(30px, var(--lateral));
-  margin-left: calc(-1 * var(--relleno-celda));
-  margin-right: calc(-1 * var(--relleno-celda));
-}
-.accesos .acceso {
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-  padding: 26px var(--relleno-celda);
-  border-left: 1px solid var(--borde);
-}
-.accesos .acceso:hover, .accesos .acceso:focus-within {
-  box-shadow: none;
-  background: var(--celeste-claro);
-}
-.accesos .acceso:nth-child(3n+1) { border-left: 0; }
-.accesos .acceso:nth-child(n+4) { border-top: 1px solid var(--borde); }
 
 /* El ícono deja de ocupar un renglón para él solo y se pone junto al título:
    eran 46 de los 338px de alto de la tarjeta. */
@@ -1114,34 +1003,28 @@ strong, .fuerte { font-weight: 600; }
 .acceso__enlace::after { content: ""; position: absolute; inset: 0; }
 .acceso:hover .acceso__enlace, .acceso:focus-within .acceso__enlace { color: var(--acento); }
 
+/* El mismo velo diagonal del frontis: la gruta y la Virgen, a la derecha,
+   quedan sin velo, y el texto se apoya en el papel. Antes era un velo blanco
+   parejo hasta la mitad y abierto después. */
 .banda-patrona {
   position: relative;
-  min-height: 360px;
-  background: url("../img/banda-gruta.jpg") center 40% / cover no-repeat;
+  min-height: 460px;
+  background:
+    linear-gradient(105deg,
+      rgba(var(--papel-rgb), .97) 0%,
+      rgba(var(--papel-rgb), .90) 28%,
+      rgba(var(--papel-rgb), .45) 46%,
+      rgba(var(--papel-rgb), 0) 62%),
+    url("../img/banda-gruta.jpg") center 35% / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: flex-start;
   padding: 64px var(--canaleta);
 }
-/* La gruta está al centro de la fotografía, con la Virgen a la altura del 56 %
-   del ancho. Un velo parejo —como el que había— la tapaba de lado a lado y
-   dejaba la banda como una mancha gris. Un velo denso al centro habría sido
-   peor todavía. La solución es la misma de las otras dos bandas: el texto se
-   corre a la izquierda y el velo se abre hacia la derecha, justo donde está
-   ella. El lado denso no se aclaró: sigue en .93. */
-.banda-patrona__velo {
-  position: absolute; inset: 0;
-  background: linear-gradient(90deg,
-    rgba(255, 255, 255, .95) 0%,
-    rgba(255, 255, 255, .93) 50%,
-    rgba(255, 255, 255, .52) 64%,
-    rgba(255, 255, 255, .30) 100%);
-}
-/* El ancho va en porcentaje y no solo en píxeles: con 660px fijos, en una
-   pantalla de 1024 el texto llegaba al 64 % de la banda, es decir dentro de la
-   zona transparente del velo, y el contraste caía a 2,5:1. Atado al 46 % se
-   queda siempre a la izquierda del quiebre del degradado. */
-.banda-patrona__contenido { position: relative; max-width: min(660px, 46%); }
+/* El ancho va en porcentaje y no solo en píxeles: atado al 42 % el texto se
+   queda siempre en el tramo denso del velo. Con 660px fijos, en una pantalla
+   de 1024 llegaba al 64 % y el contraste caía a 2,5:1. */
+.banda-patrona__contenido { position: relative; max-width: min(500px, 42%); }
 /* Peso 600 y no 300: es la única excepción a la regla de que los títulos van
    livianos. Sobre la fotografía el 300 cuesta de leer, y la parroquia pidió dos
    veces que este título en concreto fuera más grueso —primero con Montserrat y
@@ -1175,63 +1058,6 @@ strong, .fuerte { font-weight: 600; }
    largos empiezan a partirse en dos líneas. */
 .rejilla--avisos { grid-template-columns: minmax(0, 860px); gap: 24px; }
 
-/* --- Avisos de la portada: tres tarjetas verticales parejas --------------
-   En la portada los avisos no se leen enteros, se ojean. Por eso van en
-   tarjetas de la misma altura, con el texto recortado a tres líneas y el
-   enlace anclado abajo, en vez de la ficha horizontal de avisos.html, que
-   dejaba huecos porque los avisos tienen largos muy distintos. */
-/* La rejilla tiene que aguantar uno, dos o tres avisos: con repeat(3, 1fr) un
-   aviso solo quedaba en un tercio del ancho con dos huecos al lado. Con el
-   tope de 440px cada tarjeta conserva su medida y la fila se llena desde la
-   izquierda, haya los que haya. */
-/* `justify-content: center` no es decorativo: con tres avisos la rejilla se
-   llena y no cambia nada, pero con uno o dos —que es lo normal— los deja
-   centrados en vez de pegados a la izquierda con el resto en blanco. */
-/* `justify-content: center` y no `start`: con tres avisos la rejilla se llena
-   y da igual, pero con uno o dos —que es lo normal— `start` los dejaba
-   pegados a la izquierda con el resto de la banda en blanco. Estaba declarado
-   dos veces en esta misma regla, `center` primero y `start` después, y ganaba
-   el de abajo; ojo con eso al editarla. */
-/* El tope baja de 440 a 424: con 440, tres tarjetas más sus dos huecos de 26
-   median 1.372px y la banda tiene 1.368. **Por cuatro píxeles la tercera se
-   iba a una fila nueva**, y la rejilla quedaba 2+1 con un hueco a la derecha.
-   No se había visto nunca porque hasta hoy había un solo aviso. */
-.avisos-portada { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 424px));
-  justify-content: center; gap: 26px; align-items: stretch; }
-.aviso-tarjeta {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
-  
-  text-align: left;
-}
-.aviso-tarjeta:hover, .aviso-tarjeta:focus-within { border-color: var(--celeste); }
-.aviso-tarjeta__foto { width: 100%; height: 230px; object-fit: cover; display: block; }
-/* Aquí vivió `.aviso-tarjeta__foto--arriba`, que recortaba un afiche
-   vertical desde arriba para que la tarjeta enseñara su cabecera. Duró una
-   tarde: ahora las portadas se recortan a mano al incorporar la pieza y
-   llegan ya apaisadas, así que no hay nada que reencuadrar por CSS. */
-.aviso-tarjeta__cuerpo { display: flex; flex-direction: column; flex: 1; gap: 9px; padding: 20px 24px 22px; }
-.aviso-tarjeta__meta {
-  display: flex; align-items: flex-start; gap: 8px;
-  font: 600 13px/1.4 var(--fuente); color: var(--azul-medio);
-}
-.aviso-tarjeta__meta i { font-size: 19px; line-height: 1; flex: none; }
-.aviso-tarjeta__titulo { font: 700 21px/1.25 var(--fuente); color: var(--azul); }
-/* Sin recorte: la parroquia pidió que el aviso se lea completo en la portada.
-   El cuerpo se queda en 17px, que es el mínimo del sitio. */
-.aviso-tarjeta__texto { font: 400 17px/1.65 var(--fuente); color: var(--texto); }
-.aviso-tarjeta__pie { margin-top: auto; border-top: 1px solid var(--borde); padding-top: 16px; }
-.aviso-tarjeta__enlace {
-  font: 600 13px/1.4 var(--fuente); color: var(--azul-medio);
-}
-/* El enlace del pie se estira sobre toda la tarjeta: se puede pinchar en
-   cualquier parte sin anidar enlaces y sin que el lector de pantalla lea la
-   tarjeta entera como nombre del enlace. */
-.aviso-tarjeta__enlace::after { content: ""; position: absolute; inset: 0; }
-.aviso-tarjeta:hover .aviso-tarjeta__enlace { color: var(--azul); }
 /* Las dos fotos de la historia son el mismo ángulo con cuarenta años de
    diferencia: van verticales, del mismo tamaño y juntas, para compararlas.
    La antigua es un escaneo de baja resolución, así que no se amplía más. */
@@ -2223,15 +2049,6 @@ strong, .fuerte { font-weight: 600; }
   .rejilla--4 { grid-template-columns: 1fr 1fr; }
   .rejilla--3 { grid-template-columns: 1fr 1fr; }
 
-  /* Dos columnas: el filete de la izquierda salta a las impares y el de
-     arriba empieza en la tercera celda. */
-  .accesos .acceso:nth-child(3n+1) { border-left: 1px solid var(--borde); }
-  .accesos .acceso:nth-child(2n+1) { border-left: 0; }
-  .accesos .acceso:nth-child(n+3) { border-top: 1px solid var(--borde); }
-  .accesos .acceso:nth-child(-n+2) { border-top: 0; }
-
-  .avisos-portada { grid-template-columns: 1fr 1fr; }
-
   .pastorales { grid-template-columns: 1fr; gap: 28px; }
   .indice { position: static; }
 
@@ -2266,13 +2083,6 @@ strong, .fuerte { font-weight: 600; }
 
   .ficha__cuerpo { padding: 28px 24px 30px; }
 
-  .franja-uno { flex-direction: column; align-items: flex-start; }
-  /* En columna, flex-basis pasa a ser ALTO: los `1 1 360px` del escritorio
-     le daban 360px de alto a un bloque de 168, y entre el botón y la pieza
-     de la campaña quedaba casi media pantalla en blanco. */
-  .franja-uno__texto { flex: 0 0 auto; }
-  .franja-uno__titulo { font-size: 19px; }
-
   .destacado-celeste { font-size: 19px; padding: 28px 26px; }
   .franja-inscripcion { grid-template-columns: 1fr; }
 }
@@ -2281,20 +2091,11 @@ strong, .fuerte { font-weight: 600; }
 @media (max-width: 760px) {
   .rejilla--2, .rejilla--3, .rejilla--4 { grid-template-columns: 1fr; }
 
-  /* Una columna: fuera los filetes verticales, uno horizontal entre cada par. */
-  /* Una columna: sin filetes verticales y sin desbordar hacia los lados. */
-  .accesos { margin-left: 0; margin-right: 0; --relleno-celda: 0px; }
-  .accesos .acceso { border-left: 0; }
-  .accesos .acceso:nth-child(3n+1) { border-left: 0; }
-  .accesos .acceso:nth-child(n+2) { border-top: 1px solid var(--borde); }
-  .accesos .acceso:first-child { border-top: 0; }
-
   /* En el teléfono 72px de banda se comen media pantalla: el resto de las
      secciones usa 52. */
   .bloque--blanco.bloque--sup, .bloque--celeste.bloque--sup { padding-top: 52px; }
   .bloque--blanco, .bloque--celeste { padding-bottom: 52px; }
   .bloque--blanco + .bloque, .bloque--celeste + .bloque { padding-top: 48px; }
-  .avisos-portada { grid-template-columns: 1fr; }
   .datos-2, .categoria__grupos, .paso__campos { grid-template-columns: 1fr; }
   .campo--ancho { grid-column: span 1; }
 
@@ -2350,24 +2151,9 @@ strong, .fuerte { font-weight: 600; }
 
   /* Fondos livianos: en el teléfono no se aprecia la diferencia y pesan
      un tercio. */
-  .hero { min-height: 0; padding: 52px var(--canaleta);
-    background-image: url("../img/portada-parroquia-movil.jpg");
-    /* El hueco del teléfono es casi cuadrado y recorta a lo ancho: se corre el
-       encuadre hacia el frontis para que no quede solo palmera y pavimento. */
-    background-position: 38% 45%; }
-  .hero__velo { background: linear-gradient(180deg, rgba(255, 255, 255, .93) 0%, rgba(255, 255, 255, .84) 100%); }
   .hero__titulo { font-size: 32px; }
   .hero__horario { font-size: 22px; }
   .hero__botones .boton { width: 100%; }
-
-  .banda-patrona { min-height: 0; padding: 52px var(--canaleta);
-    background-image: url("../img/banda-gruta-movil.jpg"); }
-  /* Misma razón que en el 1%: aquí el texto ocupa todo el ancho y el degradado
-     horizontal lo dejaría sobre la parte clara. Parejo, de arriba abajo. */
-  .banda-patrona__velo { background: linear-gradient(180deg, rgba(255, 255, 255, .93), rgba(255, 255, 255, .87)); }
-  /* Y con el velo parejo, el texto recupera todo el ancho: el 46 % que lo
-     mantiene a la izquierda en escritorio aquí lo dejaría en 156px. */
-  .banda-patrona__contenido { max-width: none; }
 
   /* La tarjeta era flex y ahora es rejilla: apilar es una columna, no una
      dirección. Sin esto la columna de 380px de la foto se sale de un
@@ -2447,12 +2233,11 @@ strong, .fuerte { font-weight: 600; }
    son personas de mediana edad y jóvenes. Eso permite movimiento, siempre que
    sea corto, con una sola curva y respetando a quien pide menos animación.
    -------------------------------------------------------------------------- */
-.tarjeta, .ficha, .acceso, .aviso-tarjeta, .sacerdote, .caja-horario, .paso, .aparte {
+.tarjeta, .ficha, .sacerdote, .caja-horario, .paso, .aparte {
   transition: box-shadow .24s var(--curva), transform .24s var(--curva);
 }
-.tarjeta:hover, .ficha:hover, .acceso:hover, .aviso-tarjeta:hover,
-.sacerdote:hover,
-.acceso:focus-within, .aviso-tarjeta:focus-within {
+.tarjeta:hover, .ficha:hover,
+.sacerdote:hover {
   box-shadow: var(--sombra-alta);
   transform: translateY(-3px);
 }
@@ -2465,10 +2250,6 @@ a, .boton, .pestana, .menu__enlace, .indice__enlace {
 .boton { transition: color .16s var(--curva), background-color .16s var(--curva),
                      border-color .16s var(--curva), transform .16s var(--curva); }
 
-/* La foto de una tarjeta acompaña el gesto, sin salirse de su caja. */
-.aviso-tarjeta { overflow: hidden; }
-.aviso-tarjeta__foto { transition: transform .5s var(--curva); }
-.aviso-tarjeta:hover .aviso-tarjeta__foto { transform: scale(1.04); }
 
 /* Aparición al entrar en pantalla. Solo se activa si hay JavaScript —de ahí
    el .js— para que sin él el contenido esté visible y no en blanco. */
@@ -2508,56 +2289,7 @@ a, .boton, .pestana, .menu__enlace, .indice__enlace {
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* --------------------------------------------------------------------------
-   23. Banda de comunidad
-   Media banda de fotografía a todo color, sin velo. Las otras tres bandas
-   llevan la foto debajo de un velo blanco; usar el recurso una cuarta vez lo
-   gasta, y además aquí el motivo es la gente, que es justo lo que no conviene
-   tapar. Es la única fotografía del sitio que se ve entera.
-   -------------------------------------------------------------------------- */
-/* Transparente y no blanca: los accesos pasaron a banda blanca y las dos
-   quedaban pegadas, que es justo el problema que veníamos a arreglar. Sobre
-   el arena la fotografía marca el canto y el texto sigue pasando AA
-   —antetítulo 5,6 · título 9,7 · cuerpo 6,57—. */
-.banda-comunidad { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; background: transparent; }
-/* La foto de la asamblea del Domingo de Ramos es la más ruidosa del sitio:
-   parkas amarillas, rojas y fucsias a pleno sol, y un cartel comercial rojo
-   al fondo. Al lado de una página de crema y azul se lee como un recorte
-   pegado encima.
-
-   Se baja con un VELO BLANCO, no con un filtro de saturación. Se probó lo
-   segundo y no era lo mismo: quitarle color la deja apagada, como una foto
-   vieja. El velo la aclara sin desteñirla —los rojos siguen siendo rojos,
-   solo que más lejos— y además es el gesto que ya usa el sitio en sus tres
-   fotos de fondo: el hero, la banda de la Patrona y la del 1 %.
-
-   Va en el ::after de la banda y no en la foto, porque un velo es una capa
-   encima, no un ajuste de la imagen. Ocupa la celda 1/1 de la rejilla, que
-   es la foto tanto en dos columnas como apilado, y lleva pointer-events
-   none para no comerse el clic que abre el visor.
-
-   Y no se pierde nada: la foto es `.ampliable`, y el visor la pinta en
-   `.visor__imagen`, fuera de esta banda, así que al abrirla se ve entera,
-   sin velo y con su color de verdad. */
-/* Las tres piezas van COLOCADAS A MANO en la rejilla. El ::after es un hijo
-   más, así que al mandarlo a la celda 1/1 el colocador automático empujaba
-   la foto a la columna 2 y el texto a una fila nueva: la banda se daba
-   vuelta sola. Con las tres explícitas no hay nada que adivinar. */
-.banda-comunidad::after {
-  content: "";
-  grid-row: 1; grid-column: 1;
-  background: rgba(255, 255, 255, .30);
-  pointer-events: none;
-}
-.banda-comunidad__foto {
-  grid-row: 1; grid-column: 1;
-  width: 100%; height: 100%; min-height: 440px;
-  object-fit: cover; display: block;
-}
-.banda-comunidad__texto { grid-row: 1; grid-column: 2; }
-.banda-comunidad__texto { display: flex; flex-direction: column; align-items: flex-start;
-  justify-content: center; gap: 18px; padding: 64px clamp(32px, 5vw, 80px); }
-.banda-comunidad__texto .bajada { max-width: 26em; }
+/* 23. La banda de comunidad pasó a .comunidad-inicio: ver el apartado 28. */
 
 /* --------------------------------------------------------------------------
    24. Visor de fotografías
@@ -2586,14 +2318,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 }
 .visor__cerrar:hover { background: rgba(255, 255, 255, .14); }
 .ampliable { cursor: zoom-in; }
-
-@media (max-width: 860px) {
-  .banda-comunidad { grid-template-columns: 1fr; }
-  .banda-comunidad__foto { min-height: 240px; }
-  /* Apilado, el texto baja a la segunda fila y el velo se queda con la
-     primera, que sigue siendo la foto. */
-  .banda-comunidad__texto { grid-row: 2; grid-column: 1; padding: 40px var(--lateral) 48px; }
-}
 
 /* --------------------------------------------------------------------------
    25. Calendario del mes
@@ -2874,58 +2598,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .datos-icono__linea { display: flex; align-items: center; gap: 12px; font: 400 16px/1.5 var(--fuente); color: var(--azul); }
 .datos-icono__linea i { font-size: 22px; color: var(--celeste); flex: none; }
 
-/* --- «Este mes en la parroquia», en la portada --------------------------- */
-/* Nace vacío a propósito: lo rellena sitio.js desde calendario.html. Si no
-   puede, no queda ningún hueco porque sin hijos no ocupa nada. */
-.proximas { display: grid; gap: 14px; }
-/* En listado vertical, no en fila de tres: se lee como una agenda y cada
-   línea entra de un vistazo. */
-.proximas--con-datos { grid-template-columns: 1fr; max-width: 680px; margin: 0 auto; }
-
-/* El bloque de la portada va a dos columnas: el encabezado y el botón a la
-   izquierda, la agenda a la derecha. Apilado y centrado medía casi una
-   pantalla entera para tres líneas de contenido, porque el título, la bajada
-   y el botón se llevaban tres bandas horizontales que no hacían falta: al
-   lado de la agenda ocupan el alto que ya ocupa ella. */
-.este-mes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-/* Dentro de la columna la agenda manda de borde a borde: el centrado y el
-   tope de 680px son para cuando el listado va solo, a todo el ancho. */
-.este-mes .proximas--con-datos { max-width: none; margin: 0; }
-.este-mes__bajada { margin: 0 0 26px; font-size: 17px; color: var(--texto-3); }
-.este-mes__boton { margin: 0; }
-@media (max-width: 860px) {
-  .este-mes { grid-template-columns: 1fr; gap: 26px; }
-  .este-mes__bajada { margin-bottom: 20px; }
-}
-/* La tarjeta pasa a fila: la fecha en bloque vertical a la izquierda y el
-   texto al lado. Antes la fecha iba escrita entera —«Domingo 6 de
-   diciembre»— encima del título, y entre eso y el relleno la tarjeta medía
-   más del doble de lo que pedía su contenido. */
-.proxima {
-  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px;
-  background: var(--blanco);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  padding: 16px 20px;
-  text-align: left;
-}
-.proxima__fecha {
-  display: flex; flex-direction: column; align-items: center;
-  min-width: 52px; padding: 7px 6px;
-  background: var(--celeste-claro); border-radius: 8px;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-.proxima__dia-semana { font: 600 11px/1 var(--fuente); color: var(--azul-medio); text-transform: uppercase; letter-spacing: .08em; }
-.proxima__numero { font: 600 24px/1.1 var(--fuente); color: var(--azul); margin: 2px 0; }
-.proxima__mes { font: 600 11px/1 var(--fuente); color: var(--azul-medio); text-transform: uppercase; letter-spacing: .08em; }
-.proxima__titulo { font: 700 16px/1.3 var(--fuente); color: var(--azul); }
-.proxima__dato { font: 400 14px/1.45 var(--fuente); color: var(--texto-3); margin-top: 4px; }
-
 /* --- Atajo flotante al calendario (solo en la portada) ------------------- */
 /* Nace con el atributo hidden y solo se enseña cuando hay una actividad
    próxima de verdad. No aparece sobre el hero, donde taparía los botones de
@@ -3015,7 +2687,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
    ======================================================================== */
 .navidad {
   --navidad-noche: #0A1729;
-  --navidad-oro: #D9A441;
+  --navidad-oro: var(--oro);
 }
 
 /* La barra superior pasa a noche, con una estrella. Es lo que hace que la
@@ -3116,12 +2788,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 /* 2. El gesto al pasar por encima: sube 4px, crece un 2% y la sombra se
       abre. Ellos usan scale(1.02) con 300ms. Las piezas grandes solo suben,
       sin crecer: un bloque de media pantalla creciendo marea. */
-.acceso, .proxima, .aviso-tarjeta, .tarjeta,
+.tarjeta,
 .comunidad, .ficha, .sacerdote, .caja-horario {
   transition: transform .3s var(--curva), box-shadow .3s var(--curva);
 }
-.acceso:hover, .proxima:hover, .aviso-tarjeta:hover, .tarjeta:hover,
-.acceso:focus-within, .aviso-tarjeta:focus-within {
+.tarjeta:hover {
   transform: translateY(-4px) scale(1.02);
   box-shadow: var(--sombra-alta);
 }
@@ -3134,58 +2805,414 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 /* 3. La fotografía hace zoom DENTRO de la tarjeta, que no se sale gracias al
       overflow. Es lo que hace que el gesto se sienta vivo y no rígido. */
-.comunidad, .aviso-tarjeta { overflow: hidden; }
-.comunidad__foto, .aviso-tarjeta__foto {
-  transition: transform .5s var(--curva);
-}
-.comunidad:hover .comunidad__foto,
-.aviso-tarjeta:hover .aviso-tarjeta__foto,
+.comunidad { overflow: hidden; }
+.comunidad__foto { transition: transform .5s var(--curva); }
+/* Esta regla estuvo rota desde que se escribió: el selector quedaba colgando
+   de una coma y se tragaba el `.bloque--blanco` de abajo, así que el zoom no
+   se aplicaba nunca. Se vio el 5 de diciembre de 2026 al retirar las
+   tarjetas de aviso de la portada, que eran la otra mitad de la lista. */
+.comunidad:hover .comunidad__foto { transform: scale(1.04); }
 
-/* 4. Horarios y contacto vuelven a ser tarjetas, ahora redondas y con el
-      gesto. La sección deja el blanco y vuelve al arena, porque una tarjeta
-      blanca sobre banda blanca no se ve. */
+/* 4. Sobre una banda blanca una tarjeta blanca no se ve: la banda vuelve al
+      papel. */
 .bloque--blanco { background: transparent; }
-.accesos {
-  gap: 26px;
-  margin-left: 0; margin-right: 0;
-  --relleno-celda: 28px;
-}
-.accesos .acceso {
-  background: var(--blanco);
-  box-shadow: var(--sombra);
-  border-radius: var(--radio);
-  border: 0;
-  padding: 26px 28px;
-}
-.accesos .acceso:hover, .accesos .acceso:focus-within {
-  background: var(--blanco);
-  box-shadow: var(--sombra-alta);
-}
-
 /* 5. Y el realce de las celdas del calendario, al mismo radio. */
 .calendario__acto { border-radius: 8px; }
 
 
-/* --- Avisos de la portada, más compactos ------------------------------- */
-/* La foto se llevaba la mitad de la tarjeta para tres líneas de texto, igual
-   que pasaba con las tarjetas de templo en Horarios. Bajó de 16/10 a 16/7.
 
-   Y a partir del 1 de diciembre de 2026 **no recorta**: `16/7` con
-   `object-fit: cover` se comía el 11 % de una pieza 16:9 por arriba y por
-   abajo, y el 6 % de una 2:1. En una fotografía eso da igual —se elige la
-   franja y se acabó—, pero una pieza de campaña lleva TEXTO impreso hasta
-   el canto, así que el recorte se mete en lo que hay que leer. Es la misma
-   regla que en `avisos.html`: la pieza se enseña entera y **cada una manda
-   su propia proporción**.
 
-   El precio está medido y conviene tenerlo escrito: la tarjeta sube de 185
-   a 238px de imagen en las dos 16:9 y a 212 en la 2:1, así que el título
-   arranca 26px más abajo en unas que en otras. El pie sí queda alineado,
-   que lo ancla su `margin-top: auto`. Igualarlas obligaría a recortar o a
-   dejar bandas, que es justo lo que se vino a quitar. */
-.aviso-tarjeta__foto { aspect-ratio: auto; height: auto; }
-.aviso-tarjeta__cuerpo { padding: 18px 20px 20px; }
-.aviso-tarjeta__titulo { font-size: 17px; line-height: 1.3; margin-bottom: 8px; }
-.aviso-tarjeta__meta { margin-bottom: 8px; }
-.aviso-tarjeta__texto { font-size: 15px; line-height: 1.55; }
-.aviso-tarjeta__pie { margin-top: 14px; }
+/* ==========================================================================
+   28. La portada de diciembre de 2026
+   Documento de cambios del 5 de diciembre de 2026, puntos 2, 3, 4, 7, 9, 10
+   y 11. El orden de la página, de arriba abajo: franja · cabecera · frontis
+   con tres cajas · avisos · este mes · comunidad · Patrona · dónde
+   celebramos y 1% · Secretaría · pie.
+   ========================================================================== */
+.inicio-seccion { padding: 64px var(--canaleta) 0; }
+
+/* Encabezado de sección con el enlace a la derecha, en la misma línea base. */
+.cabeza-seccion {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 8px 24px; margin-bottom: 22px;
+}
+.cabeza-seccion .antetitulo { margin-bottom: 10px; }
+.cabeza-seccion .enlace-flecha { display: inline-block; padding: 12px 0; }
+
+/* --- 2. Las tres cajas sobre el frontis ---------------------------------- */
+.cajas-inicio {
+  position: relative; z-index: 1;
+  margin-top: -44px;
+  padding: 0 var(--canaleta);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.caja-inicio {
+  display: flex; align-items: center; gap: 16px;
+  padding: 20px 22px;
+  background: var(--blanco); border-radius: 14px; box-shadow: var(--sombra-alta);
+  color: var(--texto); text-decoration: none;
+}
+.caja-inicio__icono {
+  width: 48px; height: 48px; flex: none; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--celeste-claro);
+}
+.caja-inicio__icono i { font-size: 28px; color: var(--azul-medio); line-height: 1; }
+.caja-inicio__texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.caja-inicio__titulo { font: 700 18px/1.25 var(--fuente); color: var(--azul); }
+.caja-inicio__apoyo { font: 400 15px/1.4 var(--fuente); color: var(--texto); }
+.caja-inicio__flecha { flex: none; font-size: 22px; line-height: 1; color: var(--azul-medio); }
+/* El Evangelio lleva color propio: es lo que cambia cada día, no un trámite.
+   Su noche es --azul, el mismo #0A1729 del documento. */
+.caja-inicio--palabra { background: var(--azul); }
+.caja-inicio--palabra .caja-inicio__icono { background: color-mix(in srgb, var(--oro) 16%, transparent); }
+.caja-inicio--palabra .caja-inicio__icono i,
+.caja-inicio--palabra .caja-inicio__flecha { color: var(--oro); }
+.caja-inicio--palabra .caja-inicio__titulo { color: var(--blanco); }
+.caja-inicio--palabra .caja-inicio__apoyo { color: var(--celeste-sobre-azul); }
+
+/* --- 7. Avisos: uno destacado y tres breves ------------------------------- */
+/* El destacado ocupa la columna izquierda y baja tres filas; los breves se
+   apilan a la derecha. Sin envoltorio: sitio.js solo cambia cuál lleva
+   --destacado y lo pone primero. */
+.avisos-inicio__rejilla {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  /* Tres filas a su medida y una cuarta que se queda con lo que sobra: si
+     no, el alto del destacado se repartía entre los tres breves y quedaban
+     separados por huecos de 150px. */
+  grid-template-rows: repeat(3, auto) 1fr;
+  gap: 14px 20px; align-items: start;
+}
+.aviso-inicio {
+  position: relative;
+  display: flex; gap: 14px; align-items: center;
+  padding: 12px;
+  background: var(--blanco); border-radius: 14px; box-shadow: var(--sombra);
+}
+/* El formato de portada es 2:1, y la pieza se recorta al centro: así lo fija
+   el documento de cambios. Las nuevas se piden en 1600 × 800 con lo
+   importante dentro del 80 % central; las dos 16:9 pierden un 11 %. */
+.aviso-inicio__foto {
+  width: 152px; height: auto; aspect-ratio: 2 / 1; flex: none;
+  object-fit: cover; object-position: center; border-radius: 10px; display: block;
+}
+.aviso-inicio__cuerpo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.aviso-inicio__etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.aviso-inicio__etiquetas:empty { display: none; }
+/* Versalitas: lo pide el documento para la fecha de un aviso. Es la tercera
+   excepción a que las mayúsculas sostenidas sean solo del antetítulo, con
+   la etiqueta de estado y por el mismo motivo. */
+.aviso-inicio__fecha {
+  font: 700 13px/1.4 var(--fuente); color: var(--azul-medio);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.aviso-inicio__titulo { font: 700 16px/1.3 var(--fuente); color: var(--azul); }
+.aviso-inicio__enlace { color: inherit; text-decoration: none; }
+/* La tarjeta entera se pincha sin anidar enlaces: el ::after del título la
+   cubre. Lo que va dentro y también se pincha se levanta por encima. */
+.aviso-inicio__enlace::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.aviso-inicio__dato { font: 400 15px/1.45 var(--fuente); color: var(--texto); }
+.aviso-inicio__dato strong { color: var(--azul); font-weight: 700; }
+.aviso-inicio__texto, .aviso-inicio__acciones { display: none; }
+
+.aviso-inicio--destacado {
+  grid-column: 1; grid-row: 1 / -1; align-self: stretch;
+  flex-direction: column; align-items: stretch; gap: 0;
+  padding: 0; overflow: hidden; border-radius: 16px;
+}
+.aviso-inicio--destacado .aviso-inicio__foto { width: 100%; border-radius: 0; }
+.aviso-inicio--destacado .aviso-inicio__cuerpo { flex: 1; gap: 8px; padding: 22px 24px 24px; }
+.aviso-inicio--destacado .aviso-inicio__titulo { font-size: 24px; line-height: 1.25; }
+.aviso-inicio--destacado .aviso-inicio__dato { font-size: 16px; }
+.aviso-inicio--destacado .aviso-inicio__texto { display: block; font: 400 16px/1.6 var(--fuente); color: var(--texto); max-width: 36em; }
+.aviso-inicio--destacado .aviso-inicio__acciones {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 10px;
+}
+.aviso-inicio__acciones .boton { position: relative; z-index: 1; }
+
+/* La etiqueta de HOY va en oro, con la tinta del sitio encima (8,00). */
+.estado--hoy { color: var(--azul); background: var(--oro); }
+
+/* --- 3. Este mes en la parroquia ----------------------------------------- */
+.este-mes {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 28px 36px; align-items: start;
+  background: var(--celeste-claro); border-radius: 18px; padding: 36px;
+}
+.este-mes__texto .antetitulo { margin-bottom: 10px; }
+.este-mes__bajada { margin: 0 0 22px; font: 400 16px/1.6 var(--fuente); color: var(--texto); }
+.este-mes__boton { margin: 0; }
+/* Nace vacío: lo rellena sitio.js desde calendario.html. Sin hijos no ocupa
+   nada, así que si la lectura falla no queda ningún hueco. */
+.proximas { display: grid; gap: 12px; }
+.proxima {
+  display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center;
+  gap: 10px 18px;
+  padding: 14px 18px;
+  background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+}
+/* La fecha como la hoja de un calendario: día, número y mes. */
+.proxima__fecha {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 6px 0; border-radius: 10px;
+  background: var(--celeste-muy-claro); border: 1px solid var(--borde);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.proxima__dia-semana, .proxima__mes { font: 700 12px/1.2 var(--fuente); color: var(--azul-medio); text-transform: uppercase; }
+.proxima__numero { font: 700 26px/1.1 var(--fuente); color: var(--azul); }
+/* Lo de hoy, en oro. Todo el bloque pasa a --azul: el azul medio sobre el
+   oro se queda en 3,0. */
+.proxima--hoy .proxima__fecha { background: var(--oro); border-color: var(--oro); }
+.proxima--hoy .proxima__dia-semana, .proxima--hoy .proxima__mes { color: var(--azul); }
+.proxima__titulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); }
+.proxima__titulo .estado { margin-left: 6px; vertical-align: 2px; font-size: 12px; }
+.proxima__dato { font: 400 15px/1.45 var(--fuente); color: var(--texto); margin-top: 3px; }
+.proxima__acciones { display: flex; gap: 0 18px; white-space: nowrap; }
+.proxima__accion {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font: 700 15px/1.3 var(--fuente); color: var(--azul-medio);
+  background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none;
+}
+.proxima__accion:hover { color: var(--azul); text-decoration: underline; }
+
+/* --- 4. Nuestra comunidad ------------------------------------------------- */
+.comunidad-inicio {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  margin-top: 72px; background: var(--blanco);
+}
+.comunidad-inicio__foto { position: relative; min-height: 440px; }
+.comunidad-inicio__foto img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; display: block;
+}
+/* El borde derecho de la foto se funde en diagonal con el blanco del texto:
+   sin corte duro entre una cosa y otra. */
+.comunidad-inicio__foto::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(285deg,
+    var(--blanco) 0%,
+    rgba(255, 255, 255, .90) 14%,
+    rgba(255, 255, 255, .40) 30%,
+    rgba(255, 255, 255, 0) 46%);
+}
+.comunidad-inicio__texto {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: 56px var(--canaleta) 56px 48px;
+}
+.comunidad-inicio__texto .antetitulo { margin-bottom: 10px; }
+.comunidad-inicio__texto .titulo-grande { margin-bottom: 14px; }
+.comunidad-inicio__bajada { font: 400 16px/1.6 var(--fuente); color: var(--texto); max-width: 30em; margin-bottom: 22px; }
+.comunidad-inicio__texto > p:last-child { margin: 0; }
+
+/* Píldoras de acceso por interés: alto mínimo táctil de 44px. */
+.pildoras { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.pildora {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 8px 18px; border: 1.5px solid var(--borde-campo); border-radius: 999px;
+  font: 600 15px/1.3 var(--fuente); color: var(--azul); text-decoration: none;
+}
+.pildora:hover, .pildora:focus-visible { border-color: var(--celeste); background: var(--celeste-muy-claro); }
+
+/* --- 9. Nuestra Patrona --------------------------------------------------- */
+.banda-patrona .antetitulo { margin-bottom: 12px; }
+.banda-patrona h2 { text-wrap: balance; }
+.banda-patrona p.distintivo {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0 0 24px; padding: 10px 16px;
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
+  font: 400 15px/1.4 var(--fuente); color: var(--azul);
+}
+/* La estrella de ocho puntas de la barra superior, en el mismo oro. */
+.distintivo__estrella {
+  width: 18px; height: 18px; flex: none; background: var(--oro);
+  clip-path: polygon(50% 0%, 59% 37%, 100% 50%, 59% 63%, 50% 100%, 41% 63%, 0% 50%, 41% 37%);
+}
+.banda-patrona__botones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* --- 10. Dónde celebramos y 1% ------------------------------------------- */
+.cierre-inicio {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px; align-items: stretch;
+}
+.donde { background: var(--blanco); border-radius: 16px; box-shadow: var(--sombra); padding: 26px 28px 14px; }
+.donde .cabeza-seccion { margin-bottom: 14px; }
+.donde__titulo { font: 300 26px/1.2 var(--display); color: var(--azul); }
+.donde__titulo strong { font-weight: 600; }
+.donde__lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.lugar {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center;
+  padding: 12px 0; border-top: 1px solid var(--borde);
+  color: var(--texto); text-decoration: none;
+}
+.lugar__nombre { grid-column: 1; font: 700 15px/1.35 var(--fuente); color: var(--azul); }
+.lugar__direccion { grid-column: 1; font: 400 15px/1.4 var(--fuente); }
+.lugar__misa { grid-column: 2; grid-row: 1 / span 2; font: 700 15px/1.3 var(--fuente); color: var(--azul); white-space: nowrap; }
+.lugar:hover .lugar__nombre { text-decoration: underline; text-decoration-color: var(--celeste); text-underline-offset: 3px; }
+
+/* La caja del 1% lleva la identidad de su campaña, no la del sitio: el papel,
+   la franja amarilla y el sello son los de la pieza oficial. */
+.caja-uno {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--uno-papel); border: 1px solid var(--uno-borde); border-radius: 16px;
+}
+.caja-uno__franja {
+  position: relative; margin-top: 26px; min-height: 92px;
+  display: flex; align-items: center;
+  padding: 12px 20px 12px 150px;
+  background: var(--uno-amarillo);
+}
+.caja-uno__sello {
+  position: absolute; left: 14px; top: -24px; width: 128px; height: 128px;
+  filter: drop-shadow(0 4px 8px rgba(80, 60, 0, .18));
+}
+.caja-uno__titulo { font: italic 600 21px/1.2 var(--fuente); color: var(--uno-tinta); }
+.caja-uno__cuerpo { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 34px 26px 26px; }
+.caja-uno__cuerpo p { font: 400 16px/1.55 var(--fuente); color: var(--uno-tinta-suave); }
+.caja-uno__acciones { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 8px; }
+.caja-uno__boton {
+  display: block; text-align: center; text-decoration: none;
+  padding: 14px 20px; border-radius: var(--radio); border: 1.5px solid var(--uno-rojo);
+  background: var(--uno-rojo); color: var(--blanco); font: 700 15px/1.4 var(--fuente);
+}
+.caja-uno__boton:hover { filter: brightness(.92); }
+.caja-uno__boton--claro { background: var(--uno-boton-claro); color: var(--uno-tinta); border-color: var(--uno-oro); }
+.caja-uno__boton--claro:hover { filter: none; background: var(--blanco); }
+
+/* --- 11. Barra de Secretaría ---------------------------------------------- */
+.secretaria-inicio { padding-top: 20px; padding-bottom: 64px; }
+.secretaria {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px 48px;
+  padding: 26px 32px;
+  background: var(--blanco); border-radius: 18px; box-shadow: var(--sombra);
+}
+.secretaria__titulo { flex: 1 1 220px; font: 300 26px/1.2 var(--display); color: var(--azul); }
+.secretaria__titulo strong { font-weight: 600; }
+.secretaria__dato { font: 400 15px/1.5 var(--fuente); color: var(--texto); }
+.secretaria__dato strong { color: var(--azul); font-weight: 700; }
+/* Los enlaces crecen hasta 44px de alto con relleno y no con min-height,
+   igual que en el pie: así el correo puede partirse por su <wbr>. */
+.secretaria__dato a { display: inline-block; padding: 11px 0; margin: -11px 0; font-weight: 700; color: var(--azul-medio); }
+
+/* --- El gesto de siempre: sube un poco y la sombra se abre ---------------- */
+.caja-inicio, .aviso-inicio, .proxima {
+  transition: transform .3s var(--curva), box-shadow .3s var(--curva);
+}
+.caja-inicio:hover, .caja-inicio:focus-visible,
+.aviso-inicio:hover, .aviso-inicio:focus-within,
+.proxima:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra-alta);
+}
+.caja-inicio__flecha { transition: transform .3s var(--curva); }
+.caja-inicio:hover .caja-inicio__flecha { transform: translateX(3px); }
+.aviso-inicio--destacado .aviso-inicio__foto { transition: transform .5s var(--curva); }
+.aviso-inicio--destacado:hover .aviso-inicio__foto { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) {
+  .caja-inicio, .aviso-inicio, .proxima, .caja-inicio__flecha, .aviso-inicio__foto { transition: none; }
+  .caja-inicio:hover, .aviso-inicio:hover, .aviso-inicio:focus-within, .proxima:hover,
+  .caja-inicio:hover .caja-inicio__flecha, .aviso-inicio--destacado:hover .aviso-inicio__foto { transform: none; }
+}
+
+/* --- Quiebres ------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .cierre-inicio { grid-template-columns: 1fr; }
+}
+@media (max-width: 960px) {
+  /* Hasta 960px la foto va ARRIBA y el texto debajo, sobre el papel. El
+     texto atado al 42 % del ancho ya no cabe —a 768 la hora se partía en
+     «19:00 / hrs.»— y ensancharlo lo saca del tramo denso del velo: medido,
+     el horario caía a 3,8 y el texto de la Patrona a 2,7. La foto se funde hacia abajo con un degradado vertical. Los
+     fondos llevan su versión chica, que pesa un tercio. */
+  .hero, .banda-patrona { display: block; min-height: 0; background: none;
+    padding: 0 var(--canaleta) 8px; }
+  .hero::before, .banda-patrona::before {
+    content: ""; display: block; height: clamp(240px, 40vw, 380px);
+    margin: 0 calc(-1 * var(--canaleta));
+    background:
+      linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
+      url("../img/portada-parroquia.jpg") 38% 45% / cover no-repeat;
+  }
+  .banda-patrona { padding-top: 0; padding-bottom: 8px; }
+  .banda-patrona::before {
+    background:
+      linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
+      url("../img/banda-gruta.jpg") center 40% / cover no-repeat;
+  }
+  .hero__contenido, .banda-patrona__contenido { max-width: 36em; margin-top: -8px; }
+  .cajas-inicio { margin-top: 24px; }
+}
+@media (max-width: 960px) {
+  .avisos-inicio__rejilla { grid-template-columns: 1fr; grid-template-rows: none; }
+  .aviso-inicio--destacado { grid-row: auto; }
+  .este-mes { grid-template-columns: 1fr; }
+  .comunidad-inicio { grid-template-columns: 1fr; }
+  .comunidad-inicio__foto { min-height: 300px; }
+  .comunidad-inicio__foto::after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, .9) 88%, var(--blanco) 100%);
+  }
+  .comunidad-inicio__texto { padding: 28px var(--canaleta) 48px; }
+}
+@media (max-width: 860px) {
+  .cajas-inicio { gap: 10px; }
+  .caja-inicio { padding: 16px; gap: 12px; }
+  .caja-inicio__apoyo { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  .inicio-seccion { padding-top: 48px; }
+  /* En el teléfono, las versiones chicas de las dos fotos: pesan un tercio. */
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
+      url("../img/portada-parroquia-movil.jpg") 38% 45% / cover no-repeat;
+  }
+  .banda-patrona::before {
+    background:
+      linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
+      url("../img/banda-gruta-movil.jpg") center 40% / cover no-repeat;
+  }
+  /* Tres columnas compactas: el ícono arriba, el nombre abajo, sin línea de
+     apoyo ni flecha. 88px de alto, sobre los 44 táctiles. */
+  .cajas-inicio { margin-top: 20px; gap: 8px; }
+  .caja-inicio {
+    flex-direction: column; justify-content: center; gap: 8px;
+    min-height: 88px; padding: 14px 4px 12px; text-align: center;
+  }
+  .caja-inicio__icono { width: 40px; height: 40px; border-radius: 10px; }
+  .caja-inicio__icono i { font-size: 24px; }
+  .caja-inicio__titulo { font-size: 14px; line-height: 1.2; }
+  .caja-inicio__apoyo, .caja-inicio__flecha { display: none; }
+
+  .aviso-inicio--destacado .aviso-inicio__titulo { font-size: 21px; }
+  .aviso-inicio--destacado .aviso-inicio__cuerpo { padding: 18px 18px 20px; }
+  .aviso-inicio--destacado .aviso-inicio__acciones .boton { flex: 1 1 auto; }
+
+  .este-mes { padding: 26px 18px; border-radius: 16px; }
+  .proxima { grid-template-columns: 54px minmax(0, 1fr); padding: 12px 14px; gap: 4px 14px; }
+  .proxima__fecha { grid-row: 1 / span 2; align-self: start; }
+  .proxima__acciones { grid-column: 2; }
+
+  .comunidad-inicio { margin-top: 56px; }
+  .comunidad-inicio__foto { min-height: 220px; }
+
+  .banda-patrona p.distintivo { margin-bottom: 20px; }
+  .banda-patrona__botones .boton { width: 100%; }
+
+  .donde { padding: 22px 18px 10px; }
+  .donde__lista { grid-template-columns: 1fr; }
+  .caja-uno__franja { padding-left: 132px; }
+  .caja-uno__sello { width: 112px; height: 112px; top: -16px; left: 12px; }
+  .caja-uno__titulo { font-size: 19px; }
+
+  .secretaria { flex-direction: column; align-items: flex-start; gap: 14px; padding: 22px 20px; }
+  .secretaria__titulo { flex: none; }
+  /* Cada enlace en su propia fila de 44px: con el margen negativo del
+     escritorio el teléfono y el correo se pisaban el área táctil. */
+  .secretaria__dato a + br { display: none; }
+  .secretaria__dato a { display: block; margin: 0; padding: 10px 0; }
+  .proxima__titulo .estado { display: table; margin: 4px 0 0; }
+  .secretaria-inicio { padding-bottom: 48px; }
+}
+@media (max-width: 460px) {
+  .aviso-inicio__foto { width: 112px; }
+  .aviso-inicio--destacado .aviso-inicio__foto { width: 100%; }
+}

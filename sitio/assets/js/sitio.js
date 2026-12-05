@@ -295,7 +295,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var piezas = document.querySelectorAll(
-      ".acceso, .aviso-tarjeta, .ficha, .templo, .sacerdote, .lista-pastorales, .paso, .capilla, .banda-comunidad"
+      ".aviso-inicio, .ficha, .templo, .sacerdote, .lista-pastorales, .paso, .capilla, .comunidad-inicio"
     );
     if (!piezas.length) return;
     var obs = new IntersectionObserver(function (entradas) {
@@ -1185,6 +1185,14 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     }, { passive: true });
   }
 
+  /* ------------------------------------------------------------------------
+     «Este mes en la parroquia», en la portada
+     Las tres próximas entradas de la parroquia y, si en lo que queda del mes
+     no hay tres, se completan con fiestas litúrgicas. Una celebración que se
+     repite —los Aguinaldos— sale una sola vez, con las fechas siguientes al
+     final: «también sáb 12 y 19». Lo de hoy lleva la fecha en oro, y nunca
+     sale una ficha pasada: se usa la misma regla de la barra, sigueEnPie().
+     ------------------------------------------------------------------------ */
   function iniciarProximas() {
     var caja = document.querySelector(".proximas[data-origen]");
     var pastilla = document.querySelector(".flotante");
@@ -1204,51 +1212,107 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     if (!pedido) return;
 
     pedido.then(function (lista) {
-      /* La misma regla de «ya pasó» que la barra, a la hora y no al día: si
-         no, a las 09:30 la barra ya anunciaba la Inmaculada mientras este
-         bloque, en la misma pantalla, seguía con el Aguinaldo de las 07:00. */
       var ahora = ahoraChile();
-      var actos = lista
-        .filter(function (e) { return sigueEnPie(e, ahora); })
-        .map(function (e) {
-          var t = e.fecha.split("-");
-          return { fecha: new Date(+t[0], +t[1] - 1, +t[2]), hora: e.horaTexto,
-                   titulo: e.titulo, lugar: e.lugar };
-        });
-      if (!actos.length) return;
-      if (caja) pintarTarjetas(caja, actos);
-      if (pastilla) encenderPastilla(pastilla, actos[0]);
+      var vivas = lista.filter(function (e) { return sigueEnPie(e, ahora); });
+      if (!vivas.length) return;
+      if (caja) pintarTarjetas(caja, elegirProximas(vivas, ahora), ahora);
+      if (pastilla) encenderPastilla(pastilla, { fecha: fechaDe(vivas[0].fecha), titulo: vivas[0].titulo });
     }, function () { /* se queda el título y el botón */ });
   }
 
-  function pintarTarjetas(caja, actos) {
+  function fechaDe(f) {
+    var t = f.split("-");
+    return new Date(+t[0], +t[1] - 1, +t[2]);
+  }
+
+  function elegirProximas(vivas, ahora) {
+    var grupos = [], porTitulo = {};
+    vivas.forEach(function (e) {
+      if (e.tipo !== "parroquia") return;
+      var g = porTitulo[e.titulo];
+      if (g) { g.tambien.push(e); return; }
+      g = { e: e, tambien: [] };
+      porTitulo[e.titulo] = g;
+      grupos.push(g);
+    });
+    grupos = grupos.slice(0, 3);
+    if (grupos.length < 3) {
+      var mes = ahora.fecha.slice(0, 7);
+      vivas.forEach(function (e) {
+        if (grupos.length < 3 && e.tipo === "liturgia" && e.fecha.slice(0, 7) === mes) {
+          grupos.push({ e: e, tambien: [] });
+        }
+      });
+      grupos.sort(function (a, b) { return a.e.fecha < b.e.fecha ? -1 : a.e.fecha > b.e.fecha ? 1 : 0; });
+    }
+    return grupos;
+  }
+
+  var DIAS_BREVES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
+
+  /* «sáb 12 y 19» si todas caen el mismo día de la semana; si no,
+     «sáb 12 y dom 13». */
+  function tambienTexto(entradas) {
+    var dias = entradas.map(function (e) { var d = fechaDe(e.fecha); return { s: DIAS_BREVES[(d.getDay() + 6) % 7], n: d.getDate() }; });
+    var mismo = dias.every(function (d) { return d.s === dias[0].s; });
+    var partes = dias.map(function (d, i) { return (mismo && i > 0) ? String(d.n) : d.s + " " + d.n; });
+    return partes.length > 1 ? partes.slice(0, -1).join(", ") + " y " + partes[partes.length - 1] : partes[0];
+  }
+
+  /* «hora · lugar». Con varios templos, el tramo de horas y la de la
+     parroquia: «18:00 a 21:00 hrs. según templo · Parroquia 21:00». El
+     detalle por templo está en el calendario. */
+  function datoDe(e) {
+    var partes = [];
+    if (e.nota) partes.push(e.nota.replace(/\.$/, ""));
+    if (e.templos.length) {
+      var horas = e.templos.map(function (t) { return t.hora; }).filter(Boolean).sort();
+      if (horas.length) {
+        partes.push(horas[0] === horas[horas.length - 1] ? horas[0] + " hrs."
+          : horas[0] + " a " + horas[horas.length - 1] + " hrs. según templo");
+      }
+      var parroquia = e.templos.filter(function (t) { return t.hora && /parroquia/i.test(t.lugar); })[0];
+      if (parroquia) partes.push("Parroquia " + parroquia.hora);
+    } else {
+      if (e.horaTexto) partes.push(e.horaTexto);
+      if (e.lugar) partes.push(e.lugar);
+    }
+    return partes.join(" · ");
+  }
+
+  function pintarTarjetas(caja, grupos, ahora) {
     var html = "";
-    actos.slice(0, 3).forEach(function (a) {
-      var dia = DIAS_LARGOS[(a.fecha.getDay() + 6) % 7];
-      // La fecha va en bloque vertical, como la hoja de un calendario: ocupa
-      // mucho menos que escrita «Domingo 6 de diciembre» y se lee de un golpe.
-      html += '<article class="proxima">' +
-        '<p class="proxima__fecha"><span class="proxima__dia-semana">' +
-          escapar(dia.slice(0, 3)) + '</span>' +
-          '<span class="proxima__numero">' + a.fecha.getDate() + '</span>' +
-          '<span class="proxima__mes">' + MESES_BREVES[a.fecha.getMonth()] + '</span></p>' +
+    grupos.forEach(function (g) {
+      var e = g.e, d = fechaDe(e.fecha), hoy = e.fecha === ahora.fecha;
+      var dia = DIAS_BREVES[(d.getDay() + 6) % 7];
+      var rotulo = ROTULO_ESTADO[e.estado];
+      var dato = datoDe(e);
+      if (g.tambien.length) dato += (dato ? " · " : "") + "también " + tambienTexto(g.tambien);
+      var url = "calendario.html#" + e.id;
+      var cuando = dia + " " + d.getDate() + " " + MESES_BREVES[d.getMonth()] +
+                   (e.hora ? " · " + e.hora + " hrs." : "");
+      html += '<article class="proxima' + (hoy ? " proxima--hoy" : "") + '">' +
+        '<p class="proxima__fecha">' + (hoy ? '<span class="solo-lectores">Hoy, </span>' : "") +
+          '<span class="proxima__dia-semana">' + dia + "</span>" +
+          '<span class="proxima__numero">' + d.getDate() + "</span>" +
+          '<span class="proxima__mes">' + MESES_BREVES[d.getMonth()] + "</span></p>" +
         '<div class="proxima__cuerpo">' +
-          '<h3 class="proxima__titulo">' + escapar(a.titulo) + "</h3>" +
-          (a.hora || a.lugar
-            ? '<p class="proxima__dato">' +
-              (a.hora ? escapar(a.hora) : "") +
-              (a.hora && a.lugar ? " · " : "") +
-              (a.lugar ? escapar(a.lugar) : "") + "</p>"
-            : "") +
-        "</div></article>";
+          '<h3 class="proxima__titulo">' + escapar(e.titulo) +
+            (rotulo ? ' <span class="estado estado--' + e.estado + '">' + rotulo + "</span>" : "") + "</h3>" +
+          (dato ? '<p class="proxima__dato">' + escapar(dato) + "</p>" : "") +
+        "</div>" +
+        '<p class="proxima__acciones">' +
+          '<a class="proxima__accion" href="' + escapar(url) + '">Ver detalle</a>' +
+          '<button class="proxima__accion" type="button" data-compartir="' + escapar(url) +
+            '" data-titulo="' + escapar(e.titulo) + '" data-texto="' + escapar(cuando) + '" hidden>Compartir</button>' +
+        "</p></article>";
     });
     caja.innerHTML = html;
-    caja.classList.add("proximas--con-datos");
+    activarCompartir(caja);
   }
 
   /* Escribe en la píldora la actividad más próxima y la enciende. */
   function encenderPastilla(pastilla, acto) {
-    var DIAS_BREVES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
     pastilla.querySelector(".flotante__dato").textContent =
       DIAS_BREVES[(acto.fecha.getDay() + 6) % 7] + " " + acto.fecha.getDate() + " " +
       MESES_BREVES[acto.fecha.getMonth()] + " · " + acto.titulo;
@@ -1286,19 +1350,165 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
 
   /* ------------------------------------------------------------------------ */
   /* ------------------------------------------------------------------------
-     9. La fecha de hoy en la franja del Evangelio
-     Un solo dato, del reloj del visitante: así la franja dice «hoy» de
-     verdad sin que nadie tenga que mantenerla. Si el JavaScript no corre, el
-     elemento se queda vacío y la franja sigue teniendo su título y su
-     botón, que es lo que de verdad hace falta.
+     10. Avisos de la portada: uno destacado y tres breves
+     El destacado es el aviso vigente con la fecha más próxima; si dos caen
+     el mismo día, gana el que tiene estado de horario. Las fechas y el
+     estado salen del calendario —data-registro lleva los id de sus
+     entradas—, así que un aviso no puede decir una cosa y el calendario
+     otra. Una campaña que no está en el calendario lleva data-hasta.
+     Lo que ya pasó se retira solo; caben cuatro. Sin JavaScript, o si la
+     lectura falla, se queda el orden del HTML, con el primero destacado.
+     ------------------------------------------------------------------------ */
+  function iniciarAvisosInicio() {
+    var rejilla = document.querySelector(".avisos-inicio__rejilla");
+    if (!rejilla) return;
+    activarCompartir(rejilla);
+    var pedido = leerRegistro();
+    if (!pedido) return;
+    var avisos = Array.prototype.slice.call(rejilla.querySelectorAll(".aviso-inicio"));
+
+    pedido.then(function (lista) {
+      var ahora = ahoraChile(), porId = {};
+      lista.forEach(function (e) { porId[e.id] = e; });
+      var vigentes = [];
+      avisos.forEach(function (art, orden) {
+        var ids = (art.getAttribute("data-registro") || "").split(/\s+/).filter(Boolean);
+        var hasta = art.getAttribute("data-hasta") || "";
+        var proxima = null, fecha;
+        if (ids.length) {
+          /* Un id que ya no está en el calendario es de un mes que se fue.
+             registro.py avisa si alguno está mal escrito. */
+          var vivas = ids.map(function (id) { return porId[id]; })
+            .filter(function (e) { return e && sigueEnPie(e, ahora); })
+            .sort(function (a, b) { return (a.fecha + (a.hora || "99:99")) < (b.fecha + (b.hora || "99:99")) ? -1 : 1; });
+          if (!vivas.length) { art.parentNode.removeChild(art); return; }
+          proxima = vivas[0];
+          fecha = proxima.fecha;
+        } else if (hasta) {
+          if (hasta < ahora.fecha) { art.parentNode.removeChild(art); return; }
+          fecha = hasta;
+        } else {
+          fecha = "9999-12-31";
+        }
+        vigentes.push({ art: art, proxima: proxima, fecha: fecha, orden: orden });
+      });
+
+      if (!vigentes.length) {
+        /* Sin avisos vigentes la sección no deja plantillas a la vista. */
+        var seccion = rejilla.closest("section");
+        if (seccion) seccion.hidden = true;
+        return;
+      }
+      function conEstado(v) { return v.proxima && v.proxima.estado ? 1 : 0; }
+      function hora(v) { return v.proxima && v.proxima.hora || "99:99"; }
+      vigentes.sort(function (a, b) {
+        if (a.fecha !== b.fecha) return a.fecha < b.fecha ? -1 : 1;
+        if (conEstado(a) !== conEstado(b)) return conEstado(b) - conEstado(a);
+        if (hora(a) !== hora(b)) return hora(a) < hora(b) ? -1 : 1;
+        return a.orden - b.orden;
+      });
+      vigentes.forEach(function (v, i) {
+        if (i >= 4) { v.art.parentNode.removeChild(v.art); return; }
+        v.art.classList.toggle("aviso-inicio--destacado", i === 0);
+        rejilla.appendChild(v.art);
+        var etiquetas = v.art.querySelector(".aviso-inicio__etiquetas");
+        if (!etiquetas || !v.proxima) return;
+        var html = "";
+        if (v.proxima.fecha === ahora.fecha) html += '<span class="estado estado--hoy">Hoy</span>';
+        var rotulo = ROTULO_ESTADO[v.proxima.estado];
+        if (rotulo) html += '<span class="estado estado--' + v.proxima.estado + '">' + rotulo + "</span>";
+        etiquetas.innerHTML = html;
+      });
+    }, function () { /* se queda el orden del HTML */ });
+  }
+
+  /* ------------------------------------------------------------------------
+     11. Compartir
+     La función de compartir del teléfono (Web Share API) con el enlace, el
+     título y la fecha. Si el navegador no la tiene, copia el enlace y lo
+     dice: «Enlace copiado». El botón nace con hidden y solo se enseña aquí,
+     así que sin JavaScript no queda un botón que no hace nada.
+     ------------------------------------------------------------------------ */
+  function activarCompartir(raiz) {
+    Array.prototype.forEach.call(raiz.querySelectorAll("[data-compartir]"), function (b) {
+      b.hidden = false;
+      if (b.getAttribute("data-listo")) return;
+      b.setAttribute("data-listo", "1");
+      b.addEventListener("click", function () { compartir(b); });
+    });
+  }
+
+  function compartir(b) {
+    var url = new URL(b.getAttribute("data-compartir"), location.href).href;
+    var tarjeta = b.closest("article");
+    function de(sel) {
+      var el = tarjeta && tarjeta.querySelector(sel);
+      return el ? el.textContent.replace(/\s+/g, " ").trim() : "";
+    }
+    var titulo = b.getAttribute("data-titulo") || de(".aviso-inicio__titulo") || document.title;
+    var texto = b.getAttribute("data-texto") ||
+      [de(".aviso-inicio__fecha"), de(".aviso-inicio__dato")].filter(Boolean).join(" · ");
+    if (navigator.share) {
+      navigator.share({ title: titulo, text: texto ? titulo + " · " + texto : titulo, url: url })
+        .catch(function () { /* el visitante cerró el panel */ });
+      return;
+    }
+    copiarEnlace(url).then(function () {
+      anunciar(b, "Enlace copiado");
+    }, function () {
+      // Último recurso. Hay navegadores incrustados que no tienen prompt()
+      // y lanzan un error: ahí no queda nada más que hacer en silencio.
+      try { window.prompt("Copia este enlace:", url); } catch (e) { /* nada */ }
+    });
+  }
+
+  function copiarEnlace(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(url);
+    return new Promise(function (bien, mal) {
+      var t = document.createElement("textarea");
+      t.value = url;
+      t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t);
+      t.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(t);
+      if (ok) { bien(); } else { mal(); }
+    });
+  }
+
+  /* El botón dice «Enlace copiado» un momento y vuelve; el lector de
+     pantalla lo oye por una región viva, que es una sola para toda la
+     página. */
+  var regionViva = null;
+  function anunciar(b, texto) {
+    if (!regionViva) {
+      regionViva = document.createElement("p");
+      regionViva.className = "solo-lectores";
+      regionViva.setAttribute("aria-live", "polite");
+      document.body.appendChild(regionViva);
+    }
+    regionViva.textContent = "";
+    setTimeout(function () { regionViva.textContent = texto; }, 50);
+    if (!b.getAttribute("data-rotulo")) b.setAttribute("data-rotulo", b.textContent);
+    b.textContent = texto;
+    clearTimeout(b._vuelta);
+    b._vuelta = setTimeout(function () { b.textContent = b.getAttribute("data-rotulo"); }, 2500);
+  }
+
+  /* ------------------------------------------------------------------------
+     9. La fecha de hoy en la caja del Evangelio
+     Con la hora de La Serena, no la del visitante. Si el JavaScript no corre
+     se queda «Lecturas de hoy», que también es verdad.
      ------------------------------------------------------------------------ */
   function iniciarFechaHoy() {
     var caja = document.querySelector("[data-fecha-hoy]");
     if (!caja) return;
-    var d = new Date();
+    var d = fechaDe(ahoraChile().fecha);
     var dia = DIAS_LARGOS[(d.getDay() + 6) % 7];
     caja.textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + " " +
-      d.getDate() + " de " + MESES[d.getMonth()] + " de " + d.getFullYear();
+      d.getDate() + " de " + MESES[d.getMonth()];
   }
 
   function iniciar() {
@@ -1314,6 +1524,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     iniciarCalendario();
     iniciarFranja();
     iniciarProximas();
+    iniciarAvisosInicio();
     iniciarFechaHoy();
   }
 

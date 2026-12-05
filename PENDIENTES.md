@@ -86,3 +86,9 @@ Los cambios de horario ya publicados —los tres Aguinaldos y la suspensión del
 26— no llevan `data-validado`, la fecha en que Secretaría los confirmó. No es un
 hueco que se vea: es el dato del que saldrá el «actualizado el…» de la página
 Horarios en la fase 3. `python3 herramientas/registro.py` los lista.
+
+### Fuera de la cuenta: el programa de la fiesta patronal
+
+La banda de la Patrona en la portada tiene un botón «Programa de la fiesta»
+comentado en `index.html`. Se enciende cuando la parroquia publique el programa
+del 11 de febrero: se descomenta y se le cambia el `href` al aviso que lo traiga.
