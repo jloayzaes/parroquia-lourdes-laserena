@@ -2297,10 +2297,12 @@ var COPIA_AL_SOLICITANTE = false;
   var DETALLE_DEBAJO = "(max-width: 760px)";
   var ventanaAviso = null;
   function enVentana() { return !(window.matchMedia && window.matchMedia(DETALLE_DEBAJO).matches); }
-  function montarVentanaAviso() {
-    if (ventanaAviso) return ventanaAviso;
+  /* Una ventana grande vacía, la misma pieza que la del reglamento: la
+     usan el detalle de los avisos y los cambios de horario de Horarios.
+     Quien la abre deja en `cerrarActual` cómo devolver lo que metió. */
+  function crearVentana(clase) {
     var v = document.createElement("div");
-    v.className = "detalle ventana ventana--aviso";
+    v.className = "detalle ventana " + clase;
     v.setAttribute("role", "dialog");
     v.setAttribute("aria-modal", "true");
     v.innerHTML =
@@ -2310,22 +2312,27 @@ var COPIA_AL_SOLICITANTE = false;
       '<div class="ventana__cuerpo"></div>' +
       "</div>";
     document.body.appendChild(v);
-    ventanaAviso = {
+    var w = {
       raiz: v,
       panel: v.querySelector(".ventana__panel"),
       cuerpo: v.querySelector(".ventana__cuerpo"),
-      cerrarActual: null
+      cerrarActual: null,
+      cerrar: function () { if (w.cerrarActual) w.cerrarActual(); }
     };
-    function cerrar() { if (ventanaAviso.cerrarActual) ventanaAviso.cerrarActual(); }
-    v.querySelector(".detalle__cerrar").addEventListener("click", cerrar);
-    v.addEventListener("click", function (e) { if (e.target === v) cerrar(); });
+    v.querySelector(".detalle__cerrar").addEventListener("click", w.cerrar);
+    v.addEventListener("click", function (e) { if (e.target === v) w.cerrar(); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && v.classList.contains("detalle--abierto")) cerrar();
+      if (e.key === "Escape" && v.classList.contains("detalle--abierto")) w.cerrar();
     });
+    return w;
+  }
+  function montarVentanaAviso() {
+    if (ventanaAviso) return ventanaAviso;
+    ventanaAviso = crearVentana("ventana--aviso");
     if (window.matchMedia) {
       var q = window.matchMedia(DETALLE_DEBAJO);
-      if (q.addEventListener) q.addEventListener("change", cerrar);
-      else if (q.addListener) q.addListener(cerrar);
+      if (q.addEventListener) q.addEventListener("change", ventanaAviso.cerrar);
+      else if (q.addListener) q.addListener(ventanaAviso.cerrar);
     }
     return ventanaAviso;
   }
@@ -2610,7 +2617,16 @@ var COPIA_AL_SOLICITANTE = false;
 
      Sin JavaScript la caja enseña un enlace al calendario, que es donde está
      el dato. Si el registro no llega, se queda así.
+
+     **Si hay cambios, la caja se abre en una ventana** desde el 5 de
+     diciembre de 2026, a pedido de la parroquia: en la página queda una
+     franja dorada, «Cambios de horario en diciembre · Ver cambios», y la
+     caja entera se MUEVE a la ventana al pulsarla y vuelve al cerrar. Si
+     no hay cambios no hay ventana: la caja se queda en la página diciendo
+     que rige el horario habitual, que es una línea. Los enlaces
+     #cambios y #cambio-<id> abren la ventana (`irAlCambio()`).
      ------------------------------------------------------------------------ */
+  var abrirCambios = null;
   function iniciarCambios() {
     var caja = document.getElementById("cambios");
     if (!caja) return;
@@ -2639,9 +2655,54 @@ var COPIA_AL_SOLICITANTE = false;
       var leyenda = caja.querySelector(".cambios__leyenda");
       if (leyenda) leyenda.hidden = !grupos.length;
 
+      if (grupos.length) montarBotonCambios(caja, c);
       irAlCambio();
       window.addEventListener("hashchange", irAlCambio);
     }, function () { /* se queda el enlace al calendario */ });
+  }
+
+  function montarBotonCambios(caja, c) {
+    var boton = document.querySelector(".cambios-boton");
+    if (!boton) return;
+    var n = c.grupos.length;
+    boton.querySelector(".cambios-boton__titulo").textContent = "Cambios de horario en " + c.meses.join(" y ");
+    boton.querySelector(".cambios-boton__resumen").textContent = n === 1
+      ? "Hay un cambio al horario habitual de Misa."
+      : "Hay " + n + " cambios al horario habitual de Misa.";
+    var hoy = c.cambios.some(function (e) { return e.fecha === ahoraChile().fecha; });
+    var etiqueta = boton.querySelector(".cambios-boton__hoy");
+    if (etiqueta) etiqueta.hidden = !hoy;
+    var w = null, ancla = null;
+    function cerrar() {
+      w.raiz.classList.remove("detalle--abierto");
+      w.cerrarActual = null;
+      fondoQuieto(false);
+      ancla.parentNode.insertBefore(caja, ancla);
+      ancla.parentNode.removeChild(ancla);
+      ancla = null;
+      caja.hidden = true;
+      boton.focus();
+    }
+    abrirCambios = function (sinFoco) {
+      if (!w) w = crearVentana("ventana--cambios");
+      if (!ancla) {
+        ancla = document.createComment("cambios");
+        caja.parentNode.insertBefore(ancla, caja);
+        caja.hidden = false;
+        w.cuerpo.appendChild(caja);
+        w.raiz.setAttribute("aria-labelledby", "titulo-cambios");
+        w.cerrarActual = cerrar;
+        w.panel.scrollTop = 0;
+        w.raiz.classList.add("detalle--abierto");
+        fondoQuieto(true);
+      }
+      if (!sinFoco) enfocarPronto(w.raiz.querySelector(".detalle__cerrar"));
+    };
+    boton.addEventListener("click", function () { abrirCambios(); });
+    // Hasta aquí la caja se veía en la página: solo se esconde cuando ya
+    // hay ventana que la enseñe.
+    caja.hidden = true;
+    boton.hidden = false;
   }
 
   /* Lo que cuenta como cambio del mes, para Horarios y para el Calendario:
@@ -2725,9 +2786,11 @@ var COPIA_AL_SOLICITANTE = false;
      a mano, también entre las fechas agrupadas de una misma fila. Si ya
      pasó, se queda en la caja, que dice qué rige ahora. */
   function irAlCambio() {
+    if (location.hash === "#cambios" && abrirCambios) { abrirCambios(); return; }
     var m = /^#cambio-(.+)$/.exec(location.hash);
     if (!m) return;
     var id = decodeURIComponent(m[1]);
+    if (abrirCambios) abrirCambios(true);
     var filas = document.querySelectorAll(".cambio");
     var destino = null;
     Array.prototype.forEach.call(filas, function (f) {
@@ -2737,8 +2800,16 @@ var COPIA_AL_SOLICITANTE = false;
     if (destino) {
       destino.classList.add("cambio--senalado");
       destino.setAttribute("tabindex", "-1");
-      destino.scrollIntoView({ block: "center" });
-      destino.focus({ preventScroll: true });
+      // Dos cuadros, como enfocarPronto(): recién abierta, la ventana
+      // sigue en visibility: hidden y el navegador ignora el foco.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          destino.scrollIntoView({ block: "center" });
+          destino.focus({ preventScroll: true });
+        });
+      });
+    } else if (abrirCambios) {
+      abrirCambios();
     } else {
       document.getElementById("cambios").scrollIntoView({ block: "start" });
     }

@@ -1904,8 +1904,9 @@ a.hablar__acceso .hablar__texto { color: var(--azul-medio); }
    Desde el 5 de diciembre de 2026, con el punto 15 del documento de
    cambios. Una columna de 880px como máximo, un buscador arriba y cada área
    como una caja que se despliega. Dentro, **una línea por grupo**: el
-   nombre, debajo a quién convoca y quién coordina, y a la derecha «Quiero
-   participar», que abre un correo a Secretaría con el grupo en el asunto.
+   nombre y, debajo, a quién convoca y quién coordina. El «Quiero
+   participar» con correo de cada grupo se quitó el 5 de diciembre de
+   2026, a pedido de la parroquia: para sumarse se pasa por Secretaría.
    Sin JavaScript las cinco están abiertas y la cabecera es un título. */
 .pastorales { max-width: 880px; margin: 0 auto; }
 
@@ -1951,15 +1952,6 @@ a.hablar__acceso .hablar__texto { color: var(--azul-medio); }
 .grupo__texto { flex: 1 1 340px; min-width: 0; }
 .grupo__nombre { font: 700 17px/1.35 var(--fuente); color: var(--azul); }
 .grupo__meta { margin-top: 2px; font: 400 15px/1.5 var(--fuente); color: var(--texto-3); }
-/* Subrayado y no solo en azul: con catorce claridades del mismo azul, el
-   color no alcanza a decir que algo se pincha. 44px de alto. */
-.grupo__participar {
-  display: inline-block; padding: 12px 0;
-  font: 700 15px/20px var(--fuente); color: var(--azul-medio); white-space: nowrap;
-  text-decoration: underline; text-decoration-color: var(--celeste);
-  text-underline-offset: 4px; text-decoration-thickness: 1.5px;
-}
-.grupo__participar:hover { color: var(--azul); }
 
 .pastorales__cierre { margin-top: 22px; font: 400 15px/1.6 var(--fuente); color: var(--texto); max-width: 46em; }
 .pastorales__cierre a { display: inline-block; padding: 12px 0; margin: -12px 0; font-weight: 700; color: var(--azul-medio); }
@@ -3670,6 +3662,37 @@ p.distintivo {
   clip-path: polygon(50% 0%, 59% 37%, 100% 50%, 59% 63%, 50% 100%, 41% 63%, 0% 50%, 41% 37%);
 }
 .cambios__titulo { font: 300 32px/1.2 var(--display); color: var(--azul); text-wrap: balance; }
+
+/* El botón que la abre en una ventana, si hay cambios. Es la misma caja
+   dorada en pequeño —filete, fondo y estrella— para que se reconozca al
+   abrirla. Se pincha entero; «Ver cambios» va subrayado porque el color
+   solo no dice que algo se pincha. */
+.cambios-boton {
+  display: flex; align-items: center; gap: 14px 18px;
+  width: 100%; min-height: 76px; padding: 18px 28px;
+  background: var(--oro-fondo);
+  border: 2px solid var(--oro); border-radius: 18px;
+  box-shadow: var(--sombra-oro);
+  font: inherit; color: var(--azul); text-align: left; cursor: pointer;
+  transition: transform .2s var(--curva), box-shadow .2s var(--curva);
+}
+.cambios-boton:hover { transform: translateY(-3px); box-shadow: var(--sombra-oro), var(--sombra); }
+.cambios-boton__textos { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cambios-boton__titulo { font: 300 28px/1.2 var(--display); color: var(--azul); text-wrap: balance; }
+.cambios-boton__resumen { font: 400 16px/1.5 var(--fuente); color: var(--texto); }
+.cambios-boton__ver {
+  flex: none; font: 700 15px/1.2 var(--fuente); color: var(--azul-medio); white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--oro);
+  text-underline-offset: 4px; text-decoration-thickness: 2px;
+}
+.cambios-boton:hover .cambios-boton__ver { color: var(--azul); }
+@media (prefers-reduced-motion: reduce) { .cambios-boton { transition: none; } .cambios-boton:hover { transform: none; } }
+
+/* Dentro de la ventana la caja es el panel: sin filete ni sombra propios,
+   y la cabecera deja sitio a la equis. */
+.ventana--cambios .ventana__panel { padding: 0; max-width: 860px; }
+.ventana--cambios .cambios { border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.ventana--cambios .cambios__cabeza { padding-right: 68px; }
 .cambios__validado { margin-left: auto; font: 600 13px/1.4 var(--fuente); color: var(--texto-3); }
 .cambios__leyenda {
   list-style: none; margin: 12px 0 0; padding: 0;
@@ -3799,6 +3822,12 @@ p.distintivo {
   .cambios__titulo { flex: 1 1 0; min-width: 0; }
   .cambios__estrella { width: 18px; height: 18px; margin-top: 7px; }
   .cambios__validado { margin-left: 0; flex-basis: 100%; }
+  .cambios-boton { flex-wrap: wrap; padding: 16px 20px; border-radius: 14px; }
+  .cambios-boton > .cambios__estrella { align-self: flex-start; margin-top: 6px; }
+  .cambios-boton__textos { flex: 1 1 0; }
+  .cambios-boton__titulo { font-size: 23px; }
+  .cambios-boton__ver { flex-basis: 100%; padding-left: 36px; }
+  .ventana--cambios .cambios__cabeza { padding-right: 56px; }
   .cambio {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "fecha estados" "cuerpo cuerpo";

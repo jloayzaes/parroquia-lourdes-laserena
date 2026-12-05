@@ -785,7 +785,17 @@ el título en 14px, sin apoyo ni flecha. Miden 108px de alto y entre 89 y
 **Se rehízo el 5 de diciembre de 2026 con el punto 5 del documento de
 cambios.** De arriba abajo:
 
-1. **Cambios de horario en {mes}** (`.cambios`). **Destacada en dorado**
+1. **Cambios de horario en {mes}** (`.cambios`). **Se abre en una
+   ventana desde el 5 de diciembre de 2026**, a pedido de la parroquia:
+   en la página queda un botón dorado (`.cambios-boton`) con el título,
+   «Hay N cambios al horario habitual de Misa», la etiqueta «Hoy» si toca
+   y «Ver cambios →», y la caja entera se **mueve** a la ventana grande
+   (`crearVentana()`, la misma pieza del detalle de los avisos) y vuelve
+   al cerrar. **Si no hay cambios, no hay botón**: la caja se queda en la
+   página con su única línea. Sin JavaScript, o si el calendario no se
+   puede leer, la caja se ve como siempre. `#cambios` y
+   `#cambio-<id>` —la barra, el atajo de Avisos— abren la ventana y, el
+   segundo, señalan la fila. **Destacada en dorado**
    desde la versión 12 del documento de cambios (punto 5.1, 5 de
    diciembre de 2026): filete de 2px en `--oro`, sombra `--sombra-oro`, y
    una cabecera en `--oro-fondo` con línea `--oro-linea` que lleva la
@@ -803,15 +813,21 @@ cambios.** De arriba abajo:
    despliega sus siete templos en rejilla. Sin cambios, dice «Este mes no
    hay cambios: rige el horario habitual». **Sin JavaScript enseña un
    enlace al calendario**, porque el dato vive allí.
-2. **Confesiones, Adoración y Secretaría**: las tres cajas de siempre, en
-   sus tres tonos. Reconciliación suma «Más sobre este sacramento» y
-   Secretaría el correo.
-3. **Horario habitual por día** (`.por-dia`), con siete botones
+2. **Horario habitual por día** (`.por-dia`), con siete botones
    `aria-pressed`. Abre en el día de hoy en La Serena. En el teléfono los
    botones van en cuatro columnas con el nombre corto, porque siete en fila
    a 360px no llegan a los 44px.
+3. **Confesiones, Adoración y Secretaría**: las tres cajas de siempre, en
+   sus tres tonos. Reconciliación suma «Más sobre este sacramento» y
+   Secretaría el correo.
 4. **Horario de cada templo**: la rejilla de cajas de siempre, ahora con
    título visible.
+
+**El orden lo fijó la parroquia el 5 de diciembre de 2026**: el botón de
+los cambios, el horario por día justo debajo —es lo que se viene a
+buscar—, después las tres cajas y al final la rejilla por templo. Sin
+JavaScript el horario por día no aparece y las tres cajas quedan
+debajo de la caja de cambios, que es lo que había antes.
 
 **El selector de días no tiene datos propios, y eso es lo importante.** Lee
 las Misas de la rejilla por templo (`data-dias` en cada
@@ -972,8 +988,8 @@ categorías. De arriba abajo:
 3. **Las cinco áreas** (`.area`), en una columna de 880px. La cabecera
    lleva el número de grupos en un círculo, el nombre en Petrona 22, una
    línea de descripción y el signo + o −.
-4. **Una línea de cierre** que explica «Quiero participar», con
-   «Escríbenos» para quien no sabe por dónde empezar.
+4. **Una línea de cierre**: para sumarse a un grupo, Secretaría o el
+   teléfono, que va enlazado.
 
 **Sin JavaScript se ven las cinco abiertas** y la cabecera es un `<h2>`
 quieto; `iniciarPastorales()` mete el botón dentro, con `aria-expanded`, y
@@ -994,10 +1010,11 @@ estaba más arriba, al cerrarse la de abajo subía cientos de píxeles y
 quedaba fuera de la pantalla; se compensa con un `scrollBy`.
 
 **Una línea por grupo**, como pide el documento: el nombre, debajo en gris
-a quién convoca y quién coordina, y a la derecha **«Quiero participar →»**,
-un `mailto:` a Secretaría con el asunto «Quiero participar: <grupo>». El
-contacto pasa siempre por el canal de la parroquia. Funciona sin
-JavaScript, porque el asunto va escrito en el HTML.
+a quién convoca y quién coordina. **No lleva «Quiero participar»**: hasta
+el 5 de diciembre de 2026 cada grupo tenía uno, un `mailto:` a Secretaría
+con el grupo en el asunto, y la parroquia pidió quitar el correo. Para
+sumarse se pasa por Secretaría o se llama, como dice la línea de cierre.
+No reponer el correo por grupo.
 
 **«A quién convoca» solo lo tienen los siete grupos con descripción**, y es
 un resumen de esa descripción, no un dato nuevo: «Padres y padrinos que se
