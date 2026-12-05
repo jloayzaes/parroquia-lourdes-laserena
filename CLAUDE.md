@@ -1207,7 +1207,8 @@ aquí va como `FALTA` y en `PENDIENTES.md`.
 **Un botón abre en una ventana un trozo de la propia página** (`[data-abre]`
 apunta por `id` a un `[class="ventana-fuente"]`). Es para lo que hay que
 poder consultar y no hay que leer de paso. Hoy lo usa una sola cosa, el
-reglamento de la sala velatoria en `servicios.html`.
+reglamento de la sala velatoria en `servicios.html`. (El detalle de los
+avisos usa la misma ventana, con su propio código: ver Avisos.)
 
 **La red de seguridad es la del calendario, al revés.** El contenido está en
 el HTML y **se ve**; solo cuando `iniciarVentanas()` ha podido montar la
@@ -1918,15 +1919,20 @@ frase, y «Ver detalles +») y `.aviso__detalle` (todo lo demás).
   ninguna— y corta ahí, al cargar, al filtrar y al cambiar el ancho. Por
   eso **el cuándo se escribe corto**: «Mar 8 dic · 11:00 hrs. · Templo
   parroquial».
-- **El detalle es una capa** (`prepararDetalle()`): blanca, `inset: 0`
-  sobre la tarjeta, sin cambiarle el tamaño ni mover las vecinas, y con
-  scroll propio si no cabe —la Caja Navideña lo necesita—. Repite arriba
-  el título y la frase entera, con `aria-hidden` porque el lector ya los
-  leyó: el corte es solo visual. Mientras está abierta lo de debajo va
-  `inert`, el foco entra en la capa, y «Ver menos −» o Escape la cierran y
-  devuelven el foco al botón. **En el teléfono no es capa**: se abre
+- **El detalle se abre en una ventana grande** (`prepararDetalle()`,
+  `.ventana--aviso`): la misma pieza que la del reglamento y la del
+  calendario, de 760px, con la pieza arriba entera y debajo el título en
+  24px, la frase completa y todo lo demás. **Hasta el 5 de diciembre de
+  2026 era una capa del tamaño de la tarjeta**, y la parroquia pidió verla
+  en grande: en 420px la Caja Navideña se leía a trozos. El detalle se
+  **mueve** a la ventana y vuelve a su tarjeta al cerrar —un comentario le
+  guarda el sitio—, así que los botones de copiar, agregar y compartir son
+  los mismos. Escape, la equis, «Cerrar» o pinchar fuera la cierran, y el
+  foco vuelve al botón. La copia de la pieza no lleva `.ampliable`: en la
+  ventana ya se ve entera. **En el teléfono no es ventana**: se abre
   debajo, como pide el documento, y la decide la misma consulta del CSS,
-  `(max-width: 760px)`, también si cambia el ancho con una abierta.
+  `(max-width: 760px)`; si cambia el ancho con la ventana abierta, se
+  cierra.
 - **Cuánto falta** (`.aviso__cuenta`, `cuantoFalta()`): «A las 07:00» si
   es hoy, «Mañana», «En 3 días»; una campaña, «Quedan 17 días»; el 1 %,
   «Permanente»; en el archivo, «Terminó el mar 8 dic». Reemplazó al
@@ -1937,7 +1943,7 @@ frase, y «Ver detalles +») y `.aviso__detalle` (todo lo demás).
   «TODO AÑO», la escribe el JavaScript y lleva `aria-hidden`, porque la
   fecha ya está en texto en la tarjeta. No intercepta el clic de la foto.
 - **Solo el aviso de hoy lleva filete dorado de 2px** (`.aviso--hoy`).
-- **Sin JavaScript no hay capa ni alto fijo**: `.aviso--plegable` la pone
+- **Sin JavaScript no hay ventana ni alto fijo**: `.aviso--plegable` la pone
   `prepararDetalle()`, y sin ella la tarjeta enseña todo, una cosa debajo
   de otra, en una rejilla que no estira las tarjetas de una fila.
 

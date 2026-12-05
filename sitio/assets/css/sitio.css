@@ -1028,11 +1028,10 @@ strong, .fuerte { font-weight: 600; }
 
    **Todas miden 420px de alto**, y nada las agranda: el título, el cuándo
    y la frase se cortan en dos líneas, y todo lo demás vive en el detalle,
-   una capa blanca que tapa la tarjeta al pulsar «Ver detalles +». Lo largo
-   —la Caja Navideña con sus tres párrafos, la lista y la cuenta— se
-   desplaza dentro de esa capa. Sin JavaScript no hay capa ni alto fijo: la
-   tarjeta enseña todo, una cosa debajo de otra (`.aviso--plegable` la pone
-   el JavaScript).
+   que «Ver detalles +» abre en una ventana grande (`.ventana--aviso`, más
+   abajo, con el resto de las ventanas). Sin JavaScript no hay ventana ni
+   alto fijo: la tarjeta enseña todo, una cosa debajo de otra
+   (`.aviso--plegable` la pone el JavaScript).
 
    **La pieza se recorta a 2:1** (las piezas nuevas se piden en 1600x800
    con lo importante dentro del 80 % central) y al pincharla se ve entera
@@ -1166,16 +1165,9 @@ strong, .fuerte { font-weight: 600; }
 }
 .aviso__alternar:hover { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
 
-/* El detalle. Sin JavaScript va debajo de lo breve; con él, es una capa
-   blanca encima de la tarjeta entera, que se desplaza por dentro si lo
-   que lleva no cabe. */
+/* El detalle. Sin JavaScript va debajo de lo breve; con él, en el
+   escritorio se abre en la ventana grande y en el teléfono debajo. */
 .aviso__detalle { display: flex; flex-direction: column; gap: 8px; padding: 0 18px 18px; }
-.aviso--plegable .aviso__detalle {
-  position: absolute; inset: 0; z-index: 2;
-  padding: 18px 20px 12px;
-  background: var(--blanco);
-  overflow-y: auto; overscroll-behavior: contain;
-}
 .aviso__detalle:focus { outline: none; }
 .aviso__detalle-rotulo {
   display: flex; justify-content: space-between; gap: 12px;
@@ -1183,7 +1175,7 @@ strong, .fuerte { font-weight: 600; }
 }
 .aviso__detalle-rotulo > span:first-child { text-transform: uppercase; letter-spacing: .06em; }
 .aviso__detalle-rotulo .aviso__cuenta { margin-left: 0; }
-.aviso__detalle-titulo { margin-top: 4px; font: 700 19px/1.25 var(--fuente); color: var(--azul); }
+.aviso__detalle-titulo { margin: 4px 0 0; font: 700 19px/1.25 var(--fuente); color: var(--azul); }
 .aviso__alternar--cerrar { margin-top: 2px; }
 
 /* Las filas HORA / LUGAR: el rótulo chico a la izquierda y el dato en
@@ -1301,7 +1293,7 @@ strong, .fuerte { font-weight: 600; }
   .aviso--plegable .aviso__textos > .aviso__titulo,
   .aviso--plegable .aviso__textos > .aviso__fecha { display: block; }
   .aviso--abierto .aviso__textos > .aviso__resumen { display: block; }
-  .aviso--plegable .aviso__detalle { position: static; padding: 0 18px 16px; overflow: visible; }
+  .aviso--plegable .aviso__detalle { padding: 0 18px 16px; }
   .aviso__detalle-cabeza { display: none; }
   .aviso__acciones .boton { flex: 1 1 auto; text-align: center; }
 }
@@ -2937,6 +2929,23 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   padding-right: 36px;
   margin-bottom: 14px;
 }
+/* El detalle de un aviso, en grande. La pieza va arriba a sangre, entera
+   en sus 2:1, y la equis lleva un círculo blanco para no perderse sobre
+   ella. Debajo, el aviso con su título en 24px y la frase entera. */
+.ventana--aviso .ventana__panel { padding: 0; }
+.ventana--aviso .detalle__cerrar {
+  z-index: 1;
+  background: var(--blanco); border-radius: 50%;
+  box-shadow: var(--sombra);
+}
+.ventana__pieza {
+  display: block; width: 100%; height: auto; aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-bottom: 1px solid var(--borde);
+}
+.ventana--aviso .aviso__detalle { gap: 10px; padding: 24px 36px 22px; }
+.ventana--aviso .aviso__detalle-titulo { font-size: 24px; padding-right: 0; }
+.ventana--aviso .aviso__detalle-cabeza .aviso__resumen { font-size: 16px; margin-top: 6px; }
 .ventana__entrada { font: 400 16px/1.65 var(--fuente); color: var(--texto); margin-bottom: 8px; }
 
 /* El reglamento: quince puntos numerados. El número va en su propia columna

@@ -2278,18 +2278,58 @@ var COPIA_AL_SOLICITANTE = false;
   /* La capa de detalle de una tarjeta de aviso.
 
      Sin JavaScript el detalle se ve entero debajo de lo breve, y no hay
-     botón. Aquí se pliega y se le pone delante «Ver detalles +», que lo
-     abre como una capa blanca encima de la misma tarjeta: la tarjeta no
-     cambia de tamaño y las vecinas no se mueven. Mientras está abierta, lo
-     de debajo queda inert, para que el tabulador no se pierda por lo que
-     no se ve, y el foco entra en la capa. «Ver menos −» o Escape la
-     cierran y devuelven el foco al botón.
+     botón. Aquí se pliega y se le pone delante «Ver detalles +».
 
-     **En el teléfono no es capa**: con una sola columna no hay vecinas que
-     mover, así que el detalle se abre debajo y no se tapa nada. Lo decide
-     la misma consulta del CSS, al abrir y si cambia el ancho. */
+     **En el escritorio se abre en una ventana grande**, la misma pieza que
+     la del reglamento y la del calendario (.detalle, .ventana__panel): la
+     pieza arriba, a 720px, y debajo todo el aviso. Hasta el 5 de diciembre
+     de 2026 era una capa blanca del tamaño de la tarjeta, y la parroquia
+     pidió verlo en grande: en 420px la Caja Navideña había que leerla a
+     trozos. El detalle se MUEVE a la ventana, no se copia —los botones de
+     copiar, agregar y compartir siguen siendo los mismos—, y un comentario
+     le guarda el sitio para devolverlo al cerrar. Escape, la equis,
+     «Cerrar» o pinchar fuera la cierran y el foco vuelve al botón.
+
+     **En el teléfono no es ventana**: con una sola columna no hay vecinas
+     que mover, así que el detalle se abre debajo de lo breve, como pide el
+     documento. Lo decide la misma consulta del CSS, al abrir; si cambia el
+     ancho con la ventana abierta, se cierra. */
   var DETALLE_DEBAJO = "(max-width: 760px)";
-  var detallesAbiertos = [];
+  var ventanaAviso = null;
+  function enVentana() { return !(window.matchMedia && window.matchMedia(DETALLE_DEBAJO).matches); }
+  function montarVentanaAviso() {
+    if (ventanaAviso) return ventanaAviso;
+    var v = document.createElement("div");
+    v.className = "detalle ventana ventana--aviso";
+    v.setAttribute("role", "dialog");
+    v.setAttribute("aria-modal", "true");
+    v.innerHTML =
+      '<div class="detalle__panel ventana__panel">' +
+      '<button class="detalle__cerrar" type="button" aria-label="Cerrar">' +
+      '<i class="ico" aria-hidden="true"><svg><use href="#i-x"></use></svg></i></button>' +
+      '<div class="ventana__cuerpo"></div>' +
+      "</div>";
+    document.body.appendChild(v);
+    ventanaAviso = {
+      raiz: v,
+      panel: v.querySelector(".ventana__panel"),
+      cuerpo: v.querySelector(".ventana__cuerpo"),
+      cerrarActual: null
+    };
+    function cerrar() { if (ventanaAviso.cerrarActual) ventanaAviso.cerrarActual(); }
+    v.querySelector(".detalle__cerrar").addEventListener("click", cerrar);
+    v.addEventListener("click", function (e) { if (e.target === v) cerrar(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && v.classList.contains("detalle--abierto")) cerrar();
+    });
+    if (window.matchMedia) {
+      var q = window.matchMedia(DETALLE_DEBAJO);
+      if (q.addEventListener) q.addEventListener("change", cerrar);
+      else if (q.addListener) q.addListener(cerrar);
+    }
+    return ventanaAviso;
+  }
+
   function prepararDetalle(art) {
     var det = art.querySelector(".aviso__detalle");
     var cuerpo = art.querySelector(".aviso__cuerpo");
@@ -2297,18 +2337,16 @@ var COPIA_AL_SOLICITANTE = false;
     if (!det || !cuerpo || !titulo || !art.id) return;
     titulo.id = titulo.id || art.id + "-titulo";
     det.id = art.id + "-detalle";
-    det.setAttribute("role", "region");
-    det.setAttribute("aria-labelledby", titulo.id);
     det.tabIndex = -1;
 
-    /* La cabecera de la capa repite el título y la frase entera, que en lo
-       breve se cortan en dos líneas. Para el lector de pantalla no hacen
-       falta: él ya los leyó enteros, porque el corte es solo visual. */
+    /* La cabecera de la ventana repite el título y la frase entera, que en
+       lo breve se cortan en dos líneas. En la ventana es su encabezado y
+       el nombre del diálogo; debajo de la tarjeta, en el teléfono, no se
+       enseña. */
     var cabeza = document.createElement("div");
     cabeza.className = "aviso__detalle-cabeza";
-    cabeza.setAttribute("aria-hidden", "true");
     cabeza.innerHTML = '<p class="aviso__detalle-rotulo"><span>Detalles</span><span class="aviso__cuenta" hidden></span></p>' +
-      '<p class="aviso__detalle-titulo">' + escapar(titulo.textContent.trim()) + "</p>";
+      '<h2 class="aviso__detalle-titulo" id="' + art.id + '-detalle-titulo">' + escapar(titulo.textContent.trim()) + "</h2>";
     var frase = cuerpo.querySelector(".aviso__resumen");
     if (frase) cabeza.appendChild(frase.cloneNode(true));
     det.insertBefore(cabeza, det.firstChild);
@@ -2316,51 +2354,75 @@ var COPIA_AL_SOLICITANTE = false;
     var cerrar = document.createElement("button");
     cerrar.type = "button";
     cerrar.className = "aviso__alternar aviso__alternar--cerrar";
-    cerrar.textContent = "Ver menos −";
     det.appendChild(cerrar);
 
     var boton = document.createElement("button");
     boton.type = "button";
     boton.className = "aviso__alternar";
-    boton.setAttribute("aria-controls", det.id);
+    boton.textContent = "Ver detalles +";
     cuerpo.appendChild(boton);
 
-    var pieza = art.querySelector(".aviso__pieza");
-    var abierto = false;
-    function encima() { return !(window.matchMedia && window.matchMedia(DETALLE_DEBAJO).matches); }
-    function tapar() {
-      var si = abierto && encima();
-      cuerpo.inert = si;
-      if (pieza) pieza.inert = si;
+    var img = art.querySelector(".aviso__imagen");
+    var abierto = false, ancla = null, foto = null;
+
+    function soltar() {
+      var w = ventanaAviso;
+      w.raiz.classList.remove("detalle--abierto");
+      w.raiz.removeAttribute("aria-labelledby");
+      w.cerrarActual = null;
+      fondoQuieto(false);
+      ancla.parentNode.insertBefore(det, ancla);
+      ancla.parentNode.removeChild(ancla);
+      ancla = null;
+      if (foto) { foto.parentNode.removeChild(foto); foto = null; }
     }
+
     function abrir(si, enfocar) {
-      abierto = si;
-      art.classList.toggle("aviso--abierto", si);
-      det.hidden = !si;
+      var ventana = si && enVentana();
+      if (!si && ancla) soltar();
+      abierto = si && !ventana;
+      art.classList.toggle("aviso--abierto", abierto);
+      boton.textContent = abierto ? "Ver menos −" : "Ver detalles +";
+      if (ventana) {
+        boton.removeAttribute("aria-expanded");
+        boton.removeAttribute("aria-controls");
+        boton.setAttribute("aria-haspopup", "dialog");
+        cerrar.textContent = "Cerrar";
+        var w = montarVentanaAviso();
+        if (w.cerrarActual) w.cerrarActual();
+        ancla = document.createComment("aviso");
+        det.parentNode.insertBefore(ancla, det);
+        /* La pieza en grande, sin .ampliable: el clic ya tiene dueño, que
+           es la ventana, y en 720px se ve entera. */
+        if (img) {
+          foto = img.cloneNode(false);
+          foto.className = "ventana__pieza";
+          foto.setAttribute("sizes", "720px");
+          foto.removeAttribute("loading");
+          w.cuerpo.appendChild(foto);
+        }
+        det.hidden = false;
+        w.cuerpo.appendChild(det);
+        w.raiz.setAttribute("aria-labelledby", art.id + "-detalle-titulo");
+        w.cerrarActual = function () { abrir(false, true); };
+        w.panel.scrollTop = 0;
+        w.raiz.classList.add("detalle--abierto");
+        fondoQuieto(true);
+        enfocarPronto(w.raiz.querySelector(".detalle__cerrar"));
+        return;
+      }
+      boton.removeAttribute("aria-haspopup");
+      boton.setAttribute("aria-controls", det.id);
       boton.setAttribute("aria-expanded", si ? "true" : "false");
-      boton.textContent = si ? "Ver menos −" : "Ver detalles +";
-      tapar();
-      var i = detallesAbiertos.indexOf(tapar);
-      if (si && i < 0) detallesAbiertos.push(tapar);
-      if (!si && i >= 0) detallesAbiertos.splice(i, 1);
-      if (!enfocar) return;
-      if (si && encima()) { det.scrollTop = 0; enfocarPronto(det); }
-      else if (!si) boton.focus();
+      cerrar.textContent = "Ver menos −";
+      det.hidden = !si;
+      if (enfocar && !si) boton.focus();
     }
     boton.addEventListener("click", function () { abrir(!abierto, true); });
     cerrar.addEventListener("click", function () { abrir(false, true); });
-    det.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && abierto) { ev.stopPropagation(); abrir(false, true); }
-    });
     art._abrirDetalle = abrir;
     art.classList.add("aviso--plegable");
     abrir(false, false);
-  }
-  if (window.matchMedia) {
-    var consultaDetalle = window.matchMedia(DETALLE_DEBAJO);
-    var alCambiar = function () { detallesAbiertos.forEach(function (f) { f(); }); };
-    if (consultaDetalle.addEventListener) consultaDetalle.addEventListener("change", alCambiar);
-    else if (consultaDetalle.addListener) consultaDetalle.addListener(alCambiar);
   }
 
   /* La cuenta regresiva de la cabecera de Avisos: «Faltan 19 días para
