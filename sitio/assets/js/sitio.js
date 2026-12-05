@@ -2593,6 +2593,9 @@ var COPIA_AL_SOLICITANTE = false;
     iniciarVisor();
     iniciarVentanas();
     iniciarSacramentos();
+    // Servicios: el reglamento de la sala velatoria se pliega.
+    var servicios = document.querySelector(".servicios");
+    if (servicios) iniciarDesplegables(servicios);
     iniciarCalendario();
     iniciarFranja();
     iniciarProximas();

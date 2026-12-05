@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=30b1c391">
+<link rel="stylesheet" href="assets/css/sitio.css?v=d3db146e">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -183,166 +183,193 @@
       <p class="bajada">Gestiones y celebraciones que no requieren una inscripción sacramental. Cada servicio indica cómo solicitarlo y con quién coordinarlo.</p>
     </section>
 
-    <section class="bloque bloque--sup-corto">
-      <h2 class="solo-lectores">Servicios de la parroquia</h2>
-      <div class="pila pila--36">
+    <section class="bloque bloque--sup-corto servicios">
 
-        <article class="ficha" id="ser-funerales">
-          <div class="ficha__cuerpo">
-            <div class="ficha__encabezado">
-              <div class="badge"><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i></div>
-              <h3 class="titulo-ficha">Funerales y velatorios</h3>
-            </div>
-            <p class="ficha__descripcion">La parroquia acompaña a las familias en la despedida de sus seres queridos y coordina la celebración de las exequias. Dispone además de una sala velatoria para velar al difunto.</p>
-
-            <div class="datos-2" style="margin-bottom:22px">
-              <div>
-                <p class="etiqueta-dato">Horario de la sala velatoria</p>
-                <p class="valor-dato">Todos los días, de 09:30 a 19:30 hrs. El mismo horario en invierno y en verano.</p>
-              </div>
-              <div>
-                <p class="etiqueta-dato">Quién coordina</p>
-                <p class="valor-dato">La familia designa a un representante, que firma el reglamento en la Secretaría y responde por su cumplimiento.</p>
-              </div>
-            </div>
-
-            <!-- El reglamento entero vive aquí, visible: lo esconde el JavaScript
-                 al montar la ventana, y entonces aparece el botón. Si el
-                 JavaScript no corre, se lee en la página y no falta nada.
-                 El contenido es el documento que entregó la parroquia, los
-                 quince puntos completos. Los dos teléfonos de coro del punto
-                 15 NO se publican: lo pidió así el documento de propuesta de
-                 Bautismo y Matrimonio, el 30 de noviembre de 2026. -->
-            <div class="ficha__accion" style="margin-bottom:22px">
-              <button class="boton boton--linea-azul" type="button" data-abre="reglamento-velatorio" hidden>Ver el reglamento completo</button>
-              <p class="aclaracion">Quince puntos sobre el uso del salón. El reglamento se entrega y se firma en la Secretaría, y lo asume el representante que designa la familia.</p>
-            </div>
-
-            <div class="ventana-fuente" id="reglamento-velatorio">
-              <h2 class="ventana__titulo">Reglamento para el uso de la sala velatoria</h2>
-              <p class="ventana__entrada">En estos difíciles momentos que atraviesan debido a la pérdida de un ser querido, la parroquia los acoge en su dolor y los acompaña. Con el fin de prestar el servicio de salón velatorio y de cuidar este y las demás instalaciones parroquiales, se establecen las siguientes obligaciones, que deben cumplir quienes lo usen.</p>
-              <p class="ventana__entrada">La familia designa a un representante, responsable de leer y cumplir este reglamento y de velar por el cumplimiento de los puntos siguientes.</p>
-              <ol class="reglamento">
-                <li>
-                  <h3 class="reglamento__titulo">Del salón o lugar de velación</h3>
-                  <p class="reglamento__texto">Se proporciona un lugar para velar al difunto, que debe mantenerse en buenas condiciones, incluyendo todo el mobiliario y la infraestructura que haya en su interior. No se pueden retirar las sillas del salón velatorio ni de otras salas o dependencias de la parroquia. Debe cuidarse todo el recinto parroquial.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">De los horarios de velación</h3>
-                  <p class="reglamento__texto">El salón velatorio permanece abierto de lunes a domingo, de 09:30 a 19:30 hrs., tanto en el horario de invierno como en el de verano. Estos horarios deben respetarse.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">Del uso de los espacios de la parroquia</h3>
-                  <p class="reglamento__texto">Deben respetarse todos los espacios de la parroquia. Solo puede utilizarse el salón dispuesto para la velación y los baños designados para ese efecto; queda prohibido utilizar otros espacios, como salones, cocina u otras dependencias. El lugar debe mantenerse limpio y en buenas condiciones.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">Del consumo de alcohol y drogas</h3>
-                  <p class="reglamento__texto">Queda estrictamente prohibido consumir bebidas alcohólicas o drogas en los espacios o recintos de la parroquia. Si se detecta a alguna persona consumiendo alcohol o sustancias ilícitas, se da aviso a la fuerza pública y se solicita su retiro del recinto. En el patio central y en las salas está estrictamente prohibido fumar.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">Del cuidado de las áreas verdes y de la gruta</h3>
-                  <p class="reglamento__texto">Todas las áreas verdes del recinto deben ser respetadas y cuidadas. Se solicita a todas las personas que utilicen el salón o participen en la velación que no dañen ni deterioren las flores, plantas, arbustos, bancas u otros elementos del lugar.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">De la ornamentación y del uso de velas</h3>
-                  <p class="reglamento__texto">Queda prohibido utilizar velas e inciensos en el interior del salón velatorio, con el fin de prevenir posibles amagos de incendio. Las velas solo pueden utilizarse en el templo, y para el velatorio del fallecido solo se permiten las de la funeraria. Del mismo modo, se prohíben las banderas o insignias instaladas fuera del salón velatorio y del recinto parroquial.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">De la entrega de alimentos</h3>
-                  <p class="reglamento__texto">Si los familiares del difunto desean entregar algún tipo de alimento durante la velación, ello es de exclusiva responsabilidad de la familia. La parroquia queda exenta de cualquier responsabilidad relacionada con la preparación, manipulación, distribución o consumo de alimentos, o con cualquier situación similar.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">Del uso del estacionamiento</h3>
-                  <p class="reglamento__texto">El uso del salón velatorio no otorga el derecho a utilizar el estacionamiento de la parroquia, que está destinado a todos los fieles. Deben respetarse las normas de estacionamiento, ocupando únicamente los lugares habilitados y evitando estacionar en sitios que obstruyan el tránsito de vehículos o peatones, especialmente los accesos y desplazamientos de personas con discapacidad.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">De la responsabilidad respecto de los menores de edad</h3>
-                  <p class="reglamento__texto">Si asisten menores de edad a la velación, sus padres, madres o tutores deben hacerse responsables de su cuidado y supervisión. La parroquia no se hace responsable por lesiones, accidentes o cualquier otro acontecimiento que pudiera afectarles.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">De la confesión religiosa y del uso de la sala velatoria</h3>
-                  <p class="reglamento__texto">Si la persona fallecida o sus familiares profesan una religión distinta de la católica, deben aceptar y respetar las condiciones, normas y disposiciones propias del recinto religioso, que pertenece a la Iglesia católica. En la sala velatoria no se permiten cultos, ceremonias, ritos ni manifestaciones religiosas propios de otras iglesias o confesiones religiosas. El uso del recinto queda limitado a la velación del difunto, de acuerdo con las normas establecidas por la parroquia.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">Responsabilidad</h3>
-                  <p class="reglamento__texto">Cualquier daño será informado y deberá ser reparado o pagado por los responsables. La parroquia no se hace cargo de la pérdida de pertenencias durante la velación.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">Celebración</h3>
-                  <p class="reglamento__texto">En la celebración pueden pronunciar un discurso o dirigir unas palabras de acción de gracias en memoria del difunto dos personas como máximo.</p>
-                  <p class="reglamento__texto">Los cantos deben ser acordes con la celebración litúrgica católica. Al finalizar la celebración puede entonarse otro canto apropiado, siempre que sea respetuoso y esté de acuerdo con la naturaleza de la celebración y el lugar donde se realiza.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">Colecta en la celebración de exequias</h3>
-                  <p class="reglamento__texto">La colecta en la Misa es una práctica establecida para el sostenimiento del culto, la caridad y las necesidades de la parroquia.</p>
-                  <p class="reglamento__texto">El Libro V del Código de Derecho Canónico, <em>De los bienes temporales de la Iglesia</em>, regula que los fieles tienen el deber de ayudar a la Iglesia en sus necesidades. La colecta durante las exequias no es una excepción, ya que la parroquia provee los medios, el personal y el espacio para la celebración del rito. Es un acto de comunión en el que la comunidad presente colabora con la comunidad parroquial que la acoge.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">Del pago por el uso del salón</h3>
-                  <p class="reglamento__texto">El pago por el uso del salón se efectúa al momento de registrar el servicio de velación.</p>
-                  <p class="reglamento__texto">El valor depende de si el velatorio y las exequias son por 24 o por 48 horas, y se consulta en la Secretaría parroquial.</p>
-                </li>
-                <li>
-                  <h3 class="reglamento__titulo">De los servicios del coro</h3>
-                  <p class="reglamento__texto">Los servicios del coro no están incluidos en los que ofrece la parroquia. La parroquia entrega dos contactos que avalan su servicio y que son acordes a la celebración.</p>
-                  <p class="reglamento__texto">Los contactos se solicitan en la Secretaría Parroquial.</p>
-                </li>
-              </ol>
-              <p class="ventana__pie">Documento entregado por la Parroquia Nuestra Señora de Lourdes. El original se firma en la Secretaría parroquial junto con el representante de la familia.</p>
-            </div>
-
-            <div style="background:var(--celeste-claro);padding:24px 26px;margin-top:22px">
-              <p class="etiqueta-dato" style="margin-bottom:14px">Coordinación en Secretaría Parroquial</p>
-              <ul class="datos-icono datos-icono--tres">
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-blank"></use></svg></i><span>Martes a sábado</span></li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span>10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</span></li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Av. Balmaceda 1596, La Serena</a></span></li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><span><a href="tel:+56992803442">+56 9 9280 3442</a></span></li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><span><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></span></li>
-              </ul>
-            </div>
+      <!-- Lo urgente primero, y con tono sobrio: tarjeta blanca como el
+           resto, sin color de alerta. Quien llega aquí acaba de perder a
+           alguien, y lo único que necesita a la vista es a quién llamar. -->
+      <section class="urgente" aria-labelledby="titulo-urgente">
+        <div class="urgente__cabeza">
+          <div>
+            <h2 class="urgente__titulo" id="titulo-urgente">¿Falleció un ser querido?</h2>
+            <p>La parroquia los acoge y coordina la celebración de las exequias. Dispone de una sala velatoria, abierta todos los días de 09:30 a 19:30 hrs.</p>
           </div>
-        </article>
+          <p class="urgente__acciones">
+            <a class="boton" href="tel:+56992803442"><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i>Llamar · +56 9 9280 3442</a>
+            <a class="boton boton--linea-azul" href="mailto:secretariaplourdes@gmail.com"><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i>Escribir un correo</a>
+          </p>
+        </div>
+        <ol class="urgente__pasos">
+          <li><strong>1 · Consulta en Secretaría</strong>Llama o acércate de martes a sábado, de 10:00 a 13:00 y de 16:00 a 19:00 hrs.</li>
+          <li><strong>2 · Un representante de la familia</strong>La familia designa a una persona, que firma el reglamento en Secretaría y responde por su cumplimiento.</li>
+        </ol>
+      </section>
 
-        <article class="ficha" id="ser-intenciones">
-          <div class="ficha__cuerpo">
-            <div class="ficha__encabezado">
-              <div class="badge"><i class="ico" aria-hidden="true"><svg><use href="#i-hands-praying"></use></svg></i></div>
-              <h3 class="titulo-ficha">Intenciones de Misa</h3>
-            </div>
-            <p class="ficha__descripcion" style="margin-bottom:20px">Puedes pedir que una Santa Misa se ofrezca por una persona enferma o por un difunto. Las intenciones se inscriben directamente antes de la celebración, sin trámite previo.</p>
-            <div class="datos-2" style="gap:20px 24px;padding-top:22px">
-              <div>
-                <p class="etiqueta-dato">Miércoles</p>
-                <p class="valor-dato">Intenciones por los enfermos, sin costo.</p>
-              </div>
-              <div>
-                <p class="etiqueta-dato">Otros días</p>
-                <p class="valor-dato">Intenciones por los difuntos.</p>
-              </div>
-              <div>
-                <p class="etiqueta-dato">Aporte</p>
-                <p class="valor-dato">Para las intenciones por los difuntos, se entrega al momento de la inscripción.</p>
-              </div>
-              <div>
-                <p class="etiqueta-dato">Inscripción</p>
-                <p class="valor-dato">Antes de la Santa Misa.</p>
-              </div>
-            </div>
+      <!-- Índice: cada tarjeta salta a su servicio. La Unción no es un
+           servicio sino un sacramento, y por eso va a su ficha de
+           Sacramentos, con flecha. -->
+      <nav class="indice-servicios" aria-label="Servicios de la parroquia">
+        <a href="#ser-funerales"><strong>Funerales y velatorios</strong>Sala velatoria y exequias</a>
+        <a href="#ser-intenciones"><strong>Intenciones de Misa</strong>Por enfermos o difuntos</a>
+        <a href="#ser-coronas"><strong>Coronas de Caridad</strong>Se consultan en Secretaría</a>
+        <a class="indice-servicios__fuera" href="sacramentos.html#sac-uncion"><strong>Unción de los enfermos <span aria-hidden="true">&rarr;</span></strong>Sacramento para enfermos y mayores</a>
+      </nav>
+
+      <article class="servicio" id="ser-funerales" aria-labelledby="titulo-funerales">
+        <h2 class="servicio__titulo" id="titulo-funerales">Funerales y velatorios</h2>
+        <p class="servicio__entrada">La parroquia acompaña a las familias en la despedida de sus seres queridos y coordina la celebración de las exequias.</p>
+
+        <!-- Del pago se publica el cuándo, no el cuánto: ver las reglas de
+             redacción en CLAUDE.md. -->
+        <ul class="datos-clave">
+          <li><span class="etiqueta-dato">Sala velatoria</span><strong>Todos los días · 09:30 a 19:30 hrs.</strong>Igual en invierno y en verano.</li>
+          <li><span class="etiqueta-dato">Valor</span><strong>Según 24 o 48 horas</strong>Se consulta en Secretaría y se paga al registrar el servicio.</li>
+          <li><span class="etiqueta-dato">Coro</span><strong>No incluido</strong>Secretaría entrega dos contactos.</li>
+          <li><span class="etiqueta-dato">En la celebración</span><strong>Hasta 2 personas</strong>pueden dirigir unas palabras.</li>
+        </ul>
+
+        <!-- El reglamento, en dos capas. El desplegable trae los quince
+             puntos en una línea cada uno, que es lo que pide el documento de
+             cambios; el texto completo sigue abriéndose en la ventana. Sin
+             JavaScript se ven las dos cosas, una tras otra. Los resúmenes
+             salen del texto de la parroquia y no agregan nada: si cambia un
+             punto, se cambian los dos. -->
+        <div class="desplegable desplegable--reglamento">
+          <h3 class="desplegable__titulo">Reglamento de la sala velatoria · 15 puntos</h3>
+          <div class="desplegable__cuerpo">
+            <ol class="reglas-breves">
+                    <li><strong>Del salón.</strong> Se cuida el salón y su mobiliario; no se sacan sillas de ninguna sala.</li>
+                    <li><strong>Horarios.</strong> Abierto de lunes a domingo, de 09:30 a 19:30 hrs., en invierno y en verano.</li>
+                    <li><strong>Espacios.</strong> Solo se usan el salón y los baños designados para la velación.</li>
+                    <li><strong>Alcohol y drogas.</strong> Prohibidos en todo el recinto; no se fuma en el patio ni en las salas.</li>
+                    <li><strong>Áreas verdes y gruta.</strong> Se respetan las flores, las plantas, los arbustos y las bancas.</li>
+                    <li><strong>Velas y ornamentación.</strong> Sin velas ni incienso en el salón, salvo las de la funeraria; sin banderas ni insignias fuera de él.</li>
+                    <li><strong>Alimentos.</strong> Si la familia los ofrece, son de su exclusiva responsabilidad.</li>
+                    <li><strong>Estacionamiento.</strong> El velatorio no incluye su uso: es para todos los fieles.</li>
+                    <li><strong>Menores de edad.</strong> Quedan al cuidado de sus padres, madres o tutores.</li>
+                    <li><strong>Otras confesiones.</strong> La sala es solo para la velación; no se celebran ritos de otras iglesias.</li>
+                    <li><strong>Responsabilidad.</strong> Los daños se reparan o se pagan; la parroquia no responde por pertenencias.</li>
+                    <li><strong>Celebración.</strong> Hasta dos personas dirigen unas palabras; los cantos, acordes a la liturgia.</li>
+                    <li><strong>Colecta.</strong> Sostiene el culto, la caridad y las necesidades de la parroquia.</li>
+                    <li><strong>Pago.</strong> Al registrar el servicio; el valor depende de si son 24 o 48 horas.</li>
+                    <li><strong>Coro.</strong> No está incluido; Secretaría entrega dos contactos.</li>
+            </ol>
+            <p class="reglas-breves__pie">
+              <button class="boton boton--linea-azul boton--pequeno" type="button" data-abre="reglamento-velatorio" hidden>Leer el reglamento completo</button>
+              <span class="aclaracion">El reglamento se entrega y se firma en Secretaría, y lo asume el representante que designa la familia.</span>
+            </p>
           </div>
-        </article>
+        </div>
 
-        <article class="ficha" id="ser-coronas">
-          <div class="ficha__cuerpo">
-            <div class="ficha__encabezado">
-              <div class="badge"><i class="ico" aria-hidden="true"><svg><use href="#i-flower"></use></svg></i></div>
-              <h3 class="titulo-ficha">Coronas de Caridad</h3>
-            </div>
-            <!-- FALTA: Qué son y en qué ocasiones se solicitan. -->
-            <!-- FALTA: Forma de solicitud y coordinación. -->
-            </div>
-        </article>
+        <!-- El texto completo vive aquí, visible: lo esconde el JavaScript al
+             montar la ventana, y entonces aparece el botón de arriba. Es el
+             documento que entregó la parroquia, los quince puntos completos.
+             Los dos teléfonos de coro del punto 15 NO se publican: lo pidió
+             así el documento de propuesta de Bautismo y Matrimonio, el 30 de
+             noviembre de 2026. -->
+          <div class="ventana-fuente" id="reglamento-velatorio">
+            <h2 class="ventana__titulo">Reglamento para el uso de la sala velatoria</h2>
+            <p class="ventana__entrada">En estos difíciles momentos que atraviesan debido a la pérdida de un ser querido, la parroquia los acoge en su dolor y los acompaña. Con el fin de prestar el servicio de salón velatorio y de cuidar este y las demás instalaciones parroquiales, se establecen las siguientes obligaciones, que deben cumplir quienes lo usen.</p>
+            <p class="ventana__entrada">La familia designa a un representante, responsable de leer y cumplir este reglamento y de velar por el cumplimiento de los puntos siguientes.</p>
+            <ol class="reglamento">
+              <li>
+                <h3 class="reglamento__titulo">Del salón o lugar de velación</h3>
+                <p class="reglamento__texto">Se proporciona un lugar para velar al difunto, que debe mantenerse en buenas condiciones, incluyendo todo el mobiliario y la infraestructura que haya en su interior. No se pueden retirar las sillas del salón velatorio ni de otras salas o dependencias de la parroquia. Debe cuidarse todo el recinto parroquial.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">De los horarios de velación</h3>
+                <p class="reglamento__texto">El salón velatorio permanece abierto de lunes a domingo, de 09:30 a 19:30 hrs., tanto en el horario de invierno como en el de verano. Estos horarios deben respetarse.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">Del uso de los espacios de la parroquia</h3>
+                <p class="reglamento__texto">Deben respetarse todos los espacios de la parroquia. Solo puede utilizarse el salón dispuesto para la velación y los baños designados para ese efecto; queda prohibido utilizar otros espacios, como salones, cocina u otras dependencias. El lugar debe mantenerse limpio y en buenas condiciones.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">Del consumo de alcohol y drogas</h3>
+                <p class="reglamento__texto">Queda estrictamente prohibido consumir bebidas alcohólicas o drogas en los espacios o recintos de la parroquia. Si se detecta a alguna persona consumiendo alcohol o sustancias ilícitas, se da aviso a la fuerza pública y se solicita su retiro del recinto. En el patio central y en las salas está estrictamente prohibido fumar.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">Del cuidado de las áreas verdes y de la gruta</h3>
+                <p class="reglamento__texto">Todas las áreas verdes del recinto deben ser respetadas y cuidadas. Se solicita a todas las personas que utilicen el salón o participen en la velación que no dañen ni deterioren las flores, plantas, arbustos, bancas u otros elementos del lugar.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">De la ornamentación y del uso de velas</h3>
+                <p class="reglamento__texto">Queda prohibido utilizar velas e inciensos en el interior del salón velatorio, con el fin de prevenir posibles amagos de incendio. Las velas solo pueden utilizarse en el templo, y para el velatorio del fallecido solo se permiten las de la funeraria. Del mismo modo, se prohíben las banderas o insignias instaladas fuera del salón velatorio y del recinto parroquial.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">De la entrega de alimentos</h3>
+                <p class="reglamento__texto">Si los familiares del difunto desean entregar algún tipo de alimento durante la velación, ello es de exclusiva responsabilidad de la familia. La parroquia queda exenta de cualquier responsabilidad relacionada con la preparación, manipulación, distribución o consumo de alimentos, o con cualquier situación similar.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">Del uso del estacionamiento</h3>
+                <p class="reglamento__texto">El uso del salón velatorio no otorga el derecho a utilizar el estacionamiento de la parroquia, que está destinado a todos los fieles. Deben respetarse las normas de estacionamiento, ocupando únicamente los lugares habilitados y evitando estacionar en sitios que obstruyan el tránsito de vehículos o peatones, especialmente los accesos y desplazamientos de personas con discapacidad.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">De la responsabilidad respecto de los menores de edad</h3>
+                <p class="reglamento__texto">Si asisten menores de edad a la velación, sus padres, madres o tutores deben hacerse responsables de su cuidado y supervisión. La parroquia no se hace responsable por lesiones, accidentes o cualquier otro acontecimiento que pudiera afectarles.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">De la confesión religiosa y del uso de la sala velatoria</h3>
+                <p class="reglamento__texto">Si la persona fallecida o sus familiares profesan una religión distinta de la católica, deben aceptar y respetar las condiciones, normas y disposiciones propias del recinto religioso, que pertenece a la Iglesia católica. En la sala velatoria no se permiten cultos, ceremonias, ritos ni manifestaciones religiosas propios de otras iglesias o confesiones religiosas. El uso del recinto queda limitado a la velación del difunto, de acuerdo con las normas establecidas por la parroquia.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">Responsabilidad</h3>
+                <p class="reglamento__texto">Cualquier daño será informado y deberá ser reparado o pagado por los responsables. La parroquia no se hace cargo de la pérdida de pertenencias durante la velación.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">Celebración</h3>
+                <p class="reglamento__texto">En la celebración pueden pronunciar un discurso o dirigir unas palabras de acción de gracias en memoria del difunto dos personas como máximo.</p>
+                <p class="reglamento__texto">Los cantos deben ser acordes con la celebración litúrgica católica. Al finalizar la celebración puede entonarse otro canto apropiado, siempre que sea respetuoso y esté de acuerdo con la naturaleza de la celebración y el lugar donde se realiza.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">Colecta en la celebración de exequias</h3>
+                <p class="reglamento__texto">La colecta en la Misa es una práctica establecida para el sostenimiento del culto, la caridad y las necesidades de la parroquia.</p>
+                <p class="reglamento__texto">El Libro V del Código de Derecho Canónico, <em>De los bienes temporales de la Iglesia</em>, regula que los fieles tienen el deber de ayudar a la Iglesia en sus necesidades. La colecta durante las exequias no es una excepción, ya que la parroquia provee los medios, el personal y el espacio para la celebración del rito. Es un acto de comunión en el que la comunidad presente colabora con la comunidad parroquial que la acoge.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">Del pago por el uso del salón</h3>
+                <p class="reglamento__texto">El pago por el uso del salón se efectúa al momento de registrar el servicio de velación.</p>
+                <p class="reglamento__texto">El valor depende de si el velatorio y las exequias son por 24 o por 48 horas, y se consulta en la Secretaría parroquial.</p>
+              </li>
+              <li>
+                <h3 class="reglamento__titulo">De los servicios del coro</h3>
+                <p class="reglamento__texto">Los servicios del coro no están incluidos en los que ofrece la parroquia. La parroquia entrega dos contactos que avalan su servicio y que son acordes a la celebración.</p>
+                <p class="reglamento__texto">Los contactos se solicitan en la Secretaría Parroquial.</p>
+              </li>
+            </ol>
+            <p class="ventana__pie">Documento entregado por la Parroquia Nuestra Señora de Lourdes. El original se firma en la Secretaría parroquial junto con el representante de la familia.</p>
+          </div>
+      </article>
 
+      <article class="servicio" id="ser-intenciones" aria-labelledby="titulo-intenciones">
+        <h2 class="servicio__titulo" id="titulo-intenciones">Intenciones de Misa</h2>
+        <p class="servicio__entrada">Puedes pedir que una Santa Misa se ofrezca por una persona enferma o por un difunto. Las intenciones se inscriben directamente antes de la celebración, sin trámite previo.</p>
+        <ul class="datos-clave datos-clave--tres">
+          <li><span class="etiqueta-dato">Miércoles</span><strong>Por los enfermos</strong>Sin costo.</li>
+          <li><span class="etiqueta-dato">Otros días</span><strong>Por los difuntos</strong>El aporte se entrega al inscribir la intención.</li>
+          <li><span class="etiqueta-dato">Cómo</span><strong>Antes de la Misa</strong>Acércate un momento antes de que comience.</li>
+        </ul>
+        <p><a class="enlace-flecha" href="horarios.html#por-dia">Ver horarios de Misa <span aria-hidden="true">&rarr;</span></a></p>
+      </article>
+
+      <!-- Sin borde punteado ni corchetes a la vista, aunque el mockup los
+           dibuja: lo que falta no se enseña. Mientras no llegue el contenido,
+           la ficha dice lo único cierto, que se consulta en Secretaría. -->
+      <article class="servicio" id="ser-coronas" aria-labelledby="titulo-coronas">
+        <h2 class="servicio__titulo" id="titulo-coronas">Coronas de Caridad</h2>
+        <!-- FALTA: Qué son y en qué ocasiones se solicitan. -->
+        <!-- FALTA: Forma de solicitud y coordinación. -->
+        <p class="servicio__entrada">Para saber cómo solicitarlas, consulta en Secretaría.</p>
+      </article>
+
+    </section>
+
+    <section class="bloque secretaria-inicio" id="secretaria" aria-labelledby="titulo-secretaria">
+      <div class="secretaria">
+        <h2 class="secretaria__titulo" id="titulo-secretaria">Coordinación en <strong>Secretaría</strong></h2>
+        <p class="secretaria__dato">Martes a sábado<br><strong>10:00–13:00 · 16:00–19:00</strong></p>
+        <p class="secretaria__dato"><a href="tel:+56992803442">+56 9 9280 3442</a><br><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></p>
+        <p class="secretaria__dato">Av. Balmaceda 1596<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Cómo llegar a Secretaría <span aria-hidden="true">&rarr;</span></a></p>
       </div>
     </section>
   </main>
@@ -419,6 +446,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=84c2cdee"></script>
+<script src="assets/js/sitio.js?v=c338d09c"></script>
 </body>
 </html>

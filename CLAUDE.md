@@ -1073,6 +1073,16 @@ sobre `.pagina` lo resuelve, y la ventana cuelga de `<body>`, fuera de
 
 ### El reglamento de la sala velatoria
 
+**Desde el 5 de diciembre de 2026 va en dos capas.** El documento de cambios
+pide un desplegable con cada punto resumido en una línea, y deja el texto
+completo para «una página o un PDF aparte». No se hizo PDF: el texto
+completo ya estaba en la ventana, que es una página aparte sin serlo. Así
+que en la ficha va un `.desplegable` con los quince puntos en una línea
+(`.reglas-breves`, a dos columnas), y al pie de esa lista el botón «Leer el
+reglamento completo» abre la ventana de siempre. **Los resúmenes salen del
+texto de la parroquia y no agregan nada; si cambia un punto, se cambian los
+dos.** Sin JavaScript se ven las dos capas, una tras otra.
+
 Son **los quince puntos del documento que entregó la parroquia**, completos.
 Antes la ficha mostraba **seis** resumidos y aun así se llevaba la mitad de
 su alto: 496px de 1.071. En una ventana cabe entero y en la ficha queda un
@@ -1100,6 +1110,41 @@ El texto sigue al documento de cerca y **no se inventa nada**: al pasarlo a
 la web solo se cambió «Templo Santo» por «el templo» y se pasó el futuro
 jurídico («deberá mantenerse») al presente, que es como habla el resto del
 sitio.
+
+## Servicios
+
+**Se rehízo el 5 de diciembre de 2026 con el punto 14 del documento de
+cambios.** De arriba abajo:
+
+1. **«¿Falleció un ser querido?»** (`.urgente`): lo urgente primero. Dos
+   botones —llamar y escribir— y dos pasos sobre `--celeste-muy-claro`:
+   consultar en Secretaría y designar a un representante de la familia.
+   **Tarjeta blanca y sin color de alerta**, como pide el documento, por
+   respeto al momento que vive la familia. No ponerle rojo ni oro.
+2. **El índice** (`.indice-servicios`): cuatro tarjetas que saltan a cada
+   ficha. La cuarta, **Unción de los enfermos**, sale de la página —es un
+   sacramento, no un servicio— y por eso va en celeste y con flecha a
+   `sacramentos.html#sac-uncion`. Son las únicas que se levantan al pasar
+   por encima: son enlaces.
+3. **Funerales y velatorios**, **Intenciones de Misa** y **Coronas de
+   Caridad** (`.servicio`), con sus datos clave en tarjetas
+   (`.datos-clave`, cuatro y tres por fila; dos bajo 1100px y una en el
+   teléfono). Los `id` siguen siendo `ser-funerales`, `ser-intenciones` y
+   `ser-coronas`, porque los enlazan los trece menús.
+4. **«Coordinación en Secretaría»**: la misma barra `.secretaria` de la
+   portada y de Sacramentos.
+
+**El valor del velatorio dice cuándo y de qué depende, nunca cuánto**: «Según
+24 o 48 horas · se consulta en Secretaría y se paga al registrar el
+servicio». Es la regla de los precios.
+
+**Coronas de Caridad no lleva borde punteado ni corchetes**, aunque el
+mockup los dibuja: lo que falta no se enseña. Dice lo único cierto, que se
+consulta en Secretaría, y sus dos huecos siguen en `PENDIENTES.md`. Cuando
+llegue el contenido, se cambia esa frase y la del índice.
+
+Medido a 360 con el reglamento abierto: sin desbordes y todo lo que se
+pulsa en 44px o más.
 
 ## Certificados
 

@@ -1829,6 +1829,83 @@ legend.paso__encabezado + * { clear: both; }
 .exito .boton { margin-top: 6px; }
 
 /* --------------------------------------------------------------------------
+   17b. Servicios
+   Lo urgente arriba, después un índice, y las tres fichas. Ninguna ficha
+   se levanta al pasar por encima: no se pinchan. Las tarjetas del índice
+   sí, porque son enlaces.
+   -------------------------------------------------------------------------- */
+.servicios { display: flex; flex-direction: column; gap: 28px; }
+
+/* «¿Falleció un ser querido?». Blanca y con la sombra de siempre, sin
+   color de alerta: el documento lo pide por respeto al momento. */
+.urgente { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 28px 30px; }
+.urgente__cabeza { display: flex; flex-wrap: wrap; gap: 18px 36px; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+.urgente__cabeza > div { flex: 1 1 420px; }
+.urgente__titulo { font: 300 32px/1.2 var(--display); color: var(--azul); margin-bottom: 8px; }
+.urgente__cabeza p { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 34em; }
+.urgente__acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.urgente__acciones .boton { display: inline-flex; align-items: center; gap: 8px; }
+.urgente__acciones .ico { font-size: 20px; }
+.urgente__pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.urgente__pasos li { background: var(--celeste-muy-claro); border-radius: var(--radio); padding: 16px 18px; font: 400 15px/1.55 var(--fuente); color: var(--texto); }
+.urgente__pasos strong { display: block; font: 700 15px/1.4 var(--fuente); color: var(--azul); margin-bottom: 4px; }
+
+/* Índice de servicios: cuatro tarjetas que saltan a su ficha. */
+.indice-servicios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.indice-servicios a {
+  display: block; min-height: 44px;
+  background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 16px 18px;
+  font: 400 15px/1.45 var(--fuente); color: var(--texto); text-decoration: none;
+  transition: box-shadow .24s var(--curva), transform .24s var(--curva);
+}
+.indice-servicios strong { display: block; font: 700 16px/1.35 var(--fuente); color: var(--azul); margin-bottom: 2px; }
+.indice-servicios a:hover { box-shadow: var(--sombra-alta); transform: translateY(-3px); }
+.indice-servicios .indice-servicios__fuera { background: var(--celeste-claro); }
+@media (prefers-reduced-motion: reduce) {
+  .indice-servicios a { transition: none; }
+  .indice-servicios a:hover { transform: none; }
+}
+
+/* Cada servicio. */
+.servicio { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 28px 30px; }
+.servicio__titulo { font: 700 21px/1.25 var(--fuente); color: var(--azul); margin-bottom: 8px; }
+.servicio__entrada { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 40em; margin-bottom: 20px; }
+.servicio__entrada:last-child { margin-bottom: 0; }
+
+/* Datos clave: rótulo, el dato y una línea de apoyo. */
+.datos-clave { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.datos-clave--tres { grid-template-columns: repeat(3, 1fr); }
+.datos-clave li { background: var(--celeste-muy-claro); border-radius: var(--radio); padding: 14px 16px; font: 400 15px/1.5 var(--fuente); color: var(--texto); }
+.datos-clave .etiqueta-dato { display: block; margin-bottom: 4px; }
+.datos-clave strong { display: block; font: 700 16px/1.4 var(--fuente); color: var(--azul); }
+
+/* El reglamento en una línea por punto, a dos columnas: quince frases
+   cortas, que en una sola columna obligaban a desplazarse. */
+.desplegable--reglamento .desplegable__titulo { font-size: 16px; }
+.reglas-breves { margin: 0; padding: 0 0 0 26px; columns: 2; column-gap: 36px; font: 400 15px/1.55 var(--fuente); color: var(--texto); }
+.reglas-breves li { break-inside: avoid; margin-bottom: 8px; padding-left: 4px; }
+.reglas-breves li::marker { font-weight: 700; color: var(--azul-medio); }
+.reglas-breves strong { color: var(--azul); }
+.reglas-breves__pie { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--borde); }
+.reglas-breves__pie .aclaracion { flex: 1 1 260px; margin: 0; }
+.servicio .ventana-fuente { margin: 22px 0 0; }
+
+@media (max-width: 1099px) {
+  .indice-servicios, .datos-clave { grid-template-columns: 1fr 1fr; }
+  .datos-clave--tres { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .servicios { gap: 20px; }
+  .urgente, .servicio { padding: 24px 22px; }
+  .urgente__titulo { font-size: 26px; }
+  .urgente__acciones { width: 100%; }
+  .urgente__acciones .boton { flex: 1 1 100%; justify-content: center; }
+  .urgente__pasos, .datos-clave, .datos-clave--tres { grid-template-columns: 1fr; }
+  .reglas-breves { columns: 1; }
+}
+
+/* --------------------------------------------------------------------------
    18. 1% a mi Iglesia
    -------------------------------------------------------------------------- */
 /* La banda del 1% muestra la asamblea del domingo. El velo es blanco y más
