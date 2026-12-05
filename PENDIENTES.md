@@ -130,6 +130,25 @@ fecha. `python3 herramientas/registro.py` los lista.
 un envío real y autorizado que FormSubmit manda la copia con `_cc`. Ver el
 apartado de Certificados en `CLAUDE.md`.
 
+### URGENTE, fuera de la cuenta: activar el formulario de certificados
+
+El 5 de diciembre de 2026 se hizo el envío real autorizado, marcado «PRUEBA
+DE LA PÁGINA WEB», desde plourdeslaserena.cl/certificados.html, y FormSubmit
+contestó **«This form needs Activation»**: el formulario nunca se activó y
+**ninguna solicitud ha llegado a Secretaría**. La página sí lo dice como
+error, así que nadie creyó haber enviado algo.
+
+FormSubmit mandó a `secretariaplourdes@gmail.com` un correo con el enlace
+«Activate Form» (puede estar en spam). Llegaron dos, porque antes se probó
+desde la copia local: **vale el de plourdeslaserena.cl**; el de `localhost`
+se ignora. Después de pulsarlo hay que repetir un envío de prueba y ver que
+llega. Con ese mismo envío se puede decidir `COPIA_AL_SOLICITANTE`.
+
+### Un dominio anterior: no hay
+
+La parroquia no tenía otro sitio publicado (confirmado el 5 de diciembre de
+2026), así que el punto 24 no necesita redirecciones 301.
+
 ### Fuera de la cuenta: el programa de la fiesta patronal
 
 La banda de la Patrona en la portada y la portada de `patrona.html` tienen

@@ -867,7 +867,7 @@ strong, .fuerte { font-weight: 600; }
       rgba(var(--papel-rgb), .90) 28%,
       rgba(var(--papel-rgb), .45) 46%,
       rgba(var(--papel-rgb), 0) 62%),
-    url("../img/portada-parroquia.jpg") center 40% / cover no-repeat;
+    url("../img/portada-parroquia.webp") center 40% / cover no-repeat;
   display: flex;
   align-items: center;
   /* Abajo sobra aire: las tres cajas montan 44px sobre la foto. */
@@ -985,7 +985,7 @@ strong, .fuerte { font-weight: 600; }
       rgba(var(--papel-rgb), .90) 28%,
       rgba(var(--papel-rgb), .45) 46%,
       rgba(var(--papel-rgb), 0) 62%),
-    url("../img/banda-gruta.jpg") center 35% / cover no-repeat;
+    url("../img/banda-gruta.webp") center 35% / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -1309,7 +1309,9 @@ strong, .fuerte { font-weight: 600; }
 .ruta li + li::before { content: "/"; margin: 0 8px; }
 /* 13 + 26 de relleno: 44 de alto, que es lo que pide el dedo. */
 .ruta a {
-  display: inline-block; padding: 13px 0;
+  /* El relleno lateral, devuelto con el margen negativo, lleva «Inicio» de
+     30 a 44 de ancho sin mover la ruta. */
+  display: inline-block; padding: 13px 7px; margin: 0 -7px;
   color: var(--azul-medio); text-decoration: underline; text-underline-offset: 3px;
 }
 .ruta [aria-current] { color: var(--azul); font-weight: 600; }
@@ -1427,7 +1429,7 @@ strong, .fuerte { font-weight: 600; }
       rgba(var(--papel-rgb), .90) 28%,
       rgba(var(--papel-rgb), .45) 46%,
       rgba(var(--papel-rgb), 0) 62%),
-    url("../img/banda-gruta.jpg");
+    url("../img/banda-gruta.webp");
   background-size: cover; background-position: center 35%; background-repeat: no-repeat;
 }
 .patrona { display: flex; flex-direction: column; gap: 32px; }
@@ -1785,7 +1787,7 @@ a.hablar__acceso .hablar__texto { color: var(--azul-medio); }
       rgba(var(--papel-rgb), .90) 28%,
       rgba(var(--papel-rgb), .45) 46%,
       rgba(var(--papel-rgb), 0) 62%),
-    url("../img/uno-asamblea.jpg");
+    url("../img/uno-asamblea.webp");
   background-size: cover; background-position: center 30%; background-repeat: no-repeat;
 }
 /* 38 % y no el 42 % del hero: la asamblea es una foto más cargada y, a
@@ -2180,6 +2182,9 @@ legend.paso__encabezado + * { clear: both; }
 }
 .transferencia dt { color: var(--azul-medio); font-weight: 600; white-space: nowrap; }
 .transferencia dd { color: var(--azul); margin: 0; }
+/* El correo de la tabla de transferencia va solo en su fila y medía 22 de
+   alto: el relleno lo lleva a 44 y el margen negativo no separa las filas. */
+.transferencia dd > a:only-child { display: inline-block; padding: 11px 0; margin: -11px 0; }
 .transferencia dd strong { font-weight: 600; }
 
 /* --- La página del 1 %, con la identidad de su campaña --------------------
@@ -2709,10 +2714,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   display: flex; align-items: center; justify-content: center;
   padding: clamp(16px, 4vw, 56px);
   background: rgba(13, 24, 40, .95);
-  opacity: 0; pointer-events: none;
-  transition: opacity .25s var(--curva);
+  /* visibility y no solo opacity: cerrado y transparente, su botón «Cerrar»
+     seguía en el orden del tabulador, al final de cada página con fotos. */
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .25s var(--curva), visibility .25s var(--curva);
 }
-.visor--abierto { opacity: 1; pointer-events: auto; }
+.visor--abierto { opacity: 1; visibility: visible; pointer-events: auto; }
 .visor__figura { margin: 0; display: flex; flex-direction: column; gap: 16px;
   max-width: min(1100px, 100%); max-height: 100%; }
 .visor__imagen { max-width: 100%; max-height: calc(100vh - 160px);
@@ -3000,7 +3007,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
    pesebre el centro que no tenía. El oro es el del sitio, --navidad-oro, el
    mismo de la estrella de la barra superior y de la píldora de Navidad.
    Está pintado en los dos archivos, no en el CSS. */
-.marca__dibujo--blanco { display: none; }
 .marca__navidad { display: none; }
 .navidad .marca { justify-content: flex-start; gap: 24px clamp(28px, 4vw, 56px); }
 .navidad .marca__enlace { order: 1; }
@@ -3398,13 +3404,13 @@ p.distintivo {
     margin: 0 calc(-1 * var(--canaleta));
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
-      url("../img/portada-parroquia.jpg") 38% 45% / cover no-repeat;
+      url("../img/portada-parroquia.webp") 38% 45% / cover no-repeat;
   }
   .banda-patrona { padding-top: 0; padding-bottom: 8px; }
   .banda-patrona::before {
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
-      url("../img/banda-gruta.jpg") center 40% / cover no-repeat;
+      url("../img/banda-gruta.webp") center 40% / cover no-repeat;
   }
   .hero__contenido, .banda-patrona__contenido { max-width: 36em; margin-top: -8px; }
   .portada-foto { display: block; min-height: 0; background: var(--papel); padding: 0 var(--canaleta) 28px; }
@@ -3415,12 +3421,12 @@ p.distintivo {
   .portada-foto--asamblea::before {
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
-      url("../img/uno-asamblea.jpg") center 30% / cover no-repeat;
+      url("../img/uno-asamblea.webp") center 30% / cover no-repeat;
   }
   .portada-foto--gruta::before {
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
-      url("../img/banda-gruta.jpg") center 40% / cover no-repeat;
+      url("../img/banda-gruta.webp") center 40% / cover no-repeat;
   }
   .portada-foto__contenido { max-width: 36em; margin-top: 4px; }
   .cajas-inicio { margin-top: 24px; }
@@ -3447,22 +3453,22 @@ p.distintivo {
   .hero::before {
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
-      url("../img/portada-parroquia-movil.jpg") 38% 45% / cover no-repeat;
+      url("../img/portada-parroquia-movil.webp") 38% 45% / cover no-repeat;
   }
   .banda-patrona::before {
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
-      url("../img/banda-gruta-movil.jpg") center 40% / cover no-repeat;
+      url("../img/banda-gruta-movil.webp") center 40% / cover no-repeat;
   }
   .portada-foto--asamblea::before {
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
-      url("../img/uno-asamblea-movil.jpg") center 40% / cover no-repeat;
+      url("../img/uno-asamblea-movil.webp") center 40% / cover no-repeat;
   }
   .portada-foto--gruta::before {
     background:
       linear-gradient(180deg, rgba(var(--papel-rgb), 0) 55%, rgba(var(--papel-rgb), 1) 100%),
-      url("../img/banda-gruta-movil.jpg") center 40% / cover no-repeat;
+      url("../img/banda-gruta-movil.webp") center 40% / cover no-repeat;
   }
   /* Tres columnas compactas: el ícono arriba, el nombre abajo, sin línea de
      apoyo ni flecha. 88px de alto, sobre los 44 táctiles. */

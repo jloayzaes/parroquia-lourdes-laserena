@@ -87,6 +87,17 @@ su enlace funcionando. Conviene borrarlo del archivo al mes siguiente.
 La portada muestra **hasta cuatro avisos** y los tiene copiados aparte, así que
 un aviso importante hay que ponerlo en los dos archivos.
 
+**Después de agregar, cambiar o quitar un aviso**, se corre:
+
+```bash
+python3 herramientas/compartir.py
+```
+
+Arma una página pequeña por aviso en `sitio/compartir/`, con su foto y su
+título, para que al mandar el enlace por WhatsApp se vea la pieza del aviso y
+no la foto genérica del templo. El botón «Compartir» de cada aviso apunta a esa
+página (`data-compartir="compartir/aviso-….html"`), y la página lleva al aviso.
+
 ### Cambiar un horario o un dato de contacto
 
 Buscar el texto tal como aparece en pantalla y reemplazarlo. **Ojo:** los datos
@@ -126,26 +137,29 @@ y las descripciones de los grupos que aún no las entregan.
 
 ### Reemplazar las fotografías
 
-Las fotos son marcadores rayados con la medida indicada. Cada uno se ve así:
+Cada foto tiene un **original** en `sitio/assets/img/` (JPG o PNG), pero el
+sitio no lo muestra: muestra la versión **WebP** que sale de él, más liviana,
+y en varias fotos también una más angosta para el teléfono (`-460.webp`,
+`-240.webp`…), que el navegador elige solo. Para cambiar una foto:
 
-```html
-<div class="foto" style="--alto:300px" aria-hidden="true">FOTO PRINCIPAL<br>Capilla Corpus Christi<br>460×300</div>
-```
+1. Se exporta al doble del tamaño en que se ve (por las pantallas retina) y se
+   guarda **con el mismo nombre** que el original que reemplaza.
+2. Se corre:
 
-Se reemplaza el bloque completo por una imagen real, con su texto alternativo:
+   ```bash
+   python3 herramientas/fotos-web.py
+   ```
 
-```html
-<img class="capilla__foto" src="assets/img/capilla-corpus-christi.jpg"
-     alt="Fachada de la Capilla Corpus Christi" width="460" height="300">
-```
+   Rehace las versiones WebP de lo que cambió.
 
-La imagen se guarda en `assets/img/`. Conviene exportarla al doble del tamaño
-indicado (para pantallas retina) y comprimirla en JPG de buena calidad, para que
-la página siga cargando rápido.
+Si la foto es **nueva**, además hay que sumarla a la lista `FOTOS` de
+`herramientas/fotos-web.py` y escribir el `<img>` con el `.webp`, su texto
+alternativo y su `width`/`height`, que tienen que ser la medida real del
+archivo. El texto alternativo describe lo que se ve en la foto, no repite el
+nombre que ya está escrito al lado.
 
-En el Hero de `index.html` y en la banda de la Patrona la foto es el fondo de la
-sección; ahí se agrega en el CSS, en `.hero` y `.banda-patrona`, cambiando
-`background: var(--rayado)` por la imagen.
+Las fotos de fondo de la portada, de la Patrona, de Pastorales y del 1 % van
+en el CSS (`assets/css/sitio.css`), cada una con su versión `-movil`.
 
 ### Cambiar colores o tipografías
 
@@ -156,8 +170,11 @@ un color ahí lo cambia en todo el sitio.
 
 ## Conectar el formulario de certificados
 
-**Ya está conectado** a FormSubmit, contra `secretariaplourdes@gmail.com`
-(`sitio/assets/js/sitio.js`, primera línea).
+**Está apuntado** a FormSubmit, contra `secretariaplourdes@gmail.com`
+(`sitio/assets/js/sitio.js`, primera línea), **pero al 5 de diciembre de 2026
+no está activado**: un envío de prueba desde el sitio publicado recibió «This
+form needs Activation». Hasta que alguien pulse el enlace de activación,
+**ninguna solicitud llega a Secretaría**.
 
 **Falta un paso que no se puede dar desde el código y hay que dar una sola
 vez:**

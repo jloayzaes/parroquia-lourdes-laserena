@@ -617,7 +617,7 @@ var COPIA_AL_SOLICITANTE = false;
 
     function abrir(foto) {
       origen = foto;
-      img.src = foto.currentSrc || foto.src;
+      img.src = foto.src;  /* el src es siempre la versión grande; currentSrc puede ser la del teléfono */
       img.alt = foto.alt || "";
       pie.textContent = foto.alt || "";
       pie.hidden = !foto.alt;
@@ -1912,6 +1912,10 @@ var COPIA_AL_SOLICITANTE = false;
       var aLaVista = pasadoHero && !pieALaVista;
       pastilla.classList.toggle("flotante--visible", aLaVista);
       pastilla.classList.toggle("flotante--oculto", !aLaVista);
+      /* Escondida solo es transparente, y un enlace transparente se sigue
+         alcanzando con el tabulador: el foco caía en algo que no se ve.
+         inert lo saca del teclado y del lector de pantalla mientras tanto. */
+      pastilla.inert = !aLaVista;
     }
     function alDesplazar() {
       if (pendiente) return;
@@ -1955,6 +1959,10 @@ var COPIA_AL_SOLICITANTE = false;
       r.vigentes.forEach(function (v, i) {
         if (i >= 4) { v.art.parentNode.removeChild(v.art); return; }
         v.art.classList.toggle("aviso-inicio--destacado", i === 0);
+        /* La pieza del destacado se ve a ~810px y la de un breve a 152: el
+           sizes le dice al navegador cuál de las dos versiones bajar. */
+        var foto = v.art.querySelector(".aviso-inicio__foto");
+        if (foto) foto.sizes = i === 0 ? "(max-width: 760px) 100vw, 810px" : "(max-width: 760px) 112px, 152px";
         rejilla.appendChild(v.art);
         var etiquetas = v.art.querySelector(".aviso-inicio__etiquetas");
         if (etiquetas) etiquetas.innerHTML = etiquetasDe(v, ahora);
