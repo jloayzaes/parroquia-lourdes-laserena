@@ -1085,7 +1085,19 @@ del ancho, entre 400 y 560px** (`clamp()` en la columna de `.apertura`),
 más ancho, no más alto, el 5 de diciembre de 2026. Así que a 1440 la foto
 se recorta un poco por arriba y por abajo (`cover`). A 1024 sigue en
 400x500, para no dejar el texto en 360, y bajo 961px vuelve al 4:5 con
-400 como máximo. **La foto de
+400 como máximo.
+
+**Los dos Cristos quedan a la misma altura**, a pedido de la parroquia:
+la foto de los ochenta se apoya arriba y la de hoy se sube un 22,5 % del
+ancho del marco (`object-position` con `cqw`, el marco es contenedor).
+**El ángulo no tiene arreglo**: las fotos se tomaron desde lugares
+distintos, y alinear también el Cristo de lado a lado exigiría dejar
+media foto vacía o ampliar la de hoy a más del doble. Voltear la antigua
+sería falsear un documento. Solo pasa cuando sobra foto por arriba y por
+abajo, es decir con el marco más ancho que 4:5 (a 1440); a 1024 y en el
+teléfono el marco es 4:5 justo y no hay nada que mover. **Lo que lo
+arreglaría de verdad es una foto de hoy tomada desde el mismo punto que
+la antigua**, de frente a la fachada y en vertical. **La foto de
 los ochenta mide 465px de ancho**, así que a 547 ya se agranda: si llega
 un escaneo mejor, conviene reemplazarla. **No les va
 `.ampliable`**: el clic de la foto es del comparador.

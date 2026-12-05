@@ -1462,6 +1462,19 @@ strong, .fuerte { font-weight: 600; }
 }
 .comparador--vivo .comparador__foto { position: absolute; inset: 0; }
 .comparador--vivo .comparador__foto img { height: 100%; aspect-ratio: auto; border-radius: 0; }
+/* Los dos Cristos a la misma altura. Las fotos se tomaron desde lugares
+   distintos y el ángulo no tiene arreglo, pero la altura sí: en la de los
+   ochenta el Cristo está al 16 % del alto y en la de hoy al 34 %. Con el
+   marco en 500px de alto y más ancho que 4:5, a las dos les sobra foto
+   por arriba y por abajo; la antigua se apoya arriba y la de hoy se sube
+   un 18 % de su alto (22,5 % del ancho del marco), con el tope de lo que
+   sobra. En 4:5 —a 1024 y en el teléfono— no sobra nada y no se mueve.
+   Si cambia alguna de las dos fotos, este número se vuelve a medir. */
+.comparador--vivo .comparador__marco { container-type: inline-size; }
+.comparador--vivo .comparador__foto--antes img { object-position: 50% 0; }
+.comparador--vivo .comparador__foto--hoy img {
+  object-position: 50% calc(-1 * max(0px, min(22.5cqw, 125cqw - 500px)));
+}
 .comparador--vivo .comparador__foto--antes {
   z-index: 1; clip-path: inset(0 calc(100% - var(--corte, 50%)) 0 0);
 }
