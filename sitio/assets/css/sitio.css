@@ -1050,9 +1050,9 @@ strong, .fuerte { font-weight: 600; }
    versión se enseñaba entera, con su proporción, porque la parroquia notó
    que «se ven cortados». El documento de cambios pide el mismo 2:1 aquí y
    en la portada, y las piezas nuevas se piden en 1600x800 con lo
-   importante dentro del 80 % central. Las dos de 16:9 que quedan —la Caja
-   y los Aguinaldos— pierden un 11 % por arriba y por abajo. **Al pincharla
-   se ve entera** (`.ampliable`), que es lo que lo hace aceptable.
+   importante dentro del 80 % central. Desde el 5 de diciembre de 2026 las
+   cinco que hay lo son, así que el recorte no se come nada. **Al pincharla
+   se ve entera** (`.ampliable`).
 
    La lista se corta en 1080px, como el mockup: con la pieza de 360 y los
    rellenos queda una columna de texto de unos 640, donde el resumen, a 36em,
@@ -1166,8 +1166,6 @@ strong, .fuerte { font-weight: 600; }
   transform: rotate(-45deg);
 }
 .lista-visto a { color: var(--azul-medio); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-/* Tres cosas de dos palabras: en fila y no una debajo de otra. */
-.lista-visto--fila { display: flex; flex-wrap: wrap; gap: 4px 26px; }
 /* Las trece cosas de la caja, en dos columnas y llenadas por columna. */
 .lista-visto--dos { display: block; columns: 2; column-gap: 28px; max-width: none; }
 .lista-visto--dos li { break-inside: avoid; margin-bottom: 4px; }

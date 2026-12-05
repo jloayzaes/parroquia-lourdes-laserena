@@ -841,7 +841,7 @@ dice lo mismo.
 
 **Si el día elegido tiene un cambio esta semana, se anuncia encima de las
 tarjetas**: «Este martes 8: Solemnidad de la Inmaculada Concepción · 11:00
-hrs. · Gruta de la parroquia». Es la mejora opcional del documento, y la
+hrs. · Templo parroquial». Es la mejora opcional del documento, y la
 semana se cuenta de hoy a seis días más.
 
 **«Validado por Secretaría · actualizado el…» solo aparece si hay fecha.**
@@ -1643,8 +1643,8 @@ JavaScript desde la próxima entrada del registro, como en la portada.
   **la hora, el lugar y la fecha van siempre en texto**, aunque la pieza ya
   los traiga impresos.
 - **`.lista-visto`** es la lista con visto. El visto es un dibujo en CSS y
-  por eso puede ir en celeste. `--fila` pone tres cosas de dos palabras en
-  una línea y `--dos` reparte las trece de la caja en dos columnas.
+  por eso puede ir en celeste. `--dos` reparte las trece cosas de la caja
+  en dos columnas.
 - **`.desplegable`** pliega lo largo. Sin JavaScript el título es un `<h3>`
   y todo se ve; `iniciarDesplegables()` le mete un botón con
   `aria-expanded` dentro del título y esconde el cuerpo. Es la red de
@@ -1668,7 +1668,9 @@ Hasta el 5 de diciembre de 2026 `avisos.html` enseñaba cada pieza entera,
 porque la parroquia notó que «se ven cortados». El documento de cambios
 pide el mismo 2:1 aquí y en la portada. **Las piezas nuevas se piden en
 1600×800**, con lo importante dentro del 80 % central; las dos 16:9 que
-quedan —la Caja y los Aguinaldos— pierden un 11 % por arriba y por abajo.
+quedaban —la Caja y los Aguinaldos— se reemplazaron el mismo 5 de
+diciembre por versiones en 1600×800 que entregó la parroquia, así que hoy
+**las cinco piezas son 2:1 y el recorte no se come nada**.
 **Al pincharla se ve entera** (`.ampliable`): la tarjeta de esta página no
 es un enlace, así que el clic de la foto no tiene otro dueño.
 
@@ -1713,9 +1715,10 @@ número en una imagen no se puede copiar, no lo lee un lector de pantalla y
 se teclea mal. **Ojo: la cuenta de la Caja no es la del 1%.** La Caja va a
 la 12800002948 y el 1% a la 12800002921.
 
-**Falta dónde y cuándo se entregan las cajas.** El mockup traía una fila
-«ENTREGA» con el dato entre corchetes; aquí va como `<!-- FALTA: -->` con
-el bloque listo para copiar, y está en `PENDIENTES.md`.
+**Las cajas se entregan en Secretaría, en su horario de atención**, lo
+confirmó la parroquia el 5 de diciembre de 2026. Es la fila «Entrega» del
+aviso, y lleva el horario escrito: **si cambia el horario de Secretaría,
+hay que cambiarlo también aquí.**
 
 **Las Misas de Navidad están en DOS sitios y eso hay que saberlo**:
 `avisos.html#aviso-misas-navidad`, que es adonde lleva la píldora flotante,
@@ -1739,9 +1742,17 @@ sitio: aquí hay siete, y destacar las siete es no destacar ninguna.
 aviso es de Misas y el Retablo es una presentación. Vive solo en el
 calendario, el 22. **No reponerlo en el aviso.**
 
-**La Inmaculada depende de una pregunta pendiente**: si la Misa de las
-19:00 se mantiene ese día. El hueco está en `calendario.html`; en el aviso
-hay un comentario `OJO` con la fila que habría que sumar si se mantiene.
+**La Inmaculada es en el templo parroquial, no en la gruta.** Lo corrigió
+la parroquia el 5 de diciembre de 2026, y con eso se fueron del aviso, de
+la portada y del calendario la gruta, el «al aire libre» y la lista de
+sombrero, agua y bloqueador, que solo tenían sentido afuera. La pieza
+también se corrigió ese día: la nueva ya no trae «Gruta de la parroquia»
+ni ningún lugar. Conserva el dibujo de una gruta, que es la de Lourdes y
+no dice dónde es la Misa.
+
+Y depende de una pregunta pendiente: si la Misa de las 19:00 se mantiene
+ese día. El hueco está en `calendario.html`; en el aviso hay un comentario
+`OJO` con la fila que habría que sumar si se mantiene.
 
 Antes de estos estuvieron la kermés del 13 de septiembre y la inscripción de
 pymes, que se retiraron al caducar. Los ejemplos que traía el handoff eran

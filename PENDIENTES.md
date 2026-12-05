@@ -10,9 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **43 datos**.
+Total pendiente: **42 datos**.
 
-*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 42,
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 41,
 más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
 ficha sino una pieza de diseño.)*
 
@@ -68,7 +68,7 @@ ficha sino una pieza de diseño.)*
 - **San Andrés Apóstol**: Lugar de la celebración.
 - **Retablo Navideño · Capilla Corpus Christi**: Fecha y hora de la segunda presentación.
 - **Solemnidad de la Inmaculada · martes 8**: si la Misa habitual de las
-  19:00 se mantiene además de la de las 11:00 en la gruta.
+  19:00 se mantiene además de la de las 11:00.
 - **Misas de Nochebuena · jueves 24**: si la Misa habitual de las 19:00 en la
   parroquia se mantiene además de la de las 21:00.
 - **Natividad del Señor · viernes 25**: si la Misa habitual de las 19:00 se
@@ -79,12 +79,6 @@ etiqueta de la barra azul: si la de 19:00 **se mantiene** es «misa adicional»;
 si **se reemplaza**, «horario especial». Hoy llevan `data-estado="por-confirmar"`,
 que las hace salir en la barra igual, pero sin etiqueta. Al confirmar se cambia
 ese valor por el bueno y se borra el comentario.
-
-## Avisos · `avisos.html` — 1 dato
-
-- **Campaña Caja Navideña**: dónde y en qué horario se entregan las cajas.
-  Cuando llegue va como fila «Entrega», debajo del resumen: el comentario
-  del HTML trae el bloque listo para copiar.
 
 ### Fuera de la cuenta: la validación de Secretaría
 
