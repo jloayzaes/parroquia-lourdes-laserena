@@ -310,8 +310,9 @@ también el de la barra.
   ADICIONAL», «SUSPENDIDA»—. Ver el apartado del registro. **La fecha de
   un aviso de la portada (`.aviso-inicio__fecha`) es la otra**, por el
   mismo documento: 13px/700 en mayúsculas con `.04em`. Lo mismo vale en
-  `avisos.html` para `.aviso__fecha` y los rótulos HORA / LUGAR de
-  `.aviso__filas`.
+  `avisos.html` para los rótulos HORA / LUGAR de `.aviso__filas` y la
+  fecha sobre la imagen (`.aviso__sello`). **`.aviso__fecha` ya no**: desde
+  las tarjetas parejas es el «cuándo y dónde», en 15px/700 y minúscula.
 
   `body` lleva `font-variant-numeric: lining-nums tabular-nums`, para que los
   horarios y los teléfonos queden alineados en columna.
@@ -1569,6 +1570,11 @@ misma entrada: justo la contradicción que el registro vino a impedir.
 La etiqueta va en 13px/700 y no en los 11–12/800 del documento: 13 es el piso
 de los rótulos y el sitio no carga el 800.
 
+**En la franja de la barra superior va en 11px**, con menos relleno: la
+parroquia la vio demasiado cargada el 5 de diciembre de 2026 y pidió la
+etiqueta más chica. Es la única `.estado` bajo el piso de 13, y se sostiene
+porque es negrita, en mayúsculas y lleva al lado el mismo dato en texto.
+
 **`por-confirmar` no está en el documento y hace falta.** El 8, el 24 y el 25
 de diciembre son cambios seguros con etiqueta dudosa: sea cual sea la
 respuesta de Secretaría sobre la Misa de las 19:00, los tres son «horario
@@ -1626,13 +1632,18 @@ registro pero no la repite, para no tener dos que se contradigan—. Se
 comprobó así, el 5 de diciembre de 2026: los bordes de 14 y 7 días por los
 dos lados, el minuto exacto de las 13:00 del día 8 y las 23:00 del 24.
 
+**La franja no lleva «Ver detalle»**, tampoco en el escritorio, desde el 5
+de diciembre de 2026: la parroquia la vio demasiado cargada. La franja
+entera es el enlace, y lo dice el subrayado celeste del texto, que en el
+hover pasa a blanco. No reponer el botón.
+
 **En el escritorio la campaña de la derecha se queda «si cabe»**, como dice
 el documento: `ajustarBarra()` mide si la barra se partió en dos filas y, si
 es así, la retira. Con la suspendida del 26 a 1280px pasaba.
 
 **En el teléfono la franja sustituye a la campaña**, y la barra mide 79–82px
 en vez de los 110 que medía con la campaña. Toda la franja es el enlace
-—47–50px de alto, sobre los 44 táctiles—, «Ver detalle» se esconde y el
+—47–50px de alto, sobre los 44 táctiles—, y el
 texto se corta a dos líneas con `line-clamp` en un hijo de bloque, no en el
 flex. Medido a 360, 375 y 390: lo que se pierde es siempre el final del
 lugar o del motivo, nunca la fecha, la hora ni el «no hay Misa».
@@ -1866,22 +1877,72 @@ lugar -->` y la nota de encima de la agenda lo dice.
 inscripciones. **No hay noticias en este sitio, solo avisos** — decisión del
 cliente. No reintroducir la palabra «noticias» en ningún texto.
 
-**Se rehízo el 5 de diciembre de 2026 con el punto 8 del documento de
-cambios.** De arriba abajo:
+**Se rehízo dos veces el 5 de diciembre de 2026.** La versión 14 del
+documento de cambios (punto 8, «B2 · tarjetas parejas», elegida entre
+cuatro) reemplazó la tarjeta por fila de esa misma mañana. De arriba abajo:
 
-1. **Cabecera**: título y bajada, y a la derecha el atajo «Cambios de
-   horario en {mes}» (`.avisos-cabeza__cambios`) a `horarios.html#cambios`.
-   El HTML dice «este mes»; `pintarAtajoCambios()` le pone el mes y «5
-   cambios · el próximo, hoy: Misa de Aguinaldo», con `cambiosDelMes()`,
-   la misma función de Horarios y del calendario.
-2. **Filtros con su cuenta**: Todos · Celebraciones · Campañas ·
-   Inscripciones. Nacen con `hidden` y solo se monta el de un tipo que
-   tenga algún aviso vigente.
-3. **Una tarjeta por fila** (`.aviso`), cortada en 1080px: la pieza a la
-   izquierda en 360px y 2:1, y a la derecha las etiquetas, la vigencia, la
-   fecha, el título, el resumen, las filas HORA / LUGAR, lo de apoyo, lo
-   largo plegado y los botones. Bajo 860px la pieza va arriba.
-4. **Avisos que ya pasaron** (`.avisos-archivo`), que nace con `hidden`.
+1. **Cabecera**: título y bajada, y a la derecha **la cuenta regresiva**
+   (`.avisos-cuenta`) con la estrella de ocho puntas: «Faltan **19 días**
+   para Nochebuena». La escribe `pintarCuentaRegresiva()` desde la
+   actividad del calendario que lleva **`data-destacada="Nochebuena"`**
+   —el nombre corto que se lee—; el día mismo dice «Hoy es Nochebuena» y
+   al siguiente se apaga. **Para la próxima gran fecha** (el 11 de
+   febrero, Semana Santa) se le pone el atributo a su actividad; si hay
+   varias, gana la más cercana. Nace con `hidden`.
+2. **La barra**: los filtros con su cuenta —Todos · Celebraciones ·
+   Campañas · Inscripciones, nacen con `hidden`— y a la derecha el atajo
+   «Cambios de horario en {mes} →» (`.avisos-barra__cambios`) a
+   `horarios.html#cambios`, en `--adicional` subrayado en `--oro`: es el
+   dorado de la caja de Horarios adonde lleva. El HTML dice «este mes» y
+   `pintarAtajoCambios()` le pone el mes con `cambiosDelMes()`. **La caja
+   `.avisos-cabeza__cambios` no se retiró**: la sigue usando Sacramentos.
+3. **La rejilla de tarjetas parejas** (`.avisos-lista`): tres columnas
+   (`minmax(300px, 1fr)` en 1120px; a 1024 siguen siendo tres, de 313) y
+   una bajo 761px. Toda la página va a 1120, cabecera incluida, para que la
+   cuenta regresiva y el atajo caigan sobre el canto de la tercera.
+4. **Avisos que ya pasaron** (`.avisos-archivo`), que nace con `hidden`,
+   con las piezas en la misma rejilla.
+
+### Las tarjetas parejas
+
+**Miden 420px todas, y nada las agranda.** Cada `<article>` tiene tres
+partes: `.aviso__pieza` (la imagen 2:1 con la fecha encima),
+`.aviso__cuerpo` (etiquetas y cuánto falta, título, cuándo y dónde, una
+frase, y «Ver detalles +») y `.aviso__detalle` (todo lo demás).
+
+- **Lo breve se corta en dos líneas** con `-webkit-line-clamp`, puesto en
+  los hijos de `.aviso__textos`, que es un bloque: en un ítem de flex no
+  funciona. **Si el título y el cuándo ocupan dos líneas cada uno, a la
+  frase no le caben dos**, y quedaba cortada a media línea:
+  `ajustarFrases()` cuenta las líneas enteras que caben —dos, una o
+  ninguna— y corta ahí, al cargar, al filtrar y al cambiar el ancho. Por
+  eso **el cuándo se escribe corto**: «Mar 8 dic · 11:00 hrs. · Templo
+  parroquial».
+- **El detalle es una capa** (`prepararDetalle()`): blanca, `inset: 0`
+  sobre la tarjeta, sin cambiarle el tamaño ni mover las vecinas, y con
+  scroll propio si no cabe —la Caja Navideña lo necesita—. Repite arriba
+  el título y la frase entera, con `aria-hidden` porque el lector ya los
+  leyó: el corte es solo visual. Mientras está abierta lo de debajo va
+  `inert`, el foco entra en la capa, y «Ver menos −» o Escape la cierran y
+  devuelven el foco al botón. **En el teléfono no es capa**: se abre
+  debajo, como pide el documento, y la decide la misma consulta del CSS,
+  `(max-width: 760px)`, también si cambia el ancho con una abierta.
+- **Cuánto falta** (`.aviso__cuenta`, `cuantoFalta()`): «A las 07:00» si
+  es hoy, «Mañana», «En 3 días»; una campaña, «Quedan 17 días»; el 1 %,
+  «Permanente»; en el archivo, «Terminó el mar 8 dic». Reemplazó al
+  «Vigente hasta…». **Va en `--adicional` y no en el `#9C6B2E` del
+  documento**, que es `--acento`, «dónde estás» y nada más; `--oro` sobre
+  blanco da 2,05. Es el mismo caso de las cifras de Nuestra parroquia.
+- **La fecha sobre la imagen** (`.aviso__sello`): «DIC 8», «HASTA 22»,
+  «TODO AÑO», la escribe el JavaScript y lleva `aria-hidden`, porque la
+  fecha ya está en texto en la tarjeta. No intercepta el clic de la foto.
+- **Solo el aviso de hoy lleva filete dorado de 2px** (`.aviso--hoy`).
+- **Sin JavaScript no hay capa ni alto fijo**: `.aviso--plegable` la pone
+  `prepararDetalle()`, y sin ella la tarjeta enseña todo, una cosa debajo
+  de otra, en una rejilla que no estira las tarjetas de una fila.
+
+Medido: a 1440, 1024 y 375 ninguna tarjeta desborda ni corta a media
+línea, sin desbordes laterales a 375 y todo lo que se pulsa en 44px o más.
 
 ### Los avisos se ordenan, se retiran y se archivan solos
 
@@ -1893,9 +1954,8 @@ regla es una sola para las dos páginas**: `clasificarAvisos()`, que usan
 dos fechas es permanente (el 1%) y va al final. **El orden del HTML no
 importa**: se escribe en cualquiera.
 
-**La vigencia la calcula el JavaScript**: «Vigente hasta el sáb 19 dic» es
-la última fecha de sus entradas o su `data-hasta`, y «Permanente» si no tiene.
-No se escribe a mano.
+**Cuánto falta y la fecha de la imagen los calcula el JavaScript** desde
+la próxima entrada del registro o el `data-hasta`. No se escriben a mano.
 
 **Un aviso vencido no desaparece, baja al archivo**, con la etiqueta «Ya
 pasó» y su enlace funcionando: quien llega con un enlace viejo —uno que se
@@ -1934,8 +1994,8 @@ JavaScript desde la próxima entrada del registro, como en la portada.
 
 ### Lo que lleva cada tarjeta
 
-- **`.aviso__fecha`** va en mayúsculas, 13px/700 con `.04em`, igual que la
-  de la portada. Cuando es una fecha concreta va en `<time>`.
+- **`.aviso__fecha`** es el cuándo y dónde de lo breve, corto y en una
+  línea si se puede. Cuando es una fecha concreta va en `<time>`.
 - **`.aviso__filas`** es una `<dl>` con el rótulo chico en mayúsculas a la
   izquierda y el dato en `<strong>`. Es la «regla clave» del documento:
   **la hora, el lugar y la fecha van siempre en texto**, aunque la pieza ya
@@ -1972,19 +2032,13 @@ diciembre por versiones en 1600×800 que entregó la parroquia, así que hoy
 **Al pincharla se ve entera** (`.ampliable`): la tarjeta de esta página no
 es un enlace, así que el clic de la foto no tiene otro dueño.
 
-**El filete de la pieza no es decoración**: la Caja y el 1% son casi
+**El filete bajo la pieza no es decoración**: la Caja y el 1% son casi
 blancas por el canto, y sobre la tarjeta blanca no se veía dónde acababan.
 
 **Al incorporar una pieza nueva hay que pedirla del tamaño y nunca
 agrandarla al exportar**: el primer intento subió una de 900×450 a
 1.100×550, y la parroquia lo notó enseguida. Tampoco sirve recortar el
 afiche de WhatsApp, que baja las piezas a 900 de ancho.
-
-**Bajo la pieza queda blanco cuando el texto es largo**, y es el precio de
-la tarjeta en dos columnas. Se probó en la versión anterior flotar la pieza
-para que el texto la rodeara, y no sirve: el párrafo tiene su medida tope y
-la línea quedaba en 108px. Si molesta, lo que se toca es el largo del
-texto, no la maqueta.
 
 ### El contenido de cada aviso
 
@@ -2066,7 +2120,8 @@ estructura.
 
 **Con la tarjeta vieja se retiraron** `.aviso--portada`, `.aviso__portada`,
 `.aviso__dos`, `.aviso__foto`, `.rejilla--avisos`, `.lista-caja` y
-`.lista-pasos`, HTML y CSS. Si vuelve alguna, hay que recuperarla del
+`.lista-pasos`, HTML y CSS. **Con las tarjetas parejas** se fueron
+`.aviso__vigencia` y la tarjeta por fila de dos columnas. Si vuelve alguna, hay que recuperarla del
 historial.
 
 ## Sacramentos

@@ -84,6 +84,15 @@ Cada aviso dice hasta cuándo vale —con los `id` del calendario o con una fech
 de término— y **se retira solo**: al vencer baja a «Avisos que ya pasaron», con
 su enlace funcionando. Conviene borrarlo del archivo al mes siguiente.
 
+**Todas las tarjetas miden lo mismo.** Arriba va solo lo breve —el título, el
+cuándo y dónde en una línea corta («Mar 8 dic · 11:00 hrs. · Templo
+parroquial») y una frase—, y todo lo demás va en el detalle, que se abre con
+«Ver detalles +». Si el título o la frase son largos, la tarjeta los corta en
+dos líneas y se leen enteros en el detalle. La cuenta regresiva de arriba
+(«Faltan 19 días para Nochebuena») sale de la actividad del calendario que
+lleva `data-destacada`: el comentario de `calendario.html` explica cómo
+cambiarla.
+
 La portada muestra **hasta cuatro avisos** y los tiene copiados aparte, así que
 un aviso importante hay que ponerlo en los dos archivos.
 

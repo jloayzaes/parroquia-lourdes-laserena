@@ -327,16 +327,24 @@ i.ico svg { width: 1em; height: 1em; display: block; fill: currentColor; stroke:
 .estado--suspendida       { color: var(--error);      background: var(--error-fondo); }
 
 /* --- La franja: el cambio más cercano, en el sitio del horario ---------- */
-.franja { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; }
+/* Sin «Ver detalle» desde el 5 de diciembre de 2026: la parroquia la vio
+   demasiado cargada. **La franja entera es el enlace**, en el escritorio
+   igual que en el teléfono, y se marca como enlace con el subrayado del
+   texto, que es como se marcan los de esta barra. */
+.franja { display: inline-flex; align-items: center; min-width: 0; }
 .franja:hover { text-decoration: none; }
-.franja__linea strong { font-weight: 700; }
-.franja__ver {
-  color: var(--celeste-sobre-azul);
+.franja__linea {
   text-decoration: underline;
+  text-decoration-color: var(--celeste-sobre-azul);
   text-underline-offset: 3px;
-  white-space: nowrap;
 }
-.franja:hover .franja__ver, .franja:focus-visible .franja__ver { color: #fff; }
+.franja:hover .franja__linea, .franja:focus-visible .franja__linea { text-decoration-color: currentColor; }
+.franja__linea strong { font-weight: 700; }
+/* La etiqueta va más chica aquí que en el resto del sitio, a pedido de la
+   parroquia: en una barra de una línea pesaba tanto como el aviso. Es la
+   única etiqueta de estado bajo los 13px del piso de rótulos, y sigue en
+   mayúsculas y en negrita, así que se lee. */
+.franja .estado { font-size: 11px; letter-spacing: .05em; padding: 3px 7px 2px; vertical-align: 1px; }
 /* Si la barra se parte en dos filas, la campaña se retira: ver ajustarBarra()
    en sitio.js. */
 .barra-superior--apretada .barra-superior__aviso { display: none; }
@@ -1013,22 +1021,22 @@ strong, .fuerte { font-weight: 600; }
 .banda-patrona p { font: 400 16px/1.65 var(--fuente); color: var(--azul); margin-bottom: 26px; }
 
 /* --- Avisos: la página --------------------------------------------------
-   Se rehízo el 5 de diciembre de 2026 con el punto 8 del documento de
-   cambios: una tarjeta por fila, la pieza a la izquierda recortada a 2:1 y,
-   a la derecha, etiquetas, fecha, título, resumen, las filas HORA / LUGAR,
-   lo de apoyo, lo largo plegado y los botones.
+   Rehecha dos veces el 5 de diciembre de 2026. La versión 14 del documento
+   de cambios (punto 8, «B2 · tarjetas parejas») reemplazó la tarjeta por
+   fila con pieza a la izquierda: ahora es una rejilla de tarjetas iguales,
+   tres en el escritorio y una en el teléfono.
 
-   **La pieza se recorta a 2:1, y es una regla que cambió.** Hasta esta
-   versión se enseñaba entera, con su proporción, porque la parroquia notó
-   que «se ven cortados». El documento de cambios pide el mismo 2:1 aquí y
-   en la portada, y las piezas nuevas se piden en 1600x800 con lo
-   importante dentro del 80 % central. Desde el 5 de diciembre de 2026 las
-   cinco que hay lo son, así que el recorte no se come nada. **Al pincharla
-   se ve entera** (`.ampliable`).
+   **Todas miden 420px de alto**, y nada las agranda: el título, el cuándo
+   y la frase se cortan en dos líneas, y todo lo demás vive en el detalle,
+   una capa blanca que tapa la tarjeta al pulsar «Ver detalles +». Lo largo
+   —la Caja Navideña con sus tres párrafos, la lista y la cuenta— se
+   desplaza dentro de esa capa. Sin JavaScript no hay capa ni alto fijo: la
+   tarjeta enseña todo, una cosa debajo de otra (`.aviso--plegable` la pone
+   el JavaScript).
 
-   La lista se corta en 1080px, como el mockup: con la pieza de 360 y los
-   rellenos queda una columna de texto de unos 640, donde el resumen, a 36em,
-   no pasa de 70 caracteres por línea. */
+   **La pieza se recorta a 2:1** (las piezas nuevas se piden en 1600x800
+   con lo importante dentro del 80 % central) y al pincharla se ve entera
+   (`.ampliable`). */
 .avisos-cabeza { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
 .avisos-cabeza__texto { flex: 1 1 460px; min-width: 0; }
 /* El atajo a los cambios de horario: una caja que se pincha entera. */
@@ -1051,65 +1059,140 @@ strong, .fuerte { font-weight: 600; }
   font: 700 19px/1 var(--fuente); color: var(--azul-medio);
 }
 
-.avisos-pagina .filtros, .avisos-lista, .avisos-archivo, .avisos-vacio { max-width: 1080px; }
-.avisos-pagina .filtros { margin-bottom: 24px; }
-.avisos-lista { display: flex; flex-direction: column; gap: 22px; }
+/* La cuenta regresiva a la próxima gran fecha, a la derecha del título:
+   discreta, con la estrella de ocho puntas de la temporada. */
+.avisos-cuenta {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+  font: 400 16px/1.4 var(--fuente); color: var(--azul);
+}
+.avisos-cuenta strong { font-weight: 700; }
+.avisos-cuenta__estrella {
+  flex: none; width: 16px; height: 16px; background: var(--oro);
+  clip-path: polygon(50% 0%, 59% 37%, 100% 50%, 59% 63%, 50% 100%, 41% 63%, 0% 50%, 41% 37%);
+}
+
+/* Todo a 1120, la cabecera incluida: así la cuenta regresiva y el atajo
+   caen sobre el canto derecho de la tercera tarjeta. */
+.avisos-cabeza, .avisos-barra, .avisos-lista, .avisos-archivo, .avisos-vacio { max-width: 1120px; }
+/* Los filtros y, a la derecha, el atajo a los cambios de horario: en el
+   café de «misa adicional» y subrayado en oro, que es el dorado de la caja
+   de Horarios adonde lleva. El color no es lo único que lo distingue: va
+   subrayado. */
+.avisos-barra {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 20px; margin-bottom: 22px;
+}
+.avisos-barra__cambios {
+  margin-left: auto;
+  display: inline-block; padding: 12px 0;
+  font: 700 15px/1.4 var(--fuente); color: var(--adicional);
+  text-decoration: underline; text-decoration-color: var(--oro);
+  text-decoration-thickness: 2px; text-underline-offset: 5px;
+}
+.avisos-barra__cambios:hover { color: var(--azul); }
+.avisos-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 18px;
+  align-items: start;   /* sin JavaScript no hay alto fijo: que no se estiren */
+}
 .avisos-vacio { font: 400 16px/1.65 var(--fuente); color: var(--texto-3); }
 
 /* **La tarjeta no se levanta al pasar por encima**: no se pincha entera.
-   Dentro hay hasta cuatro destinos distintos —la pieza, los botones, los
-   templos— y una caja que se mueve promete un solo clic. */
+   Dentro hay varios destinos —la pieza, los botones, el detalle— y una
+   caja que se mueve promete un solo clic. */
 .aviso {
-  display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
-  gap: 22px 30px;
-  align-items: start;
-  padding: 22px;
+  position: relative;
+  display: flex; flex-direction: column;
   background: var(--blanco);
+  border: 1px solid var(--borde);
   border-radius: 18px;
   box-shadow: var(--sombra);
+  overflow: hidden;
   scroll-margin-top: 90px;
 }
-/* Sin imagen, una sola columna: un hueco al lado del texto se lee como una
-   imagen que no cargó. Pregunta por `img` y no por la clase, para no pesar
-   más que la regla de arriba sin querer. */
-.aviso:not(:has(img)) { grid-template-columns: 1fr; }
+.aviso--plegable { height: 420px; }
+/* Solo el aviso de hoy lleva filete dorado: es el «hoy» del sitio. */
+.aviso--hoy { border: 2px solid var(--oro); }
 .aviso--senalado { box-shadow: 0 0 0 3px var(--celeste), var(--sombra); }
 .aviso:focus { outline: none; }
 
-/* El filete no es decoración: la Caja y el 1 % son casi blancas por el
-   canto, y sobre la tarjeta blanca no se veía dónde terminaba la imagen. */
+/* El filete de abajo no es decoración: la Caja y el 1 % son casi blancas
+   por el canto, y sin él no se veía dónde terminaba la imagen. */
+.aviso__pieza { position: relative; flex: none; }
 .aviso__imagen {
   display: block;
   width: 100%; height: auto;
   aspect-ratio: 2 / 1;
   object-fit: cover; object-position: center;
-  border: 1px solid var(--borde);
-  border-radius: 12px;
+  border-bottom: 1px solid var(--borde);
 }
-.aviso__cuerpo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.aviso__cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+/* La fecha sobre la imagen: «DIC 8», «HASTA 22», «TODO AÑO». No intercepta
+   el clic, que es de la foto. */
+.aviso__sello {
+  position: absolute; left: 12px; top: 12px;
+  min-width: 48px; padding: 6px 10px;
+  background: var(--blanco); border-radius: 12px; box-shadow: var(--sombra-alta);
+  text-align: center; text-transform: uppercase;
+  pointer-events: none;
+}
+.aviso__sello-arriba { display: block; font: 700 13px/1.3 var(--fuente); letter-spacing: .05em; color: var(--azul-medio); }
+.aviso__sello-abajo { display: block; font: 700 24px/1 var(--display); color: var(--azul); }
+
+.aviso__cuerpo { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 6px; }
+.aviso__cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .aviso__etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
-.aviso__vigencia { margin-left: auto; font: 400 13px/1.4 var(--fuente); color: var(--texto-3); }
-/* La fecha en mayúsculas, como la de la portada: es la otra excepción que
-   pide el documento de cambios. */
-.aviso__fecha {
-  margin-top: 4px;
-  font: 700 13px/1.4 var(--fuente); color: var(--azul-medio);
-  text-transform: uppercase; letter-spacing: .04em;
-}
-.aviso__titulo { font: 700 24px/1.25 var(--fuente); color: var(--azul); }
-.aviso__resumen { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 36em; }
+/* Cuánto falta, en el café dorado de --adicional: el oro sobre blanco no
+   llega (2,05) y --acento es «dónde estás». 6,9 sobre blanco. */
+.aviso__cuenta { margin-left: auto; font: 700 13px/1.4 var(--fuente); color: var(--adicional); }
+.aviso__titulo { font: 700 19px/1.25 var(--fuente); color: var(--azul); margin-top: 2px; }
+.aviso__fecha { margin-top: 4px; font: 700 15px/1.45 var(--fuente); color: var(--azul); }
+.aviso__resumen { margin-top: 4px; font: 400 15px/1.55 var(--fuente); color: var(--texto); max-width: 36em; }
 .aviso__resumen strong { color: var(--azul); }
-.aviso__resumen + .aviso__resumen { margin-top: 4px; }
+
+/* Lo breve se corta en dos líneas. El corte va en hijos de un bloque
+   (.aviso__textos) y no en ítems del flex: ahí -webkit-line-clamp no
+   funciona. */
+.aviso--plegable .aviso__textos { flex: 1; min-height: 0; overflow: hidden; }
+.aviso--plegable .aviso__textos > * {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.aviso__alternar {
+  align-self: flex-start; flex: none;
+  min-height: 44px; padding: 0;
+  background: none; border: 0; cursor: pointer;
+  font: 700 15px/1.2 var(--fuente); color: var(--azul-medio);
+}
+.aviso__alternar:hover { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+
+/* El detalle. Sin JavaScript va debajo de lo breve; con él, es una capa
+   blanca encima de la tarjeta entera, que se desplaza por dentro si lo
+   que lleva no cabe. */
+.aviso__detalle { display: flex; flex-direction: column; gap: 8px; padding: 0 18px 18px; }
+.aviso--plegable .aviso__detalle {
+  position: absolute; inset: 0; z-index: 2;
+  padding: 18px 20px 12px;
+  background: var(--blanco);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.aviso__detalle:focus { outline: none; }
+.aviso__detalle-rotulo {
+  display: flex; justify-content: space-between; gap: 12px;
+  font: 700 13px/1.4 var(--fuente); color: var(--azul-medio);
+}
+.aviso__detalle-rotulo > span:first-child { text-transform: uppercase; letter-spacing: .06em; }
+.aviso__detalle-rotulo .aviso__cuenta { margin-left: 0; }
+.aviso__detalle-titulo { margin-top: 4px; font: 700 19px/1.25 var(--fuente); color: var(--azul); }
+.aviso__alternar--cerrar { margin-top: 2px; }
 
 /* Las filas HORA / LUGAR: el rótulo chico a la izquierda y el dato en
    negrita. Es la «regla clave» del documento: la hora, el lugar y la fecha
    van siempre en texto, aunque la pieza ya los traiga impresos. */
-.aviso__filas { margin: 4px 0 0; max-width: 40em; }
+.aviso__filas { margin: 4px 0 0; }
 .aviso__filas > div {
-  display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px;
-  padding: 9px 0;
+  display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px;
+  padding: 8px 0;
   border-top: 1px solid var(--borde);
 }
 .aviso__filas dt {
@@ -1196,7 +1279,7 @@ strong, .fuerte { font-weight: 600; }
   font: 600 15px/1.4 var(--fuente); color: var(--azul-medio);
 }
 .avisos-archivo__fecha { font-weight: 400; color: var(--texto-3); text-decoration: none; }
-.avisos-archivo__piezas { display: flex; flex-direction: column; gap: 22px; margin-top: 14px; }
+.avisos-archivo__piezas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; align-items: start; margin-top: 14px; }
 .avisos-archivo__piezas:empty { display: none; }
 .estado--pasado { color: var(--texto); background: var(--borde); }
 
@@ -1207,14 +1290,19 @@ strong, .fuerte { font-weight: 600; }
 .estado--campana { color: var(--adicional); background: var(--adicional-fondo); }
 .estado--inscripcion { color: var(--exito); background: var(--exito-fondo); }
 
-@media (max-width: 860px) {
-  .aviso { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
-}
+/* En el teléfono, una columna y alto libre: sin vecinas que desalinear, el
+   detalle se abre debajo de lo breve en vez de taparlo. */
 @media (max-width: 760px) {
   .avisos-cabeza__cambios { flex: 1 1 100%; }
-  .aviso__titulo { font-size: 21px; }
-  .aviso__filas > div { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; }
-  .aviso__vigencia { margin-left: 0; flex-basis: 100%; }
+  .avisos-lista, .avisos-archivo__piezas { grid-template-columns: 1fr; }
+  .avisos-barra__cambios { margin-left: 0; }
+  .aviso--plegable { height: auto; }
+  .aviso--plegable .aviso__textos { overflow: visible; }
+  .aviso--plegable .aviso__textos > .aviso__titulo,
+  .aviso--plegable .aviso__textos > .aviso__fecha { display: block; }
+  .aviso--abierto .aviso__textos > .aviso__resumen { display: block; }
+  .aviso--plegable .aviso__detalle { position: static; padding: 0 18px 16px; overflow: visible; }
+  .aviso__detalle-cabeza { display: none; }
   .aviso__acciones .boton { flex: 1 1 auto; text-align: center; }
 }
 @media (max-width: 460px) {
@@ -2590,22 +2678,16 @@ legend.paso__encabezado + * { clear: both; }
 
   /* Con la franja encendida el teléfono enseña solo el aviso: la barra ya
      costaba dos líneas con el horario y la campaña, y una tercera se come la
-     cabecera. **La franja entera es el enlace**, así que «Ver detalle» sobra
-     y el texto va subrayado, que es como se marca un enlace en esta barra.
-     Dos líneas como mucho, recortadas con line-clamp en un hijo de bloque:
+     cabecera. Dos líneas como mucho, recortadas con line-clamp en un hijo de bloque:
      dentro de un flex no funciona, ver el apartado de la píldora. */
   .barra-superior--franja .barra-superior__aviso { display: none; }
   .barra-superior--franja .barra-superior__misas { flex: 1; min-width: 0; }
   .franja { display: block; flex: 1; min-width: 0; padding: 4px 0; }
-  .franja__ver { display: none; }
   .franja__linea {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-decoration: underline;
-    text-decoration-color: var(--celeste-sobre-azul);
-    text-underline-offset: 3px;
   }
   .marca { padding: 13px var(--lateral); gap: 12px; }
   .marca__dibujo { height: 50px; }

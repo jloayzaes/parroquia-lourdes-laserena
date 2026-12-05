@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=4c98eec2">
+<link rel="stylesheet" href="assets/css/sitio.css?v=5837493b">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -170,9 +170,10 @@
 
   <main id="contenido">
 
-    <!-- Portada de sección: el título y, al lado, el atajo a los cambios de
-         horario. El atajo dice «este mes» en el HTML; el JavaScript le pone
-         el nombre del mes y cuántos cambios hay, leídos del calendario. -->
+    <!-- Portada de sección: el título y, a la derecha, la cuenta regresiva
+         a la próxima gran fecha («Faltan 19 días para Nochebuena»). La
+         escribe el JavaScript desde la actividad del calendario que lleva
+         data-destacada; sin JavaScript no se ve. -->
     <section class="portada-seccion">
       <div class="avisos-cabeza">
         <div class="avisos-cabeza__texto">
@@ -180,11 +181,7 @@
           <h1 class="titulo-portada">Avisos <strong>de la parroquia</strong></h1>
           <p class="bajada">Celebraciones especiales, campañas e inscripciones. Cada aviso dice cuándo, dónde y qué hacer.</p>
         </div>
-        <a class="avisos-cabeza__cambios" href="horarios.html#cambios">
-          <strong class="avisos-cabeza__titulo">Cambios de horario este mes</strong>
-          <span class="avisos-cabeza__dato">Lo que cambia en la Misa, día por día, está en Horarios</span>
-          <span class="avisos-cabeza__flecha" aria-hidden="true">&rarr;</span>
-        </a>
+        <p class="avisos-cuenta" hidden><span class="avisos-cuenta__estrella" aria-hidden="true"></span><span class="avisos-cuenta__texto"></span></p>
       </div>
     </section>
 
@@ -205,7 +202,8 @@
              data-registro="…"        Si el aviso está en el calendario: los id
                                       de sus actividades, separados por espacio.
                                       De ahí salen el «Hoy», el estado (MISA
-                                      ADICIONAL…), el «Vigente hasta» y el orden.
+                                      ADICIONAL…), la fecha sobre la imagen,
+                                      el «En 3 días» y el orden.
              data-hasta="AAAA-MM-DD"  Si NO está en el calendario (una campaña):
                                       su último día. Se va solo al día siguiente.
              Sin ninguno de los dos, el aviso es permanente.
@@ -219,14 +217,28 @@
            Pídela de 1600 × 800 px, con los textos dentro del 80 % central.
            Al pincharla se ve entera.
 
-           LAS PARTES DEL CUERPO, todas opcionales salvo fecha y título:
-             <p class="aviso__fecha">      La fecha o el plazo, en texto.
-             <h2 class="aviso__titulo">    El título.
-             <p class="aviso__resumen">    Dos o tres líneas.
-             <dl class="aviso__filas">     HORA / LUGAR / …: el dato en <strong>.
-             <div class="aviso__apoyo">    Un título y una lista con visto.
-             <div class="desplegable">     Lo largo: se pliega tras un botón.
-             <p class="aviso__acciones">   Los botones.
+           LAS TRES PARTES DE LA TARJETA. Todas las tarjetas miden lo mismo,
+           así que arriba va solo lo breve y el resto se abre con «Ver
+           detalles +», tapando la tarjeta sin moverla:
+
+             <div class="aviso__pieza">    La imagen.
+             <div class="aviso__cuerpo">   Lo breve, siempre a la vista:
+               <div class="aviso__cabeza">   La etiqueta de tipo y, vacío,
+                                             <p class="aviso__cuenta" hidden>
+                                             («En 3 días»: lo escribe la página).
+               <div class="aviso__textos">
+                 <h2 class="aviso__titulo">  El título. Se corta en dos líneas.
+                 <p class="aviso__fecha">    Cuándo y dónde, corto, para que
+                                             quepa en una línea: «Mar 8 dic ·
+                                             11:00 hrs. · Templo parroquial».
+                 <p class="aviso__resumen">  Una frase. Se corta en dos líneas;
+                                             entera se lee en el detalle.
+             <div class="aviso__detalle">  Todo lo demás, opcional:
+               <p class="aviso__resumen">    Más párrafos.
+               <dl class="aviso__filas">     HORA / LUGAR / …: el dato en <strong>.
+               <div class="aviso__apoyo">    Un título y una lista con visto.
+               <div class="desplegable">     Lo largo: se pliega tras un botón.
+               <p class="aviso__acciones">   Los botones.
 
            La hora, el lugar y la fecha van SIEMPRE en texto, aunque la pieza
            ya los traiga impresos.
@@ -236,20 +248,32 @@
            a mano el «Ver todos los avisos (N)».
            ====================================================================== -->
 
-      <div class="filtros" role="group" aria-label="Filtrar avisos" hidden></div>
+      <!-- Los filtros (los monta el JavaScript) y, a la derecha, el atajo a
+           los cambios de horario. El atajo dice «este mes»; el JavaScript le
+           pone el nombre del mes. -->
+      <div class="avisos-barra">
+        <div class="filtros" role="group" aria-label="Filtrar avisos" hidden></div>
+        <a class="avisos-barra__cambios" href="horarios.html#cambios">Cambios de horario este mes <span aria-hidden="true">&rarr;</span></a>
+      </div>
 
       <div class="avisos-lista">
 
         <article class="aviso" id="aviso-aguinaldos" data-tipo-aviso="celebracion" data-registro="2026-12-05-aguinaldo 2026-12-12-aguinaldo 2026-12-19-aguinaldo">
-          <img class="aviso__imagen ampliable" src="assets/img/aviso-aguinaldos-portada.webp" srcset="assets/img/aviso-aguinaldos-portada-800.webp 800w, assets/img/aviso-aguinaldos-portada.webp 1600w" sizes="(max-width: 860px) 100vw, 360px" alt="Misas de Aguinaldos: niños con gorro de Pascua cantando villancicos junto al pesebre, bajo la estrella de Belén" width="1600" height="800" loading="lazy">
+          <div class="aviso__pieza">
+            <img class="aviso__imagen ampliable" src="assets/img/aviso-aguinaldos-portada.webp" srcset="assets/img/aviso-aguinaldos-portada-800.webp 800w, assets/img/aviso-aguinaldos-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" alt="Misas de Aguinaldos: niños con gorro de Pascua cantando villancicos junto al pesebre, bajo la estrella de Belén" width="1600" height="800" loading="lazy">
+          </div>
           <div class="aviso__cuerpo">
             <div class="aviso__cabeza">
               <p class="aviso__etiquetas"><span class="estado estado--celebracion">Celebración</span></p>
-              <p class="aviso__vigencia" hidden></p>
+              <p class="aviso__cuenta" hidden></p>
             </div>
-            <p class="aviso__fecha">Sábados 5, 12 y 19 de diciembre</p>
-            <h2 class="aviso__titulo">Misas de Aguinaldos</h2>
-            <p class="aviso__resumen">Las organizan la Pastoral Migrante y Aguinalditos Villancicos.</p>
+            <div class="aviso__textos">
+              <h2 class="aviso__titulo">Misas de Aguinaldos</h2>
+              <p class="aviso__fecha">Sábados 5, 12 y 19 dic · 07:00 hrs. · Templo parroquial</p>
+              <p class="aviso__resumen">Las organizan la Pastoral Migrante y Aguinalditos Villancicos.</p>
+            </div>
+          </div>
+          <div class="aviso__detalle">
             <dl class="aviso__filas">
               <div><dt>Hora</dt><dd><strong>07:00 hrs.</strong></dd></div>
               <div><dt>Lugar</dt><dd><strong>Templo parroquial</strong> · Av. Balmaceda 1596</dd></div>
@@ -271,15 +295,21 @@
         </article>
 
         <article class="aviso" id="aviso-inmaculada" data-tipo-aviso="celebracion" data-registro="2026-12-08-inmaculada">
-          <img class="aviso__imagen ampliable" src="assets/img/aviso-inmaculada-portada.webp" srcset="assets/img/aviso-inmaculada-portada-800.webp 800w, assets/img/aviso-inmaculada-portada.webp 1600w" sizes="(max-width: 860px) 100vw, 360px" alt="Pieza de la Solemnidad de la Inmaculada Concepción: la Virgen María con su corona de estrellas y los lirios, y una gruta con la imagen de la Virgen de Lourdes" width="1600" height="800" loading="lazy">
+          <div class="aviso__pieza">
+            <img class="aviso__imagen ampliable" src="assets/img/aviso-inmaculada-portada.webp" srcset="assets/img/aviso-inmaculada-portada-800.webp 800w, assets/img/aviso-inmaculada-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" alt="Pieza de la Solemnidad de la Inmaculada Concepción: la Virgen María con su corona de estrellas y los lirios, y una gruta con la imagen de la Virgen de Lourdes" width="1600" height="800" loading="lazy">
+          </div>
           <div class="aviso__cuerpo">
             <div class="aviso__cabeza">
               <p class="aviso__etiquetas"><span class="estado estado--celebracion">Celebración</span></p>
-              <p class="aviso__vigencia" hidden></p>
+              <p class="aviso__cuenta" hidden></p>
             </div>
-            <p class="aviso__fecha"><time datetime="2026-12-08">Martes 8 de diciembre</time></p>
-            <h2 class="aviso__titulo">Solemnidad de la Inmaculada Concepción</h2>
-            <p class="aviso__resumen">Celebramos a la Virgen María en su Concepción Inmaculada, y ese mismo día se cierra el Mes de María. Rezaremos el Santo Rosario y celebraremos la Santa Misa en nuestra parroquia.</p>
+            <div class="aviso__textos">
+              <h2 class="aviso__titulo">Solemnidad de la Inmaculada Concepción</h2>
+              <p class="aviso__fecha"><time datetime="2026-12-08">Mar 8 dic</time> · 11:00 hrs. · Templo parroquial</p>
+              <p class="aviso__resumen">Celebramos a la Virgen María en su Concepción Inmaculada, y ese mismo día se cierra el Mes de María. Rezaremos el Santo Rosario y celebraremos la Santa Misa en nuestra parroquia.</p>
+            </div>
+          </div>
+          <div class="aviso__detalle">
             <dl class="aviso__filas">
               <div><dt>Hora</dt><dd><strong>11:00 hrs.</strong> · Santo Rosario y Misa</dd></div>
               <div><dt>Lugar</dt><dd><strong>Templo parroquial</strong> · Av. Balmaceda 1596</dd></div>
@@ -298,15 +328,21 @@
              El monto de $25.000 SÍ se publica: es la excepción de las
              campañas con fecha de término (ver CLAUDE.md). -->
         <article class="aviso" id="aviso-caja-navidena" data-tipo-aviso="campana" data-hasta="2026-12-22">
-          <img class="aviso__imagen ampliable" src="assets/img/aviso-caja-navidena-portada.webp" srcset="assets/img/aviso-caja-navidena-portada-800.webp 800w, assets/img/aviso-caja-navidena-portada.webp 1600w" sizes="(max-width: 860px) 100vw, 360px" alt="Campaña Caja Navideña 2026: el pesebre con la Sagrada Familia, las velas de Adviento y la invitación a prepararnos juntos para la Navidad" width="1600" height="800" loading="lazy">
+          <div class="aviso__pieza">
+            <img class="aviso__imagen ampliable" src="assets/img/aviso-caja-navidena-portada.webp" srcset="assets/img/aviso-caja-navidena-portada-800.webp 800w, assets/img/aviso-caja-navidena-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" alt="Campaña Caja Navideña 2026: el pesebre con la Sagrada Familia, las velas de Adviento y la invitación a prepararnos juntos para la Navidad" width="1600" height="800" loading="lazy">
+          </div>
           <div class="aviso__cuerpo">
             <div class="aviso__cabeza">
               <p class="aviso__etiquetas"><span class="estado estado--campana">Campaña</span></p>
-              <p class="aviso__vigencia" hidden></p>
+              <p class="aviso__cuenta" hidden></p>
             </div>
-            <p class="aviso__fecha"><time datetime="2026-12-22">Hasta el martes 22 de diciembre</time></p>
-            <h2 class="aviso__titulo">Campaña Caja Navideña 2026</h2>
-            <p class="aviso__resumen"><strong>Esta Navidad, regalemos amor y esperanza.</strong> Te invitamos a compartir la alegría del nacimiento de Jesús: con un pequeño gesto de amor podemos llevar esperanza y alegría a los hogares de quienes más lo necesitan.</p>
+            <div class="aviso__textos">
+              <h2 class="aviso__titulo">Campaña Caja Navideña 2026</h2>
+              <p class="aviso__fecha"><time datetime="2026-12-22">Hasta el mar 22 dic</time> · se entregan en Secretaría</p>
+              <p class="aviso__resumen"><strong>Esta Navidad, regalemos amor y esperanza.</strong> Te invitamos a compartir la alegría del nacimiento de Jesús: con un pequeño gesto de amor podemos llevar esperanza y alegría a los hogares de quienes más lo necesitan.</p>
+            </div>
+          </div>
+          <div class="aviso__detalle">
             <p class="aviso__resumen">Por cada caja que regales colocaremos una estrella en nuestro pesebre, dedicada a ti o a tu familia, como símbolo de tu generosidad y amor al prójimo. Que cada estrella sea un reflejo del amor que compartimos con nuestros hermanos.</p>
             <p class="aviso__resumen">¡Juntos podemos hacer que más familias vivan una Navidad llena de esperanza! Gracias por ser parte de esta hermosa misión.</p>
             <dl class="aviso__filas">
@@ -357,15 +393,21 @@
         </article>
 
         <article class="aviso" id="aviso-misas-navidad" data-tipo-aviso="celebracion" data-registro="2026-12-24-nochebuena 2026-12-25-navidad 2026-12-26-andacollo">
-          <img class="aviso__imagen ampliable" src="assets/img/aviso-misas-navidad-portada.webp" srcset="assets/img/aviso-misas-navidad-portada-800.webp 800w, assets/img/aviso-misas-navidad-portada.webp 1600w" sizes="(max-width: 860px) 100vw, 360px" alt="Pieza de las Misas de Navidad: la Sagrada Familia junto al pesebre, con la estrella de Belén, y el rótulo «Santa Misa de Navidad»" width="1600" height="800" loading="lazy">
+          <div class="aviso__pieza">
+            <img class="aviso__imagen ampliable" src="assets/img/aviso-misas-navidad-portada.webp" srcset="assets/img/aviso-misas-navidad-portada-800.webp 800w, assets/img/aviso-misas-navidad-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" alt="Pieza de las Misas de Navidad: la Sagrada Familia junto al pesebre, con la estrella de Belén, y el rótulo «Santa Misa de Navidad»" width="1600" height="800" loading="lazy">
+          </div>
           <div class="aviso__cuerpo">
             <div class="aviso__cabeza">
               <p class="aviso__etiquetas"><span class="estado estado--celebracion">Celebración</span></p>
-              <p class="aviso__vigencia" hidden></p>
+              <p class="aviso__cuenta" hidden></p>
             </div>
-            <p class="aviso__fecha">Del 24 al 26 de diciembre</p>
-            <h2 class="aviso__titulo">Misas de Navidad</h2>
-            <p class="aviso__resumen">La Nochebuena se celebra en los siete templos de la parroquia, cada uno a su hora. El día de Navidad la Misa es una sola, en la parroquia.</p>
+            <div class="aviso__textos">
+              <h2 class="aviso__titulo">Misas de Navidad</h2>
+              <p class="aviso__fecha">24 al 26 dic · Nochebuena en los siete templos</p>
+              <p class="aviso__resumen">La Nochebuena se celebra en los siete templos de la parroquia, cada uno a su hora. El día de Navidad la Misa es una sola, en la parroquia.</p>
+            </div>
+          </div>
+          <div class="aviso__detalle">
             <dl class="aviso__filas">
               <div><dt>Jue 24</dt><dd><strong>Nochebuena</strong> · en los siete templos, de 18:00 a 21:00 hrs.</dd></div>
               <div><dt>Vie 25</dt><dd><strong>11:00 hrs. · Parroquia</strong> · no hay Misa en las capillas</dd></div>
@@ -390,15 +432,21 @@
         </article>
 
         <article class="aviso" id="aviso-uno-por-ciento" data-tipo-aviso="inscripcion">
-          <img class="aviso__imagen ampliable" src="assets/img/aviso-uno-por-ciento-portada.webp" srcset="assets/img/aviso-uno-por-ciento-portada-800.webp 800w, assets/img/aviso-uno-por-ciento-portada.webp 1600w" sizes="(max-width: 860px) 100vw, 360px" alt="Pieza de la campaña: sobre un crucifijo y un cirio encendido, el lema «1 % a mi Iglesia» y sus tres destinos, el sostén de la parroquia y las capillas, el apoyo a la labor pastoral y la evangelización" width="1600" height="800" loading="lazy">
+          <div class="aviso__pieza">
+            <img class="aviso__imagen ampliable" src="assets/img/aviso-uno-por-ciento-portada.webp" srcset="assets/img/aviso-uno-por-ciento-portada-800.webp 800w, assets/img/aviso-uno-por-ciento-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" alt="Pieza de la campaña: sobre un crucifijo y un cirio encendido, el lema «1 % a mi Iglesia» y sus tres destinos, el sostén de la parroquia y las capillas, el apoyo a la labor pastoral y la evangelización" width="1600" height="800" loading="lazy">
+          </div>
           <div class="aviso__cuerpo">
             <div class="aviso__cabeza">
               <p class="aviso__etiquetas"><span class="estado estado--inscripcion">Inscripciones abiertas</span></p>
-              <p class="aviso__vigencia" hidden></p>
+              <p class="aviso__cuenta" hidden></p>
             </div>
-            <p class="aviso__fecha">Todo el año</p>
-            <h2 class="aviso__titulo">¡Comenzó la campaña «1% a mi Iglesia»!</h2>
-            <p class="aviso__resumen">Con tu aporte mensual ayudas a mantener nuestra parroquia y sus capillas, y a sostener la labor pastoral y evangelizadora de nuestra comunidad. Es una colaboración libre y voluntaria: el 1% de tus ingresos es una referencia, y cada persona aporta según sus posibilidades.</p>
+            <div class="aviso__textos">
+              <h2 class="aviso__titulo">¡Comenzó la campaña «1% a mi Iglesia»!</h2>
+              <p class="aviso__fecha">Todo el año · aporte mensual, libre y voluntario</p>
+              <p class="aviso__resumen">Con tu aporte mensual ayudas a mantener nuestra parroquia y sus capillas, y a sostener la labor pastoral y evangelizadora de nuestra comunidad. Es una colaboración libre y voluntaria: el 1% de tus ingresos es una referencia, y cada persona aporta según sus posibilidades.</p>
+            </div>
+          </div>
+          <div class="aviso__detalle">
             <p class="aviso__acciones">
               <a class="boton" href="https://forms.gle/hzTBrMmzRcHZa6Zp8" target="_blank" rel="noopener">Inscribirme</a>
               <a class="boton boton--linea-azul" href="uno-por-ciento.html#transferencia">Ver datos para transferir</a>
@@ -501,6 +549,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=7ccc554e"></script>
+<script src="assets/js/sitio.js?v=0cd87caf"></script>
 </body>
 </html>

@@ -1489,7 +1489,8 @@ var COPIA_AL_SOLICITANTE = false;
      en la página, y el código solo lo reparte.
 
      Lo que cada entrada aporta, y de dónde:
-       id, data-fecha, data-tipo, data-estado, data-validado  · atributos
+       id, data-fecha, data-tipo, data-estado, data-validado,
+       data-destacada (la cuenta regresiva de Avisos)          · atributos
        hora, título, lugar, nota                              · .actividad__*
        templos                                                · .actividad__templos
 
@@ -1595,6 +1596,7 @@ var COPIA_AL_SOLICITANTE = false;
         tipo: li.getAttribute("data-tipo") || "",
         estado: li.getAttribute("data-estado") || "",
         validado: li.getAttribute("data-validado") || "",
+        destacada: li.getAttribute("data-destacada") || "",
         titulo: dato(li, ".actividad__titulo"),
         lugar: dato(li, ".actividad__lugar"),
         nota: dato(li, ".actividad__nota"),
@@ -1712,7 +1714,7 @@ var COPIA_AL_SOLICITANTE = false;
 
     var rotulo = ROTULO_ESTADO[e.estado];
     /* Una suspendida o un horario especial cambian lo que el visitante vino
-       a buscar, así que «Ver detalle» lo lleva a la caja de cambios de
+       a buscar, así que la franja lo lleva a la caja de cambios de
        Horarios, donde está al lado del horario de siempre. El resto va a su
        ficha del calendario. Es lo que pide el documento de cambios. */
     var destino = (e.estado === "suspendida" || e.estado === "horario-especial")
@@ -1725,7 +1727,6 @@ var COPIA_AL_SOLICITANTE = false;
           (rotulo ? '<span class="estado estado--' + e.estado + '">' + rotulo + "</span> " : "") +
           "<strong>" + cuando + ":</strong> " + escapar(partes.join(" · ")) +
         "</span>" +
-        '<span class="franja__ver">Ver detalle <span aria-hidden="true">→</span></span>' +
       "</a>";
     var barra = hueco.closest(".barra-superior");
     if (!barra) return;
@@ -2029,9 +2030,15 @@ var COPIA_AL_SOLICITANTE = false;
   /* ------------------------------------------------------------------------
      Avisos: la página
      Lo mismo que la portada, con todo: los avisos se ordenan y se retiran
-     solos con clasificarAvisos(), y además llevan la vigencia, los filtros
-     con su cuenta, «Agregar a mi calendario» desde el registro y «Copiar
-     datos de transferencia».
+     solos con clasificarAvisos(), y además llevan la fecha sobre la imagen,
+     cuánto falta («En 3 días»), los filtros con su cuenta, «Agregar a mi
+     calendario» desde el registro y «Copiar datos de transferencia».
+
+     **Tarjetas parejas** (documento de cambios, versión 14, punto 8): todas
+     miden lo mismo, y lo que no cabe —el detalle— se abre con «Ver
+     detalles +» en una capa que tapa la tarjeta sin cambiarle el tamaño ni
+     mover las vecinas. En el teléfono, en una columna, el detalle se abre
+     debajo. Ver prepararDetalle().
 
      **Sin JavaScript se ve la página entera, en el orden del HTML**, con
      los desplegables abiertos y sin ningún botón que no haga nada: los
@@ -2051,6 +2058,7 @@ var COPIA_AL_SOLICITANTE = false;
     activarCompartir(pagina);
     activarCopiar(pagina);
     var arts = Array.prototype.slice.call(lista.querySelectorAll(".aviso"));
+    arts.forEach(prepararDetalle);
     var ahora = ahoraChile();
     var pedido = leerRegistro();
     if (pedido) pedido.then(montar, function () { montar(null); });
@@ -2068,17 +2076,20 @@ var COPIA_AL_SOLICITANTE = false;
       var porId = {};
       (registro || []).forEach(function (e) { porId[e.id] = e; });
 
-      /* --- Los vigentes, en orden, con su vigencia ------------------------ */
+      /* --- Los vigentes, en orden, con cuánto falta y su fecha ------------ */
       r.vigentes.forEach(function (v) {
         lista.appendChild(v.art);
         var etiquetas = v.art.querySelector(".aviso__etiquetas");
+        var esHoy = v.proxima && v.proxima.fecha === ahora.fecha;
         if (etiquetas && v.proxima) {
-          var hoy = v.proxima.fecha === ahora.fecha ? '<span class="estado estado--hoy">Hoy</span>' : "";
           var rotulo = ROTULO_ESTADO[v.proxima.estado];
-          etiquetas.innerHTML = hoy + etiquetas.innerHTML +
+          etiquetas.innerHTML = (esHoy ? '<span class="estado estado--hoy">Hoy</span>' : "") + etiquetas.innerHTML +
             (rotulo ? '<span class="estado estado--' + v.proxima.estado + '">' + rotulo + "</span>" : "");
         }
-        vigencia(v, v.permanente ? "Permanente" : v.ultima ? "Vigente hasta el " + fechaBreve(v.ultima) : "");
+        /* Solo el de hoy lleva el filete dorado: es el «hoy» del sitio. */
+        if (esHoy) v.art.classList.add("aviso--hoy");
+        cuenta(v, cuantoFalta(v, ahora));
+        sello(v);
       });
 
       /* --- Los pasados, al archivo ----------------------------------------- */
@@ -2094,7 +2105,8 @@ var COPIA_AL_SOLICITANTE = false;
           piezas.appendChild(v.art);
           var etiquetas = v.art.querySelector(".aviso__etiquetas");
           if (etiquetas) etiquetas.innerHTML = '<span class="estado estado--pasado">Ya pasó</span>' + etiquetas.innerHTML;
-          vigencia(v, v.ultima ? "Terminó el " + fechaBreve(v.ultima) : "");
+          cuenta(v, v.ultima ? "Terminó el " + fechaBreve(v.ultima) : "");
+          sello(v);
           var titulo = v.art.querySelector(".aviso__titulo");
           var li = document.createElement("li");
           li.innerHTML = '<a class="avisos-archivo__enlace" href="#' + escapar(v.art.id) + '">' +
@@ -2118,8 +2130,11 @@ var COPIA_AL_SOLICITANTE = false;
         b.addEventListener("click", function () { descargarIcs(suyas, art ? art.id : suyas[0].id); });
       });
 
-      /* --- El atajo de arriba: los cambios de horario del mes --------------- */
-      if (registro) pintarAtajoCambios(registro);
+      /* --- El atajo a los cambios de horario y la cuenta regresiva -------- */
+      if (registro) {
+        pintarAtajoCambios(registro);
+        pintarCuentaRegresiva(registro, ahora);
+      }
 
       /* --- Los filtros ------------------------------------------------------ */
       var todos = r.vigentes;
@@ -2156,8 +2171,10 @@ var COPIA_AL_SOLICITANTE = false;
           vacio.textContent = todos.length ? "No hay avisos de este tipo por ahora." : "No hay avisos vigentes por ahora.";
           vacio.hidden = alguno;
         }
+        ajustarFrases(lista);
       }
       pintar();
+      window.addEventListener("resize", function () { ajustarFrases(lista); });
 
       /* --- Saltar a un aviso: desde la portada, la barra o un enlace ------ */
       var todosLosAvisos = r.vigentes.concat(r.pasados);
@@ -2188,12 +2205,183 @@ var COPIA_AL_SOLICITANTE = false;
       desdeDireccion();
     }
 
-    function vigencia(v, texto) {
-      var el = v.art.querySelector(".aviso__vigencia");
-      if (!el || !texto) return;
-      el.textContent = texto;
-      el.hidden = false;
+    /* «En 3 días», a la derecha de las etiquetas, y lo mismo en la cabecera
+       del detalle. */
+    function cuenta(v, texto) {
+      if (!texto) return;
+      Array.prototype.forEach.call(v.art.querySelectorAll(".aviso__cuenta"), function (el) {
+        el.textContent = texto;
+        el.hidden = false;
+      });
     }
+
+    /* La fecha sobre la imagen: «DIC 8», «HASTA 22», «TODO AÑO». Es un
+       dibujo de la fecha que ya está escrita en la tarjeta, así que no se
+       lee en voz alta. */
+    function sello(v) {
+      var pieza = v.art.querySelector(".aviso__pieza");
+      if (!pieza) return;
+      var arriba, abajo, f;
+      if (v.pasado) f = v.ultima;
+      else if (v.proxima) f = v.proxima.fecha;
+      else if (v.permanente) { arriba = "Todo"; abajo = "año"; }
+      else if (v.art.hasAttribute("data-hasta")) { arriba = "Hasta"; abajo = String(fechaDe(v.ultima).getDate()); }
+      if (f) { var d = fechaDe(f); arriba = MESES_BREVES[d.getMonth()]; abajo = String(d.getDate()); }
+      if (!arriba) return;
+      var el = document.createElement("span");
+      el.className = "aviso__sello";
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<span class="aviso__sello-arriba">' + escapar(arriba) + '</span><span class="aviso__sello-abajo">' + escapar(abajo) + "</span>";
+      pieza.appendChild(el);
+    }
+  }
+
+  /* La frase de una tarjeta pareja se corta en dos líneas, pero si el
+     título y el cuándo ya ocupan dos cada uno no caben ni esas dos: el
+     corte quedaría a media línea. Aquí se cuenta cuántas líneas enteras
+     caben de verdad —dos, una o ninguna— y se cortan ahí. Entera se lee
+     en el detalle. */
+  function ajustarFrases(raiz) {
+    Array.prototype.forEach.call(raiz.querySelectorAll(".aviso--plegable"), function (art) {
+      var textos = art.querySelector(".aviso__textos");
+      var frase = textos && textos.querySelector(".aviso__resumen");
+      if (!frase || art.hidden) return;
+      frase.style.display = "";
+      frase.style.webkitLineClamp = "";
+      var cabe = textos.getBoundingClientRect().bottom - frase.getBoundingClientRect().top;
+      var linea = parseFloat(getComputedStyle(frase).lineHeight) || 24;
+      var n = Math.min(2, Math.floor((cabe + 1) / linea));
+      if (n <= 0) frase.style.display = "none";
+      else frase.style.webkitLineClamp = String(n);
+    });
+  }
+
+  /* Cuánto falta para un aviso vigente: «A las 07:00» si es hoy, «Mañana»,
+     «En 3 días»; una campaña cuenta lo que le queda, «Quedan 17 días», y
+     el 1 % es «Permanente». */
+  function cuantoFalta(v, ahora) {
+    if (v.permanente) return "Permanente";
+    var hoy = numeroDia(ahora.fecha);
+    if (v.proxima) {
+      var d = numeroDia(v.proxima.fecha) - hoy;
+      if (d <= 0) return v.proxima.hora ? "A las " + v.proxima.hora : "Hoy";
+      return d === 1 ? "Mañana" : "En " + d + " días";
+    }
+    if (v.art.hasAttribute("data-hasta") && v.ultima) {
+      var q = numeroDia(v.ultima) - hoy;
+      if (q <= 0) return "Último día";
+      return q === 1 ? "Hasta mañana" : "Quedan " + q + " días";
+    }
+    return "";
+  }
+
+  /* La capa de detalle de una tarjeta de aviso.
+
+     Sin JavaScript el detalle se ve entero debajo de lo breve, y no hay
+     botón. Aquí se pliega y se le pone delante «Ver detalles +», que lo
+     abre como una capa blanca encima de la misma tarjeta: la tarjeta no
+     cambia de tamaño y las vecinas no se mueven. Mientras está abierta, lo
+     de debajo queda inert, para que el tabulador no se pierda por lo que
+     no se ve, y el foco entra en la capa. «Ver menos −» o Escape la
+     cierran y devuelven el foco al botón.
+
+     **En el teléfono no es capa**: con una sola columna no hay vecinas que
+     mover, así que el detalle se abre debajo y no se tapa nada. Lo decide
+     la misma consulta del CSS, al abrir y si cambia el ancho. */
+  var DETALLE_DEBAJO = "(max-width: 760px)";
+  var detallesAbiertos = [];
+  function prepararDetalle(art) {
+    var det = art.querySelector(".aviso__detalle");
+    var cuerpo = art.querySelector(".aviso__cuerpo");
+    var titulo = art.querySelector(".aviso__titulo");
+    if (!det || !cuerpo || !titulo || !art.id) return;
+    titulo.id = titulo.id || art.id + "-titulo";
+    det.id = art.id + "-detalle";
+    det.setAttribute("role", "region");
+    det.setAttribute("aria-labelledby", titulo.id);
+    det.tabIndex = -1;
+
+    /* La cabecera de la capa repite el título y la frase entera, que en lo
+       breve se cortan en dos líneas. Para el lector de pantalla no hacen
+       falta: él ya los leyó enteros, porque el corte es solo visual. */
+    var cabeza = document.createElement("div");
+    cabeza.className = "aviso__detalle-cabeza";
+    cabeza.setAttribute("aria-hidden", "true");
+    cabeza.innerHTML = '<p class="aviso__detalle-rotulo"><span>Detalles</span><span class="aviso__cuenta" hidden></span></p>' +
+      '<p class="aviso__detalle-titulo">' + escapar(titulo.textContent.trim()) + "</p>";
+    var frase = cuerpo.querySelector(".aviso__resumen");
+    if (frase) cabeza.appendChild(frase.cloneNode(true));
+    det.insertBefore(cabeza, det.firstChild);
+
+    var cerrar = document.createElement("button");
+    cerrar.type = "button";
+    cerrar.className = "aviso__alternar aviso__alternar--cerrar";
+    cerrar.textContent = "Ver menos −";
+    det.appendChild(cerrar);
+
+    var boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "aviso__alternar";
+    boton.setAttribute("aria-controls", det.id);
+    cuerpo.appendChild(boton);
+
+    var pieza = art.querySelector(".aviso__pieza");
+    var abierto = false;
+    function encima() { return !(window.matchMedia && window.matchMedia(DETALLE_DEBAJO).matches); }
+    function tapar() {
+      var si = abierto && encima();
+      cuerpo.inert = si;
+      if (pieza) pieza.inert = si;
+    }
+    function abrir(si, enfocar) {
+      abierto = si;
+      art.classList.toggle("aviso--abierto", si);
+      det.hidden = !si;
+      boton.setAttribute("aria-expanded", si ? "true" : "false");
+      boton.textContent = si ? "Ver menos −" : "Ver detalles +";
+      tapar();
+      var i = detallesAbiertos.indexOf(tapar);
+      if (si && i < 0) detallesAbiertos.push(tapar);
+      if (!si && i >= 0) detallesAbiertos.splice(i, 1);
+      if (!enfocar) return;
+      if (si && encima()) { det.scrollTop = 0; enfocarPronto(det); }
+      else if (!si) boton.focus();
+    }
+    boton.addEventListener("click", function () { abrir(!abierto, true); });
+    cerrar.addEventListener("click", function () { abrir(false, true); });
+    det.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && abierto) { ev.stopPropagation(); abrir(false, true); }
+    });
+    art._abrirDetalle = abrir;
+    art.classList.add("aviso--plegable");
+    abrir(false, false);
+  }
+  if (window.matchMedia) {
+    var consultaDetalle = window.matchMedia(DETALLE_DEBAJO);
+    var alCambiar = function () { detallesAbiertos.forEach(function (f) { f(); }); };
+    if (consultaDetalle.addEventListener) consultaDetalle.addEventListener("change", alCambiar);
+    else if (consultaDetalle.addListener) consultaDetalle.addListener(alCambiar);
+  }
+
+  /* La cuenta regresiva de la cabecera de Avisos: «Faltan 19 días para
+     Nochebuena». Lee la actividad del calendario que lleva data-destacada
+     y se apaga pasado su día. */
+  function pintarCuentaRegresiva(registro, ahora) {
+    var caja = document.querySelector(".avisos-cuenta");
+    if (!caja) return;
+    var hoy = numeroDia(ahora.fecha);
+    var meta = null;
+    registro.forEach(function (e) {
+      if (e.destacada && numeroDia(e.fecha) >= hoy && (!meta || e.fecha < meta.fecha)) meta = e;
+    });
+    if (!meta) return;
+    var d = numeroDia(meta.fecha) - hoy;
+    var nombre = escapar(meta.destacada);
+    caja.querySelector(".avisos-cuenta__texto").innerHTML =
+      d === 0 ? "Hoy es <strong>" + nombre + "</strong>" :
+      d === 1 ? "Mañana es <strong>" + nombre + "</strong>" :
+      "Faltan <strong>" + d + " días</strong> para " + nombre;
+    caja.hidden = false;
   }
 
   /* «sáb 19 dic»: la fecha corta de la vigencia y del archivo. */
@@ -2202,24 +2390,14 @@ var COPIA_AL_SOLICITANTE = false;
     return DIAS_BREVES[(d.getDay() + 6) % 7] + " " + d.getDate() + " " + MESES_BREVES[d.getMonth()];
   }
 
-  /* El atajo de la cabecera de Avisos: «Cambios de horario en diciembre ·
-     5 cambios · el próximo, hoy: Misa de Aguinaldo». Sale de
+  /* El atajo a los cambios de horario, a la derecha de los filtros de
+     Avisos: «Cambios de horario en diciembre →». El mes sale de
      cambiosDelMes(), la misma función de Horarios y del calendario. */
   function pintarAtajoCambios(registro) {
-    var atajo = document.querySelector(".avisos-cabeza__cambios");
+    var atajo = document.querySelector(".avisos-barra__cambios");
     if (!atajo) return;
-    var ahora = ahoraChile();
-    var r = cambiosDelMes(registro, ahora);
-    var titulo = atajo.querySelector(".avisos-cabeza__titulo");
-    var dato = atajo.querySelector(".avisos-cabeza__dato");
-    if (titulo) titulo.textContent = "Cambios de horario en " + r.meses.join(" y ");
-    if (!dato) return;
-    var n = r.grupos.length;
-    if (!n) { dato.textContent = "Este mes no hay cambios: rige el horario habitual."; return; }
-    var e = r.grupos[0][0];
-    var cuando = e.fecha === ahora.fecha ? "hoy" : fechaBreve(e.fecha);
-    var que = e.estado === "suspendida" && e.nota ? e.nota.replace(/\.$/, "") : e.titulo;
-    dato.textContent = (n === 1 ? "Un cambio" : n + " cambios") + " · el próximo, " + cuando + ": " + que;
+    var r = cambiosDelMes(registro, ahoraChile());
+    atajo.innerHTML = "Cambios de horario en " + escapar(r.meses.join(" y ")) + ' <span aria-hidden="true">&rarr;</span>';
   }
 
   /* Lo largo de un aviso, plegado tras un botón. El título se queda como
