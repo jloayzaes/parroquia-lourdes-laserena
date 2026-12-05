@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=e2ea6bba">
+<link rel="stylesheet" href="assets/css/sitio.css?v=fefb37ba">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -183,8 +183,90 @@
       <p class="bajada">Todos los horarios de la parroquia, el santuario y las cinco capillas.</p>
     </section>
 
+    <!-- CAMBIOS DE HORARIO. No se escribe nada aquí: las filas salen del
+         calendario (calendario.html), de las actividades con data-estado,
+         y se retiran solas cuando pasan. Para agregar un cambio, se agrega
+         en el calendario. Sin JavaScript queda el enlace al calendario. -->
     <section class="bloque bloque--sup-corto">
-      <h2 class="solo-lectores">Horarios por templo</h2>
+      <div class="cambios" id="cambios" aria-labelledby="titulo-cambios">
+        <div class="cambios__cabeza">
+          <h2 class="cambios__titulo" id="titulo-cambios">Cambios de horario</h2>
+          <p class="cambios__validado" hidden></p>
+        </div>
+        <ul class="cambios__leyenda" hidden>
+          <li><span class="cambios__punto cambios__punto--horario-especial" aria-hidden="true"></span><strong>Horario especial:</strong> cambia la hora o el lugar</li>
+          <li><span class="cambios__punto cambios__punto--misa-adicional" aria-hidden="true"></span><strong>Misa adicional:</strong> se suma a las de siempre</li>
+          <li><span class="cambios__punto cambios__punto--suspendida" aria-hidden="true"></span><strong>Suspendida:</strong> ese día no hay Misa</li>
+        </ul>
+        <div class="cambios__lista">
+          <p class="cambios__vacio">Las celebraciones especiales y los cambios de horario de este mes están en el <a href="calendario.html">calendario de la parroquia</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2 class="solo-lectores">Confesiones, Adoración y Secretaría</h2>
+      <!-- data-otro y data-dias alimentan la tarjeta «Otros horarios» del
+           selector de días. Si cambia un horario, se cambia aquí. -->
+      <div class="rejilla rejilla--3 rejilla--otros">
+        <div class="caja-otro caja-otro--crema" data-otro="Confesiones">
+          <div class="acceso__cabeza"><div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-hands-praying"></use></svg></i></div><h3 class="titulo-tarjeta titulo-tarjeta--grande">Reconciliación · Confesión</h3></div>
+          <div class="acceso__horario" data-dias="mar vie">
+            <p class="acceso__dia">Martes y viernes</p>
+            <p class="acceso__hora">17:00 a 18:45 hrs.</p>
+          </div>
+          <p class="acceso__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>En el templo parroquial</p>
+          <p class="aclaracion">No requiere inscripción previa.</p>
+          <a class="enlace-flecha caja-otro__enlace" href="sacramentos.html#sac-confesion">Más sobre este sacramento <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="caja-otro caja-otro--oro" data-otro="Adoración">
+          <div class="acceso__cabeza"><img class="badge--imagen" style="--tam:52px" src="assets/img/icono-adoracion-oro.png" alt="" width="256" height="256"><h3 class="titulo-tarjeta titulo-tarjeta--grande">Adoración al Santísimo</h3></div>
+          <p class="tarjeta-horario">Un espacio de encuentro y oración.</p>
+          <div class="acceso__horario" data-dias="lun mar mie jue vie">
+            <p class="acceso__dia">Lunes a viernes</p>
+            <p class="acceso__hora">10:00 a 19:00 hrs.</p>
+          </div>
+          <div class="acceso__horario" data-dias="sab">
+            <p class="acceso__dia">Sábados</p>
+            <p class="acceso__hora">09:00 a 19:00 hrs.</p>
+          </div>
+          <p class="acceso__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>En el templo parroquial</p>
+        </div>
+        <div class="caja-otro caja-otro--celeste" id="hor-secretaria" data-otro="Secretaría" data-cerrada="Cerrada">
+          <div class="acceso__cabeza"><div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i></div><h3 class="titulo-tarjeta titulo-tarjeta--grande">Secretaría parroquial</h3></div>
+          <div class="acceso__horario" data-dias="mar mie jue vie sab">
+            <p class="acceso__dia">Martes a sábado</p>
+            <p class="acceso__hora">10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</p>
+          </div>
+          <p class="acceso__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><a href="tel:+56992803442">+56 9 9280 3442</a></p>
+          <p class="acceso__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORARIO POR DÍA. Nace escondido y lo arma el JavaScript con los datos
+         de las cajas de arriba (data-otro) y de la rejilla por templo de
+         abajo (data-dias). Aquí no se escribe ningún horario. Sin JavaScript
+         no aparece, y la rejilla de abajo dice lo mismo. -->
+    <section class="bloque por-dia" aria-labelledby="titulo-por-dia" hidden>
+      <h2 class="titulo-grande" id="titulo-por-dia">Horario habitual <strong>por día</strong></h2>
+      <div class="dias" role="group" aria-label="Elegir día"></div>
+      <div class="por-dia__aviso" hidden></div>
+      <div class="por-dia__tarjetas" aria-live="polite">
+        <div class="tarjeta-dia">
+          <h3 class="tarjeta-dia__titulo">Misas · <span data-dia-nombre></span></h3>
+          <ul class="tarjeta-dia__lista" data-dia-misas></ul>
+        </div>
+        <div class="tarjeta-dia">
+          <h3 class="tarjeta-dia__titulo">Otros horarios · <span data-dia-nombre></span></h3>
+          <ul class="tarjeta-dia__lista" data-dia-otros></ul>
+          <p class="tarjeta-dia__pie">En el templo parroquial · Av. Balmaceda 1596 · <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Cómo llegar</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="titulo-templos">
+      <h2 class="titulo-grande por-templo__titulo" id="titulo-templos">Horario de cada <strong>templo</strong></h2>
       <!-- Rejilla de cajas. Cada una es un enlace a su comunidad en Capillas,
            donde están la foto, la historia y el mapa: aquí solo va lo que se
            viene a buscar, el nombre, la hora y dónde queda.
@@ -192,16 +274,20 @@
            nombre cubriéndola, igual que las tarjetas de aviso. Si alguna vez
            se agrega otro enlace dentro, hay que levantarlo con position
            relative o quedará debajo de esa capa.
-           La parroquia es la excepción: no tiene ficha en Capillas, así que
-           no enlaza, y ocupa dos columnas porque lleva sus celebraciones
-           especiales dentro. -->
+           La parroquia ocupa la fila entera porque lleva sus celebraciones
+           especiales dentro.
+
+           ESTA REJILLA ES LA FUENTE DEL «HORARIO POR DÍA» de más arriba:
+           data-dias dice qué días vale cada hora (lun mar mie jue vie sab
+           dom). Si cambia un horario, se cambia aquí, el texto y data-dias,
+           y el selector de días lo recoge solo. -->
       <ul class="rejilla-horarios">
         <li class="caja-horario caja-horario--ancha">
           <p class="caja-horario__etiqueta">Parroquia</p>
           <h3 class="caja-horario__nombre"><a class="caja-horario__enlace" href="capillas.html#cap-parroquia">Parroquia Nuestra Señora de Lourdes</a></h3>
           <p class="caja-horario__misas">
-            <span class="caja-horario__misa"><span class="caja-horario__dia">Martes a sábado</span><span class="caja-horario__hora">19:00</span></span>
-            <span class="caja-horario__misa"><span class="caja-horario__dia">Domingos</span><span class="caja-horario__hora">11:00</span></span>
+            <span class="caja-horario__misa" data-dias="mar mie jue vie sab"><span class="caja-horario__dia">Martes a sábado</span><span class="caja-horario__hora">19:00</span></span>
+            <span class="caja-horario__misa" data-dias="dom"><span class="caja-horario__dia">Domingos</span><span class="caja-horario__hora">11:00</span></span>
           </p>
           <p class="caja-horario__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Balmaceda 1596, La Serena</span></p>
           <div class="caja-horario__especiales">
@@ -213,82 +299,46 @@
         <li class="caja-horario">
           <h3 class="caja-horario__nombre"><a class="caja-horario__enlace" href="capillas.html#cap-santuario">Santuario Santa Teresa de los Andes</a></h3>
           <p class="caja-horario__misas">
-            <span class="caja-horario__misa"><span class="caja-horario__dia">Domingos</span><span class="caja-horario__hora">11:00</span></span>
+            <span class="caja-horario__misa" data-dias="dom"><span class="caja-horario__dia">Domingos</span><span class="caja-horario__hora">11:00</span></span>
           </p>
           <p class="caja-horario__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Balmaceda 2774, La Serena</span></p>
         </li>
         <li class="caja-horario">
           <h3 class="caja-horario__nombre"><a class="caja-horario__enlace" href="capillas.html#cap-sagrado-corazon">Capilla Sagrado Corazón de Jesús y María</a></h3>
           <p class="caja-horario__misas">
-            <span class="caja-horario__misa"><span class="caja-horario__dia">Sábados</span><span class="caja-horario__hora">17:30</span></span>
+            <span class="caja-horario__misa" data-dias="sab"><span class="caja-horario__dia">Sábados</span><span class="caja-horario__hora">17:30</span></span>
           </p>
           <p class="caja-horario__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>La Colina 1476, sector Colina El Pino, La Serena</span></p>
         </li>
         <li class="caja-horario">
           <h3 class="caja-horario__nombre"><a class="caja-horario__enlace" href="capillas.html#cap-san-joaquin">Capilla San Joaquín y Santa Ana</a></h3>
           <p class="caja-horario__misas">
-            <span class="caja-horario__misa"><span class="caja-horario__dia">Sábados</span><span class="caja-horario__hora">17:30</span></span>
+            <span class="caja-horario__misa" data-dias="sab"><span class="caja-horario__dia">Sábados</span><span class="caja-horario__hora">17:30</span></span>
           </p>
           <p class="caja-horario__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Alberto Arenas esq. Ernesto Molina Garmendia, La Serena</span></p>
         </li>
         <li class="caja-horario">
           <h3 class="caja-horario__nombre"><a class="caja-horario__enlace" href="capillas.html#cap-misericordia">Capilla Jesús de la Misericordia</a></h3>
           <p class="caja-horario__misas">
-            <span class="caja-horario__misa"><span class="caja-horario__dia">Domingos</span><span class="caja-horario__hora">12:30</span></span>
+            <span class="caja-horario__misa" data-dias="dom"><span class="caja-horario__dia">Domingos</span><span class="caja-horario__hora">12:30</span></span>
           </p>
           <p class="caja-horario__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Guillermo Ulriksen 1771, La Serena</span></p>
         </li>
         <li class="caja-horario">
           <h3 class="caja-horario__nombre"><a class="caja-horario__enlace" href="capillas.html#cap-corpus">Capilla Corpus Christi</a></h3>
           <p class="caja-horario__misas">
-            <span class="caja-horario__misa"><span class="caja-horario__dia">Sábados</span><span class="caja-horario__hora">19:00</span></span>
+            <span class="caja-horario__misa" data-dias="sab"><span class="caja-horario__dia">Sábados</span><span class="caja-horario__hora">19:00</span></span>
           </p>
           <p class="caja-horario__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Av. Gabriel González Videla con Julio Díaz, La Serena</span></p>
         </li>
         <li class="caja-horario">
           <h3 class="caja-horario__nombre"><a class="caja-horario__enlace" href="capillas.html#cap-santiago">Capilla Santiago Apóstol</a></h3>
           <p class="caja-horario__misas">
-            <span class="caja-horario__misa"><span class="caja-horario__dia">Domingos</span><span class="caja-horario__hora">09:30</span></span>
+            <span class="caja-horario__misa" data-dias="dom"><span class="caja-horario__dia">Domingos</span><span class="caja-horario__hora">09:30</span></span>
           </p>
           <p class="caja-horario__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Aguirre Valín con 1 de mayo, La Serena</span></p>
         </li>
       </ul>
-    </section>
-
-    <section class="bloque" style="padding-top:64px">
-      <h2 class="solo-lectores">Otros horarios de la parroquia</h2>
-      <div class="rejilla rejilla--3" style="gap:36px">
-        <div class="caja-otro caja-otro--crema">
-          <div class="acceso__cabeza"><div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-hands-praying"></use></svg></i></div><h3 class="titulo-tarjeta titulo-tarjeta--grande">Reconciliación · Confesión</h3></div>
-          <div class="acceso__horario">
-            <p class="acceso__dia">Martes y viernes</p>
-            <p class="acceso__hora">17:00 a 18:45 hrs.</p>
-          </div>
-          <p class="acceso__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>En el templo parroquial</p>
-          <p class="aclaracion">No requiere inscripción previa.</p>
-        </div>
-        <div class="caja-otro caja-otro--oro">
-          <div class="acceso__cabeza"><img class="badge--imagen" style="--tam:52px" src="assets/img/icono-adoracion-oro.png" alt="" width="256" height="256"><h3 class="titulo-tarjeta titulo-tarjeta--grande">Adoración al Santísimo</h3></div>
-          <p class="tarjeta-horario">Un espacio de encuentro y oración.</p>
-          <div class="acceso__horario">
-            <p class="acceso__dia">Lunes a viernes</p>
-            <p class="acceso__hora">10:00 a 19:00 hrs.</p>
-          </div>
-          <div class="acceso__horario">
-            <p class="acceso__dia">Sábados</p>
-            <p class="acceso__hora">09:00 a 19:00 hrs.</p>
-          </div>
-          <p class="acceso__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i>En el templo parroquial</p>
-        </div>
-        <div class="caja-otro caja-otro--celeste" id="hor-secretaria">
-          <div class="acceso__cabeza"><div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i></div><h3 class="titulo-tarjeta titulo-tarjeta--grande">Secretaría parroquial</h3></div>
-          <div class="acceso__horario">
-            <p class="acceso__dia">Martes a sábado</p>
-            <p class="acceso__hora">10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.</p>
-          </div>
-          <p class="acceso__lugar"><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><a href="tel:+56992803442">+56 9 9280 3442</a></p>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -364,6 +414,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=6e2e41c8"></script>
+<script src="assets/js/sitio.js?v=45896519"></script>
 </body>
 </html>

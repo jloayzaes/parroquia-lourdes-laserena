@@ -84,8 +84,9 @@ ese valor por el bueno y se borra el comentario.
 
 Los cambios de horario ya publicados —los tres Aguinaldos y la suspensión del
 26— no llevan `data-validado`, la fecha en que Secretaría los confirmó. No es un
-hueco que se vea: es el dato del que saldrá el «actualizado el…» de la página
-Horarios en la fase 3. `python3 herramientas/registro.py` los lista.
+hueco que se vea, pero sin él la caja de cambios de Horarios no dice
+«Validado por Secretaría · actualizado el…»: esa línea solo aparece cuando hay
+fecha. `python3 herramientas/registro.py` los lista.
 
 ### Fuera de la cuenta: el programa de la fiesta patronal
 

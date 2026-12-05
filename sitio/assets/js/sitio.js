@@ -1009,10 +1009,12 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
       var templos = [];
       Array.prototype.forEach.call(li.querySelectorAll(".actividad__templos li"), function (t) {
         var negrita = t.querySelector("strong");
+        var enlace = t.querySelector("a[href]");
         var h = negrita ? (negrita.textContent.match(/\d{1,2}:\d{2}/) || [""])[0] : "";
         templos.push({
           hora: h ? normalHora(h) : "",
-          lugar: t.textContent.replace(negrita ? negrita.textContent : "", "").trim()
+          lugar: t.textContent.replace(negrita ? negrita.textContent : "", "").trim(),
+          href: enlace ? enlace.getAttribute("href") : ""
         });
       });
       /* Hasta cuándo sigue en pie: la última hora que se nombra, sea la del
@@ -1143,9 +1145,16 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     }
 
     var rotulo = ROTULO_ESTADO[e.estado];
+    /* Una suspendida o un horario especial cambian lo que el visitante vino
+       a buscar, así que «Ver detalle» lo lleva a la caja de cambios de
+       Horarios, donde está al lado del horario de siempre. El resto va a su
+       ficha del calendario. Es lo que pide el documento de cambios. */
+    var destino = (e.estado === "suspendida" || e.estado === "horario-especial")
+      ? "horarios.html#cambio-" + e.id
+      : "calendario.html" + (e.id ? "#" + e.id : "");
     hueco.innerHTML =
       '<i class="ico" aria-hidden="true"><svg><use href="#i-calendar-dots"></use></svg></i>' +
-      '<a class="franja" href="calendario.html' + (e.id ? "#" + escapar(e.id) : "") + '">' +
+      '<a class="franja" href="' + escapar(destino) + '">' +
         '<span class="franja__linea">' +
           (rotulo ? '<span class="estado estado--' + e.estado + '">' + rotulo + "</span> " : "") +
           "<strong>" + cuando + ":</strong> " + escapar(partes.join(" · ")) +
@@ -1502,6 +1511,277 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
      Con la hora de La Serena, no la del visitante. Si el JavaScript no corre
      se queda «Lecturas de hoy», que también es verdad.
      ------------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------------
+     Horarios: la caja «Cambios de horario en {mes}»
+     Lee el mismo registro que la barra, así que los dos dicen siempre lo
+     mismo. Entra todo lo que tiene data-estado y sigue en pie, del mes en
+     curso, más lo de los próximos 14 días aunque caiga en el mes siguiente:
+     entonces el título nombra los dos meses.
+
+     Las entradas repetidas —las tres Misas de Aguinaldo— son una sola fila,
+     «Sáb 5, 12 y 19 dic», igual que en la portada.
+
+     Sin JavaScript la caja enseña un enlace al calendario, que es donde está
+     el dato. Si el registro no llega, se queda así.
+     ------------------------------------------------------------------------ */
+  function iniciarCambios() {
+    var caja = document.getElementById("cambios");
+    if (!caja) return;
+    var pedido = leerRegistro();
+    if (!pedido) return;
+    pedido.then(function (lista) {
+      var ahora = ahoraChile();
+      var hoy = numeroDia(ahora.fecha);
+      var mes = ahora.fecha.slice(0, 7);
+      var cambios = lista.filter(function (e) {
+        return PRIORIDAD.hasOwnProperty(e.estado) && sigueEnPie(e, ahora) &&
+          (e.fecha.slice(0, 7) === mes || numeroDia(e.fecha) - hoy <= 14);
+      });
+
+      var grupos = [], porClave = {};
+      cambios.forEach(function (e) {
+        var clave = [e.estado, e.titulo, e.horaTexto, e.lugar, e.nota].join("|");
+        if (porClave[clave]) { porClave[clave].push(e); return; }
+        porClave[clave] = [e];
+        grupos.push(porClave[clave]);
+      });
+
+      var meses = [MESES[+mes.slice(5, 7) - 1]];
+      cambios.forEach(function (e) {
+        var m = MESES[+e.fecha.slice(5, 7) - 1];
+        if (meses.indexOf(m) === -1) meses.push(m);
+      });
+      caja.querySelector(".cambios__titulo").textContent = "Cambios de horario en " + meses.join(" y ");
+
+      /* «actualizado el…» solo si Secretaría dejó fecha. Sin ella no se dice
+         que está validado: sería afirmar algo que nadie ha confirmado. */
+      var validado = cambios.map(function (e) { return e.validado; })
+        .filter(function (v) { return /^\d{4}-\d{2}-\d{2}$/.test(v); }).sort().pop();
+      var sello = caja.querySelector(".cambios__validado");
+      if (validado && sello) {
+        var v = fechaDe(validado);
+        sello.textContent = "Validado por Secretaría · actualizado el " + v.getDate() + " de " + MESES[v.getMonth()];
+        sello.hidden = false;
+      }
+
+      caja.querySelector(".cambios__lista").innerHTML = grupos.length
+        ? grupos.map(function (g) { return filaCambio(g, ahora); }).join("")
+        : '<p class="cambios__vacio">Este mes no hay cambios: rige el horario habitual.</p>';
+      var leyenda = caja.querySelector(".cambios__leyenda");
+      if (leyenda) leyenda.hidden = !grupos.length;
+
+      irAlCambio();
+      window.addEventListener("hashchange", irAlCambio);
+    }, function () { /* se queda el enlace al calendario */ });
+  }
+
+  function fechaCambio(g) {
+    var d = fechaDe(g[0].fecha), ultimo = fechaDe(g[g.length - 1].fecha);
+    var texto = g.length > 1 ? tambienTexto(g)
+      : DIAS_BREVES[(d.getDay() + 6) % 7] + " " + d.getDate();
+    return texto.charAt(0).toUpperCase() + texto.slice(1) + " " + MESES_BREVES[ultimo.getMonth()];
+  }
+
+  function filaCambio(g, ahora) {
+    var e = g[0];
+    var rotulo = ROTULO_ESTADO[e.estado];
+    var hoy = g.some(function (x) { return x.fecha === ahora.fecha; });
+    /* Una suspendida dice primero qué pasa y después por qué, como en la
+       barra: el título es la causa y, leído solo, parece la fiesta la que se
+       suspende. */
+    var titulo, dato = [], nota = "";
+    if (e.estado === "suspendida" && e.nota) {
+      titulo = e.nota.replace(/\.$/, "");
+      dato.push(e.titulo);
+    } else {
+      titulo = e.titulo;
+      if (!e.templos.length) {
+        if (e.horaTexto) dato.push(e.horaTexto);
+        if (e.lugar) dato.push(e.lugar);
+      }
+      nota = e.nota;
+    }
+    var templos = "";
+    if (e.templos.length) {
+      templos = '<ol class="cambio__templos">' + e.templos.map(function (t) {
+        var lugar = t.href
+          ? '<a class="enlace-lugar" href="' + escapar(t.href) + '">' + escapar(t.lugar) + "</a>"
+          : escapar(t.lugar);
+        return "<li><strong>" + escapar(t.hora) + "</strong> " + lugar + "</li>";
+      }).join("") + "</ol>";
+    }
+    var ids = g.map(function (x) { return x.id; }).join(" ");
+    return '<article class="cambio" id="cambio-' + escapar(e.id) + '" data-ids="' + escapar(ids) + '">' +
+      '<p class="cambio__fecha">' + fechaCambio(g) + "</p>" +
+      '<div class="cambio__cuerpo">' +
+        '<h3 class="cambio__titulo"><a href="calendario.html#' + escapar(e.id) + '">' + escapar(titulo) + "</a></h3>" +
+        (dato.length ? '<p class="cambio__dato">' + escapar(dato.join(" · ")) + "</p>" : "") +
+        (nota ? '<p class="cambio__nota">' + escapar(nota) + "</p>" : "") +
+        templos +
+      "</div>" +
+      '<p class="cambio__estados">' +
+        (hoy ? '<span class="estado estado--hoy">Hoy</span>' : "") +
+        (rotulo ? '<span class="estado estado--' + e.estado + '">' + rotulo + "</span>" : "") +
+      "</p></article>";
+  }
+
+  /* La barra manda aquí con #cambio-<id>. La fila la dibuja el JavaScript
+     después de cargar, así que el navegador no la encuentra solo: se busca
+     a mano, también entre las fechas agrupadas de una misma fila. Si ya
+     pasó, se queda en la caja, que dice qué rige ahora. */
+  function irAlCambio() {
+    var m = /^#cambio-(.+)$/.exec(location.hash);
+    if (!m) return;
+    var id = decodeURIComponent(m[1]);
+    var filas = document.querySelectorAll(".cambio");
+    var destino = null;
+    Array.prototype.forEach.call(filas, function (f) {
+      f.classList.remove("cambio--senalado");
+      if (!destino && (" " + f.getAttribute("data-ids") + " ").indexOf(" " + id + " ") !== -1) destino = f;
+    });
+    if (destino) {
+      destino.classList.add("cambio--senalado");
+      destino.setAttribute("tabindex", "-1");
+      destino.scrollIntoView({ block: "center" });
+      destino.focus({ preventScroll: true });
+    } else {
+      document.getElementById("cambios").scrollIntoView({ block: "start" });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Horarios: el horario habitual por día
+     **No tiene datos propios.** Las Misas salen de la rejilla por templo
+     (data-dias en cada .caja-horario__misa) y lo demás de las tres cajas de
+     Confesiones, Adoración y Secretaría (data-otro y data-dias). Así un
+     horario se escribe una sola vez en la página.
+
+     La sección nace con hidden y solo se enseña cuando esto ha podido
+     armarla: sin JavaScript la rejilla por templo dice lo mismo.
+
+     Abre en el día de hoy en La Serena. Si ese día de esta semana tiene un
+     cambio en el registro, lo anuncia encima de las tarjetas.
+     ------------------------------------------------------------------------ */
+  var CLAVES_DIAS = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"];
+
+  function iniciarPorDia() {
+    var seccion = document.querySelector(".por-dia");
+    if (!seccion) return;
+
+    var misas = {}, otros = {};
+    CLAVES_DIAS.forEach(function (d) { misas[d] = []; otros[d] = []; });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".caja-horario__misa[data-dias]"), function (m) {
+      var enlace = m.closest(".caja-horario").querySelector(".caja-horario__enlace");
+      var hora = m.querySelector(".caja-horario__hora");
+      if (!enlace || !hora) return;
+      var misa = { hora: normalHora(hora.textContent.trim()), lugar: enlace.textContent.trim(),
+                   href: enlace.getAttribute("href") };
+      m.getAttribute("data-dias").split(/\s+/).forEach(function (d) { if (misas[d]) misas[d].push(misa); });
+    });
+    CLAVES_DIAS.forEach(function (d) {
+      // sort no es estable en todos los navegadores: el orden de la rejilla desempata.
+      misas[d] = misas[d].map(function (x, i) { return [x, i]; })
+        .sort(function (a, b) { return a[0].hora < b[0].hora ? -1 : a[0].hora > b[0].hora ? 1 : a[1] - b[1]; })
+        .map(function (x) { return x[0]; });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-otro]"), function (caja) {
+      var nombre = caja.getAttribute("data-otro");
+      var cerrada = caja.getAttribute("data-cerrada");
+      var porDia = {};
+      Array.prototype.forEach.call(caja.querySelectorAll(".acceso__horario[data-dias]"), function (h) {
+        var hora = h.querySelector(".acceso__hora");
+        if (!hora) return;
+        var texto = textoHoras(hora);
+        h.getAttribute("data-dias").split(/\s+/).forEach(function (d) { porDia[d] = texto; });
+      });
+      CLAVES_DIAS.forEach(function (d) {
+        if (porDia[d]) otros[d].push({ que: nombre, cuando: porDia[d] });
+        else if (cerrada) otros[d].push({ que: nombre, cuando: cerrada, cerrada: true });
+      });
+    });
+
+    var grupo = seccion.querySelector(".dias");
+    var botones = CLAVES_DIAS.map(function (d, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "dia";
+      var largo = DIAS_LARGOS[i].charAt(0).toUpperCase() + DIAS_LARGOS[i].slice(1);
+      b.innerHTML = '<span class="dia__largo">' + largo + '</span><span class="dia__corto" aria-hidden="true">' +
+        DIAS_CORTOS[i] + "</span>";
+      b.addEventListener("click", function () { pintar(i); });
+      grupo.appendChild(b);
+      return b;
+    });
+
+    var registro = null;
+    var ahora = ahoraChile();
+    var hoyIndice = (fechaDe(ahora.fecha).getDay() + 6) % 7;
+    var elegido = hoyIndice;
+
+    function pintar(i) {
+      elegido = i;
+      botones.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+      Array.prototype.forEach.call(seccion.querySelectorAll("[data-dia-nombre]"), function (n) {
+        n.textContent = DIAS_LARGOS[i];
+      });
+      var d = CLAVES_DIAS[i];
+      seccion.querySelector("[data-dia-misas]").innerHTML = misas[d].length
+        ? misas[d].map(function (m) {
+            return '<li><strong class="tarjeta-dia__hora">' + m.hora + "</strong>" +
+              '<a class="enlace-lugar" href="' + escapar(m.href) + '">' + escapar(m.lugar) + "</a></li>";
+          }).join("")
+        : '<li class="tarjeta-dia__vacio">No hay Misa este día en la parroquia ni en las capillas.</li>';
+      seccion.querySelector("[data-dia-otros]").innerHTML = otros[d].map(function (o) {
+        return '<li><strong class="tarjeta-dia__que">' + escapar(o.que) + "</strong>" +
+          '<span' + (o.cerrada ? ' class="tarjeta-dia__cerrada"' : "") + ">" + escapar(o.cuando) + "</span></li>";
+      }).join("");
+      pintarAviso();
+    }
+
+    /* El cambio de ESTA semana para el día elegido: de hoy a seis días más. */
+    function pintarAviso() {
+      var aviso = seccion.querySelector(".por-dia__aviso");
+      if (!aviso) return;
+      var faltan = (elegido - hoyIndice + 7) % 7;
+      var esos = (registro || []).filter(function (e) {
+        return PRIORIDAD.hasOwnProperty(e.estado) && numeroDia(e.fecha) - numeroDia(ahora.fecha) === faltan &&
+          sigueEnPie(e, ahora);
+      });
+      if (!esos.length) { aviso.hidden = true; aviso.innerHTML = ""; return; }
+      aviso.innerHTML = esos.map(function (e) {
+        var d = fechaDe(e.fecha);
+        var cuando = faltan === 0 ? "Hoy" : "Este " + DIAS_LARGOS[elegido] + " " + d.getDate();
+        var texto = (e.estado === "suspendida" && e.nota)
+          ? e.nota.replace(/\.$/, "") + " · " + e.titulo
+          : e.titulo + (datoDe(e) ? " · " + datoDe(e) : "");
+        var rotulo = ROTULO_ESTADO[e.estado];
+        return '<p class="por-dia__cambio">' +
+          (rotulo ? '<span class="estado estado--' + e.estado + '">' + rotulo + "</span> " : "") +
+          "<strong>" + cuando + ":</strong> " + escapar(texto) + ". " +
+          '<a href="#cambio-' + escapar(e.id) + '">Ver el cambio</a></p>';
+      }).join("");
+      aviso.hidden = false;
+    }
+
+    pintar(elegido);
+    seccion.hidden = false;
+
+    var pedido = leerRegistro();
+    if (pedido) pedido.then(function (lista) { registro = lista; pintarAviso(); }, function () {});
+  }
+
+  /* «10:00 a 13:00 hrs.<br>16:00 a 19:00 hrs.» → «10:00 a 13:00 · 16:00 a 19:00 hrs.» */
+  function textoHoras(el) {
+    var tramos = el.innerHTML.split(/<br\s*\/?>/i).map(function (t) {
+      return t.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    }).filter(Boolean);
+    return tramos.map(function (t, i) {
+      return i < tramos.length - 1 ? t.replace(/\s*hrs\.$/, "") : t;
+    }).join(" · ");
+  }
+
   function iniciarFechaHoy() {
     var caja = document.querySelector("[data-fecha-hoy]");
     if (!caja) return;
@@ -1526,6 +1806,8 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     iniciarProximas();
     iniciarAvisosInicio();
     iniciarFechaHoy();
+    iniciarCambios();
+    iniciarPorDia();
   }
 
   if (document.readyState === "loading") {

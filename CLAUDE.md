@@ -806,6 +806,51 @@ el título en 14px, sin apoyo ni flecha. Miden 108px de alto y entre 89 y
 
 ## Horarios
 
+**Se rehízo el 5 de diciembre de 2026 con el punto 5 del documento de
+cambios.** De arriba abajo:
+
+1. **Cambios de horario en {mes}** (`.cambios`). Es una caja blanca que se
+   llena sola desde el registro: entra todo lo que tiene `data-estado` y
+   sigue en pie, del mes en curso, más lo de los próximos 14 días. Si eso
+   cruza de mes, el título dice «en diciembre y enero». Las entradas
+   repetidas van en una sola fila, «Sáb 12 y 19 dic». La Nochebuena
+   despliega sus siete templos en rejilla. Sin cambios, dice «Este mes no
+   hay cambios: rige el horario habitual». **Sin JavaScript enseña un
+   enlace al calendario**, porque el dato vive allí.
+2. **Confesiones, Adoración y Secretaría**: las tres cajas de siempre, en
+   sus tres tonos. Reconciliación suma «Más sobre este sacramento» y
+   Secretaría el correo.
+3. **Horario habitual por día** (`.por-dia`), con siete botones
+   `aria-pressed`. Abre en el día de hoy en La Serena. En el teléfono los
+   botones van en cuatro columnas con el nombre corto, porque siete en fila
+   a 360px no llegan a los 44px.
+4. **Horario de cada templo**: la rejilla de cajas de siempre, ahora con
+   título visible.
+
+**El selector de días no tiene datos propios, y eso es lo importante.** Lee
+las Misas de la rejilla por templo (`data-dias` en cada
+`.caja-horario__misa`) y lo demás de las tres cajas (`data-otro`, y
+`data-dias` en cada `.acceso__horario`). Un horario se escribe una sola vez
+en la página: **si cambia, se cambia el texto y el `data-dias` de la
+rejilla**, y el selector lo recoge solo. `data-cerrada` en la caja de
+Secretaría es lo que hace que diga «Cerrada» los días sin atención. La
+sección nace con `hidden`: sin JavaScript no aparece, y la rejilla de abajo
+dice lo mismo.
+
+**Si el día elegido tiene un cambio esta semana, se anuncia encima de las
+tarjetas**: «Este martes 8: Solemnidad de la Inmaculada Concepción · 11:00
+hrs. · Gruta de la parroquia». Es la mejora opcional del documento, y la
+semana se cuenta de hoy a seis días más.
+
+**«Validado por Secretaría · actualizado el…» solo aparece si hay fecha.**
+Sale del `data-validado` más reciente de los cambios que se ven, y hoy no
+lo lleva ninguno. Escribir «validado» sin que Secretaría lo haya hecho
+sería afirmar algo falso, así que la línea espera.
+
+**Las cajas «Otros horarios» se quedan en sus tres tonos**, aunque el
+documento dice «tarjeta blanca». Esa frase describe las cajas de la portada
+vieja, y los tonos de Horarios los pidió la parroquia el 29 de noviembre.
+
 **La sección «Horarios por templo» es una rejilla de cajas**
 (`.rejilla-horarios`), y cada caja **es un enlace entero** a su comunidad en
 Capillas. Ha tenido tres formas en un día, y las medidas explican por qué:
@@ -1191,8 +1236,8 @@ sin valor no informa de nada.
 el documento de cambios del 5 de diciembre de 2026 (punto 0): la barra azul,
 la portada, Horarios y el calendario muestran el mismo dato, y para que nunca
 se contradigan leen todos de una sola lista. Hoy la leen la barra de las
-trece páginas y «Este mes en la parroquia»; Horarios y Avisos se suman en las
-fases 3 y 5. **Con una sola petición por página**: `leerRegistro()` guarda la
+trece páginas, «Este mes en la parroquia», los avisos de la portada y la
+caja de cambios de Horarios; Avisos se suma en la fase 5. **Con una sola petición por página**: `leerRegistro()` guarda la
 promesa y la reparte.
 
 **Está en HTML y no en `data/calendario.json`, a propósito.** El documento
@@ -1291,10 +1336,12 @@ texto se corta a dos líneas con `line-clamp` en un hijo de bloque, no en el
 flex. Medido a 360, 375 y 390: lo que se pierde es siempre el final del
 lugar o del motivo, nunca la fecha, la hora ni el «no hay Misa».
 
-**Pendiente de la fase 3**: el documento pide que una suspendida o un
-horario especial lleven a Horarios y no al calendario. Hoy todo va al
-calendario, porque la caja de cambios de Horarios todavía no existe y
-mandar ahí una suspensión dejaría al visitante frente al horario de siempre.
+**Una suspendida o un horario especial llevan a Horarios**, a
+`horarios.html#cambio-<id>`, y el resto a su ficha del calendario. Lo pide
+el documento: esos dos cambian lo que el visitante vino a buscar. Esa fila la
+dibuja el JavaScript después de cargar, así que el navegador no la encuentra
+solo; la busca `irAlCambio()`, también entre las fechas agrupadas de una
+misma fila. Si la fecha ya pasó, deja al visitante en la caja.
 
 ### Antes de subir un cambio al registro
 
