@@ -10,9 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **44 datos**.
+Total pendiente: **47 datos**.
 
-*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 43,
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 46,
 más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
 ficha sino una pieza de diseño.)*
 
@@ -36,6 +36,15 @@ ficha sino una pieza de diseño.)*
 Los Requisitos son la edad de ingreso y las condiciones para participar. Las
 cinco fechas y datos nuevos los pidió el documento de cambios del 5 de
 diciembre de 2026.
+
+## Certificados · `certificados.html` — 3 datos
+
+- **Plazo habitual de respuesta** de Secretaría, para el paso «Te
+  respondemos por correo».
+- **Formato del N.º de solicitud** que use Secretaría. Mientras tanto lo
+  arma el sitio: `C-AAAAMMDD-HHMMSS`.
+- **Orientación para un sacramento celebrado en otra parroquia**: cómo
+  ubicarla y qué hacer si no se sabe cuál es.
 
 ## Servicios · `servicios.html` — 2 datos
 
@@ -87,6 +96,12 @@ Nochebuena, la Navidad y la suspensión del 26— no llevan `data-validado`, la 
 hueco que se vea, pero sin él la caja de cambios de Horarios no dice
 «Validado por Secretaría · actualizado el…»: esa línea solo aparece cuando hay
 fecha. `python3 herramientas/registro.py` los lista.
+
+### Fuera de la cuenta: la copia de la solicitud al solicitante
+
+`COPIA_AL_SOLICITANTE`, en `sitio.js`, está en `false` hasta comprobar con
+un envío real y autorizado que FormSubmit manda la copia con `_cc`. Ver el
+apartado de Certificados en `CLAUDE.md`.
 
 ### Fuera de la cuenta: el programa de la fiesta patronal
 

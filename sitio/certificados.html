@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=ec55896b">
+<link rel="stylesheet" href="assets/css/sitio.css?v=30b1c391">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -180,10 +180,21 @@
     <section class="portada-seccion">
       <p class="antetitulo" style="margin-bottom:16px">Solicitud en línea</p>
       <h1 class="titulo-portada">Solicitar <strong>certificados</strong></h1>
-      <p class="bajada">Completa el formulario y la solicitud llegará directamente a la Secretaría Parroquial. La secretaría revisa los libros parroquiales y luego te confirma la emisión del certificado.</p>
+      <p class="bajada">Pide aquí tu certificado de Bautismo, Primera Comunión, Confirmación o Matrimonio. La Secretaría Parroquial lo busca en los libros y te responde por correo.</p>
     </section>
 
     <section class="bloque bloque--sup-corto">
+
+      <!-- Cómo funciona. Va antes del formulario para que se sepa qué pasa
+           después de enviar. Los números van en texto y sin círculo, para no
+           confundirse con los tres bloques numerados del formulario. -->
+      <h2 class="solo-lectores" id="titulo-como">Cómo funciona</h2>
+      <ol class="como-funciona" aria-labelledby="titulo-como">
+        <li><span class="como-funciona__numero" aria-hidden="true">1</span><p><strong>Envías la solicitud</strong>Con los datos que tengas: una fecha aproximada también sirve.</p></li>
+        <li><span class="como-funciona__numero" aria-hidden="true">2</span><p><strong>Secretaría busca en los libros</strong>Revisa los libros parroquiales del templo que indiques.</p></li>
+        <li><span class="como-funciona__numero" aria-hidden="true">3</span><p><strong>Te respondemos por correo</strong>Con el certificado o con los pasos a seguir.<!-- FALTA: plazo habitual de respuesta de Secretaría --></p></li>
+      </ol>
+
       <div class="certificados">
 
         <form class="formulario" id="form-certificado" method="post">
@@ -197,20 +208,18 @@
                ve ni puede tabular. Si llega llena, FormSubmit descarta el
                envío. No se quita: es la única defensa contra el spam. -->
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <!-- Los llena el JavaScript al enviar: el número de solicitud y la
+               dirección a la que Secretaría responde con «Responder». -->
+          <input type="hidden" name="numero_solicitud" value="">
+          <input type="hidden" name="_replyto" value="">
 
           <fieldset class="paso">
-            <legend class="solo-lectores">El certificado</legend>
-            <div class="paso__encabezado">
-              <span class="paso__numero" aria-hidden="true">1</span>
-              <h2 class="paso__titulo">¿Qué certificado necesitas?</h2>
-            </div>
+            <legend class="paso__encabezado"><span class="paso__numero" aria-hidden="true">1</span><span class="paso__titulo">El certificado</span></legend>
             <div class="paso__campos">
-              <!-- Botones y no un desplegable: son cuatro opciones, es la
-                   pregunta para la que existe la página, y el texto de ayuda
-                   que llevaba antes repetía palabra por palabra las cuatro
-                   opciones del propio desplegable. -->
-              <fieldset class="opciones campo--ancho">
-                <legend class="opciones__rotulo">Elige uno</legend>
+              <!-- Botones y no un desplegable: son cuatro opciones y es la
+                   pregunta para la que existe la página. -->
+              <fieldset class="opciones campo--ancho" id="grupo-tipo">
+                <legend class="opciones__rotulo">¿Qué certificado necesitas?</legend>
                 <div class="opciones__fila">
                   <label class="opcion"><input type="radio" name="tipo_certificado" value="Certificado de Bautismo" required><span>Bautismo</span></label>
                   <label class="opcion"><input type="radio" name="tipo_certificado" value="Certificado de Primera Comunión"><span>Primera Comunión</span></label>
@@ -218,10 +227,17 @@
                   <label class="opcion"><input type="radio" name="tipo_certificado" value="Certificado de Matrimonio"><span>Matrimonio</span></label>
                 </div>
               </fieldset>
-              <p class="campo campo--ancho">
-                <label for="sacramento-templo">¿Dónde se celebró?</label>
+              <fieldset class="opciones campo--ancho" id="grupo-lugar">
+                <legend class="opciones__rotulo">¿Dónde se celebró?</legend>
+                <div class="opciones__fila">
+                  <label class="opcion"><input type="radio" name="sacramento_lugar" value="En la parroquia o una de sus capillas" checked><span>En la parroquia o una de sus capillas</span></label>
+                  <label class="opcion"><input type="radio" name="sacramento_lugar" value="En otra parroquia"><span>En otra parroquia</span></label>
+                </div>
+              </fieldset>
+              <p class="campo campo--ancho" data-lugar="parroquia">
+                <label for="sacramento-templo">Templo</label>
                 <select id="sacramento-templo" name="sacramento_templo" required>
-                  <option value="">Seleccione el templo</option>
+                  <option value="">Elige el templo</option>
                   <option>Parroquia Nuestra Señora de Lourdes</option>
                   <option>Santuario Santa Teresa de los Andes</option>
                   <option>Capilla Sagrado Corazón de Jesús y María</option>
@@ -231,77 +247,103 @@
                   <option>Capilla Santiago Apóstol</option>
                 </select>
               </p>
+              <!-- Sin JavaScript esta nota se ve siempre, y por eso está
+                   escrita en condicional. Con JavaScript solo sale al elegir
+                   «En otra parroquia», y entonces se esconde el resto. -->
+              <div class="nota-otra campo--ancho" role="note" data-lugar="otra">
+                <p class="nota-otra__titulo">Se pide en la parroquia donde se celebró</p>
+                <p>Si el sacramento se celebró en otra parroquia, el certificado se pide allá: los libros parroquiales se guardan en el templo donde se celebró.</p>
+                <!-- FALTA: orientación de Secretaría para un sacramento celebrado en otra parroquia (cómo ubicarla, qué hacer si no se sabe cuál es) -->
+              </div>
             </div>
           </fieldset>
 
-          <fieldset class="paso">
-            <legend class="solo-lectores">Datos de la persona que recibió el sacramento</legend>
-            <div class="paso__encabezado">
-              <span class="paso__numero" aria-hidden="true">2</span>
-              <h2 class="paso__titulo">¿A nombre de quién?</h2>
-            </div>
+          <fieldset class="paso" data-sigue>
+            <legend class="paso__encabezado"><span class="paso__numero" aria-hidden="true">2</span><span class="paso__titulo">Quién recibió el sacramento</span></legend>
             <div class="paso__campos">
-              <p class="campo">
+              <p class="campo campo--ancho">
                 <label for="sacramento-nombre">Nombre completo</label>
-                <input type="text" id="sacramento-nombre" name="sacramento_nombre" placeholder="Nombre y apellidos" required>
+                <input type="text" id="sacramento-nombre" name="sacramento_nombre" placeholder="Nombre y apellidos" autocomplete="off" required>
               </p>
               <p class="campo">
-                <label for="sacramento-rut">RUT</label>
-                <input type="text" id="sacramento-rut" name="sacramento_rut" placeholder="12.345.678-9">
+                <label for="sacramento-rut">RUT <span class="campo__opcional">(opcional)</span></label>
+                <input type="text" id="sacramento-rut" name="sacramento_rut" placeholder="12.345.678-9" autocomplete="off">
               </p>
               <p class="campo">
-                <label for="sacramento-nacimiento">Fecha de nacimiento</label>
-                <input type="text" id="sacramento-nacimiento" name="sacramento_nacimiento" placeholder="DD / MM / AAAA" inputmode="numeric">
+                <label for="sacramento-nacimiento">Fecha de nacimiento <span class="campo__opcional">(opcional)</span></label>
+                <input type="date" id="sacramento-nacimiento" name="sacramento_nacimiento" min="1900-01-01">
               </p>
-              <p class="campo">
-                <label for="sacramento-fecha">Fecha del sacramento</label>
-                <input type="text" id="sacramento-fecha" name="sacramento_fecha" placeholder="DD / MM / AAAA" inputmode="numeric">
+              <fieldset class="opciones campo--ancho" id="grupo-fecha">
+                <legend class="opciones__rotulo">Fecha del sacramento</legend>
+                <div class="opciones__fila">
+                  <label class="opcion"><input type="radio" name="sacramento_fecha_tipo" value="Fecha exacta"><span>Sé la fecha exacta</span></label>
+                  <label class="opcion"><input type="radio" name="sacramento_fecha_tipo" value="Año aproximado" checked><span>Solo sé el año aproximado</span></label>
+                </div>
+              </fieldset>
+              <!-- Sin «required» en el HTML: sin JavaScript se ven los dos
+                   campos y el navegador obligaría a llenar ambos. La
+                   validación la hace el JavaScript, solo del que se ve. -->
+              <p class="campo" data-fecha="exacta">
+                <label for="sacramento-fecha">Fecha exacta</label>
+                <input type="date" id="sacramento-fecha" name="sacramento_fecha" min="1900-01-01">
+              </p>
+              <p class="campo" data-fecha="aprox">
+                <label for="sacramento-anio">Año aproximado</label>
+                <input type="text" id="sacramento-anio" name="sacramento_anio" inputmode="numeric" maxlength="4" placeholder="Por ejemplo, 1998" aria-describedby="ayuda-anio">
+                <span class="campo__ayuda" id="ayuda-anio">Con el año y el templo, Secretaría puede buscar en los libros.</span>
               </p>
               <p class="campo campo--ancho">
-                <label for="sacramento-info">Información que ayude a la búsqueda (opcional)</label>
-                <textarea id="sacramento-info" name="sacramento_info" placeholder="Nombres de los padres o padrinos, año aproximado, cualquier dato que ayude a encontrar la partida…"></textarea>
+                <label for="sacramento-info">Datos que ayuden a la búsqueda <span class="campo__opcional">(opcional)</span></label>
+                <textarea id="sacramento-info" name="sacramento_info" placeholder="Nombres de los padres o padrinos, sacerdote que celebró…"></textarea>
               </p>
             </div>
           </fieldset>
 
-          <fieldset class="paso">
-            <legend class="solo-lectores">Datos del solicitante</legend>
-            <div class="paso__encabezado">
-              <span class="paso__numero" aria-hidden="true">3</span>
-              <h2 class="paso__titulo">¿Cómo te contactamos?</h2>
-            </div>
+          <fieldset class="paso" data-sigue>
+            <legend class="paso__encabezado"><span class="paso__numero" aria-hidden="true">3</span><span class="paso__titulo">Cómo te contactamos</span></legend>
             <div class="paso__campos">
               <p class="campo">
-                <label for="solicitante-nombre">Nombre completo</label>
+                <label for="solicitante-nombre">Tu nombre completo</label>
                 <input type="text" id="solicitante-nombre" name="solicitante_nombre" placeholder="Nombre y apellidos" autocomplete="name" required>
               </p>
               <p class="campo">
-                <label for="solicitante-rut">RUT</label>
+                <label for="solicitante-rut">Tu RUT</label>
                 <input type="text" id="solicitante-rut" name="solicitante_rut" placeholder="12.345.678-9" required>
               </p>
               <p class="campo">
                 <label for="solicitante-telefono">Teléfono</label>
-                <input type="tel" id="solicitante-telefono" name="solicitante_telefono" placeholder="+56 9 ..." autocomplete="tel" required>
+                <input type="tel" id="solicitante-telefono" name="solicitante_telefono" placeholder="+56 9 …" autocomplete="tel" required>
               </p>
               <p class="campo">
                 <label for="solicitante-correo">Correo electrónico</label>
                 <input type="email" id="solicitante-correo" name="solicitante_correo" placeholder="nombre@correo.cl" autocomplete="email" required>
               </p>
+              <p class="privacidad campo--ancho">
+                <input type="checkbox" id="privacidad" name="autorizacion" value="Sí" required>
+                <label for="privacidad">Autorizo el uso de estos datos únicamente para gestionar mi solicitud de certificado.</label>
+              </p>
             </div>
           </fieldset>
 
-          <p class="privacidad">
-            <input type="checkbox" id="privacidad" name="autorizacion" value="Sí" required>
-            <label for="privacidad">Autorizo el uso de estos datos únicamente para gestionar mi solicitud de certificado.</label>
-          </p>
+          <p class="formulario__aviso" role="alert" tabindex="-1" hidden></p>
 
-          <p class="formulario__aviso" role="alert" hidden></p>
-
-          <div class="formulario__envio">
+          <div class="formulario__envio" data-sigue>
             <button class="boton boton--grande" type="submit">Enviar solicitud</button>
             <span class="formulario__nota">Responderemos al correo indicado.</span>
           </div>
         </form>
+
+        <!-- Confirmación: reemplaza al formulario tras el envío. El tipo, el
+             número y el correo los escribe el JavaScript. -->
+        <!-- FALTA: formato del N.º de solicitud que use Secretaría (hoy lo arma el sitio: C-AAAAMMDD-HHMMSS) -->
+        <section class="exito" id="certificado-enviado" aria-live="polite" aria-labelledby="exito-titulo" hidden>
+          <span class="exito__visto" aria-hidden="true"><i class="ico"><svg><use href="#i-check"></use></svg></i></span>
+          <h2 class="exito__titulo" id="exito-titulo" tabindex="-1">Recibimos tu solicitud</h2>
+          <p class="exito__datos"><strong data-exito="tipo">Certificado</strong> · N.º de solicitud <strong data-exito="numero"></strong></p>
+          <p>Secretaría revisará los libros y te responderá a <strong data-exito="correo"></strong>.<span data-exito="copia" hidden> Te enviamos una copia de la solicitud a ese mismo correo.</span></p>
+          <p class="exito__ayuda">¿No te llega respuesta? Revisa la carpeta de spam o escribe a <a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a> indicando tu número de solicitud.</p>
+          <p><button class="boton boton--linea-azul" type="button" data-otra-solicitud>Hacer otra solicitud</button></p>
+        </section>
 
         <aside class="aparte" id="aparte-certificados">
           <div class="acceso__cabeza"><div class="badge" style="--tam:52px"><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i></div><h2 class="titulo-tarjeta titulo-tarjeta--grande">Secretaría Parroquial</h2></div>
@@ -312,17 +354,11 @@
             <li><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><span><a href="tel:+56992803442">+56 9 9280 3442</a></span></li>
             <li><i class="ico" aria-hidden="true"><svg><use href="#i-envelope-simple"></use></svg></i><span><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></span></li>
           </ul>
-          <p class="aparte__nota">También puedes solicitar tu certificado presencialmente en el horario de atención.</p>
+          <div class="aparte__persona">
+            <h3 class="aparte__persona-titulo">¿Prefieres hacerlo en persona?</h3>
+            <p>Puedes pedirlo en Secretaría, en el horario de atención.</p>
+          </div>
         </aside>
-
-        <!-- Estado de éxito: reemplaza al formulario tras el envío -->
-        <div class="exito" id="certificado-enviado" hidden>
-          <div class="badge" style="--tam:96px"><i class="ico" aria-hidden="true"><svg><use href="#i-check"></use></svg></i></div>
-          <h2 class="exito__titulo">Solicitud <strong>enviada</strong></h2>
-          <p>Recibimos tu solicitud y llegó al correo de la Secretaría Parroquial. Revisaremos los libros parroquiales y te escribiremos para confirmar la emisión del certificado.</p>
-          <p class="exito__datos">Consultas: <a href="tel:+56992803442">+56 9 9280 3442</a> · <a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a><br>Secretaría: martes a sábado, 10:00 a 13:00 y 16:00 a 19:00 hrs.</p>
-          <p><a class="boton boton--linea boton--pequeno" href="index.html">Volver al inicio</a></p>
-        </div>
 
       </div>
     </section>
@@ -400,6 +436,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=cd146d40"></script>
+<script src="assets/js/sitio.js?v=84c2cdee"></script>
 </body>
 </html>

@@ -1461,6 +1461,13 @@ strong, .fuerte { font-weight: 600; }
 .datos-icono i { font-size: 24px; color: var(--celeste); line-height: 1.15; flex: none; }
 .datos-icono span { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
 .datos-icono a { color: var(--azul-medio); font-weight: 600; }
+/* En el teléfono el enlace crece hasta los 44px táctiles con relleno y no
+   con min-height, igual que en el pie: tiene que seguir siendo
+   inline-block para que el correo se parta por su <wbr>. Con 9px por lado
+   llega a 44,4 y no pisa al de la fila siguiente, que está a 12. */
+@media (max-width: 760px) {
+  .datos-icono a { display: inline-block; padding: 9px 0; margin: -9px 0; }
+}
 /* Aclaración que acompaña a un dato: un punto más chica y en gris medio. */
 /* 17px, no 13: el documento de tipografía fija las notas en 13px, pero aquí
    dentro no hay notas al pie sino contenido —«Si aún no estás bautizado, puedes
@@ -1673,6 +1680,12 @@ strong, .fuerte { font-weight: 600; }
 
 .paso { background: var(--blanco); border-radius: var(--radio); box-shadow: var(--sombra); padding: 26px 30px; }
 .paso__encabezado { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+/* El encabezado del bloque es la `legend` del fieldset: así el lector de
+   pantalla anuncia «1 · El certificado» al entrar en cualquier campo. Una
+   legend no se deja maquetar como un bloque normal; con float y ancho
+   completo sí, y el clear de lo que sigue la devuelve a su sitio. */
+legend.paso__encabezado { float: left; width: 100%; padding: 0; }
+legend.paso__encabezado + * { clear: both; }
 .paso__numero {
   width: 38px; height: 38px;
   border-radius: 50%;
@@ -1704,6 +1717,25 @@ strong, .fuerte { font-weight: 600; }
 .campo select { padding: 15px 46px 15px 16px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232C5F92' stroke-width='1.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 20px; }
 .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--celeste); outline: 2px solid var(--celeste); outline-offset: -2px; }
 .campo__ayuda { font: 400 15px/1.65 var(--fuente); color: var(--texto-3); }
+.campo__opcional { font-weight: 400; color: var(--texto-3); }
+
+/* --- Errores, junto a su campo --------------------------------------------
+   Cada error se escribe al lado del campo que lo tiene, dice cómo
+   corregirlo y va enlazado con aria-describedby. Rojo sobre su fondo
+   (5,21), con filete para que no dependa solo del color. */
+.campo__error {
+  font: 600 15px/1.5 var(--fuente);
+  color: var(--error);
+  background: var(--error-fondo);
+  border-left: 3px solid var(--error);
+  padding: 8px 12px;
+}
+.campo--error input,
+.campo--error select,
+.campo--error textarea { border-color: var(--error); background-color: var(--error-fondo); }
+.opciones.campo--error .opcion { border-color: var(--error); }
+.privacidad.campo--error { box-shadow: inset 3px 0 0 var(--error); }
+.privacidad .campo__error { flex-basis: 100%; }
 
 /* --- Elegir entre pocas opciones: botones, no desplegable ----------------
    Cuatro tipos de certificado caben a la vista, y es la pregunta para la que
@@ -1736,9 +1768,26 @@ strong, .fuerte { font-weight: 600; }
 .opcion:has(:focus-visible) { outline: 2px solid var(--celeste); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .opcion { transition: none; } }
 
-.privacidad { display: flex; align-items: flex-start; gap: 14px; background: var(--celeste-claro); padding: 24px 26px; }
+.privacidad { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; background: var(--celeste-claro); padding: 20px 22px; border-radius: var(--radio); }
 .privacidad input { width: 24px; height: 24px; accent-color: var(--celeste); flex: none; margin: 2px 0 0; }
-.privacidad label { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
+.privacidad label { flex: 1; font: 400 16px/1.65 var(--fuente); color: var(--texto); }
+
+/* «En otra parroquia»: el certificado no se pide aquí. */
+.nota-otra { background: var(--celeste-claro); border-left: 3px solid var(--azul-medio); padding: 16px 20px; font: 400 16px/1.65 var(--fuente); color: var(--texto); }
+.nota-otra__titulo { font-weight: 700; color: var(--azul); margin-bottom: 4px; }
+
+/* --- Cómo funciona ----------------------------------------------------------
+   Tres pasos antes del formulario. El número va en texto y sin círculo:
+   los bloques del formulario ya llevan el suyo en círculo, y dos series de
+   círculos 1-2-3 una encima de otra se leían como la misma. */
+.como-funciona { list-style: none; margin: 0 0 32px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.como-funciona li { display: flex; gap: 14px; align-items: flex-start; border-top: 2px solid var(--celeste); padding-top: 14px; }
+.como-funciona__numero { font: 300 32px/1 var(--display); color: var(--azul-medio); flex: none; }
+.como-funciona p { font: 400 15px/1.55 var(--fuente); color: var(--texto); }
+.como-funciona strong { display: block; font: 700 16px/1.4 var(--fuente); color: var(--azul); margin-bottom: 2px; }
+@media (max-width: 760px) {
+  .como-funciona { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
+}
 
 .formulario__envio { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .formulario__nota { font: 400 15px/1.65 var(--fuente); color: var(--texto); }
@@ -1746,6 +1795,7 @@ strong, .fuerte { font-weight: 600; }
    informativa, que es como se veía antes. */
 .formulario__aviso {
   font: 400 16px/1.65 var(--fuente);
+  outline: 0;
   color: var(--error);
   background: var(--error-fondo);
   border-left: 3px solid var(--error);
@@ -1761,15 +1811,22 @@ strong, .fuerte { font-weight: 600; }
 .aparte__datos { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
 .aparte__datos--separado { border-top: 1px solid var(--borde); padding-top: 18px; }
 .aparte__nota { font: 400 16px/1.65 var(--fuente); color: var(--texto-3); }
+.aparte__persona { background: var(--celeste-claro); border-radius: var(--radio); padding: 18px 20px; font: 400 16px/1.6 var(--fuente); color: var(--texto); }
+.aparte__persona-titulo { font: 700 16px/1.4 var(--fuente); color: var(--azul); margin-bottom: 4px; }
 
-/* El visto del envío va en verde, no en celeste: es la única señal de que la
-   solicitud salió. */
-.exito .badge { background: var(--exito); }
-.exito { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
-.exito__titulo { font: 300 32px/1.2 var(--display); color: var(--azul); }
-.exito__titulo strong { font-weight: 600; }
+/* La confirmación ocupa el sitio del formulario y la columna de
+   Secretaría se queda al lado: es justo cuando hace falta su teléfono. El
+   filete y el visto van en verde, no en celeste: son la única señal de que
+   la solicitud salió. */
+.exito { background: var(--blanco); border: 2px solid var(--exito); border-radius: var(--radio); box-shadow: var(--sombra); padding: 30px 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.exito__visto { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: var(--exito-fondo); color: var(--exito); font-size: 26px; }
+.exito__titulo { font: 300 32px/1.2 var(--display); color: var(--azul); outline: 0; }
 .exito p { font: 400 16px/1.65 var(--fuente); color: var(--texto); }
-.exito__datos { background: var(--exito-fondo); padding: 26px 30px; font: 400 16px/1.65 var(--fuente); color: var(--azul); }
+.exito strong { color: var(--azul); overflow-wrap: anywhere; }
+.exito__datos { font-size: 17px; }
+.exito__datos strong { font-weight: 700; }
+.exito__ayuda { background: var(--celeste-muy-claro); border-radius: var(--radio); padding: 12px 16px; }
+.exito .boton { margin-top: 6px; }
 
 /* --------------------------------------------------------------------------
    18. 1% a mi Iglesia
@@ -2225,6 +2282,7 @@ strong, .fuerte { font-weight: 600; }
   .marca__nombre { font-size: 17px; }
   .uno-hero h1 { font-size: 32px; }
   .exito__titulo { font-size: 26px; }
+  .exito { padding: 24px 22px; }
   .paso__titulo { font-size: 19px; }
   /* Bajo 340px el badge y el título de la ficha ya no caben en una línea. */
   .ficha__encabezado .badge { --tam: 54px; }

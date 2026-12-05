@@ -5,7 +5,7 @@
    Hace tres cosas:
      1. Menú: desplegables en escritorio (CSS) y acordeón en móvil.
      2. Pastorales: muestra una categoría a la vez.
-     3. Certificados: envía el formulario y muestra el estado de éxito.
+     3. Certificados: valida y envía el formulario y muestra la confirmación.
 
    Sin JavaScript el sitio sigue siendo utilizable: el menú queda abierto,
    las pastorales se muestran todas y el formulario se envía de forma normal.
@@ -33,6 +33,16 @@
    páginas— pero es mejor práctica.
    -------------------------------------------------------------------------- */
 var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail.com";
+
+/* Copia de la solicitud al correo de quien la pide.
+   Apagada a propósito. FormSubmit tiene `_autoresponse` para eso, pero su
+   documentación dice que no funciona con envíos por AJAX ni con el captcha
+   apagado, y este formulario usa las dos cosas. Queda `_cc`, que manda a
+   esa dirección el mismo correo que recibe Secretaría, y que no se ha
+   podido probar sin un envío real. **Se enciende (true) solo después de
+   comprobar con un envío autorizado que la copia llega**: con true, la
+   confirmación dice «Te enviamos una copia», y eso no puede ser mentira. */
+var COPIA_AL_SOLICITANTE = false;
 
 (function () {
   "use strict";
@@ -167,57 +177,257 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
 
   /* ------------------------------------------------------------------------
      3. Certificados
+     El formulario va en tres bloques. Sin JavaScript se ve entero y lo
+     valida el navegador; con JavaScript:
+       · «En otra parroquia» esconde todo lo demás, porque ese certificado
+         no se pide aquí, y deshabilita sus campos para que no se envíen;
+       · la fecha del sacramento se pide exacta o solo el año;
+       · cada error se escribe junto a su campo, dice cómo corregirlo y va
+         enlazado con aria-describedby; el foco va al primero;
+       · el envío lleva un número de solicitud, que va en el asunto del
+         correo y en la confirmación;
+       · si el envío falla, los datos se quedan y se ofrece el correo.
      ------------------------------------------------------------------------ */
   function iniciarCertificados() {
     var form = document.getElementById("form-certificado");
     var exito = document.getElementById("certificado-enviado");
     if (!form || !exito) return;
 
+    form.noValidate = true;
     var aviso = form.querySelector(".formulario__aviso");
     var boton = form.querySelector("button[type=submit]");
+    var numero = null;   // se conserva entre reintentos de un mismo envío
+    var intentado = false;
 
-    function mostrarAviso(texto) {
-      if (!aviso) return;
-      aviso.textContent = texto;
-      aviso.hidden = false;
+    function campo(nombre) { return form.elements[nombre]; }
+    function elegido(nombre) {
+      var r = form.querySelector("input[name='" + nombre + "']:checked");
+      return r ? r.value : "";
     }
+
+    /* Lo que se ve según lo elegido. Lo escondido se deshabilita: así no
+       viaja en el correo ni lo pide la validación. */
+    function actualizar() {
+      var otra = elegido("sacramento_lugar") === "En otra parroquia";
+      var exacta = elegido("sacramento_fecha_tipo") === "Fecha exacta";
+      function poner(el, ver) {
+        el.hidden = !ver;
+        Array.prototype.forEach.call(el.querySelectorAll("input, select, textarea, button"), function (c) {
+          c.disabled = !ver;
+        });
+      }
+      Array.prototype.forEach.call(form.querySelectorAll("[data-lugar='parroquia']"), function (el) { poner(el, !otra); });
+      Array.prototype.forEach.call(form.querySelectorAll("[data-lugar='otra']"), function (el) { el.hidden = !otra; });
+      Array.prototype.forEach.call(form.querySelectorAll("[data-sigue]"), function (el) { poner(el, !otra); });
+      if (!otra) {
+        poner(form.querySelector("[data-fecha='exacta']"), exacta);
+        poner(form.querySelector("[data-fecha='aprox']"), !exacta);
+      }
+      if (otra && aviso) aviso.hidden = true;
+    }
+
+    /* --- Errores -------------------------------------------------------- */
+    function contenedor(el) {
+      return el.closest(".opciones, .privacidad, .campo");
+    }
+    function limpiar(cont) {
+      if (!cont) return;
+      cont.classList.remove("campo--error");
+      var p = cont.querySelector(".campo__error");
+      if (p) p.parentNode.removeChild(p);
+      Array.prototype.forEach.call(cont.querySelectorAll("[aria-invalid]"), function (c) {
+        c.removeAttribute("aria-invalid");
+        var ids = (c.getAttribute("aria-describedby") || "").split(" ").filter(function (x) {
+          return x && x.indexOf("error-") !== 0;
+        });
+        if (ids.length) c.setAttribute("aria-describedby", ids.join(" "));
+        else c.removeAttribute("aria-describedby");
+      });
+    }
+    function marcar(el, texto) {
+      var cont = contenedor(el);
+      limpiar(cont);
+      var id = "error-" + (el.name || el.id);
+      var p = document.createElement("p");
+      p.className = "campo__error";
+      p.id = id;
+      p.textContent = texto;
+      cont.classList.add("campo--error");
+      cont.appendChild(p);
+      // En un grupo de botones el error se le anuncia a cada opción.
+      var objetivos = cont.classList.contains("opciones")
+        ? cont.querySelectorAll("input") : [el];
+      Array.prototype.forEach.call(objetivos, function (c) {
+        c.setAttribute("aria-invalid", "true");
+        var antes = c.getAttribute("aria-describedby");
+        c.setAttribute("aria-describedby", (antes ? antes + " " : "") + id);
+      });
+    }
+
+    function rutValido(valor) {
+      var limpio = valor.replace(/[^0-9kK]/g, "").toUpperCase();
+      if (limpio.length < 2) return false;
+      var cuerpo = limpio.slice(0, -1), dv = limpio.slice(-1);
+      if (!/^\d+$/.test(cuerpo)) return false;
+      var suma = 0, mult = 2;
+      for (var i = cuerpo.length - 1; i >= 0; i--) {
+        suma += parseInt(cuerpo.charAt(i), 10) * mult;
+        mult = mult === 7 ? 2 : mult + 1;
+      }
+      var r = 11 - (suma % 11);
+      var esperado = r === 11 ? "0" : r === 10 ? "K" : String(r);
+      return dv === esperado;
+    }
+    function errorRut(valor, obligatorio) {
+      if (!valor.trim()) return obligatorio ? "Escribe tu RUT, con guion y dígito verificador." : "";
+      if (!/^[0-9.\s]+-?[0-9kK]$/.test(valor.trim())) return "Revisa el RUT: escríbelo con su dígito verificador, por ejemplo 12.345.678-9.";
+      return rutValido(valor) ? "" : "Revisa el RUT: el dígito verificador no coincide.";
+    }
+    function errorCorreo(valor) {
+      var v = valor.trim();
+      if (!v) return "Escribe tu correo: ahí te responderá Secretaría.";
+      if (/\s/.test(v)) return "Revisa el correo: no puede llevar espacios.";
+      if (v.indexOf("@") < 1) return "Revisa el correo: falta la arroba (@) o lo que va antes de ella.";
+      var dominio = v.split("@").pop();
+      if (!dominio || dominio.indexOf(".") < 1 || /\.$/.test(dominio)) return "Revisa el correo: falta el dominio (por ejemplo, @gmail.com).";
+      return "";
+    }
+    function hoy() { return ahoraChile().fecha; }
+
+    /* Cada regla devuelve [campo, mensaje] o nada. Van en el orden de la
+       página, para que el foco caiga en el primero de arriba. */
+    function revisar() {
+      var errores = [];
+      function si(el, texto) { if (texto && el && !el.disabled) errores.push([el, texto]); }
+      var primero = function (nombre) { return form.querySelector("input[name='" + nombre + "']"); };
+
+      si(primero("tipo_certificado"), elegido("tipo_certificado") ? "" : "Elige qué certificado necesitas.");
+      si(campo("sacramento_templo"), campo("sacramento_templo").value ? "" : "Elige el templo donde se celebró.");
+      si(campo("sacramento_nombre"), campo("sacramento_nombre").value.trim() ? "" : "Escribe el nombre completo de quien recibió el sacramento.");
+      si(campo("sacramento_rut"), errorRut(campo("sacramento_rut").value, false));
+      var nac = campo("sacramento_nacimiento").value;
+      si(campo("sacramento_nacimiento"), nac && nac > hoy() ? "La fecha de nacimiento no puede ser posterior a hoy." : "");
+      var fecha = campo("sacramento_fecha").value;
+      si(campo("sacramento_fecha"), !fecha ? "Elige la fecha del sacramento, o marca «Solo sé el año aproximado»."
+        : fecha > hoy() ? "La fecha del sacramento no puede ser posterior a hoy." : "");
+      var anio = campo("sacramento_anio").value.trim();
+      var anioHoy = parseInt(hoy().slice(0, 4), 10);
+      si(campo("sacramento_anio"), !/^\d{4}$/.test(anio) ? "Escribe el año con cuatro cifras, por ejemplo 1998."
+        : (+anio < 1900 || +anio > anioHoy) ? "Revisa el año: tiene que estar entre 1900 y " + anioHoy + "." : "");
+      si(campo("solicitante_nombre"), campo("solicitante_nombre").value.trim() ? "" : "Escribe tu nombre completo.");
+      si(campo("solicitante_rut"), errorRut(campo("solicitante_rut").value, true));
+      var tel = campo("solicitante_telefono").value.replace(/\D/g, "");
+      si(campo("solicitante_telefono"), !tel ? "Escribe un teléfono, por si Secretaría necesita llamarte."
+        : tel.length < 8 ? "Revisa el teléfono: faltan dígitos." : "");
+      si(campo("solicitante_correo"), errorCorreo(campo("solicitante_correo").value));
+      si(campo("autorizacion"), campo("autorizacion").checked ? "" : "Marca la autorización: sin ella no podemos gestionar la solicitud.");
+      return errores;
+    }
+
+    function pintar(errores) {
+      Array.prototype.forEach.call(form.querySelectorAll(".campo--error"), limpiar);
+      errores.forEach(function (e) { marcar(e[0], e[1]); });
+    }
+
+    // Después del primer intento, cada campo se vuelve a revisar al cambiar.
+    form.addEventListener("change", function (e) {
+      if (e.target.name === "sacramento_lugar" || e.target.name === "sacramento_fecha_tipo") actualizar();
+      if (intentado) pintar(revisar());
+    });
+    form.addEventListener("input", function (e) {
+      if (!intentado) return;
+      var cont = contenedor(e.target);
+      if (cont && cont.classList.contains("campo--error")) {
+        var sigue = revisar().filter(function (x) { return contenedor(x[0]) === cont; })[0];
+        if (!sigue) limpiar(cont);
+      }
+    });
+
+    /* --- Número de solicitud -------------------------------------------
+       C-AAAAMMDD-HHMMSS, con la hora de La Serena. Lo arma el sitio hasta
+       que Secretaría diga qué formato usa; los segundos evitan que dos
+       solicitudes del mismo minuto lleven el mismo número. */
+    function nuevoNumero() {
+      var a = ahoraChile();
+      return "C-" + a.fecha.replace(/-/g, "") + "-" + a.hora.replace(":", "") + dos(new Date().getSeconds());
+    }
+
+    function mostrarAviso(html) {
+      if (!aviso) return;
+      aviso.innerHTML = html;
+      aviso.hidden = false;
+      aviso.focus();
+    }
+    var CORREO = '<a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a>';
 
     function mostrarExito() {
+      var correo = campo("solicitante_correo").value.trim();
+      exito.querySelector("[data-exito='tipo']").textContent = elegido("tipo_certificado");
+      exito.querySelector("[data-exito='numero']").textContent = numero;
+      exito.querySelector("[data-exito='correo']").textContent = correo;
+      exito.querySelector("[data-exito='copia']").hidden = !COPIA_AL_SOLICITANTE;
       form.hidden = true;
-      var aparte = document.getElementById("aparte-certificados");
-      if (aparte) aparte.hidden = true;
       exito.hidden = false;
-      exito.setAttribute("tabindex", "-1");
-      exito.focus();
-      window.scrollTo(0, 0);
+      var titulo = document.getElementById("exito-titulo");
+      exito.scrollIntoView({ block: "start" });
+      enfocarPronto(titulo || exito);
     }
+
+    exito.querySelector("[data-otra-solicitud]").addEventListener("click", function () {
+      form.reset();
+      pintar([]);
+      intentado = false;
+      numero = null;
+      if (aviso) aviso.hidden = true;
+      if (boton) { boton.disabled = false; boton.textContent = "Enviar solicitud"; }
+      actualizar();
+      exito.hidden = true;
+      form.hidden = false;
+      form.scrollIntoView({ block: "start" });
+      enfocarPronto(form.querySelector("input[name='tipo_certificado']"));
+    });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (elegido("sacramento_lugar") === "En otra parroquia") return;
 
-      if (!form.reportValidity()) return;
-
-      if (!ENDPOINT_CERTIFICADOS) {
-        mostrarAviso(
-          "El formulario todavía no está conectado al correo de la Secretaría. " +
-          "Mientras tanto, escribe a secretariaplourdes@gmail.com o llama al +56 9 9280 3442."
-        );
+      intentado = true;
+      var errores = revisar();
+      pintar(errores);
+      if (errores.length) {
+        if (aviso) aviso.hidden = true;
+        errores[0][0].focus();
         return;
       }
 
+      if (!ENDPOINT_CERTIFICADOS) {
+        mostrarAviso("El formulario todavía no está conectado al correo de la Secretaría. " +
+          "Mientras tanto, escribe a " + CORREO + " o llama al +56 9 9280 3442.");
+        return;
+      }
+
+      numero = numero || nuevoNumero();
+      var correo = campo("solicitante_correo").value.trim();
+      campo("numero_solicitud").value = numero;
+      campo("_replyto").value = correo;
+      campo("_subject").value = elegido("tipo_certificado") + " · " + numero;
+      var datos = new FormData(form);
+      if (COPIA_AL_SOLICITANTE) datos.append("_cc", correo);
+
+      if (aviso) aviso.hidden = true;
       if (boton) { boton.disabled = true; boton.textContent = "Enviando…"; }
 
       fetch(ENDPOINT_CERTIFICADOS, {
         method: "POST",
-        body: new FormData(form),
+        body: datos,
         headers: { Accept: "application/json" }
       })
         .then(function (r) {
           /* **No basta con que la respuesta sea 200.** FormSubmit contesta
              con éxito HTTP aunque la casilla no esté activada todavía, y en
              ese caso devuelve success:"false" con el motivo. Sin leer el
-             cuerpo, la página diría «Solicitud enviada» y no habría llegado
-             nada: el peor fallo posible en un formulario. */
+             cuerpo, la página diría «Recibimos tu solicitud» y no habría
+             llegado nada: el peor fallo posible en un formulario. */
           return r.json()
             .catch(function () { return {}; })
             .then(function (j) { return { ok: r.ok, datos: j }; });
@@ -227,16 +437,16 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
           if (res.datos && String(res.datos.success) === "false") {
             throw new Error(res.datos.message || "servicio");
           }
+          if (boton) { boton.disabled = false; boton.textContent = "Enviar solicitud"; }
           mostrarExito();
         })
         .catch(function () {
           if (boton) { boton.disabled = false; boton.textContent = "Enviar solicitud"; }
-          mostrarAviso(
-            "No pudimos enviar la solicitud. Revisa tu conexión e inténtalo otra vez, " +
-            "o escribe a secretariaplourdes@gmail.com."
-          );
+          mostrarAviso("No pudimos enviar tu solicitud. Tus datos siguen aquí: intenta de nuevo o escribe a " + CORREO + ".");
         });
     });
+
+    actualizar();
   }
 
   /* ------------------------------------------------------------------------

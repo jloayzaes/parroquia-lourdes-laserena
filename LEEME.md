@@ -180,6 +180,15 @@ incluye protección antispam. Si más adelante se prefiere otro servicio
 (Formspree, Web3Forms o un backend propio), basta cambiar esa misma línea: el
 formulario envía todos los campos por `POST` y espera una respuesta correcta.
 
+**La copia al solicitante.** El documento de cambios pide que quien hace
+la solicitud reciba una copia en su correo. Está preparada pero **apagada**:
+en `sitio.js`, justo debajo de la línea del formulario, dice
+`var COPIA_AL_SOLICITANTE = false;`. Para encenderla, primero hay que hacer
+un envío de prueba con esa línea en `true` y un correo propio, y comprobar
+que la copia llega. Solo entonces se deja en `true`: con eso la página le
+dice a la persona «Te enviamos una copia», y no puede decirlo si no es
+verdad.
+
 Para **desactivar** el formulario temporalmente, se vuelve a dejar la línea
 vacía (`var ENDPOINT_CERTIFICADOS = "";`).
 
