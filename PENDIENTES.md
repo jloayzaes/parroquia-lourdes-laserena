@@ -10,9 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **42 datos**.
+Total pendiente: **43 datos**.
 
-*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 41,
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 42,
 más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
 ficha sino una pieza de diseño.)*
 
@@ -79,6 +79,12 @@ etiqueta de la barra azul: si la de 19:00 **se mantiene** es «misa adicional»;
 si **se reemplaza**, «horario especial». Hoy llevan `data-estado="por-confirmar"`,
 que las hace salir en la barra igual, pero sin etiqueta. Al confirmar se cambia
 ese valor por el bueno y se borra el comentario.
+
+## Avisos · `avisos.html` — 1 dato
+
+- **Campaña Caja Navideña**: dónde y en qué horario se entregan las cajas.
+  Cuando llegue va como fila «Entrega», debajo del resumen: el comentario
+  del HTML trae el bloque listo para copiar.
 
 ### Fuera de la cuenta: la validación de Secretaría
 

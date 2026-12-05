@@ -670,7 +670,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
         agregar.type = "button";
         agregar.className = "actividad__accion";
         agregar.textContent = "Agregar a mi calendario";
-        agregar.addEventListener("click", function () { descargarIcs(e); });
+        agregar.addEventListener("click", function () { descargarIcs([e], e.id); });
         acciones.appendChild(agregar);
       }
       var compartirB = document.createElement("button");
@@ -845,35 +845,40 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
      servidor. La hora se pasa a UTC con la zona de La Serena, así que el
      teléfono del visitante la pone bien esté donde esté. Sin hora, es un
      evento de día entero. */
-  function descargarIcs(e) {
-    var url = new URL("calendario.html#" + e.id, location.href).href;
+  function descargarIcs(entradas, nombre) {
     var ahora = new Date();
     var lineas = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Parroquia Nuestra Señora de Lourdes//Calendario//ES",
-                  "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
-                  "UID:" + e.id + "@plourdeslaserena.cl", "DTSTAMP:" + sello(ahora)];
-    if (e.hora) {
-      var desde = aUTC(e.fecha, e.hora);
-      var finHora = e.fin && e.fin > e.hora ? e.fin : e.hora;
-      var hasta = new Date(aUTC(e.fecha, finHora).getTime() + 36e5);
-      lineas.push("DTSTART:" + sello(desde), "DTEND:" + sello(hasta));
-    } else {
-      var sig = fechaDe(e.fecha);
-      sig.setDate(sig.getDate() + 1);
-      lineas.push("DTSTART;VALUE=DATE:" + e.fecha.replace(/-/g, ""), "DTEND;VALUE=DATE:" + iso(sig).replace(/-/g, ""));
-    }
-    var descripcion = [];
-    if (e.nota) descripcion.push(e.nota);
-    if (e.texto) descripcion.push(e.texto);
-    e.templos.forEach(function (t) { descripcion.push(t.hora + " " + t.lugar); });
-    descripcion.push(url);
-    lineas.push("SUMMARY:" + icsTexto(e.titulo));
-    if (e.lugar) lineas.push("LOCATION:" + icsTexto(e.lugar + (/serena|andacollo/i.test(e.lugar) ? "" : ", La Serena")));
-    lineas.push("DESCRIPTION:" + icsTexto(descripcion.join("\n")), "URL:" + url, "END:VEVENT", "END:VCALENDAR");
+                  "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+    /* Un aviso con varias fechas —las tres Misas de Aguinaldo— es un solo
+       archivo con un evento por fecha. */
+    entradas.forEach(function (e) {
+      var url = new URL("calendario.html#" + e.id, location.href).href;
+      lineas.push("BEGIN:VEVENT", "UID:" + e.id + "@plourdeslaserena.cl", "DTSTAMP:" + sello(ahora));
+      if (e.hora) {
+        var desde = aUTC(e.fecha, e.hora);
+        var finHora = e.fin && e.fin > e.hora ? e.fin : e.hora;
+        var hasta = new Date(aUTC(e.fecha, finHora).getTime() + 36e5);
+        lineas.push("DTSTART:" + sello(desde), "DTEND:" + sello(hasta));
+      } else {
+        var sig = fechaDe(e.fecha);
+        sig.setDate(sig.getDate() + 1);
+        lineas.push("DTSTART;VALUE=DATE:" + e.fecha.replace(/-/g, ""), "DTEND;VALUE=DATE:" + iso(sig).replace(/-/g, ""));
+      }
+      var descripcion = [];
+      if (e.nota) descripcion.push(e.nota);
+      if (e.texto) descripcion.push(e.texto);
+      e.templos.forEach(function (t) { descripcion.push(t.hora + " " + t.lugar); });
+      descripcion.push(url);
+      lineas.push("SUMMARY:" + icsTexto(e.titulo));
+      if (e.lugar) lineas.push("LOCATION:" + icsTexto(e.lugar + (/serena|andacollo/i.test(e.lugar) ? "" : ", La Serena")));
+      lineas.push("DESCRIPTION:" + icsTexto(descripcion.join("\n")), "URL:" + url, "END:VEVENT");
+    });
+    lineas.push("END:VCALENDAR");
     var contenido = lineas.map(plegar).join("\r\n") + "\r\n";
     var blob = new Blob([contenido], { type: "text/calendar;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = e.id + ".ics";
+    a.download = (nombre || entradas[0].id) + ".ics";
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -885,7 +890,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
   }
 
   function icsTexto(t) {
-    return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+    return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
   }
 
   /* Las líneas de un .ics no pasan de 75 bytes: se parten y la
@@ -1731,58 +1736,330 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     var avisos = Array.prototype.slice.call(rejilla.querySelectorAll(".aviso-inicio"));
 
     pedido.then(function (lista) {
-      var ahora = ahoraChile(), porId = {};
-      lista.forEach(function (e) { porId[e.id] = e; });
-      var vigentes = [];
-      avisos.forEach(function (art, orden) {
-        var ids = (art.getAttribute("data-registro") || "").split(/\s+/).filter(Boolean);
-        var hasta = art.getAttribute("data-hasta") || "";
-        var proxima = null, fecha;
-        if (ids.length) {
-          /* Un id que ya no está en el calendario es de un mes que se fue.
-             registro.py avisa si alguno está mal escrito. */
-          var vivas = ids.map(function (id) { return porId[id]; })
-            .filter(function (e) { return e && sigueEnPie(e, ahora); })
-            .sort(function (a, b) { return (a.fecha + (a.hora || "99:99")) < (b.fecha + (b.hora || "99:99")) ? -1 : 1; });
-          if (!vivas.length) { art.parentNode.removeChild(art); return; }
-          proxima = vivas[0];
-          fecha = proxima.fecha;
-        } else if (hasta) {
-          if (hasta < ahora.fecha) { art.parentNode.removeChild(art); return; }
-          fecha = hasta;
-        } else {
-          fecha = "9999-12-31";
-        }
-        vigentes.push({ art: art, proxima: proxima, fecha: fecha, orden: orden });
-      });
-
-      if (!vigentes.length) {
+      var ahora = ahoraChile();
+      var r = clasificarAvisos(avisos, lista, ahora);
+      r.pasados.forEach(function (v) { v.art.parentNode.removeChild(v.art); });
+      if (!r.vigentes.length) {
         /* Sin avisos vigentes la sección no deja plantillas a la vista. */
         var seccion = rejilla.closest("section");
         if (seccion) seccion.hidden = true;
         return;
       }
-      function conEstado(v) { return v.proxima && v.proxima.estado ? 1 : 0; }
-      function hora(v) { return v.proxima && v.proxima.hora || "99:99"; }
-      vigentes.sort(function (a, b) {
-        if (a.fecha !== b.fecha) return a.fecha < b.fecha ? -1 : 1;
-        if (conEstado(a) !== conEstado(b)) return conEstado(b) - conEstado(a);
-        if (hora(a) !== hora(b)) return hora(a) < hora(b) ? -1 : 1;
-        return a.orden - b.orden;
-      });
-      vigentes.forEach(function (v, i) {
+      r.vigentes.forEach(function (v, i) {
         if (i >= 4) { v.art.parentNode.removeChild(v.art); return; }
         v.art.classList.toggle("aviso-inicio--destacado", i === 0);
         rejilla.appendChild(v.art);
         var etiquetas = v.art.querySelector(".aviso-inicio__etiquetas");
-        if (!etiquetas || !v.proxima) return;
-        var html = "";
-        if (v.proxima.fecha === ahora.fecha) html += '<span class="estado estado--hoy">Hoy</span>';
-        var rotulo = ROTULO_ESTADO[v.proxima.estado];
-        if (rotulo) html += '<span class="estado estado--' + v.proxima.estado + '">' + rotulo + "</span>";
-        etiquetas.innerHTML = html;
+        if (etiquetas) etiquetas.innerHTML = etiquetasDe(v, ahora);
       });
     }, function () { /* se queda el orden del HTML */ });
+  }
+
+  /* El «Hoy» y el estado de un aviso, sacados de su próxima entrada. */
+  function etiquetasDe(v, ahora) {
+    if (!v.proxima) return "";
+    var html = "";
+    if (v.proxima.fecha === ahora.fecha) html += '<span class="estado estado--hoy">Hoy</span>';
+    var rotulo = ROTULO_ESTADO[v.proxima.estado];
+    if (rotulo) html += '<span class="estado estado--' + v.proxima.estado + '">' + rotulo + "</span>";
+    return html;
+  }
+
+  /* Reparte los avisos entre vigentes y pasados, con la regla de la
+     portada y de la página de Avisos, que es la misma:
+     - data-registro: los id de sus entradas del calendario. Sigue en pie
+       mientras alguna siga en pie (sigueEnPie, la regla de la barra). Un id
+       que ya no está en el calendario es de un mes que se fue.
+     - data-hasta="AAAA-MM-DD": se va al día siguiente.
+     - Sin ninguno de los dos: permanente, y va al final.
+     Los vigentes van por fecha; si dos coinciden, primero el que tiene
+     estado y después el de hora más temprana. */
+  function clasificarAvisos(arts, lista, ahora) {
+    var porId = {};
+    lista.forEach(function (e) { porId[e.id] = e; });
+    var vigentes = [], pasados = [];
+    arts.forEach(function (art, orden) {
+      var ids = (art.getAttribute("data-registro") || "").split(/\s+/).filter(Boolean);
+      var hasta = art.getAttribute("data-hasta") || "";
+      var v = { art: art, orden: orden, proxima: null, fecha: "9999-12-31", ultima: "", permanente: false };
+      if (ids.length) {
+        var suyas = ids.map(function (id) { return porId[id]; }).filter(Boolean);
+        suyas.forEach(function (e) { if (e.fecha > v.ultima) v.ultima = e.fecha; });
+        var vivas = suyas.filter(function (e) { return sigueEnPie(e, ahora); })
+          .sort(function (a, b) { return (a.fecha + (a.hora || "99:99")) < (b.fecha + (b.hora || "99:99")) ? -1 : 1; });
+        if (!vivas.length) { pasados.push(v); return; }
+        v.proxima = vivas[0];
+        v.fecha = v.proxima.fecha;
+      } else if (hasta) {
+        v.ultima = hasta;
+        if (hasta < ahora.fecha) { pasados.push(v); return; }
+        v.fecha = hasta;
+      } else {
+        v.permanente = true;
+      }
+      vigentes.push(v);
+    });
+    function conEstado(v) { return v.proxima && v.proxima.estado ? 1 : 0; }
+    function hora(v) { return v.proxima && v.proxima.hora || "99:99"; }
+    vigentes.sort(function (a, b) {
+      if (a.fecha !== b.fecha) return a.fecha < b.fecha ? -1 : 1;
+      if (conEstado(a) !== conEstado(b)) return conEstado(b) - conEstado(a);
+      if (hora(a) !== hora(b)) return hora(a) < hora(b) ? -1 : 1;
+      return a.orden - b.orden;
+    });
+    pasados.sort(function (a, b) { return a.ultima < b.ultima ? 1 : a.ultima > b.ultima ? -1 : a.orden - b.orden; });
+    return { vigentes: vigentes, pasados: pasados };
+  }
+
+  /* ------------------------------------------------------------------------
+     Avisos: la página
+     Lo mismo que la portada, con todo: los avisos se ordenan y se retiran
+     solos con clasificarAvisos(), y además llevan la vigencia, los filtros
+     con su cuenta, «Agregar a mi calendario» desde el registro y «Copiar
+     datos de transferencia».
+
+     **Sin JavaScript se ve la página entera, en el orden del HTML**, con
+     los desplegables abiertos y sin ningún botón que no haga nada: los
+     filtros, «Agregar», «Copiar» y «Compartir» nacen con hidden.
+
+     **Un aviso vencido no desaparece**: baja a «Avisos que ya pasaron» con
+     su enlace funcionando. Quien llega con un enlace viejo lo encuentra,
+     con la etiqueta «Ya pasó». Si el registro no se puede leer, los avisos
+     con data-registro se quedan como vigentes: es mejor un aviso de más que
+     uno de menos.
+     ------------------------------------------------------------------------ */
+  function iniciarAvisos() {
+    var lista = document.querySelector(".avisos-lista");
+    if (!lista) return;
+    var pagina = lista.closest("section") || document;
+    iniciarDesplegables(pagina);
+    activarCompartir(pagina);
+    activarCopiar(pagina);
+    var arts = Array.prototype.slice.call(lista.querySelectorAll(".aviso"));
+    var ahora = ahoraChile();
+    var pedido = leerRegistro();
+    if (pedido) pedido.then(montar, function () { montar(null); });
+    else montar(null);
+
+    function montar(registro) {
+      var r = registro ? clasificarAvisos(arts, registro, ahora)
+                       : clasificarAvisos(arts.filter(function (a) { return !a.hasAttribute("data-registro"); }), [], ahora);
+      if (!registro) {
+        /* Sin registro, los del calendario se quedan donde están. */
+        arts.forEach(function (art, i) {
+          if (art.hasAttribute("data-registro")) r.vigentes.push({ art: art, orden: i, proxima: null, fecha: "", ultima: "" });
+        });
+      }
+      var porId = {};
+      (registro || []).forEach(function (e) { porId[e.id] = e; });
+
+      /* --- Los vigentes, en orden, con su vigencia ------------------------ */
+      r.vigentes.forEach(function (v) {
+        lista.appendChild(v.art);
+        var etiquetas = v.art.querySelector(".aviso__etiquetas");
+        if (etiquetas && v.proxima) {
+          var hoy = v.proxima.fecha === ahora.fecha ? '<span class="estado estado--hoy">Hoy</span>' : "";
+          var rotulo = ROTULO_ESTADO[v.proxima.estado];
+          etiquetas.innerHTML = hoy + etiquetas.innerHTML +
+            (rotulo ? '<span class="estado estado--' + v.proxima.estado + '">' + rotulo + "</span>" : "");
+        }
+        vigencia(v, v.permanente ? "Permanente" : v.ultima ? "Vigente hasta el " + fechaBreve(v.ultima) : "");
+      });
+
+      /* --- Los pasados, al archivo ----------------------------------------- */
+      var archivo = document.querySelector(".avisos-archivo");
+      if (archivo && r.pasados.length) {
+        var listaArchivo = archivo.querySelector(".avisos-archivo__lista");
+        var piezas = document.createElement("div");
+        piezas.className = "avisos-archivo__piezas";
+        archivo.appendChild(piezas);
+        r.pasados.forEach(function (v) {
+          v.pasado = true;
+          v.art.hidden = true;
+          piezas.appendChild(v.art);
+          var etiquetas = v.art.querySelector(".aviso__etiquetas");
+          if (etiquetas) etiquetas.innerHTML = '<span class="estado estado--pasado">Ya pasó</span>' + etiquetas.innerHTML;
+          vigencia(v, v.ultima ? "Terminó el " + fechaBreve(v.ultima) : "");
+          var titulo = v.art.querySelector(".aviso__titulo");
+          var li = document.createElement("li");
+          li.innerHTML = '<a class="avisos-archivo__enlace" href="#' + escapar(v.art.id) + '">' +
+            escapar(titulo ? titulo.textContent.trim() : v.art.id) +
+            (v.ultima ? ' <span class="avisos-archivo__fecha">' + escapar(fechaBreve(v.ultima)) + "</span>" : "") + "</a>";
+          listaArchivo.appendChild(li);
+        });
+        archivo.hidden = false;
+      } else if (archivo && !registro) {
+        archivo.hidden = true;
+      }
+
+      /* --- «Agregar a mi calendario», desde el registro --------------------- */
+      Array.prototype.forEach.call(pagina.querySelectorAll("[data-ics]"), function (b) {
+        var art = b.closest(".aviso");
+        var suyas = b.getAttribute("data-ics").split(/\s+/)
+          .map(function (id) { return porId[id]; })
+          .filter(function (e) { return e && e.estado !== "suspendida" && sigueEnPie(e, ahora); });
+        if (!suyas.length) return;
+        b.hidden = false;
+        b.addEventListener("click", function () { descargarIcs(suyas, art ? art.id : suyas[0].id); });
+      });
+
+      /* --- El atajo de arriba: los cambios de horario del mes --------------- */
+      if (registro) pintarAtajoCambios(registro);
+
+      /* --- Los filtros ------------------------------------------------------ */
+      var todos = r.vigentes;
+      var filtro = "todo";
+      var senalado = null;
+      var cajaFiltros = pagina.querySelector(".filtros");
+      var vacio = pagina.querySelector(".avisos-vacio");
+      var botones = [];
+      function tipo(v) { return v.art.getAttribute("data-tipo-aviso") || ""; }
+      var FILTROS = [["todo", "Todos"], ["celebracion", "Celebraciones"], ["campana", "Campañas"], ["inscripcion", "Inscripciones"]];
+      if (cajaFiltros && todos.length > 1) {
+        FILTROS.forEach(function (f) {
+          var n = f[0] === "todo" ? todos.length : todos.filter(function (v) { return tipo(v) === f[0]; }).length;
+          if (!n) return;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "filtro";
+          b.textContent = f[1] + " (" + n + ")";
+          b.addEventListener("click", function () { filtro = f[0]; pintar(); });
+          cajaFiltros.appendChild(b);
+          botones.push([f[0], b]);
+        });
+        cajaFiltros.hidden = false;
+      }
+      function pintar() {
+        botones.forEach(function (x) { x[1].setAttribute("aria-pressed", x[0] === filtro ? "true" : "false"); });
+        var alguno = false;
+        todos.forEach(function (v) {
+          var ver = filtro === "todo" || tipo(v) === filtro;
+          v.art.hidden = !ver;
+          if (ver) alguno = true;
+        });
+        if (vacio) {
+          vacio.textContent = todos.length ? "No hay avisos de este tipo por ahora." : "No hay avisos vigentes por ahora.";
+          vacio.hidden = alguno;
+        }
+      }
+      pintar();
+
+      /* --- Saltar a un aviso: desde la portada, la barra o un enlace ------ */
+      var todosLosAvisos = r.vigentes.concat(r.pasados);
+      function irA(id) {
+        var v = null;
+        todosLosAvisos.forEach(function (x) { if (x.art.id === id) v = x; });
+        if (!v) return false;
+        if (!v.pasado && filtro !== "todo" && tipo(v) !== filtro) { filtro = "todo"; pintar(); }
+        if (v.pasado) v.art.hidden = false;
+        if (senalado) senalado.classList.remove("aviso--senalado");
+        senalado = v.art;
+        v.art.classList.add("aviso--senalado");
+        v.art.setAttribute("tabindex", "-1");
+        v.art.scrollIntoView({ block: "start" });
+        v.art.focus({ preventScroll: true });
+        return true;
+      }
+      function desdeDireccion() {
+        if (location.hash.length > 1) irA(decodeURIComponent(location.hash.slice(1)));
+      }
+      window.addEventListener("hashchange", desdeDireccion);
+      document.addEventListener("click", function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+        if (!a || a.getAttribute("href").length < 2) return;
+        var id = decodeURIComponent(a.getAttribute("href").slice(1));
+        if (location.hash === "#" + id && irA(id)) ev.preventDefault();
+      });
+      desdeDireccion();
+    }
+
+    function vigencia(v, texto) {
+      var el = v.art.querySelector(".aviso__vigencia");
+      if (!el || !texto) return;
+      el.textContent = texto;
+      el.hidden = false;
+    }
+  }
+
+  /* «sáb 19 dic»: la fecha corta de la vigencia y del archivo. */
+  function fechaBreve(fecha) {
+    var d = fechaDe(fecha);
+    return DIAS_BREVES[(d.getDay() + 6) % 7] + " " + d.getDate() + " " + MESES_BREVES[d.getMonth()];
+  }
+
+  /* El atajo de la cabecera de Avisos: «Cambios de horario en diciembre ·
+     5 cambios · el próximo, hoy: Misa de Aguinaldo». Sale de
+     cambiosDelMes(), la misma función de Horarios y del calendario. */
+  function pintarAtajoCambios(registro) {
+    var atajo = document.querySelector(".avisos-cabeza__cambios");
+    if (!atajo) return;
+    var ahora = ahoraChile();
+    var r = cambiosDelMes(registro, ahora);
+    var titulo = atajo.querySelector(".avisos-cabeza__titulo");
+    var dato = atajo.querySelector(".avisos-cabeza__dato");
+    if (titulo) titulo.textContent = "Cambios de horario en " + r.meses.join(" y ");
+    if (!dato) return;
+    var n = r.grupos.length;
+    if (!n) { dato.textContent = "Este mes no hay cambios: rige el horario habitual."; return; }
+    var e = r.grupos[0][0];
+    var cuando = e.fecha === ahora.fecha ? "hoy" : fechaBreve(e.fecha);
+    var que = e.estado === "suspendida" && e.nota ? e.nota.replace(/\.$/, "") : e.titulo;
+    dato.textContent = (n === 1 ? "Un cambio" : n + " cambios") + " · el próximo, " + cuando + ": " + que;
+  }
+
+  /* Lo largo de un aviso, plegado tras un botón. El título se queda como
+     encabezado y el botón va dentro, que es como lo pide el patrón de
+     acordeón: el lector de pantalla oye el título y el estado. */
+  function iniciarDesplegables(raiz) {
+    var n = 0;
+    Array.prototype.forEach.call(raiz.querySelectorAll(".desplegable"), function (d) {
+      var titulo = d.querySelector(".desplegable__titulo");
+      var cuerpo = d.querySelector(".desplegable__cuerpo");
+      if (!titulo || !cuerpo || titulo.querySelector("button")) return;
+      n += 1;
+      cuerpo.id = cuerpo.id || "desplegable-" + n;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "desplegable__boton";
+      b.setAttribute("aria-expanded", "false");
+      b.setAttribute("aria-controls", cuerpo.id);
+      b.innerHTML = "<span>" + titulo.innerHTML + '</span><span class="desplegable__signo" aria-hidden="true">+</span>';
+      titulo.innerHTML = "";
+      titulo.appendChild(b);
+      cuerpo.hidden = true;
+      b.addEventListener("click", function () { abrir(!(b.getAttribute("aria-expanded") === "true")); });
+      d._abrir = abrir;
+      function abrir(si) {
+        b.setAttribute("aria-expanded", si ? "true" : "false");
+        b.querySelector(".desplegable__signo").textContent = si ? "−" : "+";
+        cuerpo.hidden = !si;
+      }
+    });
+  }
+
+  /* «Copiar datos de transferencia»: copia la tabla como texto, una línea
+     por dato. Si el navegador no deja copiar, abre el desplegable para que
+     se vean y se puedan copiar a mano. */
+  function activarCopiar(raiz) {
+    Array.prototype.forEach.call(raiz.querySelectorAll("[data-copiar]"), function (b) {
+      var tabla = document.getElementById(b.getAttribute("data-copiar"));
+      if (!tabla) return;
+      b.hidden = false;
+      b.addEventListener("click", function () {
+        var lineas = [];
+        Array.prototype.forEach.call(tabla.querySelectorAll("dt"), function (dt) {
+          var dd = dt.nextElementSibling;
+          if (dd) lineas.push(dt.textContent.trim() + ": " + dd.textContent.replace(/\s+/g, " ").trim());
+        });
+        copiarEnlace(lineas.join("\n")).then(function () {
+          anunciar(b, "Datos copiados");
+        }, function () {
+          var d = tabla.closest(".desplegable");
+          if (d && d._abrir) d._abrir(true);
+          tabla.scrollIntoView({ block: "center" });
+        });
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -2167,6 +2444,7 @@ var ENDPOINT_CERTIFICADOS = "https://formsubmit.co/ajax/secretariaplourdes@gmail
     iniciarFranja();
     iniciarProximas();
     iniciarAvisosInicio();
+    iniciarAvisos();
     iniciarFechaHoy();
     iniciarCambios();
     iniciarPorDia();

@@ -191,10 +191,10 @@ también el de la barra.
   |---|---|
   | `--pendiente` | `[POR COMPLETAR]` y marcadores de foto. Para texto secundario real va `--texto-3`. |
   | `--error` · `--error-fondo` | Algo salió mal. Hoy: el aviso del formulario de certificados. |
-  | `--exito` · `--exito-fondo` | Algo salió bien. Hoy: el visto y el recuadro de la confirmación de envío. |
+  | `--exito` · `--exito-fondo` | Algo salió bien. Hoy: el visto y el recuadro de la confirmación de envío. **Y la etiqueta «INSCRIPCIONES ABIERTAS» de Avisos**, porque el documento pide justo esos dos valores. |
   | `--acento` | **Dónde estás**, y nada más. |
   | `--oro` | **Hoy**: la etiqueta «Hoy», la fecha de la actividad de hoy en «Este mes», y la caja del Evangelio. Es el mismo `#D9A441` de las estrellas de Navidad, y `--navidad-oro` apunta a él. Como fondo lleva texto `--azul` (8,0); como texto solo va sobre `--azul`. |
-  | `--adicional` · `--adicional-fondo` | La etiqueta «misa adicional» de un cambio de horario. Las otras dos etiquetas reutilizan `--azul-medio`/`--celeste-claro` y `--error`/`--error-fondo`, que son exactamente los valores que pide el documento de cambios. |
+  | `--adicional` · `--adicional-fondo` | La etiqueta «misa adicional» de un cambio de horario, **y la de «CAMPAÑA» en Avisos**, que el documento pide con los mismos valores. Las otras dos etiquetas reutilizan `--azul-medio`/`--celeste-claro` y `--error`/`--error-fondo`, que son exactamente los valores que pide el documento de cambios. |
 
   `--acento` (`#9C6B2E`) es el **único color cálido del sitio** y la única
   excepción a que todo sea azul. Sale de la fotografía de la propia parroquia:
@@ -318,7 +318,9 @@ también el de la barra.
   cambios del 5 de diciembre de 2026 —«HORARIO ESPECIAL», «MISA
   ADICIONAL», «SUSPENDIDA»—. Ver el apartado del registro. **La fecha de
   un aviso de la portada (`.aviso-inicio__fecha`) es la otra**, por el
-  mismo documento: 13px/700 en mayúsculas con `.04em`.
+  mismo documento: 13px/700 en mayúsculas con `.04em`. Lo mismo vale en
+  `avisos.html` para `.aviso__fecha` y los rótulos HORA / LUGAR de
+  `.aviso__filas`.
 
   `body` lleva `font-variant-numeric: lining-nums tabular-nums`, para que los
   horarios y los teléfonos queden alineados en columna.
@@ -1237,8 +1239,8 @@ el documento de cambios del 5 de diciembre de 2026 (punto 0): la barra azul,
 la portada, Horarios y el calendario muestran el mismo dato, y para que nunca
 se contradigan leen todos de una sola lista. Hoy la leen la barra de las
 trece páginas, «Este mes en la parroquia», los avisos de la portada, la
-caja de cambios de Horarios y la propia página del calendario; Avisos se
-suma en la fase 5. **Con una sola petición por página**: `leerRegistro()` guarda la
+caja de cambios de Horarios, la propia página del calendario y la página
+de Avisos. **Con una sola petición por página**: `leerRegistro()` guarda la
 promesa y la reparte.
 
 **Está en HTML y no en `data/calendario.json`, a propósito.** El documento
@@ -1562,278 +1564,201 @@ lugar -->` y la nota de encima de la agenda lo dice.
 
 ## Avisos
 
-`avisos.html` es la página de avisos: cambios de horario, celebraciones
-especiales e inscripciones. **No hay noticias en este sitio, solo avisos** —
-decisión del cliente. No reintroducir la palabra «noticias» en ningún texto.
+`avisos.html` es la página de avisos: celebraciones especiales, campañas e
+inscripciones. **No hay noticias en este sitio, solo avisos** — decisión del
+cliente. No reintroducir la palabra «noticias» en ningún texto.
 
-La portada repite **hasta cuatro avisos**: uno destacado y tres breves. La
-lista completa vive en `avisos.html`, y al agregar un aviso importante hay
-que tocar los dos archivos. Cómo se ordenan y cuándo se retiran está en el
-apartado «La portada».
+**Se rehízo el 5 de diciembre de 2026 con el punto 8 del documento de
+cambios.** De arriba abajo:
 
-**Las dos páginas están hechas para que un solo aviso no deje un hueco**, que
-es lo normal: hoy hay uno vigente. En `avisos.html` la rejilla es de **una
-tarjeta por fila** —dos columnas dejaban 669px en blanco al lado— y en la
-portada la rejilla va **centrada**, no pegada a la izquierda. Ojo con eso
-último: `justify-content` estaba declarado **dos veces en la misma regla**,
-`center` primero y `start` después, y ganaba el de abajo. *(Esa rejilla de
-la portada, `.avisos-portada`, se retiró el 5 de diciembre de 2026.)*
+1. **Cabecera**: título y bajada, y a la derecha el atajo «Cambios de
+   horario en {mes}» (`.avisos-cabeza__cambios`) a `horarios.html#cambios`.
+   El HTML dice «este mes»; `pintarAtajoCambios()` le pone el mes y «5
+   cambios · el próximo, hoy: Misa de Aguinaldo», con `cambiosDelMes()`,
+   la misma función de Horarios y del calendario.
+2. **Filtros con su cuenta**: Todos · Celebraciones · Campañas ·
+   Inscripciones. Nacen con `hidden` y solo se monta el de un tipo que
+   tenga algún aviso vigente.
+3. **Una tarjeta por fila** (`.aviso`), cortada en 1080px: la pieza a la
+   izquierda en 360px y 2:1, y a la derecha las etiquetas, la vigencia, la
+   fecha, el título, el resumen, las filas HORA / LUGAR, lo de apoyo, lo
+   largo plegado y los botones. Bajo 860px la pieza va arriba.
+4. **Avisos que ya pasaron** (`.avisos-archivo`), que nace con `hidden`.
 
-**La tarjeta de `avisos.html` se corta en 952px y no ocupa la fila entera**:
-380 de fotografía y 572 de columna de texto, que con los 60 de relleno dejan
-justo los 512px del tope de medida del párrafo —64 caracteres por línea—. A
-todo el ancho sobraban 500px de blanco a la derecha del texto, que es el
-hueco de la rejilla de dos columnas movido de sitio. **Si se ensancha la
-tarjeta hay que subir el tope de `.aviso p` a la vez.**
+### Los avisos se ordenan, se retiran y se archivan solos
 
-Se apila en **940px**, antes que el quiebre de teléfono: la cuenta es 450 de
-párrafo para no bajar de 55 caracteres, más 60 de relleno y 380 de foto, más
-48 de canaleta.
+Cada `<article class="aviso">` lleva las mismas marcas que los de la
+portada —`data-registro` con los `id` del calendario, o `data-hasta`—, y
+además `data-tipo-aviso`: `celebracion`, `campana` o `inscripcion`. **La
+regla es una sola para las dos páginas**: `clasificarAvisos()`, que usan
+`iniciarAvisosInicio()` e `iniciarAvisos()`. Un aviso sin ninguna de las
+dos fechas es permanente (el 1%) y va al final. **El orden del HTML no
+importa**: se escribe en cualquiera.
 
-La fotografía pasó de 200×152 a **380 de ancho por el alto entero de la
-tarjeta**, y por eso la página creció de 1.813 a 2.045px: se exportan a 800px
-y se estaban enseñando a un cuarto de eso.
+**La vigencia la calcula el JavaScript**: «Vigente hasta el sáb 19 dic» es
+la última fecha de sus entradas o su `data-hasta`, y «Permanente» si no tiene.
+No se escribe a mano.
 
-**`.aviso-destacado` se retiró entero**, CSS incluido: no lo usaba ninguna
-página.
+**Un aviso vencido no desaparece, baja al archivo**, con la etiqueta «Ya
+pasó» y su enlace funcionando: quien llega con un enlace viejo —uno que se
+compartió por WhatsApp— lo encuentra igual, y `irA()` lo abre y lo señala.
+Aun así, **conviene borrarlo del archivo al mes siguiente**: lo que caduca
+en la portada y en la barra se va solo, pero el HTML de `avisos.html` sigue
+creciendo.
 
-La tarjeta entera se puede pinchar sin anidar enlaces: el enlace del pie lleva
-un `::after` que cubre la tarjeta. Si se agrega otro enlace dentro de la
-tarjeta, quedará tapado por ese `::after` — hay que dejarlo fuera o levantarlo
-con `position: relative`.
+**Si el calendario no se puede leer, los avisos con `data-registro` se
+quedan como vigentes**, en el orden del HTML. Es mejor un aviso de más que
+uno de menos. Sin JavaScript se ve la página entera, con lo plegado
+abierto y sin ningún botón muerto: los filtros, «Agregar a mi calendario»,
+«Copiar datos de transferencia» y «Compartir» nacen con `hidden`.
 
-Cada aviso de `avisos.html` tiene `id` (`aviso-kermes`, `aviso-pymes`…) para que
-la tarjeta de la portada lleve al aviso correcto.
-`avisos.html` lleva un comentario HTML con las instrucciones de copiar y pegar
-para quien edite sin ser programador: mantenerlo al día si cambia la estructura.
+`registro.py` revisa los `data-registro` y `data-ics` de `avisos.html` y de
+`index.html`, y salta los comentarios: las instrucciones de copiar y pegar
+traen un `data-registro="…"` de ejemplo.
 
-Hay **cinco avisos vigentes**: la Solemnidad de la Inmaculada Concepción,
-las Misas de Navidad, la Campaña Caja Navideña 2026, las Misas de
-Aguinaldos y el 1%. **Los cinco llevan pieza de campaña**, entregada por la
-parroquia: las dos de Navidad el 30 de noviembre de 2026, la del 1% ese
-mismo día un poco más tarde, la de la Inmaculada el 2 de diciembre y la de
-las Misas de Navidad el 3.
+### Las etiquetas
 
-**Las dos últimas son 2:1 y llegaron del mismo tamaño**, 1774x887, así que
-las dos se bajaron a 1600x800 sin agrandar nada. La de las Misas de Navidad
-es la única pieza oscura del sitio —noche azul con caligrafía dorada—, y por
-eso se comprobó el bandeado antes de elegir la calidad: el cielo y la
-caligrafía aguantan 80, que es la misma que la de la Inmaculada, y pesa 147
-KB.
+| Etiqueta | Clase | Colores |
+|---|---|---|
+| CELEBRACIÓN | `.estado--celebracion` | `--azul` sobre blanco, con filete `--borde-campo` |
+| CAMPAÑA | `.estado--campana` | `--adicional` sobre `--adicional-fondo` (5,82) |
+| INSCRIPCIONES ABIERTAS | `.estado--inscripcion` | `--exito` sobre `--exito-fondo` |
+| YA PASÓ | `.estado--pasado` | `--texto` sobre `--borde` |
 
-**Ya no queda ningún aviso sin pieza**, así que la regla
-`.aviso:not(:has(img))` —la que deja la tarjeta en una columna sola— no la
-usa hoy ninguno. Se conserva para el próximo aviso que llegue sin pieza; a
-uno que la reciba después basta con agregarle `aviso--portada` y la
-`<img class="aviso__portada">` delante del cuerpo.
+**Campaña e inscripciones reutilizan tokens que ya existían**, porque el
+documento pide exactamente esos valores; es el mismo caso de la «misa
+adicional». No es que una campaña sea una misa adicional ni que una
+inscripción sea un éxito: son los mismos números. **Campaña y misa adicional
+se ven iguales**, y así venía en el mockup.
+
+El tipo va escrito en el HTML; el «Hoy» y el estado de horario los pone el
+JavaScript desde la próxima entrada del registro, como en la portada.
+
+### Lo que lleva cada tarjeta
+
+- **`.aviso__fecha`** va en mayúsculas, 13px/700 con `.04em`, igual que la
+  de la portada. Cuando es una fecha concreta va en `<time>`.
+- **`.aviso__filas`** es una `<dl>` con el rótulo chico en mayúsculas a la
+  izquierda y el dato en `<strong>`. Es la «regla clave» del documento:
+  **la hora, el lugar y la fecha van siempre en texto**, aunque la pieza ya
+  los traiga impresos.
+- **`.lista-visto`** es la lista con visto. El visto es un dibujo en CSS y
+  por eso puede ir en celeste. `--fila` pone tres cosas de dos palabras en
+  una línea y `--dos` reparte las trece de la caja en dos columnas.
+- **`.desplegable`** pliega lo largo. Sin JavaScript el título es un `<h3>`
+  y todo se ve; `iniciarDesplegables()` le mete un botón con
+  `aria-expanded` dentro del título y esconde el cuerpo. Es la red de
+  seguridad de Pastorales.
+- **`.aviso__acciones`** lleva una acción principal según el caso, una
+  secundaria y «Compartir», que es un enlace subrayado en azul medio y no
+  en el `--acento` del mockup: ese color es «dónde estás» y nada más.
+
+**«Agregar a mi calendario» baja un solo `.ics` con un evento por fecha**:
+`data-ics` lleva los `id`, y `descargarIcs()` acepta ahora una lista. Se
+salta lo que ya pasó y las suspendidas, y si no queda nada el botón no
+aparece. Las Misas de Navidad agregan el 24 y el 25, no el 26.
+
+**«Copiar datos de transferencia»** (`data-copiar` con el `id` de la
+tabla) copia una línea por dato. Si el navegador no deja copiar, abre el
+desplegable y lleva la vista a la tabla, para copiarla a mano.
+
+### La pieza se recorta a 2:1, y es una regla que cambió
+
+Hasta el 5 de diciembre de 2026 `avisos.html` enseñaba cada pieza entera,
+porque la parroquia notó que «se ven cortados». El documento de cambios
+pide el mismo 2:1 aquí y en la portada. **Las piezas nuevas se piden en
+1600×800**, con lo importante dentro del 80 % central; las dos 16:9 que
+quedan —la Caja y los Aguinaldos— pierden un 11 % por arriba y por abajo.
+**Al pincharla se ve entera** (`.ampliable`): la tarjeta de esta página no
+es un enlace, así que el clic de la foto no tiene otro dueño.
+
+**El filete de la pieza no es decoración**: la Caja y el 1% son casi
+blancas por el canto, y sobre la tarjeta blanca no se veía dónde acababan.
+
+**Al incorporar una pieza nueva hay que pedirla del tamaño y nunca
+agrandarla al exportar**: el primer intento subió una de 900×450 a
+1.100×550, y la parroquia lo notó enseguida. Tampoco sirve recortar el
+afiche de WhatsApp, que baja las piezas a 900 de ancho.
+
+**Bajo la pieza queda blanco cuando el texto es largo**, y es el precio de
+la tarjeta en dos columnas. Se probó en la versión anterior flotar la pieza
+para que el texto la rodeara, y no sirve: el párrafo tiene su medida tope y
+la línea quedaba en 108px. Si molesta, lo que se toca es el largo del
+texto, no la maqueta.
+
+### El contenido de cada aviso
+
+Hay **cinco avisos vigentes**: las Misas de Aguinaldos, la Solemnidad de la
+Inmaculada Concepción, la Campaña Caja Navideña 2026, las Misas de Navidad y
+el 1%. **Los cinco llevan pieza de campaña**, entregada por la parroquia
+entre el 30 de noviembre y el 3 de diciembre de 2026.
+
+**Una frase que la pieza ya dice no se repite debajo.** Las dos piezas de
+Navidad traen su bajada impresa —«Prepararemos juntos la Navidad…», «Ven a
+cantarle al Niño Jesús…»— y se siguen viendo con el recorte. El mockup del
+documento las repetía en el resumen de los Aguinaldos; se dejó fuera por
+esta regla.
+
+**El texto de la Caja Navideña lo escribió la parroquia** y llegó el 1 de
+diciembre de 2026. Se publica entero, en sus tres párrafos, salvo los
+**emoji** —el sitio no usa ninguno— y la frase que repetía la bajada
+impresa en la pieza. **No resumirlo**: el resumen corto es el de la
+portada.
+
+**El monto de la caja sí se publica**: «Prefiero aportar $25.000 por caja»
+es la excepción de las campañas con fecha de término (ver las reglas de
+redacción). **Los datos de la cuenta van como texto, no como imagen**: la
+parroquia entregó también la pieza con la cuenta y no se publicó, porque un
+número en una imagen no se puede copiar, no lo lee un lector de pantalla y
+se teclea mal. **Ojo: la cuenta de la Caja no es la del 1%.** La Caja va a
+la 12800002948 y el 1% a la 12800002921.
+
+**Falta dónde y cuándo se entregan las cajas.** El mockup traía una fila
+«ENTREGA» con el dato entre corchetes; aquí va como `<!-- FALTA: -->` con
+el bloque listo para copiar, y está en `PENDIENTES.md`.
 
 **Las Misas de Navidad están en DOS sitios y eso hay que saberlo**:
 `avisos.html#aviso-misas-navidad`, que es adonde lleva la píldora flotante,
 y la actividad del 24 en `calendario.html`. Si cambia un horario hay que
 tocar los dos. Son siete templos el 24 —de 18:00 a 21:00— y uno solo el 25.
+Los siete van en `.misas-navidad--rejilla`, la misma rejilla sobre celeste
+del calendario.
 
 **El nombre de cada templo lleva a su dirección**, en el aviso y en el
 calendario: `.enlace-lugar`, un enlace en azul medio con filete celeste.
 Las seis comunidades van a su ficha de Capillas (`capillas.html#cap-…`) y
-la parroquia a **`capillas.html#cap-parroquia`**, que es su ficha, la
-primera de esa página. *(Durante un día apuntó a un `id` de Horarios,
-porque la parroquia no estaba en Capillas; esa anomalía es justamente la
-que hizo que entrara.)* **Va subrayado y no solo en azul**: con
-catorce claridades del mismo azul, el color no alcanza a decir que algo se
-pincha. En el teléfono el relleno de `.misas-navidad` sube de 7 a 11 para
-que cada renglón llegue a los 44px táctiles.
-
-Con eso **salió el enlace «Dónde queda cada templo»** del pie de la lista:
-los siete nombres llevan ya cada uno al suyo, y el genérico era un paso de
-más al mismo sitio.
-
-**El Retablo Navideño NO va en ese aviso**, y se quitó de ahí el 3 de
-diciembre de 2026 a petición de la parroquia: el aviso es de Misas, y el
-Retablo es una presentación. Vive solo en el calendario, el 22. Por eso el
-aviso empieza «Del 24 al 26» y no «Del 22 al 26», y por eso el hueco de la
-segunda presentación en Corpus Christi —el `<!-- FALTA: -->`— se fue con él
-a `calendario.html`. **No reponerlo en el aviso.**
+la parroquia a **`capillas.html#cap-parroquia`**. **Va subrayado y no solo
+en azul**: con catorce claridades del mismo azul, el color no alcanza a
+decir que algo se pincha. En el teléfono el relleno de `.misas-navidad`
+sube de 7 a 11 para que cada renglón llegue a los 44px táctiles.
 
 **En el aviso la hora NO va en 24px**, y es la excepción a la regla del
-sitio: aquí hay siete, a 24px el bloque medía 280px, y destacar las siete es
-no destacar ninguna. Van en peso 700 (`.misas-navidad`), que con las cifras
-tabulares del `body` deja la columna de horas alineada y legible de un
-vistazo.
+sitio: aquí hay siete, y destacar las siete es no destacar ninguna.
 
-**La pieza de la Inmaculada es 2:1 y las dos de Navidad 16:9.** En
-`avisos.html` se ven enteras; en la portada se recortan a 2:1 (ver «La
-portada»).
+**El Retablo Navideño NO va en ese aviso**, a petición de la parroquia: el
+aviso es de Misas y el Retablo es una presentación. Vive solo en el
+calendario, el 22. **No reponerlo en el aviso.**
 
-**La portada va al costado, en la columna de 380px**, la misma de la
-fotografía de un aviso normal. Estuvo unas horas como banda a todo el ancho
-de la tarjeta y la parroquia lo dijo derecho, «es muy grande» — y añadió lo
-que de verdad importaba: **«no me molestaba el contenido, sino la imagen»**.
-Tenía razón y la cuenta lo explica: a 860px de tarjeta, una pieza 16:9 mide
-**484px de alto**, media pantalla de portátil para una sola imagen. En la
-columna de 380 mide **214**.
-
-| | Caja | Aguinaldos | 1% | Página |
-|---|---|---|---|---|
-| Portada como banda | 1.063 | 940 | 345 | 4.096px · 4,55 pantallas |
-| Detalle plegado *(descartado)* | 715 | 688 | 345 | 3.094 · 3,44 |
-| **Portada al costado** | **674** | **578** | **398** | **2.835 · 3,15** |
-
-En el teléfono, de 6,76 a **5,72 pantallas**.
-
-**Lo que se ahorra no es solo la diferencia de la imagen.** Al costado, el
-encabezado —fecha, título y bajada— comparte fila con ella en vez de ir
-debajo, así que la fila cuesta el alto de la más alta de las dos y no la
-suma. Por eso gana incluso al detalle plegado, que escondía contenido.
-
-**Y enseña a no apretar lo que no estorba.** El primer intento midió bien el
-problema —la página era larga— y falló en el porqué: plegó el detalle, que
-era justo lo único que no molestaba. **Cuando alguien dice que algo es
-demasiado grande, conviene preguntar qué parte.**
-
-**El detalle, `.aviso__dos`, es hermano de `.aviso__cuerpo` y no hijo.**
-Tiene que serlo para poder ocupar la fila entera por debajo de la portada y
-del encabezado; dentro del cuerpo quedaría encerrado en la columna de texto,
-y sus dos columnas —los trece productos y la cuenta bancaria— no caben ahí.
-
-**La pieza va enmarcada, no sangrada**, y eso se corrigió al verla montada.
-Una imagen a sangre tiene que llegar a un borde por cada lado que toca, y
-esta sangraba por la izquierda y por arriba pero **terminaba a media
-tarjeta**: su canto de abajo quedaba flotando y el listado le nacía encima.
-Sangrarla entera obligaría a recortarla al alto de la columna, que es
-justamente lo que no se puede, así que se enmarca —márgenes del mismo ritmo
-que el texto y un filete que diga dónde acaba—.
-
-**El filete no es decoración.** Dos de las tres piezas, la Caja y el 1 %, son
-casi blancas por el canto, así que sobre la tarjeta blanca se disolvían y no
-se veía dónde terminaba la imagen. Es al revés que el banner del 1 % de la
-portada, que se apoya en el crema de su propia campaña y por eso va sin
-filete ni redondeo: **lo que decide no es la pieza, es el fondo sobre el que
-cae.**
-
-**La columna mide 410 y la pieza 380, que es justo el ancho de la columna
-izquierda del detalle**, de modo que el canto derecho de la imagen cae en la
-misma vertical que el de la lista de abajo. Apilada se enmarca por los dos
-costados, con el margen del texto.
-
-**La pieza se enseña entera, sin recortar**: `height: auto` y nada de
-`object-fit`, así que cada una manda su propia proporción. Las dos de
-Navidad vienen 16:9 y la del 1% 2:1, y las tres se ven como se dibujaron.
-Por eso tampoco lleva `aspect-ratio`, que sería inventarle una forma a algo
-que ya la trae, y por eso lleva **`align-self: start`**, que no es
-cosmético: sin él la rejilla la estira al alto de la fila y, sin
-`object-fit`, la deforma.
-
-**Al incorporar una portada nueva hay que pedirla de 1600 de ancho** y nunca
-agrandarla al exportar: el primer intento la subió de 900×450 a 1.100×550,
-píxeles inventados sobre píxeles estirados, y la parroquia lo notó enseguida.
-Tampoco sirve recortar el afiche de WhatsApp, que también se probó: WhatsApp
-baja las piezas a 900 de ancho y se veían estiradas.
-
-**La portada aguanta dos columnas hasta 760px**, más abajo que la fotografía,
-que apila en 940. Apilada vuelve a ser la banda a todo el ancho que se quiso
-evitar, así que entre 760 y 940 la columna va en porcentaje (40 %) para que
-encoja con la tarjeta. Esa regla **tiene que ir después** de la que apila
-`.aviso`: las dos pesan una clase y gana la última.
-
-Debajo de la portada va la información **escrita con la tipografía, el color
-y los patrones del sitio**: el rótulo de fecha, el título de aviso, los
-íconos finos, la tabla de transferencia y las listas a dos columnas. Es lo
-que pidió la parroquia: que el aviso no fuera la pieza de WhatsApp pegada,
-que es de otro mundo gráfico.
-
-**Y una trampa de peso que costó un rato**: la regla que da una sola columna
-a un aviso sin imagen estaba escrita como `.aviso:not(:has(.aviso__foto))`, y
-también atrapaba a los avisos con portada, que llevan `.aviso__portada`.
-Ganaba porque `:not(:has(.clase))` pesa como dos clases y `.aviso--portada`
-como una, aunque esta venga después en el archivo. Hoy pregunta por `img`.
-
-**Se quitó el panel de cierre «¿Buscas un horario?»**, 401px para repetir lo
-que está en el menú y en el pie de las trece páginas. Se había puesto de
-relleno cuando la página tenía un solo aviso y se veía vacía.
-
-**El cuerpo de un aviso puede tener varios párrafos, y hasta el 1 de
-diciembre de 2026 ninguno lo tenía**: no había `margin` entre ellos y dos
-seguidos se leían como un bloque. Lo arregla `.aviso__cuerpo p + p`.
-
-**Un texto largo deja hueco bajo la pieza, y no hay manera limpia de
-evitarlo.** El texto de la Caja Navideña pasó a tres párrafos —462px— al
-lado de una pieza de 241, así que bajo la imagen quedan **221px de blanco**
-antes del detalle. Se probó **flotar la pieza** para que el texto la
-rodeara y **no sirve**: el párrafo lleva `max-width: 32em`, que fija su
-canto derecho, mientras la flotada le come el izquierdo, y la línea se
-quedaba en **108px**. Un texto que rodea una imagen necesita medida libre,
-y la medida libre de esta tarjeta son 111 caracteres por línea.
-
-Y agrandar la pieza tampoco cierra el hueco: cuanto más ancha es, más
-estrecha queda la columna de texto y más alto el texto. **No se cruzan a
-ningún ancho.** Si el hueco llega a molestar, lo que se toca es el largo
-del texto, no la maqueta.
-
-Piezas propias de estos avisos: `.aviso--portada`, `.aviso__portada` (la
-pieza entera, al costado), `.aviso__dos` (el detalle a dos columnas, que
-ocupa la fila entera porque el párrafo se corta en 32em y dejaría media
-tarjeta en blanco), `.lista-caja` (las trece cosas en dos columnas, llenadas
-por columna y no por fila) y `.lista-pasos`.
-
-**El texto de la Caja Navideña lo escribió la parroquia** y llegó el 1 de
-diciembre de 2026. Se publicó entero salvo tres cosas: los **emoji** —el
-sitio no usa ninguno, y los tres que traía ya los dicen sus propios
-patrones: la fecha es el rótulo celeste, la firma es el sitio entero—, la
-frase que repetía la bajada impresa en la pieza, y los dos rótulos, que
-pasaron de pregunta a etiqueta porque eso es `.etiqueta-dato`. El monto va
-publicado: es la excepción de las campañas con fecha de término.
-
-**Una frase que la portada ya dice no se repite debajo.** Las dos piezas de
-Navidad traen su bajada impresa —«Prepararemos juntos la Navidad…», «Ven a
-cantarle al Niño Jesús…»— y estaban otra vez en el texto de la tarjeta.
-
-**En la portada la pieza sí se recorta, y es una regla que cambió.** Del 1
-al 5 de diciembre de 2026 la portada enseñaba cada pieza entera, porque la
-parroquia notó que «se ven cortados»: una pieza de campaña lleva texto
-impreso hasta el canto. El documento de cambios del 5 de diciembre pide
-miniaturas 2:1 iguales, y en una lista de avisos breves las proporciones
-distintas descuadraban las filas. **Las piezas nuevas se piden en
-1600×800**, con lo importante dentro del 80 % central; entonces el recorte
-no se come nada. Las 16:9 que hay hoy pierden un 11 % por arriba y por
-abajo. En `avisos.html` se siguen viendo enteras.
-
-**Los datos de la cuenta van como texto, no como imagen.** La parroquia
-entregó también la pieza con la cuenta de la Caja Navideña y no se publicó:
-un número de cuenta en una imagen no se puede copiar, no lo lee un lector de
-pantalla y se teclea mal. Va en una `.transferencia--aviso`, la misma tabla
-del 1% con el fondo celeste y el relleno apretado para caber en la tarjeta.
-
-**El monto del aporte no se publica**, aunque la pieza lo traiga: ver la
-primera de las reglas de redacción. El aviso dice «el valor de una caja», que
-es lo que dice el propio afiche entre paréntesis.
-
-**Ojo con la cuenta: no es la misma del 1%.** La Caja Navideña va a la
-12800002948 y el 1% a la 12800002921.
+**La Inmaculada depende de una pregunta pendiente**: si la Misa de las
+19:00 se mantiene ese día. El hueco está en `calendario.html`; en el aviso
+hay un comentario `OJO` con la fila que habría que sumar si se mantiene.
 
 Antes de estos estuvieron la kermés del 13 de septiembre y la inscripción de
-pymes, que se retiraron al caducar.
-Los ejemplos que traía el handoff (catequesis, adulto mayor, misioneros del 1%)
-eran inventados y se sacaron: **no volver a poner avisos de muestra en el sitio
-publicado**. Si en algún momento no hay avisos vigentes, es preferible borrar la
-sección antes que dejar plantillas en blanco a la vista.
+pymes, que se retiraron al caducar. Los ejemplos que traía el handoff eran
+inventados y se sacaron: **no volver a poner avisos de muestra en el sitio
+publicado**. Si no queda ningún aviso vigente, la lista dice «No hay avisos
+vigentes por ahora» y no deja plantillas a la vista.
 
-La línea celeste de arriba no es solo una fecha: es **fecha o estado**. Puede ser
-un día («Domingo 13 de septiembre de 2026»), un plazo («Hasta el viernes 11 de
-septiembre») o una situación («Inscripciones abiertas»). Cuando es una fecha
-concreta va dentro de `<time datetime="AAAA-MM-DD">`; cuando es un estado, no
-lleva `<time>`.
+Cada aviso tiene `id` (`aviso-caja-navidena`…) para que la tarjeta de la
+portada, la píldora y los enlaces compartidos lleven al correcto.
+`avisos.html` lleva un comentario con las instrucciones de copiar y pegar
+para quien edite sin ser programador: mantenerlo al día si cambia la
+estructura.
 
-El **aviso destacado** sí es información real —la Misa de San Carlo Acutis del día
-12, que también aparece en `horarios.html`— y por eso se mantuvo.
-
-La rejilla de avisos tiene clase propia, `.rejilla--avisos`: cada ficha es una
-foto de 200px más el texto al lado, así que **necesita ancho**. Sobre 1180px van
-dos columnas; bajo eso, una sola. Con dos columnas en pantallas medianas la
-columna de texto quedaba en 150px y el contenido se salía.
-
-Las fotos van en `assets/img/aviso-*.jpg`, exportadas a **800px de ancho** y
-comprimidas (unos 150–200 KB). El hueco mide 200×152 en escritorio, así que la
-foto se recorta con `object-fit: cover`: conviene que el motivo esté al centro.
+**Con la tarjeta vieja se retiraron** `.aviso--portada`, `.aviso__portada`,
+`.aviso__dos`, `.aviso__foto`, `.rejilla--avisos`, `.lista-caja` y
+`.lista-pasos`, HTML y CSS. Si vuelve alguna, hay que recuperarla del
+historial.
 
 ## Sacramentos
 

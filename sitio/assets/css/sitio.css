@@ -1035,157 +1035,222 @@ strong, .fuerte { font-weight: 600; }
 .banda-patrona h2 strong { font-weight: 700; }
 .banda-patrona p { font: 400 16px/1.65 var(--fuente); color: var(--azul); margin-bottom: 26px; }
 
-/* Rejilla de avisos. Con dos columnas, cada ficha es foto de 200px + texto,
-   así que necesita ancho: bajo 1180px pasa a una sola columna. */
-/* --- Avisos: una tarjeta por fila ----------------------------------------
-   Eran dos columnas, y el día que queda un solo aviso vigente —que es hoy—
-   la rejilla deja **669px de hueco** al lado. Un aviso por fila no tiene ese
-   problema con uno ni con seis, y es además la maqueta que mejor se lee del
-   sitio: la misma de Capillas.
-
-   De paso la fotografía pasa de **200x152 a 340 de ancho por el alto entero
-   de la tarjeta**. Las fotos de aviso se exportan a 800px y se estaban
-   enseñando a un cuarto de eso.
-
-   **La tarjeta no se levanta al pasar por encima**, porque no se pincha
-   entera: el enlace es la flecha de abajo. Una caja que se mueve promete que
-   se pincha. */
-/* La tarjeta se corta en 860 y no en 952. Con la portada a todo el ancho,
-   cada 100px de tarjeta son 56 de alto de portada: es el resorte más corto
-   para achicar el aviso sin recortarle el dibujo a la pieza. De paso la
-   portada gana nitidez, de 1,68 a 1,86 píxeles de imagen por cada uno de
-   pantalla. Más abajo de 860 la columna de la lista se estrecha y los ítems
-   largos empiezan a partirse en dos líneas. */
-.rejilla--avisos { grid-template-columns: minmax(0, 860px); gap: 24px; }
-
 /* Las dos fotos de la historia son el mismo ángulo con cuarenta años de
    diferencia: van verticales, del mismo tamaño y juntas, para compararlas.
    La antigua es un escaneo de baja resolución, así que no se amplía más. */
 .par-historico { max-width: 900px; }
 .par-historico img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+/* --- Avisos: la página --------------------------------------------------
+   Se rehízo el 5 de diciembre de 2026 con el punto 8 del documento de
+   cambios: una tarjeta por fila, la pieza a la izquierda recortada a 2:1 y,
+   a la derecha, etiquetas, fecha, título, resumen, las filas HORA / LUGAR,
+   lo de apoyo, lo largo plegado y los botones.
+
+   **La pieza se recorta a 2:1, y es una regla que cambió.** Hasta esta
+   versión se enseñaba entera, con su proporción, porque la parroquia notó
+   que «se ven cortados». El documento de cambios pide el mismo 2:1 aquí y
+   en la portada, y las piezas nuevas se piden en 1600x800 con lo
+   importante dentro del 80 % central. Las dos de 16:9 que quedan —la Caja
+   y los Aguinaldos— pierden un 11 % por arriba y por abajo. **Al pincharla
+   se ve entera** (`.ampliable`), que es lo que lo hace aceptable.
+
+   La lista se corta en 1080px, como el mockup: con la pieza de 360 y los
+   rellenos queda una columna de texto de unos 640, donde el resumen, a 36em,
+   no pasa de 70 caracteres por línea. */
+.avisos-cabeza { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 48px; }
+.avisos-cabeza__texto { flex: 1 1 460px; min-width: 0; }
+/* El atajo a los cambios de horario: una caja que se pincha entera. */
+.avisos-cabeza__cambios {
+  position: relative;
+  flex: 0 1 340px;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 52px 18px 20px;
+  background: var(--blanco);
+  border: 1px solid var(--borde-campo);
+  border-radius: 14px;
+  font: 400 15px/1.45 var(--fuente); color: var(--texto);
+  text-decoration: none;
+  transition: border-color .2s var(--curva), box-shadow .2s var(--curva);
+}
+.avisos-cabeza__cambios:hover { border-color: var(--azul-medio); box-shadow: var(--sombra); color: var(--texto); }
+.avisos-cabeza__titulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); }
+.avisos-cabeza__flecha {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  font: 700 19px/1 var(--fuente); color: var(--azul-medio);
+}
+
+.avisos-pagina .filtros, .avisos-lista, .avisos-archivo, .avisos-vacio { max-width: 1080px; }
+.avisos-pagina .filtros { margin-bottom: 24px; }
+.avisos-lista { display: flex; flex-direction: column; gap: 22px; }
+.avisos-vacio { font: 400 16px/1.65 var(--fuente); color: var(--texto-3); }
+
+/* **La tarjeta no se levanta al pasar por encima**: no se pincha entera.
+   Dentro hay hasta cuatro destinos distintos —la pieza, los botones, los
+   templos— y una caja que se mueve promete un solo clic. */
 .aviso {
   display: grid;
-  /* 380 de foto y 572 de columna de texto, que con los 60 de relleno dejan
-     justo los 512px del tope de medida del párrafo. **La tarjeta se corta en
-     952px y no ocupa la fila entera**: a todo el ancho el párrafo dejaba
-     500px de blanco a su derecha, que es el mismo hueco de la rejilla de dos
-     columnas movido de sitio. Si se ensancha la tarjeta hay que subir el tope
-     de `.aviso p` a la vez, y sin pasar de 75 caracteres por línea. */
-  grid-template-columns: 380px minmax(0, 1fr);
-  background: var(--blanco);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  overflow: hidden;
-  text-align: left;
-}
-/* Sin imagen la tarjeta ocupa una sola columna: un hueco vacío al lado del
-   texto se lee como una imagen que no cargó.
-   **Se pregunta por `img`, no por `.aviso__foto`**, y la diferencia costó un
-   rato: escrita como `:not(:has(.aviso__foto))` también atrapaba a los
-   avisos con portada, que llevan `.aviso__portada` y no `.aviso__foto`. Y
-   ganaba, porque `:not(:has(.clase))` pesa como dos clases y
-   `.aviso--portada` como una, aunque esta venga después. */
-.aviso:not(:has(img)) { grid-template-columns: 1fr; }
-/* object-fit recorta la foto al hueco sin deformarla. Alto mínimo para que
-   un aviso corto no la deje en una franja. */
-.aviso__foto { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
-.aviso__cuerpo { padding: 26px 30px 28px; }
-.aviso__fecha { font: 600 13px/1.4 var(--fuente); color: var(--azul-medio); margin-bottom: 8px; }
-.aviso__titulo { font: 700 21px/1.25 var(--fuente); color: var(--azul); margin-bottom: 8px; }
-.aviso p { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 32em; }
-/* Hasta el 1 de diciembre de 2026 ningún aviso tenía más de un párrafo, así
-   que esto no hacía falta y no estaba: dos seguidos se pegaban y se leían
-   como un bloque. */
-.aviso__cuerpo p + p { margin-top: 12px; }
-.aviso .enlace-flecha { margin-top: 16px; display: inline-block; }
-
-/* --- Aviso con portada ---------------------------------------------------
-   **La portada la hace la parroquia para el sitio** y va al costado, en la
-   misma columna de 380px que la fotografía de un aviso normal. Estuvo un día
-   como banda a todo el ancho de la tarjeta y la parroquia lo dijo derecho:
-   «es muy grande». Lo era, y la cuenta lo explica — a 860px de tarjeta, una
-   pieza 16:9 mide **484px de alto**, que es media pantalla de portátil para
-   una sola imagen. En la columna de 380 mide **214**.
-
-   **Lo que se ahorra no es solo la diferencia de la imagen**: al costado, el
-   encabezado —fecha, título y bajada— comparte la fila con ella en vez de ir
-   debajo, así que la fila cuesta el alto de la más alta de las dos y no la
-   suma.
-
-   **La pieza se enseña entera, sin recortar**: `height: auto` y nada de
-   `object-fit`, así que cada una manda su propia proporción. Las dos de
-   Navidad vienen 16:9 y la del 1 % 2:1, y las tres se ven como se
-   dibujaron. Por eso tampoco lleva `aspect-ratio`: sería inventarle una
-   forma a algo que ya la trae. Y por eso lleva **`align-self: start`**, que
-   no es cosmético — sin él la rejilla la estira al alto de la fila y, sin
-   `object-fit`, la deforma.
-
-   **Al incorporar una portada nueva hay que pedirla de 1600 de ancho.** La
-   columna la enseña a 380, así que sobran píxeles para pantalla retina; lo
-   que no se puede es agrandarla al exportar, que ya se probó y se notó. */
-/* **La pieza va enmarcada, no sangrada**, y eso se corrigió al verla: una
-   imagen a sangre tiene que llegar a un borde por cada lado que toca, y esta
-   sangraba por la izquierda y por arriba pero **terminaba a media tarjeta**,
-   de modo que su canto de abajo quedaba flotando y el listado le nacía
-   encima. Sangrarla entera no se puede —habría que recortarla al alto de la
-   columna— así que se enmarca: márgenes del mismo ritmo que el texto y un
-   filete que diga dónde acaba.
-
-   **El filete no es decoración.** Las dos piezas claras —la Caja y el 1 %—
-   son casi blancas por el canto, así que sobre la tarjeta blanca se
-   disolvían y no se veía dónde terminaba la imagen. (Es al revés que el
-   banner del 1 % de la portada, que se apoya en el crema de su propia
-   campaña y por eso va sin filete ni redondeo.)
-
-   **La columna mide 410 y la pieza 380, que es justo el ancho de la columna
-   izquierda del detalle**: así el canto derecho de la imagen cae en la misma
-   vertical que el de la lista de abajo. */
-/* **Se probó flotarla para que el texto largo la rodeara y no dejara hueco
-   bajo ella, y no sirve.** El párrafo lleva `max-width: 32em`, que fija su
-   canto DERECHO, mientras la flotada le come el izquierdo: la línea se
-   quedaba en 108px. Un texto que rodea una imagen necesita medida libre, y
-   la medida libre de esta tarjeta son 111 caracteres por línea. Se queda en
-   rejilla, y el hueco que deje un texto largo es el precio. */
-.aviso__portada {
-  width: calc(100% - 30px);
-  height: auto;
-  margin: 26px 0 0 30px;
-  align-self: start;
-  display: block;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-}
-
-/* El detalle es hermano del cuerpo, no hijo, y ocupa la fila entera por
-   debajo de la portada y del encabezado. Dentro de `.aviso__cuerpo` habría
-   quedado encerrado en la columna de texto, que es justo lo que no sirve:
-   la lista de la caja y la cuenta necesitan ir una al lado de la otra. */
-/* Apilado, el relleno de abajo del cuerpo y el de arriba del detalle se
-   sumaban: 44px de hueco entre la bajada y el primer rótulo. Pesa dos clases
-   y le gana a la regla del quiebre de teléfono venga donde venga. */
-.aviso__cuerpo:has(+ .aviso__dos) { padding-bottom: 0; }
-.aviso--portada { grid-template-columns: 410px minmax(0, 1fr); }
-.aviso__dos {
-  grid-column: 1 / -1;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px;
-  padding: 24px 30px 28px;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 22px 30px;
   align-items: start;
+  padding: 22px;
+  background: var(--blanco);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+  scroll-margin-top: 90px;
 }
-.aviso__dos .datos-icono { margin-top: 8px; }
-@media (max-width: 760px) { .aviso__dos { grid-template-columns: 1fr; } }
+/* Sin imagen, una sola columna: un hueco al lado del texto se lee como una
+   imagen que no cargó. Pregunta por `img` y no por la clase, para no pesar
+   más que la regla de arriba sin querer. */
+.aviso:not(:has(img)) { grid-template-columns: 1fr; }
+.aviso--senalado { box-shadow: 0 0 0 3px var(--celeste), var(--sombra); }
+.aviso:focus { outline: none; }
 
+/* El filete no es decoración: la Caja y el 1 % son casi blancas por el
+   canto, y sobre la tarjeta blanca no se veía dónde terminaba la imagen. */
+.aviso__imagen {
+  display: block;
+  width: 100%; height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover; object-position: center;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+.aviso__cuerpo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.aviso__cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.aviso__etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+.aviso__vigencia { margin-left: auto; font: 400 13px/1.4 var(--fuente); color: var(--texto-3); }
+/* La fecha en mayúsculas, como la de la portada: es la otra excepción que
+   pide el documento de cambios. */
+.aviso__fecha {
+  margin-top: 4px;
+  font: 700 13px/1.4 var(--fuente); color: var(--azul-medio);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.aviso__titulo { font: 700 24px/1.25 var(--fuente); color: var(--azul); }
+.aviso__resumen { font: 400 16px/1.65 var(--fuente); color: var(--texto); max-width: 36em; }
+.aviso__resumen strong { color: var(--azul); }
+.aviso__resumen + .aviso__resumen { margin-top: 4px; }
 
-/* Las trece cosas que lleva la caja, en dos columnas: en una sola medían
-   340px para trece frases de cuatro palabras. */
-/* La lista de la caja va en UNA columna dentro de su mitad del cuerpo, con
-   un visto por ítem: es literalmente una lista para ir tachando. */
-.lista-caja {
-  list-style: none; margin: 8px 0 0; padding: 0;
-  display: grid; gap: 2px;
+/* Las filas HORA / LUGAR: el rótulo chico a la izquierda y el dato en
+   negrita. Es la «regla clave» del documento: la hora, el lugar y la fecha
+   van siempre en texto, aunque la pieza ya los traiga impresos. */
+.aviso__filas { margin: 4px 0 0; max-width: 40em; }
+.aviso__filas > div {
+  display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--borde);
+}
+.aviso__filas dt {
+  font: 700 13px/1.55 var(--fuente); color: var(--texto-3);
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.aviso__filas dd { margin: 0; font: 400 15px/1.5 var(--fuente); color: var(--texto); }
+.aviso__filas dd strong { font-weight: 700; color: var(--azul); }
+
+.aviso__apoyo { margin-top: 4px; }
+.aviso__apoyo-titulo { font: 700 15px/1.4 var(--fuente); color: var(--azul); margin: 4px 0 6px; }
+
+/* Una lista con visto: lo que hay que traer, lo que lleva la caja. El
+   visto es dibujo, no texto, y por eso puede ir en celeste. */
+.lista-visto {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 4px;
   font: 400 15px/1.5 var(--fuente); color: var(--texto);
+  max-width: 40em;
 }
-.lista-caja li { display: flex; align-items: flex-start; gap: 9px; }
-.lista-caja li i { font-size: 17px; color: var(--celeste); flex: none; line-height: 1.3; }
+.lista-visto li { position: relative; padding-left: 24px; }
+.lista-visto li::before {
+  content: ""; position: absolute; left: 3px; top: .42em;
+  width: 11px; height: 6px;
+  border-left: 2px solid var(--celeste); border-bottom: 2px solid var(--celeste);
+  transform: rotate(-45deg);
+}
+.lista-visto a { color: var(--azul-medio); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Tres cosas de dos palabras: en fila y no una debajo de otra. */
+.lista-visto--fila { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+/* Las trece cosas de la caja, en dos columnas y llenadas por columna. */
+.lista-visto--dos { display: block; columns: 2; column-gap: 28px; max-width: none; }
+.lista-visto--dos li { break-inside: avoid; margin-bottom: 4px; }
+
+/* Los siete templos de la Nochebuena, en rejilla sobre celeste: la misma
+   pieza que en el calendario. */
+.misas-navidad.misas-navidad--rejilla {
+  margin-top: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); column-gap: 24px;
+  background: var(--celeste-claro); border-radius: 10px; padding: 6px 14px;
+}
+.misas-navidad.misas-navidad--rejilla li + li { border-top: 0; }
+
+/* --- Lo largo, plegado --------------------------------------------------
+   Sin JavaScript se ve todo y el título es un título. `iniciarDesplegables()`
+   le mete un botón dentro y pliega el cuerpo: es la red de seguridad de
+   Pastorales y de las ventanas. */
+.desplegable { border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; margin-top: 4px; }
+.desplegable__titulo {
+  font: 700 15px/1.4 var(--fuente); color: var(--azul);
+  padding: 13px 16px;
+  background: var(--celeste-claro);
+}
+.desplegable__titulo:has(button) { padding: 0; }
+.desplegable__boton {
+  width: 100%; min-height: 48px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  background: none; border: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: left;
+}
+.desplegable__boton:hover { background: var(--borde); }
+.desplegable__signo { font: 700 19px/1 var(--fuente); color: var(--azul-medio); flex: none; }
+.desplegable__cuerpo { padding: 14px 16px 16px; }
+.desplegable .transferencia--aviso { margin: 0; padding: 0; background: none; }
+
+.aviso__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 10px; }
+.aviso__compartir {
+  min-height: 44px; padding: 0 8px;
+  background: none; border: 0; cursor: pointer;
+  font: 700 15px/1.2 var(--fuente); color: var(--azul-medio);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.aviso__compartir:hover { color: var(--azul); }
+
+/* --- Lo que ya pasó -----------------------------------------------------
+   Un aviso vencido sale de la lista pero no desaparece: queda aquí, con su
+   enlace funcionando. Quien llega con un enlace viejo lo encuentra igual,
+   con la etiqueta «Ya pasó». */
+.avisos-archivo { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--papel-linea); }
+.avisos-archivo__titulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); margin-bottom: 4px; }
+.avisos-archivo__lista { list-style: none; margin: 0 0 8px; padding: 0; }
+.avisos-archivo__enlace {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px;
+  padding: 12px 0;
+  font: 600 15px/1.4 var(--fuente); color: var(--azul-medio);
+}
+.avisos-archivo__fecha { font-weight: 400; color: var(--texto-3); text-decoration: none; }
+.avisos-archivo__piezas { display: flex; flex-direction: column; gap: 22px; margin-top: 14px; }
+.avisos-archivo__piezas:empty { display: none; }
+.estado--pasado { color: var(--texto); background: var(--borde); }
+
+/* Las etiquetas de tipo. Reutilizan los tokens que ya tienen exactamente
+   los valores que pide el documento, como la «misa adicional»: campaña es
+   --adicional y las inscripciones, --exito. Celebración es neutra. */
+.estado--celebracion { color: var(--azul); background: var(--blanco); box-shadow: inset 0 0 0 1px var(--borde-campo); }
+.estado--campana { color: var(--adicional); background: var(--adicional-fondo); }
+.estado--inscripcion { color: var(--exito); background: var(--exito-fondo); }
+
+@media (max-width: 860px) {
+  .aviso { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+}
+@media (max-width: 760px) {
+  .avisos-cabeza__cambios { flex: 1 1 100%; }
+  .aviso__titulo { font-size: 21px; }
+  .aviso__filas > div { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; }
+  .aviso__vigencia { margin-left: 0; flex-basis: 100%; }
+  .aviso__acciones .boton { flex: 1 1 auto; text-align: center; }
+}
+@media (max-width: 460px) {
+  .lista-visto--dos { columns: 1; }
+}
+
 
 
 /* Las siete Misas de Nochebuena, una por fila.
@@ -1241,13 +1306,6 @@ strong, .fuerte { font-weight: 600; }
   text-decoration-thickness: 2px;
 }
 
-/* Los pasos del emprendedor: son frases, no etiquetas, así que van en una
-   columna y numerados. */
-.lista-pasos {
-  margin: 10px 0 0; padding-left: 20px;
-  font: 400 15px/1.6 var(--fuente); color: var(--texto-3);
-}
-.lista-pasos li { margin-bottom: 6px; }
 
 /* La tabla de transferencia dentro de una tarjeta de aviso: la tarjeta ya es
    blanca, así que el fondo pasa al celeste y el relleno se aprieta. */
@@ -1257,19 +1315,6 @@ strong, .fuerte { font-weight: 600; }
   margin-top: 8px;
   gap: 8px 18px;
   font-size: 15px;
-}
-/* Se apila en 940 y no en el quiebre de teléfono. La cuenta: el párrafo
-   necesita unos 450px para no bajar de 55 caracteres por línea, más 60 de
-   relleno y 380 de foto son 890 de tarjeta, más 48 de canaleta, 938. Debajo
-   de eso la columna de texto se estrecha más de la cuenta. */
-@media (max-width: 940px) {
-  .aviso { grid-template-columns: 1fr; }
-  .aviso__foto { height: 220px; min-height: 0; }
-  /* La portada aguanta dos columnas más abajo que la fotografía, porque
-     apilada vuelve a ser la banda a todo el ancho que se quiso evitar.
-     Va en porcentaje para que encoja con la tarjeta. Tiene que ir
-     DESPUÉS de la regla de arriba: las dos pesan igual y gana la última. */
-  .aviso--portada { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); }
 }
 
 .lugar__filas { display: flex; flex-direction: column; gap: 10px; font: 400 16px/1.65 var(--fuente); color: var(--texto); }
@@ -1929,7 +1974,6 @@ strong, .fuerte { font-weight: 600; }
   :root { --lateral: 24px; }
 
 
-  .rejilla--avisos { grid-template-columns: 1fr; }
 
   .marca__horario { display: none; }  /* El horario sigue en el pie */
 
@@ -2155,16 +2199,6 @@ strong, .fuerte { font-weight: 600; }
   .hero__horario { font-size: 22px; }
   .hero__botones .boton { width: 100%; }
 
-  /* La tarjeta era flex y ahora es rejilla: apilar es una columna, no una
-     dirección. Sin esto la columna de 380px de la foto se sale de un
-     teléfono de 343. */
-  .aviso { grid-template-columns: 1fr; }
-  .aviso__foto { width: 100%; height: 200px; min-height: 0; }
-  .aviso__cuerpo { padding: 20px 22px 24px; }
-  .aviso__dos { padding: 20px 22px 24px; }
-  /* Apilada, la pieza ya no tiene columna al lado: se enmarca por los dos
-     costados, con el mismo margen que el texto. */
-  .aviso__portada { width: calc(100% - 44px); margin: 22px 22px 0; }
 
   .bloque--sup { padding-top: 48px; }
   .bloque--sup-corto { padding-top: 40px; }
@@ -3205,7 +3239,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
    relleno que no se ve: el margen negativo devuelve el renglón a su alto.
    Es el mismo recurso de los enlaces de Secretaría en la portada. */
 .cambio__titulo a, .cambio__templos a, .tarjeta-dia__lista a,
-.caja-otro .acceso__lugar a, .por-dia__cambio a {
+.caja-otro .acceso__lugar a, .por-dia__cambio a,
+.lista-visto a, .transferencia--aviso a {
   display: inline-block; padding: 11px 0; margin: -11px 0;
 }
 .caja-otro__enlace { padding: 15px 0; margin-bottom: -15px; }

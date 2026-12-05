@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=c4c07e18">
+<link rel="stylesheet" href="assets/css/sitio.css?v=e6964edd">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -176,234 +176,264 @@
 
   <main id="contenido">
 
-    <!-- Portada de sección -->
+    <!-- Portada de sección: el título y, al lado, el atajo a los cambios de
+         horario. El atajo dice «este mes» en el HTML; el JavaScript le pone
+         el nombre del mes y cuántos cambios hay, leídos del calendario. -->
     <section class="portada-seccion">
-      <p class="antetitulo" style="margin-bottom:16px">Vida parroquial</p>
-      <h1 class="titulo-portada">Avisos de la <strong>parroquia</strong></h1>
-      <p class="bajada">Cambios de horario, celebraciones especiales, inscripciones y todo lo que conviene saber antes de venir. Los horarios habituales de la Santa Misa están en <a href="horarios.html">Horarios</a>.</p>
+      <div class="avisos-cabeza">
+        <div class="avisos-cabeza__texto">
+          <p class="antetitulo" style="margin-bottom:16px">Vida parroquial</p>
+          <h1 class="titulo-portada">Avisos <strong>de la parroquia</strong></h1>
+          <p class="bajada">Celebraciones especiales, campañas e inscripciones. Cada aviso dice cuándo, dónde y qué hacer.</p>
+        </div>
+        <a class="avisos-cabeza__cambios" href="horarios.html#cambios">
+          <strong class="avisos-cabeza__titulo">Cambios de horario este mes</strong>
+          <span class="avisos-cabeza__dato">Lo que cambia en la Misa, día por día, está en Horarios</span>
+          <span class="avisos-cabeza__flecha" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </section>
 
     <!-- Avisos vigentes -->
-    <section class="bloque bloque--sup-corto">
-      <h2 class="titulo-medio mb-30">Avisos <strong>vigentes</strong></h2>
+    <section class="bloque bloque--sup-corto avisos-pagina" aria-label="Avisos vigentes">
 
       <!-- ======================================================================
            CÓMO AGREGAR UN AVISO
 
-           Copia un bloque <article class="aviso"> … </article> completo, pégalo
-           arriba de los demás —el más reciente va primero— y cambia sus cuatro
-           partes. Abajo hay una copia en blanco lista para usar.
+           Copia un bloque <article class="aviso"> … </article> completo y
+           pégalo con los demás. El orden no importa: la página los ordena
+           sola por fecha, y deja al final los que no tienen fecha (el 1%).
 
-           1. LA FOTO. Deja el archivo en assets/img/ y escribe su nombre en el
-              src. El alt describe la foto para quien no puede verla: no es
-              decoración, es lo que lee un lector de pantalla. Exporta la imagen
-              de unos 800 px de ancho.
-              Si no hay foto, borra la línea <img> entera: el aviso se ve bien
-              igual, solo con texto.
-              Si en vez de una fotografía es una PIEZA DE CAMPAÑA hecha para el
-              sitio, se usa la otra variante: <article class="aviso aviso--portada">
-              y <img class="aviso__portada">. La diferencia es que la pieza se
-              enseña entera, sin recortar, mientras que la fotografía se recorta
-              al hueco. Pídela de 1600 px de ancho.
+           LO QUE VA EN LA ETIQUETA <article>
+             id="aviso-ALGO"          El enlace del aviso: avisos.html#aviso-ALGO
+             data-tipo-aviso="…"      celebracion, campana o inscripcion. Es la
+                                      etiqueta de color y el filtro de arriba.
+             data-registro="…"        Si el aviso está en el calendario: los id
+                                      de sus actividades, separados por espacio.
+                                      De ahí salen el «Hoy», el estado (MISA
+                                      ADICIONAL…), el «Vigente hasta» y el orden.
+             data-hasta="AAAA-MM-DD"  Si NO está en el calendario (una campaña):
+                                      su último día. Se va solo al día siguiente.
+             Sin ninguno de los dos, el aviso es permanente.
 
-           2. LA FECHA. Es la línea celeste de arriba y puede ser una fecha
-              («Domingo 13 de septiembre de 2026»), un plazo («Hasta el viernes
-              11 de septiembre») o un estado («Inscripciones abiertas»).
-              Cuando sea una fecha concreta va dentro de <time>:
-                <time datetime="2026-09-13">Domingo 13 de septiembre de 2026</time>
-              El datetime va siempre en formato AAAA-MM-DD y lo lee el
-              navegador; lo de afuera es lo que ve la gente. Los dos deben
-              coincidir. Si es un estado, se escribe sin <time>.
+           Un aviso que ya pasó no se borra de la vista de golpe: sale de la
+           lista y queda abajo, en «Avisos que ya pasaron», con su enlace
+           funcionando. Aun así, conviene borrarlo del archivo al mes
+           siguiente.
 
-           3. EL TÍTULO y 4. EL TEXTO. Se cambian directamente.
+           LA IMAGEN se ve recortada a 2:1 (el doble de ancha que de alta).
+           Pídela de 1600 × 800 px, con los textos dentro del 80 % central.
+           Al pincharla se ve entera.
 
-           Si el aviso lleva a un formulario, agrega al final:
-             <a class="enlace-flecha" href="LA_DIRECCIÓN" target="_blank" rel="noopener">Inscríbete aquí <span aria-hidden="true">&rarr;</span></a>
+           LAS PARTES DEL CUERPO, todas opcionales salvo fecha y título:
+             <p class="aviso__fecha">      La fecha o el plazo, en texto.
+             <h2 class="aviso__titulo">    El título.
+             <p class="aviso__resumen">    Dos o tres líneas.
+             <dl class="aviso__filas">     HORA / LUGAR / …: el dato en <strong>.
+             <div class="aviso__apoyo">    Un título y una lista con visto.
+             <div class="desplegable">     Lo largo: se pliega tras un botón.
+             <p class="aviso__acciones">   Los botones.
 
-           COPIA EN BLANCO PARA PEGAR
+           La hora, el lugar y la fecha van SIEMPRE en texto, aunque la pieza
+           ya los traiga impresos.
 
-           <article class="aviso">
-             <img class="aviso__foto ampliable" src="assets/img/NOMBRE.jpg" alt="DESCRIBE LA FOTO" width="800" height="607" loading="lazy">
-             <div class="aviso__cuerpo">
-               <p class="aviso__fecha"><time datetime="AAAA-MM-DD">LA FECHA</time></p>
-               <h3 class="aviso__titulo">EL TÍTULO</h3>
-               <p>EL TEXTO</p>
-             </div>
-           </article>
-
-           CÓMO QUITAR UN AVISO
-           Borra su <article class="aviso"> … </article> completo, desde la
-           etiqueta de apertura hasta la de cierre. Un aviso vencido en la
-           página envejece el sitio más rápido que cualquier otra cosa.
-
-           IMPORTANTE: la portada (index.html) muestra los avisos más recientes
-           y los tiene copiados aparte. Al agregar o quitar uno, conviene
-           actualizarla también.
+           IMPORTANTE: la portada (index.html) repite los avisos con su propio
+           texto. Al agregar o quitar uno, hay que tocarla también, y cambiar
+           a mano el «Ver todos los avisos (N)».
            ====================================================================== -->
 
-      <div class="rejilla rejilla--avisos">
+      <div class="filtros" role="group" aria-label="Filtrar avisos" hidden></div>
 
+      <div class="avisos-lista">
 
-
-        <!-- La Inmaculada va primera: es la celebración más próxima. La pieza
-             la entregó la parroquia el 2 de diciembre de 2026, 1774x887 (2:1),
-             y se bajó a 1600x800 sin agrandar nada. -->
-        <article class="aviso aviso--portada" id="aviso-inmaculada">
-          <img class="aviso__portada ampliable" src="assets/img/aviso-inmaculada-portada.webp" alt="Pieza de la Solemnidad de la Inmaculada Concepción: la Virgen María con su corona de estrellas y los lirios, junto a la gruta de la parroquia, con la fecha, la hora y el lugar" width="1600" height="800" loading="lazy">
+        <article class="aviso" id="aviso-aguinaldos" data-tipo-aviso="celebracion" data-registro="2026-12-05-aguinaldo 2026-12-12-aguinaldo 2026-12-19-aguinaldo">
+          <img class="aviso__imagen ampliable" src="assets/img/aviso-aguinaldos-portada.webp" alt="Misas de Aguinaldos: niños con gorro de Pascua cantando villancicos junto al pesebre, bajo la estrella de Belén" width="1600" height="900" loading="lazy">
           <div class="aviso__cuerpo">
-            <p class="aviso__fecha"><time datetime="2026-12-08">Martes 8 de diciembre</time></p>
-            <h3 class="aviso__titulo">Solemnidad de la Inmaculada Concepción</h3>
-            <p>Celebramos a la Virgen María en su Concepción Inmaculada, y ese mismo día se cierra el Mes de María. Rezaremos el Santo Rosario y celebraremos la Santa Misa en la gruta de nuestra parroquia.</p>
-          </div>
-          <div class="aviso__dos">
-            <div>
-              <p class="etiqueta-dato">Cuándo y dónde</p>
-              <ul class="datos-icono" style="margin-top:8px">
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span><strong>11:00 hrs.</strong> · Santo Rosario y Misa</span></li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Gruta de la parroquia · Av. Balmaceda 1596</span></li>
-              </ul>
+            <div class="aviso__cabeza">
+              <p class="aviso__etiquetas"><span class="estado estado--celebracion">Celebración</span></p>
+              <p class="aviso__vigencia" hidden></p>
             </div>
-            <div>
-              <p class="etiqueta-dato">Te recomendamos venir preparado</p>
-              <ul class="lista-caja">
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-check"></use></svg></i>Sombrero o jockey</li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-check"></use></svg></i>Agua</li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-check"></use></svg></i>Bloqueador solar</li>
-              </ul>
-              <p class="aclaracion" style="margin-top:10px">La Santa Misa se celebra al aire libre.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Las Misas de Navidad. La pieza la entregó la parroquia el 3 de
-             diciembre de 2026, 1774x887 (2:1), y se bajó a 1600x800 sin
-             agrandar nada: la misma proporción y el mismo trato que la de
-             la Inmaculada. -->
-        <article class="aviso aviso--portada" id="aviso-misas-navidad">
-          <img class="aviso__portada ampliable" src="assets/img/aviso-misas-navidad-portada.webp" alt="Pieza de las Misas de Navidad: la Sagrada Familia junto al pesebre, con la estrella de Belén, y el rótulo «Santa Misa de Navidad»" width="1600" height="800" loading="lazy">
-          <div class="aviso__cuerpo">
-            <p class="aviso__fecha"><time datetime="2026-12-24">Del 24 al 26 de diciembre</time></p>
-            <h3 class="aviso__titulo">Misas de Navidad</h3>
-            <p>La Nochebuena se celebra en los siete templos de la parroquia, cada uno a su hora, y el día de Navidad la Misa es una sola, en la parroquia. Aquí están todos los horarios.</p>
-          </div>
-          <div class="aviso__dos">
-            <div>
-              <p class="etiqueta-dato">Misas de Nochebuena · jueves 24</p>
-              <ol class="misas-navidad">
-                <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-santiago">Capilla Santiago Apóstol</a></li>
-                <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-sagrado-corazon">Capilla Sagrado Corazón de Jesús y María</a></li>
-                <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-misericordia">Capilla Jesús de la Misericordia</a></li>
-                <li><strong>19:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-san-joaquin">Capilla San Joaquín y Santa Ana</a></li>
-                <li><strong>20:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-santuario">Santuario Santa Teresa de los Andes</a></li>
-                <li><strong>20:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-corpus">Capilla Corpus Christi</a></li>
-                <li><strong>21:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-parroquia">Parroquia Nuestra Señora de Lourdes</a></li>
-              </ol>
-            </div>
-            <div>
-              <p class="etiqueta-dato">Navidad · viernes 25</p>
-              <ul class="datos-icono" style="margin-top:8px">
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span><strong>11:00 hrs.</strong></span></li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i><span><a class="enlace-lugar" href="capillas.html#cap-parroquia">Parroquia Nuestra Señora de Lourdes</a></span></li>
-              </ul>
-              <p class="aclaracion" style="margin-top:10px">El día de Navidad no hay Misa en las capillas.</p>
-
-              <p class="etiqueta-dato" style="margin-top:22px">Sábado 26</p>
-              <p class="aclaracion" style="margin-top:8px">Ese día no hay Misa en las comunidades: es la Fiesta de Nuestra Señora del Rosario de Andacollo.</p>
-            </div>
-          </div>
-        </article>
-
-        <!-- AVISO CON PORTADA
-             La portada la hace la parroquia para el sitio y va al costado, en
-             la columna de 380px. Estuvo un dia como banda a todo el ancho de
-             la tarjeta y era demasiado: 484px de alto para una sola imagen.
-             La pieza se enseña entera, sin recortar, asi que cada una puede
-             traer su propia proporcion -las dos de Navidad vienen 16:9 y la
-             del 1% 2:1-. Pedirla de 1600 de ancho y no agrandarla al exportar.
-             Debajo de la portada va el detalle, <div class="aviso__dos">, que
-             es hermano de <div class="aviso__cuerpo"> y no hijo: asi ocupa la
-             fila entera y sus dos columnas caben. -->
-        <article class="aviso aviso--portada" id="aviso-caja-navidena">
-          <img class="aviso__portada ampliable" src="assets/img/aviso-caja-navidena-portada.webp" alt="Campaña Caja Navideña 2026: el pesebre con la Sagrada Familia, las velas de Adviento y la invitación a prepararnos juntos para la Navidad" width="1600" height="900" loading="lazy">
-          <div class="aviso__cuerpo">
-            <p class="aviso__fecha"><time datetime="2026-12-22">Hasta el martes 22 de diciembre</time></p>
-            <h3 class="aviso__titulo">Campaña Caja Navideña 2026</h3>
-            <p><strong>Esta Navidad, regalemos amor y esperanza.</strong> Te invitamos a compartir la alegría del nacimiento de Jesús: con un pequeño gesto de amor podemos llevar esperanza y alegría a los hogares de quienes más lo necesitan.</p>
-            <p>Por cada caja que regales colocaremos una estrella en nuestro pesebre, dedicada a ti o a tu familia, como símbolo de tu generosidad y amor al prójimo. Que cada estrella sea un reflejo del amor que compartimos con nuestros hermanos.</p>
-            <p>¡Juntos podemos hacer que más familias vivan una Navidad llena de esperanza! Gracias por ser parte de esta hermosa misión.</p>
-          </div>
-          <div class="aviso__dos">
-            <div>
-              <p class="etiqueta-dato">Qué debe llevar tu caja navideña</p>
-              <ul class="lista-caja">
-                <li>1 kilo de arroz</li>
-                <li>1 litro de aceite</li>
-                <li>1 kilo de azúcar</li>
-                <li>2 tarros de atún</li>
-                <li>1 caja de té</li>
-                <li>1 tarro de arvejas</li>
-                <li>1 tarro de café</li>
-                <li>2 litros de bebida o jugo</li>
-                <li>1 caja de leche</li>
-                <li>1 pan de Pascua</li>
-                <li>1 tarro de crema</li>
-                <li>1 tarro de duraznos o fruta en conserva</li>
-                <li>1 bolsa de caramelos o galletas</li>
-              </ul>
-            </div>
-            <div>
-              <p class="etiqueta-dato">O prefieres colaborar con un aporte</p>
-              <dl class="transferencia transferencia--aviso">
-                <dt>Monto</dt><dd><strong>$25.000</strong> por caja</dd>
-                <dt>Banco</dt><dd>BancoEstado</dd>
-                <dt>Tipo de cuenta</dt><dd>Cuenta corriente</dd>
-                <dt>N.º de cuenta</dt><dd><strong>12800002948</strong></dd>
-                <dt>RUT</dt><dd>81.779.306-1</dd>
-                <dt>Correo</dt><dd><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></dd>
-                <dt>Asunto</dt><dd>«Regalo para Jesús»</dd>
-              </dl>
-            </div>
-          </div>
-        </article>
-
-        <article class="aviso aviso--portada" id="aviso-aguinaldos">
-          <img class="aviso__portada ampliable" src="assets/img/aviso-aguinaldos-portada.webp" alt="Misas de Aguinaldos: niños con gorro de Pascua cantando villancicos junto al pesebre, bajo la estrella de Belén" width="1600" height="900" loading="lazy">
-          <div class="aviso__cuerpo">
             <p class="aviso__fecha">Sábados 5, 12 y 19 de diciembre</p>
-            <h3 class="aviso__titulo">Misas de Aguinaldos</h3>
-            <p>Las organizan la Pastoral Migrante y Aguinalditos Villancicos.</p>
-          </div>
-          <div class="aviso__dos">
-            <div>
-              <p class="etiqueta-dato">Cuándo y dónde</p>
-              <ul class="datos-icono" style="margin-top:8px">
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-clock"></use></svg></i><span><strong>07:00 hrs.</strong></span></li>
-                <li><i class="ico" aria-hidden="true"><svg><use href="#i-map-pin"></use></svg></i><span>Templo parroquial · Av. Balmaceda 1596</span></li>
+            <h2 class="aviso__titulo">Misas de Aguinaldos</h2>
+            <p class="aviso__resumen">Las organizan la Pastoral Migrante y Aguinalditos Villancicos.</p>
+            <dl class="aviso__filas">
+              <div><dt>Hora</dt><dd><strong>07:00 hrs.</strong></dd></div>
+              <div><dt>Lugar</dt><dd><strong>Templo parroquial</strong> · Av. Balmaceda 1596</dd></div>
+            </dl>
+            <div class="aviso__apoyo">
+              <p class="aviso__apoyo-titulo">¿Tienes un emprendimiento? Ofrece una de estas Misas en acción de gracias</p>
+              <ul class="lista-visto">
+                <li>Lleva en las ofrendas tu logo o estandarte y alguna donación o producto de tu trabajo.</li>
+                <li>Lleva algo de comida para compartir al terminar la Misa.</li>
+                <li>Consulta y participa por WhatsApp al <a href="https://wa.me/56973963149" target="_blank" rel="noopener">+56 9 7396 3149</a>.</li>
               </ul>
             </div>
-            <div>
-              <p class="etiqueta-dato">¿Tienes un emprendimiento?</p>
-              <p style="margin-top:8px">Puedes ofrecer una de estas Misas en acción de gracias por tu trabajo. Consulta y participa por WhatsApp al <a href="https://wa.me/56973963149" target="_blank" rel="noopener">+56 9 7396 3149</a>.</p>
-              <ol class="lista-pasos">
-                <li>Ofrece tu empresa o emprendimiento en acción de gracias.</li>
-                <li>Lleva en las ofrendas tu logo o estandarte y alguna donación o producto de tu trabajo.</li>
-                <li>Lleva algo para compartir de comida al terminar la Misa.</li>
-              </ol>
-            </div>
+            <p class="aviso__acciones">
+              <a class="boton" href="https://wa.me/56973963149" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+              <button class="boton boton--linea-azul" type="button" data-ics="2026-12-05-aguinaldo 2026-12-12-aguinaldo 2026-12-19-aguinaldo" hidden>Agregar a mi calendario</button>
+              <button class="aviso__compartir" type="button" data-compartir="avisos.html#aviso-aguinaldos" data-titulo="Misas de Aguinaldos" data-texto="Sábados 5, 12 y 19 de diciembre · 07:00 hrs. · Templo parroquial" hidden>Compartir</button>
+            </p>
           </div>
         </article>
 
-        <article class="aviso aviso--portada" id="aviso-uno-por-ciento">
-          <img class="aviso__portada ampliable" src="assets/img/aviso-uno-por-ciento-portada.webp" alt="Pieza de la campaña: sobre un crucifijo y un cirio encendido, el lema «1 % a mi Iglesia» y sus tres destinos, el sostén de la parroquia y las capillas, el apoyo a la labor pastoral y la evangelización" width="1600" height="800" loading="lazy">
+        <!-- OJO: está pendiente, en calendario.html, si la Misa habitual de
+             las 19:00 se mantiene además de la de las 11:00 en la gruta. Si se
+             mantiene, sumar aquí una fila: <div><dt>Y a las</dt><dd><strong>
+             19:00 hrs.</strong> · la Misa de siempre</dd></div>. -->
+        <article class="aviso" id="aviso-inmaculada" data-tipo-aviso="celebracion" data-registro="2026-12-08-inmaculada">
+          <img class="aviso__imagen ampliable" src="assets/img/aviso-inmaculada-portada.webp" alt="Pieza de la Solemnidad de la Inmaculada Concepción: la Virgen María con su corona de estrellas y los lirios, junto a la gruta de la parroquia, con la fecha, la hora y el lugar" width="1600" height="800" loading="lazy">
           <div class="aviso__cuerpo">
-            <p class="aviso__fecha">Inscripciones abiertas</p>
-            <h3 class="aviso__titulo">¡Comenzó la campaña «1% a mi Iglesia»!</h3>
-            <p>Con tu aporte mensual ayudas a mantener nuestra parroquia y sus capillas, y a sostener la labor pastoral y evangelizadora de nuestra comunidad. Es una colaboración libre y voluntaria: el 1% de tus ingresos es una referencia, y cada persona aporta según sus posibilidades. ¡Cada aporte cuenta para seguir construyendo una parroquia viva y acogedora!</p>
-            <a class="enlace-flecha" href="https://forms.gle/hzTBrMmzRcHZa6Zp8" target="_blank" rel="noopener">Inscríbete aquí <span aria-hidden="true">&rarr;</span></a>
+            <div class="aviso__cabeza">
+              <p class="aviso__etiquetas"><span class="estado estado--celebracion">Celebración</span></p>
+              <p class="aviso__vigencia" hidden></p>
+            </div>
+            <p class="aviso__fecha"><time datetime="2026-12-08">Martes 8 de diciembre</time></p>
+            <h2 class="aviso__titulo">Solemnidad de la Inmaculada Concepción</h2>
+            <p class="aviso__resumen">Celebramos a la Virgen María en su Concepción Inmaculada, y ese mismo día se cierra el Mes de María. Rezaremos el Santo Rosario y celebraremos la Santa Misa en la gruta de nuestra parroquia.</p>
+            <dl class="aviso__filas">
+              <div><dt>Hora</dt><dd><strong>11:00 hrs.</strong> · Santo Rosario y Misa</dd></div>
+              <div><dt>Lugar</dt><dd><strong>Gruta de la parroquia</strong> · Av. Balmaceda 1596 · al aire libre</dd></div>
+            </dl>
+            <div class="aviso__apoyo">
+              <p class="aviso__apoyo-titulo">Te recomendamos venir preparado</p>
+              <ul class="lista-visto lista-visto--fila">
+                <li>Sombrero o jockey</li>
+                <li>Agua</li>
+                <li>Bloqueador solar</li>
+              </ul>
+            </div>
+            <p class="aviso__acciones">
+              <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Cómo llegar a la gruta</a>
+              <button class="boton boton--linea-azul" type="button" data-ics="2026-12-08-inmaculada" hidden>Agregar a mi calendario</button>
+              <button class="aviso__compartir" type="button" data-compartir="avisos.html#aviso-inmaculada" data-titulo="Solemnidad de la Inmaculada Concepción" data-texto="Martes 8 de diciembre · 11:00 hrs. · Gruta de la parroquia" hidden>Compartir</button>
+            </p>
+          </div>
+        </article>
+
+        <!-- FALTA: dónde y en qué horario se entregan las cajas. Cuando
+             llegue, va como primera fila: <dl class="aviso__filas"><div>
+             <dt>Entrega</dt><dd><strong>EL LUGAR</strong> · EL HORARIO</dd>
+             </div></dl>, justo debajo del resumen.
+             El monto de $25.000 SÍ se publica: es la excepción de las
+             campañas con fecha de término (ver CLAUDE.md). -->
+        <article class="aviso" id="aviso-caja-navidena" data-tipo-aviso="campana" data-hasta="2026-12-22">
+          <img class="aviso__imagen ampliable" src="assets/img/aviso-caja-navidena-portada.webp" alt="Campaña Caja Navideña 2026: el pesebre con la Sagrada Familia, las velas de Adviento y la invitación a prepararnos juntos para la Navidad" width="1600" height="900" loading="lazy">
+          <div class="aviso__cuerpo">
+            <div class="aviso__cabeza">
+              <p class="aviso__etiquetas"><span class="estado estado--campana">Campaña</span></p>
+              <p class="aviso__vigencia" hidden></p>
+            </div>
+            <p class="aviso__fecha"><time datetime="2026-12-22">Hasta el martes 22 de diciembre</time></p>
+            <h2 class="aviso__titulo">Campaña Caja Navideña 2026</h2>
+            <p class="aviso__resumen"><strong>Esta Navidad, regalemos amor y esperanza.</strong> Te invitamos a compartir la alegría del nacimiento de Jesús: con un pequeño gesto de amor podemos llevar esperanza y alegría a los hogares de quienes más lo necesitan.</p>
+            <p class="aviso__resumen">Por cada caja que regales colocaremos una estrella en nuestro pesebre, dedicada a ti o a tu familia, como símbolo de tu generosidad y amor al prójimo. Que cada estrella sea un reflejo del amor que compartimos con nuestros hermanos.</p>
+            <p class="aviso__resumen">¡Juntos podemos hacer que más familias vivan una Navidad llena de esperanza! Gracias por ser parte de esta hermosa misión.</p>
+
+            <div class="desplegable">
+              <h3 class="desplegable__titulo">Qué lleva la caja · 13 productos</h3>
+              <div class="desplegable__cuerpo">
+                <ul class="lista-visto lista-visto--dos">
+                  <li>1 kilo de arroz</li>
+                  <li>1 litro de aceite</li>
+                  <li>1 kilo de azúcar</li>
+                  <li>2 tarros de atún</li>
+                  <li>1 caja de té</li>
+                  <li>1 tarro de arvejas</li>
+                  <li>1 tarro de café</li>
+                  <li>2 litros de bebida o jugo</li>
+                  <li>1 caja de leche</li>
+                  <li>1 pan de Pascua</li>
+                  <li>1 tarro de crema</li>
+                  <li>1 tarro de duraznos o fruta en conserva</li>
+                  <li>1 bolsa de caramelos o galletas</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="desplegable">
+              <h3 class="desplegable__titulo">Prefiero aportar $25.000 por caja · ver datos</h3>
+              <div class="desplegable__cuerpo">
+                <dl class="transferencia transferencia--aviso" id="datos-caja-navidena">
+                  <dt>Monto</dt><dd><strong>$25.000</strong> por caja</dd>
+                  <dt>Banco</dt><dd>BancoEstado</dd>
+                  <dt>Tipo de cuenta</dt><dd>Cuenta corriente</dd>
+                  <dt>N.º de cuenta</dt><dd><strong>12800002948</strong></dd>
+                  <dt>RUT</dt><dd>81.779.306-1</dd>
+                  <dt>Correo</dt><dd><a href="mailto:secretariaplourdes@gmail.com">secretariaplourdes@<wbr>gmail.com</a></dd>
+                  <dt>Asunto</dt><dd>«Regalo para Jesús»</dd>
+                </dl>
+              </div>
+            </div>
+
+            <p class="aviso__acciones">
+              <button class="boton" type="button" data-copiar="datos-caja-navidena" hidden>Copiar datos de transferencia</button>
+              <button class="aviso__compartir" type="button" data-compartir="avisos.html#aviso-caja-navidena" data-titulo="Campaña Caja Navideña 2026" data-texto="Hasta el martes 22 de diciembre" hidden>Compartir</button>
+            </p>
+          </div>
+        </article>
+
+        <article class="aviso" id="aviso-misas-navidad" data-tipo-aviso="celebracion" data-registro="2026-12-24-nochebuena 2026-12-25-navidad 2026-12-26-andacollo">
+          <img class="aviso__imagen ampliable" src="assets/img/aviso-misas-navidad-portada.webp" alt="Pieza de las Misas de Navidad: la Sagrada Familia junto al pesebre, con la estrella de Belén, y el rótulo «Santa Misa de Navidad»" width="1600" height="800" loading="lazy">
+          <div class="aviso__cuerpo">
+            <div class="aviso__cabeza">
+              <p class="aviso__etiquetas"><span class="estado estado--celebracion">Celebración</span></p>
+              <p class="aviso__vigencia" hidden></p>
+            </div>
+            <p class="aviso__fecha">Del 24 al 26 de diciembre</p>
+            <h2 class="aviso__titulo">Misas de Navidad</h2>
+            <p class="aviso__resumen">La Nochebuena se celebra en los siete templos de la parroquia, cada uno a su hora. El día de Navidad la Misa es una sola, en la parroquia.</p>
+            <dl class="aviso__filas">
+              <div><dt>Jue 24</dt><dd><strong>Nochebuena</strong> · en los siete templos, de 18:00 a 21:00 hrs.</dd></div>
+              <div><dt>Vie 25</dt><dd><strong>11:00 hrs. · Parroquia</strong> · no hay Misa en las capillas</dd></div>
+              <div><dt>Sáb 26</dt><dd><strong>No hay Misa en las comunidades</strong> · Fiesta de Nuestra Señora del Rosario de Andacollo</dd></div>
+            </dl>
+            <p class="aviso__apoyo-titulo">Nochebuena, templo por templo</p>
+            <ol class="misas-navidad misas-navidad--rejilla">
+              <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-santiago">Capilla Santiago Apóstol</a></li>
+              <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-sagrado-corazon">Capilla Sagrado Corazón de Jesús y María</a></li>
+              <li><strong>18:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-misericordia">Capilla Jesús de la Misericordia</a></li>
+              <li><strong>19:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-san-joaquin">Capilla San Joaquín y Santa Ana</a></li>
+              <li><strong>20:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-santuario">Santuario Santa Teresa de los Andes</a></li>
+              <li><strong>20:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-corpus">Capilla Corpus Christi</a></li>
+              <li><strong>21:00 hrs.</strong> <a class="enlace-lugar" href="capillas.html#cap-parroquia">Parroquia Nuestra Señora de Lourdes</a></li>
+            </ol>
+            <p class="aviso__acciones">
+              <a class="boton" href="calendario.html#2026-12-24-nochebuena">Ver en el calendario</a>
+              <button class="boton boton--linea-azul" type="button" data-ics="2026-12-24-nochebuena 2026-12-25-navidad" hidden>Agregar a mi calendario</button>
+              <button class="aviso__compartir" type="button" data-compartir="avisos.html#aviso-misas-navidad" data-titulo="Misas de Navidad" data-texto="Del 24 al 26 de diciembre" hidden>Compartir</button>
+            </p>
+          </div>
+        </article>
+
+        <article class="aviso" id="aviso-uno-por-ciento" data-tipo-aviso="inscripcion">
+          <img class="aviso__imagen ampliable" src="assets/img/aviso-uno-por-ciento-portada.webp" alt="Pieza de la campaña: sobre un crucifijo y un cirio encendido, el lema «1 % a mi Iglesia» y sus tres destinos, el sostén de la parroquia y las capillas, el apoyo a la labor pastoral y la evangelización" width="1600" height="800" loading="lazy">
+          <div class="aviso__cuerpo">
+            <div class="aviso__cabeza">
+              <p class="aviso__etiquetas"><span class="estado estado--inscripcion">Inscripciones abiertas</span></p>
+              <p class="aviso__vigencia" hidden></p>
+            </div>
+            <p class="aviso__fecha">Todo el año</p>
+            <h2 class="aviso__titulo">¡Comenzó la campaña «1% a mi Iglesia»!</h2>
+            <p class="aviso__resumen">Con tu aporte mensual ayudas a mantener nuestra parroquia y sus capillas, y a sostener la labor pastoral y evangelizadora de nuestra comunidad. Es una colaboración libre y voluntaria: el 1% de tus ingresos es una referencia, y cada persona aporta según sus posibilidades.</p>
+            <p class="aviso__acciones">
+              <a class="boton" href="https://forms.gle/hzTBrMmzRcHZa6Zp8" target="_blank" rel="noopener">Inscribirme</a>
+              <a class="boton boton--linea-azul" href="uno-por-ciento.html#transferencia">Ver datos para transferir</a>
+              <button class="aviso__compartir" type="button" data-compartir="avisos.html#aviso-uno-por-ciento" data-titulo="Campaña «1% a mi Iglesia»" data-texto="Inscripciones abiertas todo el año" hidden>Compartir</button>
+            </p>
           </div>
         </article>
 
       </div>
+
+      <p class="avisos-vacio" hidden>No hay avisos de este tipo por ahora.</p>
+
+      <!-- Lo que ya pasó: lo llena el JavaScript con los avisos vencidos,
+           que siguen en la página con su enlace funcionando. -->
+      <div class="avisos-archivo" hidden>
+        <h2 class="avisos-archivo__titulo">Avisos que ya pasaron</h2>
+        <ul class="avisos-archivo__lista"></ul>
+      </div>
+
     </section>
 
   </main>
@@ -480,6 +510,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=370de363"></script>
+<script src="assets/js/sitio.js?v=91772e71"></script>
 </body>
 </html>

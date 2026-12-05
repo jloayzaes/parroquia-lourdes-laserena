@@ -73,13 +73,18 @@ de texto plano (Visual Studio Code, Bloc de notas, TextEdit en modo texto).
 
 ### Publicar un aviso
 
-Los avisos —cambios de horario, celebraciones especiales, inscripciones— van en
+Los avisos —celebraciones especiales, campañas, inscripciones— van en
 `avisos.html`. Ese archivo trae, justo antes de la lista, un comentario con las
 instrucciones paso a paso: se copia un bloque `<article class="aviso">` completo,
-se pega arriba de los demás y se cambian fecha, título y texto.
+se pega con los demás y se cambian sus fechas, el título y el texto. **El orden
+no importa**: la página los ordena sola por fecha.
 
-La portada muestra los **cuatro avisos más recientes** y los tiene copiados
-aparte, así que un aviso importante conviene ponerlo en los dos archivos.
+Cada aviso dice hasta cuándo vale —con los `id` del calendario o con una fecha
+de término— y **se retira solo**: al vencer baja a «Avisos que ya pasaron», con
+su enlace funcionando. Conviene borrarlo del archivo al mes siguiente.
+
+La portada muestra **hasta cuatro avisos** y los tiene copiados aparte, así que
+un aviso importante hay que ponerlo en los dos archivos.
 
 ### Cambiar un horario o un dato de contacto
 
@@ -213,8 +218,8 @@ vacía (`var ENDPOINT_CERTIFICADOS = "";`).
 ## Lo que falta
 
 - **Fotografías reales** (ver más arriba).
-- **Vigencia de los avisos**: hoy se agregan y se borran a mano, y hay que
-  mantener sincronizada la portada con `avisos.html`. Si la parroquia empieza a
+- **Avisos en un solo archivo**: ya se retiran solos al vencer, pero se
+  agregan a mano y hay que mantener sincronizada la portada con `avisos.html`. Si la parroquia empieza a
   publicar avisos seguido, este es el punto donde un CMS ligero empieza a rendir.
 - **Página de Contacto** con mapa incrustado (hoy los datos viven en el Inicio,
   la barra superior y el pie).

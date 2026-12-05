@@ -170,12 +170,19 @@ def main():
     # a la vista: el aviso se da por pasado y se retira solo. Por eso se mira
     # aquí. Un id de un mes que ya se fue es lo esperable, y también se avisa
     # para que el aviso se quite de index.html.
-    portada = RAIZ / "sitio" / "index.html"
-    if portada.exists():
-        for lista in re.findall(r'data-registro="([^"]*)"', portada.read_text(encoding="utf-8")):
+    # La página de Avisos hace lo mismo, y además sus botones «Agregar a mi
+    # calendario» (data-ics) buscan sus actividades por id.
+    for nombre in ("index.html", "avisos.html"):
+        pagina = RAIZ / "sitio" / nombre
+        if not pagina.exists():
+            continue
+        # Sin los comentarios: las instrucciones de copiar y pegar traen
+        # data-registro="…" de ejemplo.
+        texto = re.sub(r"<!--.*?-->", "", pagina.read_text(encoding="utf-8"), flags=re.S)
+        for lista in re.findall(r'data-(?:registro|ics)="([^"]*)"', texto):
             for ident in lista.split():
                 if ident not in vistos:
-                    avisos.append(f"index.html: un aviso de la portada nombra «{ident}», que no está en el calendario")
+                    avisos.append(f"{nombre}: un aviso nombra «{ident}», que no está en el calendario")
 
     total = len(lector.entradas)
     cambios = sum(1 for e in lector.entradas if e["attrs"].get("data-estado"))
