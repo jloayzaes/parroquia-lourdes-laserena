@@ -10,9 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **47 datos**.
+Total pendiente: **49 datos**.
 
-*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 46,
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 48,
 más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
 ficha sino una pieza de diseño.)*
 
@@ -50,34 +50,44 @@ diciembre de 2026.
 
 - **Coronas de Caridad**: Forma de solicitud y coordinación., Qué son y en qué ocasiones se solicitan..
 
-## Pastorales · `pastorales.html` — 26 datos
+## Pastorales · `pastorales.html` — 27 datos
 
-- **Baile Religioso Toba Guerreros de Dios**: Descripción del grupo.
+- **Día, hora y lugar de reunión de los 29 grupos**. Van en la línea gris
+  de cada grupo, junto a quién coordina. Lo pidió el documento de cambios
+  del 5 de diciembre de 2026.
+
+- **Baile Religioso Toba Guerreros de Dios**: a quién convoca, en una línea.
 - **Catequesis adultos**: Coordinador/a.
 - **Catequesis bautismal**: Coordinador/a.
 - **Catequesis de niños · Primera Comunión**: Coordinador/a.
 - **Catequesis matrimonial**: Coordinador/a.
-- **Club Adulto Mayor «Amanecer de Lourdes»**: Descripción del grupo.
-- **Comunidad Waldo Alcalde**: Descripción del grupo.
-- **Comunidad de Adoradores**: Descripción del grupo.
-- **Comunidad de Ministros Mandatados**: Descripción del grupo.
-- **Coro Aguinaldito**: Descripción del grupo.
-- **Coro Matrimonio Rodríguez Gallardo**: Descripción del grupo.
-- **Coro Patricio Pastén**: Descripción del grupo.
-- **Coro Santa Bernardita**: Descripción del grupo.
-- **Coro de Pastoral Juvenil**: Descripción del grupo.
-- **Cursillo de Cristiandad**: Descripción del grupo.
-- **Legión de María «María Madre del Salvador»**: Descripción del grupo.
-- **Misioneros del 1%**: Descripción del grupo.
-- **Pastoral Juvenil KERYGMA**: Descripción del grupo.
-- **Pastoral Prejuvenil KAIROS**: Descripción del grupo.
-- **Pastoral Social Santa Marta**: Descripción del grupo.
-- **Pastoral de Acólitos San Carlo Acutis**: Descripción del grupo.
-- **Pastoral de Liturgia**: Descripción del grupo.
-- **Pastoral de Servidores**: Descripción del grupo.
-- **Renovación Carismática**: Descripción del grupo.
-- **Solista Pilar Ángel**: Descripción del grupo.
-- **Taller de Oración Ignacio Larrañaga**: Descripción del grupo.
+- **Club Adulto Mayor «Amanecer de Lourdes»**: a quién convoca, en una línea.
+- **Comunidad Waldo Alcalde**: a quién convoca, en una línea.
+- **Comunidad de Adoradores**: a quién convoca, en una línea.
+- **Comunidad de Ministros Mandatados**: a quién convoca, en una línea.
+- **Coro Aguinaldito**: a quién convoca, en una línea.
+- **Coro Matrimonio Rodríguez Gallardo**: a quién convoca, en una línea.
+- **Coro Patricio Pastén**: a quién convoca, en una línea.
+- **Coro Santa Bernardita**: a quién convoca, en una línea.
+- **Coro de Pastoral Juvenil**: a quién convoca, en una línea.
+- **Cursillo de Cristiandad**: a quién convoca, en una línea.
+- **Legión de María «María Madre del Salvador»**: a quién convoca, en una línea.
+- **Misioneros del 1%**: a quién convoca, en una línea.
+- **Pastoral Juvenil KERYGMA**: a quién convoca, en una línea.
+- **Pastoral Prejuvenil KAIROS**: a quién convoca, en una línea.
+- **Pastoral Social Santa Marta**: a quién convoca, en una línea.
+- **Pastoral de Acólitos San Carlo Acutis**: a quién convoca, en una línea.
+- **Pastoral de Liturgia**: a quién convoca, en una línea.
+- **Pastoral de Servidores**: a quién convoca, en una línea.
+- **Renovación Carismática**: a quién convoca, en una línea.
+- **Solista Pilar Ángel**: a quién convoca, en una línea.
+- **Taller de Oración Ignacio Larrañaga**: a quién convoca, en una línea.
+
+## 1% a mi Iglesia · `uno-por-ciento.html` — 1 dato
+
+- ~~**RUT de la parroquia** para la cuenta del 1%.~~ 81.779.306-1, entregado
+  el 5 de diciembre de 2026.
+- **Comprobante**: si hay que enviarlo, a qué correo y con qué asunto.
 
 ## Calendario · `calendario.html` — 4 datos
 

@@ -90,89 +90,132 @@ var COPIA_AL_SOLICITANTE = false;
   }
 
   /* ------------------------------------------------------------------------
-     2. Pastorales: una categoría a la vez
-     ------------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------------
-     Pastorales: el acordeón y el índice
-     Antes esto escondía cuatro de las cinco categorías y enseñaba una. Ya no:
-     las cinco se ven a la vez y el índice salta a cada una. Lo que hace ahora
-     es montar el desplegable de cada pastoral.
+     2. Pastorales: cinco áreas, una abierta a la vez, y un buscador
+     Desde el 5 de diciembre de 2026, con el punto 15 del documento de
+     cambios. En el HTML las cinco áreas están abiertas y su cabecera es un
+     <h2> sin botón: sin JavaScript la página se lee entera y no queda ningún
+     control muerto. Aquí la cabecera pasa a ser un botón con aria-expanded y
+     queda abierta una sola: Catequesis, o la del ancla con que se llega.
+     El ancla puede ser un área (#jovenes) o un grupo de dentro
+     (#grupo-misioneros-uno), y #juvenil y #ministerios, las de antes, siguen
+     llevando a su área.
 
-     **El botón lo crea el JavaScript, y solo donde hay descripción.** De las
-     29 pastorales, 22 no la tienen todavía, y una fila que se abre y no
-     enseña nada es peor que una fila quieta. En el HTML no hay ningún botón
-     y todo está a la vista: sin JavaScript la página se lee entera y no queda
-     ningún control muerto, que es la misma red de seguridad del calendario y
-     de las ventanas de contenido.
+     El buscador filtra por el nombre del grupo, o del área, mientras se
+     escribe, y abre todas las áreas donde hay algo. Al vaciarlo vuelve el
+     área que estaba abierta.
      ------------------------------------------------------------------------ */
   function iniciarPastorales() {
-    var filas = document.querySelectorAll(".pastoral");
-    if (!filas.length) return;
+    var areas = document.querySelectorAll(".area");
+    if (!areas.length) return;
+    var ALIAS = { juvenil: "jovenes", ministerios: "espiritualidad" };
+    var campo = document.getElementById("buscar-grupo");
+    var resultado = document.querySelector(".buscador__vacio");
+    var abierta = null;
 
-    Array.prototype.forEach.call(filas, function (fila, i) {
-      var texto = fila.querySelector(".pastoral__texto");
-      var nombre = fila.querySelector(".pastoral__nombre");
-      if (!texto || !nombre) return;
-
-      if (!texto.id) texto.id = "pastoral-" + (i + 1);
-      var boton = document.createElement("button");
-      boton.className = "pastoral__boton";
-      boton.type = "button";
-      boton.setAttribute("aria-expanded", "false");
-      boton.setAttribute("aria-controls", texto.id);
-      while (nombre.firstChild) boton.appendChild(nombre.firstChild);
-      nombre.appendChild(boton);
-
-      var flecha = document.createElement("i");
-      flecha.className = "ico pastoral__flecha";
-      flecha.setAttribute("aria-hidden", "true");
-      flecha.innerHTML = '<svg><use href="#i-caret-down"></use></svg>';
-      // Antes del texto, para que caiga en la primera fila de la rejilla.
-      fila.insertBefore(flecha, texto);
-
-      fila.classList.add("pastoral--abrible");
-      texto.hidden = true;
-
-      boton.addEventListener("click", function () {
-        var abierto = boton.getAttribute("aria-expanded") === "true";
-        boton.setAttribute("aria-expanded", abierto ? "false" : "true");
-        texto.hidden = abierto;
-      });
-    });
-
-    /* El índice marca en cuál categoría vas. `--acento` es el color de «dónde
-       estás» y esto es exactamente eso. Se queda con la última categoría que
-       cruzó la franja de arriba, así que la marca no parpadea al desplazarse
-       entre dos. */
-    var enlaces = document.querySelectorAll(".indice__enlace");
-    var categorias = document.querySelectorAll(".categoria");
-    if (!enlaces.length || !categorias.length) return;
-    if (!("IntersectionObserver" in window)) return;
-
-    function marcar(id) {
-      Array.prototype.forEach.call(enlaces, function (a) {
-        var activo = a.getAttribute("href") === "#" + id;
-        a.classList.toggle("indice__enlace--activo", activo);
-        if (activo) a.setAttribute("aria-current", "true");
-        else a.removeAttribute("aria-current");
-      });
+    function normal(t) {
+      return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase().replace(/\s+/g, " ").trim();
     }
 
-    var vistas = [];
-    var obs = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        var i = vistas.indexOf(e.target.id);
-        if (e.isIntersecting && i < 0) vistas.push(e.target.id);
-        if (!e.isIntersecting && i >= 0) vistas.splice(i, 1);
-      });
-      if (!vistas.length) return;
-      // La primera en orden de documento, no la última que avisó.
-      var orden = Array.prototype.map.call(categorias, function (c) { return c.id; });
-      vistas.sort(function (a, b) { return orden.indexOf(a) - orden.indexOf(b); });
-      marcar(vistas[0]);
-    }, { rootMargin: "-20% 0px -60% 0px" });
+    var piezas = Array.prototype.map.call(areas, function (area) {
+      var cabeza = area.querySelector(".area__cabeza");
+      var cuerpo = area.querySelector(".area__cuerpo");
+      cuerpo.id = "cuerpo-" + area.id;
+      var boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "area__boton";
+      boton.setAttribute("aria-controls", cuerpo.id);
+      while (cabeza.firstChild) boton.appendChild(cabeza.firstChild);
+      var signo = document.createElement("span");
+      signo.className = "area__signo";
+      signo.setAttribute("aria-hidden", "true");
+      boton.appendChild(signo);
+      cabeza.appendChild(boton);
+      area.classList.add("area--viva");
 
-    Array.prototype.forEach.call(categorias, function (c) { obs.observe(c); });
+      var p = {
+        area: area, boton: boton, cuerpo: cuerpo, signo: signo,
+        nombre: normal(area.querySelector(".area__nombre").textContent),
+        grupos: Array.prototype.map.call(area.querySelectorAll(".grupo"), function (li) {
+          return { li: li, nombre: normal(li.querySelector(".grupo__nombre").textContent) };
+        })
+      };
+      boton.addEventListener("click", function () {
+        var abiertaYa = boton.getAttribute("aria-expanded") === "true";
+        // Buscando, cada área se abre y se cierra por su cuenta.
+        // Al cerrarse el área abierta de más arriba, esta subiría y se
+        // saldría de la pantalla: se deja la cabecera donde se pinchó.
+        var antes = boton.getBoundingClientRect().top;
+        if (buscando()) poner(p, !abiertaYa);
+        else abrirSolo(abiertaYa ? null : p);
+        var corrido = boton.getBoundingClientRect().top - antes;
+        if (Math.abs(corrido) > 1) window.scrollBy({ top: corrido, behavior: "instant" });
+      });
+      return p;
+    });
+
+    function poner(p, si) {
+      p.boton.setAttribute("aria-expanded", si ? "true" : "false");
+      p.signo.textContent = si ? "\u2212" : "+";
+      p.cuerpo.hidden = !si;
+      p.area.classList.toggle("area--abierta", si);
+    }
+    function abrirSolo(p) {
+      abierta = p;
+      piezas.forEach(function (q) { poner(q, q === p); });
+    }
+    function buscando() { return !!(campo && normal(campo.value)); }
+
+    function irAlAncla() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (ALIAS[id]) id = ALIAS[id];
+      var destino = id && document.getElementById(id);
+      var area = destino && destino.closest(".area");
+      if (!area) return false;
+      if (campo && campo.value) { campo.value = ""; filtrar(); }
+      abrirSolo(piezas.filter(function (q) { return q.area === area; })[0]);
+      requestAnimationFrame(function () { destino.scrollIntoView({ block: "start" }); });
+      return true;
+    }
+
+    if (!irAlAncla()) abrirSolo(piezas[0]);
+    window.addEventListener("hashchange", irAlAncla);
+
+    if (!campo) return;
+    campo.closest(".buscador").hidden = false;
+    campo.addEventListener("input", filtrar);
+
+    function filtrar() {
+      var q = normal(campo.value);
+      if (!q) {
+        piezas.forEach(function (p) {
+          p.area.hidden = false;
+          p.grupos.forEach(function (g) { g.li.hidden = false; });
+        });
+        resultado.hidden = true;
+        resultado.textContent = "";
+        abrirSolo(abierta);
+        return;
+      }
+      var total = 0;
+      piezas.forEach(function (p) {
+        var todos = p.nombre.indexOf(q) >= 0;
+        var n = 0;
+        p.grupos.forEach(function (g) {
+          var si = todos || g.nombre.indexOf(q) >= 0;
+          g.li.hidden = !si;
+          if (si) n++;
+        });
+        p.area.hidden = n === 0;
+        poner(p, n > 0);
+        total += n;
+      });
+      var buscado = "«" + campo.value.trim() + "»";
+      resultado.hidden = false;
+      resultado.textContent = total
+        ? (total === 1 ? "1 grupo" : total + " grupos") + " con " + buscado + "."
+        : "No encontramos ningún grupo con " + buscado + ". Prueba con otra palabra o escríbenos.";
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -505,7 +548,7 @@ var COPIA_AL_SOLICITANTE = false;
     if (!("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var piezas = document.querySelectorAll(
-      ".aviso-inicio, .ficha, .templo, .sacerdote, .lista-pastorales, .paso, .capilla, .comunidad-inicio"
+      ".aviso-inicio, .ficha, .templo, .sacerdote, .area, .paso, .capilla, .comunidad-inicio"
     );
     if (!piezas.length) return;
     var obs = new IntersectionObserver(function (entradas) {
@@ -2205,7 +2248,7 @@ var COPIA_AL_SOLICITANTE = false;
           if (dd) lineas.push(dt.textContent.trim() + ": " + dd.textContent.replace(/\s+/g, " ").trim());
         });
         copiarEnlace(lineas.join("\n")).then(function () {
-          anunciar(b, "Datos copiados");
+          anunciar(b, b.getAttribute("data-copiado") || "Datos copiados");
         }, function () {
           var d = tabla.closest(".desplegable");
           if (d && d._abrir) d._abrir(true);
@@ -2283,7 +2326,8 @@ var COPIA_AL_SOLICITANTE = false;
       document.body.appendChild(regionViva);
     }
     regionViva.textContent = "";
-    setTimeout(function () { regionViva.textContent = texto; }, 50);
+    // El visto del botón no se lee: el lector diría «marca de verificación».
+    setTimeout(function () { regionViva.textContent = texto.replace(/^\u2713\s*/, ""); }, 50);
     if (!b.getAttribute("data-rotulo")) b.setAttribute("data-rotulo", b.textContent);
     b.textContent = texto;
     clearTimeout(b._vuelta);
@@ -2596,6 +2640,9 @@ var COPIA_AL_SOLICITANTE = false;
     // Servicios: el reglamento de la sala velatoria se pliega.
     var servicios = document.querySelector(".servicios");
     if (servicios) iniciarDesplegables(servicios);
+    // 1% a mi Iglesia: «Copiar todos los datos» de la cuenta.
+    var transferir = document.getElementById("transferir");
+    if (transferir) activarCopiar(transferir);
     iniciarCalendario();
     iniciarFranja();
     iniciarProximas();

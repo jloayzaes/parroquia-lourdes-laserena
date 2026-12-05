@@ -986,58 +986,117 @@ buscarla.
 
 ## Pastorales
 
-**Las 29 pastorales son una lista desplegable, no 29 tarjetas en cinco
-pestañas.** Cambió el 30 de noviembre de 2026, y lo que decidió el cambio no
-fue el tamaño sino un recuento: **22 de las 29 no tienen descripción**. Solo
-siete la tienen. Las otras son un nombre y quién coordina —dos líneas— dentro
-de una caja de 165px que promete un contenido que no está.
+**Se rehízo el 5 de diciembre de 2026 con el punto 15 del documento de
+cambios**: cinco áreas desplegables, una abierta a la vez, con un buscador
+arriba. Reemplazó a la lista completa con índice lateral que saltaba entre
+categorías. De arriba abajo:
 
-| Forma | Las 29 a la vez |
-|---|---|
-| 29 tarjetas en cinco pestañas | 5.806px, y solo se veían 1.408 |
-| **Lista desplegable** | **2.361px** |
+1. **Portada con la asamblea** (`.portada-foto--asamblea`): ver «La portada
+   con fotografía», más abajo.
+2. **El buscador** (`.buscador`), que filtra por el nombre del grupo —o del
+   área: «música» trae los siete— mientras se escribe, sin tildes ni
+   mayúsculas, y abre todas las áreas donde hay algo. Dice cuántos encontró
+   en una región `role="status"`. Al vaciarlo vuelve el área que estaba
+   abierta.
+3. **Las cinco áreas** (`.area`), en una columna de 880px. La cabecera
+   lleva el número de grupos en un círculo, el nombre en Petrona 22, una
+   línea de descripción y el signo + o −.
+4. **Una línea de cierre** que explica «Quiero participar», con
+   «Escríbenos» para quien no sabe por dónde empezar.
 
-Y lo que de verdad decide: **el alto de la lista no crece cuando lleguen las
-22 descripciones que faltan**. En tarjetas, las mismas 29 llenas pasarían de
-los 8.000px repartidos en cinco pestañas.
+**Sin JavaScript se ven las cinco abiertas** y la cabecera es un `<h2>`
+quieto; `iniciarPastorales()` mete el botón dentro, con `aria-expanded`, y
+enciende el buscador, que nace con `hidden`. Es la red de seguridad de
+siempre: no queda ningún control muerto.
 
-**La fila que no tiene nada que desplegar no se pincha y no lleva flecha.**
-Una fila que se abre y no enseña nada es peor que una fila quieta. Por eso
-**el botón y la flecha los monta `iniciarPastorales()`, solo donde hay
-`.pastoral__texto`**: en el HTML no hay ningún botón y todo está a la vista,
-así que sin JavaScript la página se lee entera y no queda ningún control
-muerto. Es la red de seguridad del calendario y de las ventanas de contenido.
+**Una sola abierta: Catequesis, o la del ancla con que se llega.** El ancla
+puede ser un área o un grupo de dentro (`#grupo-misioneros-uno`, al que
+enlaza la página del 1 %), y el JavaScript abre su área y baja hasta él.
+**Las anclas cambiaron el 5 de diciembre de 2026**: `#juvenil` pasó a
+`#jovenes` y `#ministerios` a `#espiritualidad`, que son las que pide el
+documento, en los trece menús y en las píldoras de la portada. **Las viejas
+siguen funcionando** —`ALIAS` en `iniciarPastorales()`— para los enlaces
+que ya circulan. Los nombres visibles de las áreas no cambiaron.
 
-**El botón envuelve solo el nombre, y su `::after` cubre la fila.** Así se
-pincha toda sin meter el párrafo de coordinación dentro de un `<button>`, que
-no admite contenido de bloque. Mismo recurso que las tarjetas de aviso y las
-cajas de horario; si se agrega otro enlace dentro de una fila, hay que
-levantarlo con `position: relative`.
+**Al abrir un área, su cabecera se queda donde se pinchó.** Si la abierta
+estaba más arriba, al cerrarse la de abajo subía cientos de píxeles y
+quedaba fuera de la pantalla; se compensa con un `scrollBy`.
 
-**Sobre 860px la tercera columna se reserva aunque esté vacía** (24px fijos).
-Las 22 filas sin flecha, con una columna `auto`, dejaban su coordinación 24px
-más a la derecha que las otras siete, y una lista en que la columna derecha
-baila no se recorre de un vistazo. Bajo 860 **no** se reserva: ahí los 24 de
-hueco más los 20 de separación le quitaban 44 de los 295 que hay para el
-nombre y lo partían en dos líneas. Hoy 21 de los 29 nombres caben en una
-línea en el teléfono.
+**Una línea por grupo**, como pide el documento: el nombre, debajo en gris
+a quién convoca y quién coordina, y a la derecha **«Quiero participar →»**,
+un `mailto:` a Secretaría con el asunto «Quiero participar: <grupo>». El
+contacto pasa siempre por el canal de la parroquia. Funciona sin
+JavaScript, porque el asunto va escrito en el HTML.
 
-**El índice dejó de filtrar y ahora salta.** Las cinco categorías se ven a la
-vez; el índice lleva a cada una y marca en cuál vas, con un
-`IntersectionObserver` que se queda con la primera en orden de documento para
-que la marca no parpadee entre dos. Ese es el uso correcto de `--acento`: es
-el color de «dónde estás». Los enlaces `pastorales.html#catequesis` del menú
-de las trece páginas siguen funcionando, y ahora como ancla de verdad.
+**«A quién convoca» solo lo tienen los siete grupos con descripción**, y es
+un resumen de esa descripción, no un dato nuevo: «Padres y padrinos que se
+preparan para un Bautismo», «Niños de primer y segundo año»… El mockup lo
+inventaba para algunos otros y no se copió. Los 22 que faltan llevan su
+`FALTA` y están en `PENDIENTES.md`, junto con **el día, la hora y el lugar
+de reunión**, que van en esa misma línea gris cuando lleguen.
 
-**La franja de inscripción es una sola, al final.** Estaba repetida en las
-cinco categorías —no se notaba porque solo se veía una— y son cinco copias de
-un teléfono que cambia. El mismo dato está además en el pie de las trece
-páginas.
+**Las siete descripciones largas ya no se ven.** El documento las deja
+«en una página propia de cada grupo más adelante»; mientras tanto están
+**en un comentario dentro de cada fila**, enteras, para no perderlas.
 
-**Las clases `.grupo*` y `.categoria__grupos` se retiraron enteras**, HTML y
-CSS, y `.grupo` salió de las listas de gesto y del revelado; la fila no es una
-tarjeta y no se levanta al pasar por encima. El revelado pasó a
-`.lista-pastorales`: una pieza por categoría, no 29.
+La etiqueta de quién coordina sigue la regla de siempre —Coordinador,
+Coordinadora, Coordinadores, Matrimonio coordinador—, no el «Coordina:»
+neutro del mockup.
+
+**Se retiraron enteras**, HTML, CSS y JavaScript: el índice `.indice`, la
+lista `.lista-pastorales` con sus filas `.pastoral*`, los encabezados
+`.categoria*` con sus badges, y la franja de inscripción del final. Con los
+badges se fueron tres íconos del sprite: `cross`, `hand-heart` y
+`music-notes`.
+
+Medido: 2.122px a 1440 con Catequesis abierta, sin desbordes a 360 y todo lo
+que se pulsa en 44px o más.
+
+## La portada con fotografía
+
+**`.portada-foto` es la portada de sección con foto y velo diagonal**, la
+misma receta del hero de Inicio y de la Patrona: papel casi opaco a la
+izquierda que se abre hacia la derecha a 105°. La usan Pastorales y el 1 %,
+y la esperan Historia, la Patrona y Comunidades. Cada foto es un
+modificador (`--asamblea`), porque la `url()` va escrita en el CSS; con
+`--alta` sube de 300 a 380px.
+
+**El texto va atado al 38 %, no al 42 % del hero**: la asamblea es una
+foto más cargada y a 1024 la bajada de Pastorales caía a 4,72. En el 38 %
+da 7,55. Medido con el degradado de verdad sobre las cajas de las líneas
+de texto: 6,7–14 en las dos páginas, a 1024 y a 1440.
+
+Bajo 961px se apila como el hero: la foto arriba en un `::before` con el
+fundido vertical, y en el teléfono la versión `-movil.jpg`.
+
+## 1% a mi Iglesia
+
+**Se rehízo el 5 de diciembre de 2026 con el punto 16 del documento de
+cambios**, con la identidad de la campaña —la de la caja del 1 % de la
+portada, los tokens `--uno-*`—. De arriba abajo: la portada con la
+asamblea y los dos botones de la campaña (`.boton-uno`, rojo y blanco con
+filete dorado); la franja amarilla con el sello de 136px (96 en el
+teléfono); «En qué consiste» al lado de «Tu aporte nos ayuda a» en cuatro
+tarjetas con ícono rojo; «Cómo aportar» en dos pasos; los datos para
+transferir sobre el papel de la campaña, y «¿Tienes dudas?».
+
+**Los textos son los de la parroquia**, no los del mockup, salvo tres
+destinos acortados para caber en una tarjeta. Salió la frase destacada en
+celeste del medio, que el documento no trae.
+
+**«Copiar todos los datos»** es el mismo `activarCopiar()` de la Caja
+Navideña, con `data-copiado` para que el botón diga «✓ Datos copiados». El
+visto no se lee en voz alta: la región viva lo quita.
+
+**El ancla es `#transferir`, como pide el documento, y `#transferencia`
+sigue existiendo** en la lista de datos: la enlazan la portada, Avisos y los
+enlaces ya compartidos. **Ojo: esta cuenta es la del 1 %, no la de la Caja
+Navideña.**
+
+**El RUT de la cuenta es 81.779.306-1**, entregado por la parroquia el 5
+de diciembre de 2026 (el dígito verificador cuadra). **Falta si hay que
+mandar comprobante**, y no se enseña: el mockup lo dibuja con corchetes;
+aquí va como `FALTA` y en `PENDIENTES.md`.
 
 ## Ventanas de contenido
 
@@ -1346,7 +1405,7 @@ comentario en el HTML, que solo lee quien edita el archivo:
 <!-- FALTA: el lugar -->
 ```
 
-Y **todos están listados en `PENDIENTES.md`**, en la raíz. Son 41. Ese archivo
+Y **todos están listados en `PENDIENTES.md`**, en la raíz, con su cuenta. Ese archivo
 es el único sitio donde queda constancia, así que **al abrir un hueco nuevo hay
 que ponerle su comentario y sumarlo ahí**, y al completarlo, borrar el
 comentario y tacharlo en la lista. La clase `.pendiente` del CSS se conserva
@@ -2134,7 +2193,9 @@ Sobre las **tres** fotos de fondo va un **velo blanco**, no azul: la parroquia l
 pidió así para que la fotografía se vea. Por eso el texto de esas bandas va
 en `--azul` y `--azul-medio`, y sus botones son el relleno normal y
 `.boton--linea-azul`. Son el hero de la portada, la banda de la Patrona y la
-banda del 1%, esta última con la asamblea del domingo.
+portada de Pastorales y del 1 %, estas dos con la asamblea del domingo. *(La
+del 1 % llevaba un velo blanco parejo hasta el 5 de diciembre de 2026; hoy
+es la `.portada-foto` diagonal y sus botones son los de la campaña.)*
 
 Los velos con **degradado horizontal** —más denso donde va el texto, más
 transparente donde está el motivo— se vuelven en contra en el teléfono, porque

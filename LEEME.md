@@ -35,7 +35,8 @@ Cada pantalla del prototipo es ahora **una página real con su propia
 dirección**, como pedía el handoff. A las nueve del diseño se sumó **Avisos**,
 que no estaba en el prototipo. Las tres pestañas de «Nuestra parroquia»
 son tres páginas; las categorías de Pastorales viven en una sola página y se
-pueden enlazar directamente (`pastorales.html#ministerios`).
+pueden enlazar directamente (`pastorales.html#espiritualidad`): al llegar
+con el ancla, esa área se abre sola.
 
 ## Ver el sitio
 
