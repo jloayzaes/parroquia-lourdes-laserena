@@ -119,7 +119,7 @@ Los pidió el documento de cambios del 5 de diciembre de 2026 (puntos 18 a
 ### Fuera de la cuenta: la validación de Secretaría
 
 Los cambios de horario ya publicados —los tres Aguinaldos, la Inmaculada, la
-Nochebuena, la Navidad y la suspensión del 26— no llevan `data-validado`, la fecha en que Secretaría los confirmó. No es un
+Nochebuena y la Navidad— no llevan `data-validado`, la fecha en que Secretaría los confirmó. No es un
 hueco que se vea, pero sin él la caja de cambios de Horarios no dice
 «Validado por Secretaría · actualizado el…»: esa línea solo aparece cuando hay
 fecha. `python3 herramientas/registro.py` los lista.

@@ -1638,6 +1638,14 @@ Andacollo»—: sin nota se lee como si se suspendiera la fiesta, y con la nota
 al final el teléfono la cortaba justo en «no hay Misa». Por eso la nota se
 escribe para leerse sola, sin «ese día».
 
+**Y aun así no bastó: la suspensión del 26 de diciembre se retiró el 7 de
+diciembre de 2026**, a pedido de la parroquia, porque se seguía leyendo
+como si se suspendiera la Fiesta Grande de Andacollo. La fiesta sigue en
+el calendario como fiesta de la Iglesia, sin estado ni nota, y salió del
+aviso de las Misas de Navidad y de la portada. **Si vuelve a hacer falta
+avisar que un día no hay Misa por una fiesta de otro lugar, el título no
+puede ser el nombre de la fiesta**: tiene que decir qué pasa aquí.
+
 ### La franja de la barra superior
 
 **Nace con el horario de siempre escrito en el HTML** de las trece páginas,
