@@ -128,7 +128,7 @@ fecha. `python3 herramientas/registro.py` los lista.
 
 `COPIA_AL_SOLICITANTE`, en `sitio.js`, está en `false` hasta comprobar con
 un envío real y autorizado que FormSubmit manda la copia con `_cc`. Ver el
-apartado de Certificados en `CLAUDE.md`.
+apartado de Certificados en `docs/certificados.md`.
 
 ### URGENTE, fuera de la cuenta: activar el formulario de certificados
 
