@@ -702,8 +702,8 @@ también el de la barra.
    horario de siempre, con la línea «Templo parroquial · Av. Balmaceda 1596».
 2. **Tres cajas** (`.cajas-inicio`) que montan sobre el canto del hero:
    Confesiones, Secretaría y el Evangelio del día.
-3. **Avisos** (`.avisos-inicio`): uno destacado a la izquierda y hasta tres
-   breves a la derecha.
+3. **Avisos** (`.avisos-inicio`): uno destacado a lo ancho y hasta tres
+   breves en una fila debajo. Ver «Los avisos de la portada, más bajos».
 4. **Este mes en la parroquia** (`#este-mes`): ver «Calendario del mes».
 5. **Aquí hay un lugar para ti** (`.comunidad-inicio`): una celebración
    dentro del templo (`comunidad-inicio.jpg`) y las **cinco categorías de Pastorales** como píldoras, cada
@@ -792,6 +792,40 @@ calendario. Pasa en dos casos: una errata, o un mes que ya se fue.
 **Las miniaturas se recortan a 2:1** (`object-fit: cover`). Ver el apartado
 de Avisos: es un cambio de regla, y las piezas nuevas se piden en
 1600×800.
+
+### Los avisos de la portada, más bajos
+
+**Se rehízo el 9 de diciembre de 2026**, a pedido de la parroquia: la
+sección era demasiado grande. El destacado bajaba por la columna
+izquierda con la pieza a 810px de ancho y los breves quedaban a la derecha
+con media columna vacía. Ahora **el destacado va a lo ancho y en
+horizontal** —la pieza a la izquierda, al 44 % del ancho y hasta 560px, y
+el texto a la derecha— y **los breves van en una fila debajo**. Solo en la
+portada: `avisos.html` no cambió.
+
+| Ancho | Antes | Ahora |
+|---|---|---|
+| 1280 (3 avisos) | 817px | 582px |
+| 1440 (4 avisos) | — | 590px |
+| 1024 (4 avisos) | — | 564px |
+| 820 (3 avisos) | — | 469px |
+| 375 | 994px | 819px |
+
+**La pieza del destacado ocupa el alto de la tarjeta** con `cover`, así
+que su proporción la decide el texto de al lado. Para que quede cerca de
+2:1 se va quitando texto al angostar: a 1440 y 1280 lleva la frase (a dos
+líneas) y los botones; **bajo 1180px, sin la frase**; **bajo 960px, sin los
+botones**, porque la tarjeta entera ya es el enlace y «Compartir» sigue en
+Avisos. Medido: 2,00 a 1440, 1,81 a 1280, 1,82 a 1024 y 2,00 a 820. **Si
+se agrega texto al destacado, hay que volver a medir esa proporción**: con
+los botones a 820 caía a 1,44 y se comía los bordes de la pieza.
+
+**Las columnas de la fila se ajustan solas a cuántos breves quedan**, con
+`:has()`: tres, dos o uno. Funciona porque `iniciarAvisosInicio()`
+**retira** los vencidos del HTML en vez de esconderlos. Bajo 960px van de
+a dos, y en el teléfono en una columna, con el destacado apilado (la pieza
+arriba en 2:1), la miniatura en 96px y **solo tres avisos**: el cuarto
+queda a un toque en «Ver todos los avisos».
 
 ### El hero y la Patrona, apilados bajo 961px
 
@@ -2793,8 +2827,9 @@ Lo que se hizo:
   las fotos nuevas: hero 10,1–14,8, Patrona 6,76–15,9, gruta 11,6–15,9,
   asamblea 7,15–14,2, a 1440 y a 1024.
 - **La pieza de un aviso en la portada elige su versión según sea destacado
-  o breve**: el HTML trae el `sizes` del primero grande y el de los demás de
-  152px, y `iniciarAvisosInicio()` lo reescribe al reordenar.
+  o breve**: el HTML trae el `sizes` del primero grande (560px) y el de los
+  demás de 128px —96 en el teléfono—, y `iniciarAvisosInicio()` lo
+  reescribe al reordenar.
 - **`<link rel="preload">` de la foto de portada** en Inicio, la Patrona,
   Pastorales y el 1 %: va de fondo en el CSS y el navegador no la veía hasta
   leer la hoja de estilo. Uno por ancho, con `media`.

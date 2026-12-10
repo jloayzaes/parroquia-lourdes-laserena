@@ -3479,17 +3479,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .caja-inicio--palabra .caja-inicio__apoyo { color: var(--celeste-sobre-azul); }
 
 /* --- 7. Avisos: uno destacado y tres breves ------------------------------- */
-/* El destacado ocupa la columna izquierda y baja tres filas; los breves se
-   apilan a la derecha. Sin envoltorio: sitio.js solo cambia cuál lleva
-   --destacado y lo pone primero. */
+/* Desde el 9 de diciembre de 2026 el destacado va a lo ancho y horizontal
+   —la pieza a la izquierda, el texto a la derecha— y los breves en una
+   fila debajo. Hasta entonces el destacado bajaba por la columna izquierda
+   con la pieza a 810px y la sección medía 817px en una pantalla de 1280
+   (994 en el teléfono), con la columna derecha medio vacía; la parroquia
+   la encontró demasiado grande. Sin envoltorio: sitio.js solo cambia cuál
+   lleva --destacado y lo pone primero, y retira los vencidos, así que las
+   columnas de la fila se ajustan a cuántos breves quedan con :has(). */
 .avisos-inicio__rejilla {
-  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  /* Tres filas a su medida y una cuarta que se queda con lo que sobra: si
-     no, el alto del destacado se repartía entre los tres breves y quedaban
-     separados por huecos de 150px. */
-  grid-template-rows: repeat(3, auto) 1fr;
-  gap: 14px 20px; align-items: start;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 20px; align-items: stretch;
 }
+/* Dos breves, dos columnas; uno, una. */
+.avisos-inicio__rejilla:not(:has(> .aviso-inicio:nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.avisos-inicio__rejilla:not(:has(> .aviso-inicio:nth-child(3))) { grid-template-columns: minmax(0, 1fr); }
 .aviso-inicio {
   position: relative;
   display: flex; gap: 14px; align-items: center;
@@ -3498,9 +3502,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 }
 /* El formato de portada es 2:1, y la pieza se recorta al centro: así lo fija
    el documento de cambios. Las nuevas se piden en 1600 × 800 con lo
-   importante dentro del 80 % central; las dos 16:9 pierden un 11 %. */
+   importante dentro del 80 % central. */
 .aviso-inicio__foto {
-  width: 152px; height: auto; aspect-ratio: 2 / 1; flex: none;
+  width: 128px; height: auto; aspect-ratio: 2 / 1; flex: none;
   object-fit: cover; object-position: center; border-radius: 10px; display: block;
 }
 .aviso-inicio__cuerpo { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -3522,20 +3526,38 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 .aviso-inicio__dato strong { color: var(--azul); font-weight: 700; }
 .aviso-inicio__texto, .aviso-inicio__acciones { display: none; }
 
+/* El destacado: la pieza ocupa todo el alto de la tarjeta a un 44 % del
+   ancho. Con el texto que lleva, la tarjeta queda casi en 2:1 a 1280 y
+   1440; más angosto, la frase larga se esconde para no forzar el recorte. */
 .aviso-inicio--destacado {
-  grid-column: 1; grid-row: 1 / -1; align-self: stretch;
-  flex-direction: column; align-items: stretch; gap: 0;
+  grid-column: 1 / -1;
+  flex-direction: row; align-items: stretch; gap: 0;
   padding: 0; overflow: hidden; border-radius: 16px;
 }
-.aviso-inicio--destacado .aviso-inicio__foto { width: 100%; border-radius: 0; }
-.aviso-inicio--destacado .aviso-inicio__cuerpo { flex: 1; gap: 8px; padding: 22px 24px 24px; }
+.aviso-inicio--destacado .aviso-inicio__foto {
+  width: 44%; max-width: 560px; height: auto; min-height: 100%;
+  aspect-ratio: auto; border-radius: 0;
+}
+.aviso-inicio--destacado .aviso-inicio__cuerpo { flex: 1; justify-content: center; gap: 6px; padding: 22px 28px; }
 .aviso-inicio--destacado .aviso-inicio__titulo { font-size: 24px; line-height: 1.25; }
 .aviso-inicio--destacado .aviso-inicio__dato { font-size: 16px; }
-.aviso-inicio--destacado .aviso-inicio__texto { display: block; font: 400 16px/1.6 var(--fuente); color: var(--texto); max-width: 36em; }
+.aviso-inicio--destacado .aviso-inicio__texto {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  font: 400 16px/1.6 var(--fuente); color: var(--texto); max-width: 36em;
+}
 .aviso-inicio--destacado .aviso-inicio__acciones {
-  display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 10px;
+  display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px;
 }
 .aviso-inicio__acciones .boton { position: relative; z-index: 1; }
+/* Entre 961 y 1180 la tarjeta es más angosta: sin la frase el destacado
+   vuelve a quedar cerca de 2:1, y los breves achican la miniatura para
+   que el título no se parta en tres líneas. */
+@media (max-width: 1180px) {
+  .aviso-inicio--destacado .aviso-inicio__texto { display: none; }
+  .aviso-inicio { gap: 12px; padding: 10px; }
+  .aviso-inicio__foto { width: 104px; }
+  .aviso-inicio--destacado { padding: 0; }
+}
 
 /* La etiqueta de HOY va en oro, con la tinta del sitio encima (8,00). */
 .estado--hoy { color: var(--azul); background: var(--oro); }
@@ -3770,8 +3792,12 @@ p.distintivo {
   .cajas-inicio { margin-top: 24px; }
 }
 @media (max-width: 960px) {
-  .avisos-inicio__rejilla { grid-template-columns: 1fr; grid-template-rows: none; }
-  .aviso-inicio--destacado { grid-row: auto; }
+  .avisos-inicio__rejilla,
+  .avisos-inicio__rejilla:not(:has(> .aviso-inicio:nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .avisos-inicio__rejilla:not(:has(> .aviso-inicio:nth-child(3))) { grid-template-columns: minmax(0, 1fr); }
+  /* Sin botones: la tarjeta entera ya es el enlace, y «Compartir» sigue en
+     Avisos. Con ellos la tarjeta crecía y la pieza se recortaba a 1,44. */
+  .aviso-inicio--destacado .aviso-inicio__acciones { display: none; }
   .este-mes { grid-template-columns: 1fr; }
   .comunidad-inicio { grid-template-columns: 1fr; }
   .comunidad-inicio__foto { min-height: 300px; }
@@ -3825,9 +3851,17 @@ p.distintivo {
   .caja-inicio__titulo { font-size: 14px; line-height: 1.2; }
   .caja-inicio__apoyo, .caja-inicio__flecha { display: none; }
 
+  /* En el teléfono todo va en una columna y el destacado se apila otra vez:
+     la pieza entera arriba, en 2:1, y debajo lo justo, sin la frase. */
+  .avisos-inicio__rejilla,
+  .avisos-inicio__rejilla:not(:has(> .aviso-inicio:nth-child(4))) { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .aviso-inicio--destacado { flex-direction: column; }
+  .aviso-inicio--destacado .aviso-inicio__foto { width: 100%; max-width: none; min-height: 0; aspect-ratio: 2 / 1; }
   .aviso-inicio--destacado .aviso-inicio__titulo { font-size: 21px; }
-  .aviso-inicio--destacado .aviso-inicio__cuerpo { padding: 18px 18px 20px; }
-  .aviso-inicio--destacado .aviso-inicio__acciones .boton { flex: 1 1 auto; }
+  .aviso-inicio--destacado .aviso-inicio__cuerpo { padding: 16px 18px 18px; }
+  /* Tres y no cuatro: el cuarto queda a un toque en «Ver todos los avisos». */
+  .aviso-inicio:nth-child(n + 4) { display: none; }
+  .aviso-inicio__foto { width: 96px; }
 
   .este-mes { padding: 26px 18px; border-radius: 16px; }
   .proxima { grid-template-columns: 54px minmax(0, 1fr); padding: 12px 14px; gap: 4px 14px; }
@@ -3855,10 +3889,7 @@ p.distintivo {
   .proxima__titulo .estado { display: table; margin: 4px 0 0; }
   .secretaria-inicio { padding-bottom: 48px; }
 }
-@media (max-width: 460px) {
-  .aviso-inicio__foto { width: 112px; }
-  .aviso-inicio--destacado .aviso-inicio__foto { width: 100%; }
-}
+
 
 /* ==========================================================================
    29. Horarios de diciembre de 2026
