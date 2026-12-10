@@ -3052,6 +3052,113 @@ var COPIA_AL_SOLICITANTE = false;
     if (invitacion) invitacion.hidden = false;
   }
 
+  /* ------------------------------------------------------------------------
+     Aviso emergente de la portada (Caja Navideña)
+     Se abre 1,2 s después de entrar, una vez por visita (sessionStorage).
+     «No volver a mostrar» lo apaga en ese navegador (localStorage). Se
+     cierra con la equis, «Cerrar», Escape o pinchando fuera, y el foco
+     vuelve a donde estaba. Pasado data-hasta no sale más. Dentro lleva dos
+     pestañas —armar la caja o transferir— y un botón de copiar por dato.
+     ------------------------------------------------------------------------ */
+  function iniciarEmergente() {
+    var caja = document.querySelector(".emergente");
+    if (!caja) return;
+    var hasta = caja.getAttribute("data-hasta");
+    if (hasta && ahoraChile().fecha > hasta) return;
+    var clave = "lourdes:" + (caja.getAttribute("data-clave") || "emergente");
+    function leer(almacen, k) { try { return window[almacen].getItem(k); } catch (e) { return null; } }
+    function guardar(almacen, k) { try { window[almacen].setItem(k, "1"); } catch (e) { /* navegación privada */ } }
+    if (leer("localStorage", clave + ":ocultar") || leer("sessionStorage", clave + ":visto")) return;
+
+    // Cuelga de <body>, fuera de .pagina: si no, el inert del fondo la
+    // dejaría también a ella sin teclado ni lector de pantalla.
+    document.body.appendChild(caja);
+    var abierta = false, antes = null;
+
+    // Pestañas: clic, y flechas / Inicio / Fin con el teclado.
+    var pestanas = [].slice.call(caja.querySelectorAll('[role="tab"]'));
+    function elegir(tab, conFoco) {
+      pestanas.forEach(function (t) {
+        var si = t === tab;
+        t.setAttribute("aria-selected", si ? "true" : "false");
+        t.tabIndex = si ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !si;
+      });
+      if (conFoco) tab.focus();
+    }
+    pestanas.forEach(function (t, n) {
+      t.addEventListener("click", function () { elegir(t); });
+      t.addEventListener("keydown", function (e) {
+        var otra = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") otra = pestanas[(n + 1) % pestanas.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") otra = pestanas[(n - 1 + pestanas.length) % pestanas.length];
+        else if (e.key === "Home") otra = pestanas[0];
+        else if (e.key === "End") otra = pestanas[pestanas.length - 1];
+        if (otra) { e.preventDefault(); elegir(otra, true); }
+      });
+    });
+
+    // Copiar un dato. Sin portapapeles los botones no aparecen: el dato
+    // sigue a la vista para copiarlo a mano.
+    var aviso = caja.querySelector(".emergente__copiado");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      [].forEach.call(caja.querySelectorAll(".emergente__copiar"), function (b) {
+        b.hidden = false;
+        var icono = b.querySelector("use");
+        var espera = null;
+        b.addEventListener("click", function () {
+          navigator.clipboard.writeText(b.getAttribute("data-valor")).then(function () {
+            var nombre = b.getAttribute("data-nombre");
+            aviso.textContent = "Listo, " + nombre + " quedó copiado.";
+            b.classList.add("emergente__copiar--hecho");
+            icono.setAttribute("href", "#i-check");
+            clearTimeout(espera);
+            espera = setTimeout(function () {
+              b.classList.remove("emergente__copiar--hecho");
+              icono.setAttribute("href", "#i-copy");
+              if (aviso.textContent.indexOf(nombre) > -1) aviso.textContent = "";
+            }, 2000);
+          }, function () { /* sin permiso: el dato sigue a la vista */ });
+        });
+      });
+    }
+
+    function alTeclear(e) { if (e.key === "Escape") cerrar(); }
+    function cerrar(noVolver) {
+      if (!abierta) return;
+      abierta = false;
+      if (noVolver) guardar("localStorage", clave + ":ocultar");
+      caja.classList.remove("emergente--visible");
+      fondoQuieto(false);
+      document.removeEventListener("keydown", alTeclear);
+      setTimeout(function () { caja.hidden = true; }, 300);
+      if (antes && antes !== document.body && antes.focus) antes.focus({ preventScroll: true });
+    }
+
+    caja.querySelector(".emergente__cerrar").addEventListener("click", function () { cerrar(); });
+    caja.querySelector(".emergente__cerrar-texto").addEventListener("click", function () { cerrar(); });
+    caja.querySelector(".emergente__no-mostrar").addEventListener("click", function () { cerrar(true); });
+    // Pinchar en el velo, fuera del recuadro. Con mousedown y no click: si
+    // se arrastra una selección desde dentro y se suelta fuera, no cierra.
+    caja.addEventListener("mousedown", function (e) { if (e.target === caja) cerrar(); });
+
+    setTimeout(function () {
+      guardar("sessionStorage", clave + ":visto");
+      abierta = true;
+      antes = document.activeElement;
+      caja.hidden = false;
+      // Se fuerza el cálculo antes de la clase para que la transición
+      // arranque, y todo va en el mismo paso, sin requestAnimationFrame:
+      // en una pestaña de fondo ese cuadro no llega, y la página quedaba
+      // inert detrás de un velo transparente.
+      void caja.offsetWidth;
+      caja.classList.add("emergente--visible");
+      fondoQuieto(true);
+      document.addEventListener("keydown", alTeclear);
+      caja.querySelector(".emergente__cerrar").focus({ preventScroll: true });
+    }, 1200);
+  }
+
   function iniciar() {
     iniciarMenu();
     iniciarPastorales();
@@ -3073,6 +3180,7 @@ var COPIA_AL_SOLICITANTE = false;
     iniciarCalendario();
     iniciarFranja();
     iniciarProximas();
+    iniciarEmergente();
     iniciarAvisosInicio();
     iniciarAvisos();
     iniciarFechaHoy();

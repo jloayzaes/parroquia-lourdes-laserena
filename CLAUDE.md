@@ -725,6 +725,46 @@ también el de la barra.
 banner, los seis accesos «Horarios y contacto» y la rejilla vieja de avisos.
 Con los accesos se fue la Adoración de la portada; sigue en Horarios.
 
+### El aviso emergente
+
+**Desde el 9 de diciembre de 2026 la portada abre un aviso al entrar**
+(`.emergente`, al final de `index.html`): hoy la Caja Navideña, con el
+diseño que entregó la parroquia como componente de React
+(`CajaNavidenaModal.tsx`). **Se tradujo a HTML plano**, porque este sitio
+no tiene build: ni Next.js, ni npm, ni `@phosphor-icons/react` —los cuatro
+íconos nuevos (`gift`, `bank`, `sparkle`, `copy`) entraron al sprite con
+`iconos.py`—. **Los colores sueltos del componente se pasaron a tokens**:
+el cielo `#021324` es `--azul`, el oro claro `#F3D58E` es `--oro` (8,0
+sobre `--azul`), los celestes sobre la noche son `--celeste-sobre-azul` y
+el gris `#5C6F8A` es `--texto-3`. Las esquinas llevan `--radio`.
+
+Lo que hace: se abre a los 1,2 segundos, al centro y con el fondo
+oscurecido; en el teléfono sube desde abajo, ocupa la pantalla y se
+desplaza por dentro mientras la página queda quieta (`fondoQuieto()`).
+**Una vez por visita** (`sessionStorage`); **«No volver a mostrar» lo
+apaga en ese navegador** (`localStorage`). Se cierra con la equis,
+«Cerrar», Escape o pinchando fuera, y el foco vuelve a donde estaba. Se
+retira solo el día después de `data-hasta`. Dentro van dos pestañas
+(`role="tab"`, con flechas): armar la caja, con los 13 productos y dónde
+entregarla, o transferir, con un botón de copiar por dato que avisa en una
+región `aria-live`; sin portapapeles los botones no aparecen. **No se
+cierra solo**: el primer aviso, del mismo día, se iba a los 5 segundos, y
+con pestañas y datos para copiar eso lo haría inservible.
+
+**Bajo unos 1000px el texto caía sobre el velo de la Virgen**, y la
+ilustración ancha lleva un degradado de noche desde la izquierda
+(`.emergente__portada::before`) que el componente no tenía.
+
+**Los productos y la cuenta están también en `avisos.html`**: si cambia
+un dato, se cambia en los dos. Nace con `hidden`, así que sin JavaScript no
+aparece, y no falta nada. `iniciarEmergente()` la cuelga de `<body>`, fuera
+de `.pagina`, porque `fondoQuieto()` deja `.pagina` en `inert`. **Abre en
+un solo paso, sin `requestAnimationFrame`**: en una pestaña de fondo ese
+cuadro no llega, y la página quedaba en `inert` detrás de un velo
+transparente. **Para otro aviso emergente** se cambia el contenido,
+`data-hasta` y `data-clave`; si la clave no cambia, quien marcó «No volver
+a mostrar» no lo verá.
+
 ### Los avisos se ordenan y se retiran solos
 
 Cada `<article class="aviso-inicio">` dice de dónde saca sus fechas:

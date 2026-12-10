@@ -3081,6 +3081,216 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) { .flotante { transition: none; } }
 @media print { .flotante { display: none; } }
 
+/* --- Aviso emergente de la Caja Navideña (solo en la portada) ------------
+   Diseño entregado por la parroquia el 9 de diciembre de 2026, traducido de
+   un componente de React a HTML plano. Una ventana al centro con el fondo
+   oscurecido; en el teléfono sube desde abajo y ocupa la pantalla, y lo
+   que se desplaza es su interior, no la página. Los colores del original
+   se pasaron a los tokens del sitio: el cielo #021324 es --azul, el oro
+   claro es --oro (8,0 sobre --azul) y los dos celestes sobre la noche son
+   --celeste-sobre-azul (7,5 o más). La gobierna iniciarEmergente(), que la
+   cuelga de <body> para que el inert de .pagina no la alcance. */
+.emergente {
+  position: fixed; inset: 0; z-index: 210;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(10, 23, 41, .66);
+  opacity: 0;
+  transition: opacity .25s var(--curva);
+}
+.emergente[hidden] { display: none; }
+.emergente--visible { opacity: 1; }
+.emergente__panel {
+  position: relative;
+  display: flex; flex-direction: column;
+  width: 100%; max-width: 960px;
+  max-height: min(772px, 100%);
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: 0 30px 80px rgba(10, 23, 41, .45);
+  overflow: hidden;
+  transform: translateY(16px);
+  transition: transform .3s var(--curva);
+}
+.emergente--visible .emergente__panel { transform: none; }
+.emergente__desplazable { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+.emergente__cerrar {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 23, 41, .55); color: var(--blanco);
+  border: 0; border-radius: 50%; cursor: pointer; font-size: 20px;
+}
+.emergente__cerrar:hover { background: rgba(10, 23, 41, .8); }
+
+/* La portada: en el escritorio el texto va sobre el cielo de la ilustración
+   ancha; en el teléfono la ilustración va arriba y el texto debajo. */
+.emergente__portada {
+  position: relative;
+  display: flex; align-items: center;
+  min-height: 300px;
+  background: var(--azul);
+}
+.emergente__foto {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 100% 40%;
+}
+/* Bajo unos 1000px el recuadro se angosta, la ilustración se corre y el
+   texto cae sobre el velo de la Virgen. Un velo de noche desde la izquierda
+   lo sostiene sin tapar a las figuras. */
+.emergente__portada::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(10, 23, 41, .92) 0, rgba(10, 23, 41, .75) 42%, rgba(10, 23, 41, 0) 66%);
+  pointer-events: none;
+}
+.emergente__presentacion {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: 10px;
+  width: 470px; max-width: 100%;
+  padding: 30px 0 30px 48px;
+}
+.emergente__antetitulo {
+  margin: 0;
+  font: 600 13px/1.4 var(--fuente); letter-spacing: .25em; text-transform: uppercase;
+  color: var(--celeste-sobre-azul);
+}
+.emergente__titulo {
+  margin: 0;
+  font: 300 52px/1.02 var(--fuente); letter-spacing: -.015em;
+  color: var(--blanco);
+}
+.emergente__titulo strong { font-weight: 700; }
+.emergente__lema { font: 300 22px/1.3 var(--fuente); color: var(--oro); margin: 2px 0 0; }
+.emergente__bajada { font: 400 16px/1.6 var(--fuente); color: var(--celeste-sobre-azul); margin: 4px 0 0; }
+.emergente__plazo {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 10px 0 0;
+  padding: 7px 14px 7px 10px;
+  border: 1px solid rgba(217, 164, 65, .45);
+  border-radius: var(--radio);
+  font: 600 13px/1.2 var(--fuente); color: var(--blanco);
+}
+.emergente__plazo .ico { font-size: 18px; color: var(--oro); }
+
+/* Cómo participar: dos pestañas y su contenido. */
+.emergente__participar { display: flex; flex-direction: column; gap: 16px; padding: 22px 48px; }
+.emergente__pregunta { margin: 0; font: 700 16px/1.4 var(--fuente); color: var(--azul); }
+.emergente__opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: -6px; }
+.emergente__opcion {
+  display: flex; align-items: center; gap: 14px;
+  min-height: 72px; padding: 14px 18px;
+  background: var(--blanco); border: 1px solid var(--borde-campo); border-radius: var(--radio);
+  font: inherit; text-align: left; cursor: pointer;
+  transition: border-color .16s var(--curva), background-color .16s var(--curva);
+}
+.emergente__opcion:hover { border-color: var(--celeste); }
+.emergente__opcion[aria-selected="true"] {
+  background: var(--celeste-claro); border-color: var(--celeste);
+  box-shadow: inset 0 -3px 0 var(--celeste);
+}
+.emergente__opcion .ico { flex: none; font-size: 32px; color: var(--celeste); }
+.emergente__opcion-textos { display: flex; flex-direction: column; gap: 2px; }
+.emergente__opcion-titulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); }
+.emergente__opcion-detalle { font: 400 15px/1.4 var(--fuente); color: var(--texto); }
+
+.emergente__seccion { display: flex; flex-direction: column; gap: 16px; }
+.emergente__seccion[hidden] { display: none; }
+.emergente__productos {
+  list-style: none; margin: 0; padding: 4px 0 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 20px;
+}
+.emergente__productos li { position: relative; padding-left: 15px; font: 400 15px/1.4 var(--fuente); color: var(--texto); }
+.emergente__productos li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: 5px; height: 5px; background: var(--celeste);
+}
+.emergente__productos strong { font-weight: 600; color: var(--azul); }
+.emergente__lugar {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 20px;
+  background: var(--celeste-claro); border-radius: var(--radio);
+}
+.emergente__lugar .ico { flex: none; font-size: 26px; color: var(--azul-medio); }
+.emergente__lugar p { margin: 0; font: 400 15px/1.5 var(--fuente); color: var(--texto); }
+.emergente__lugar strong { font-weight: 700; color: var(--azul); }
+.sin-corte { white-space: nowrap; }
+
+.emergente__seccion--aporte {
+  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  align-items: start; gap: 16px 36px; padding-top: 4px;
+}
+.emergente__aporte-textos { display: flex; flex-direction: column; gap: 12px; }
+.emergente__aporte-textos p { margin: 0; font: 400 16px/1.6 var(--fuente); color: var(--texto); }
+.emergente__aporte-textos strong { font-weight: 700; color: var(--azul); }
+.emergente__aporte-textos .emergente__nota { font-size: 15px; line-height: 1.55; color: var(--texto-3); }
+.emergente__aporte-textos .emergente__nota strong { font-weight: 600; }
+.emergente__aporte-textos .emergente__copiado { min-height: 1.4em; font: 600 15px/1.4 var(--fuente); color: var(--azul); }
+.emergente__datos { margin: 0; border-top: 1px solid var(--borde); }
+.emergente__datos div {
+  display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 12px;
+  min-height: 44px; border-bottom: 1px solid var(--borde);
+}
+.emergente__datos dt { font: 600 13px/1.4 var(--fuente); color: var(--texto-3); }
+.emergente__datos dd {
+  margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font: 600 15px/1.4 var(--fuente); color: var(--azul); overflow-wrap: anywhere;
+}
+.emergente__copiar {
+  flex: none; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: 0; cursor: pointer;
+  color: var(--celeste); font-size: 20px;
+}
+.emergente__copiar:hover, .emergente__copiar--hecho { color: var(--azul); }
+
+.emergente__pie {
+  flex: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 6px 48px;
+  border-top: 1px solid var(--borde);
+}
+.emergente__pie button {
+  min-height: 44px; background: none; border: 0; cursor: pointer;
+  font: 600 15px/1.3 var(--fuente);
+}
+.emergente__no-mostrar { color: var(--texto-3); }
+.emergente__cerrar-texto { color: var(--azul); }
+.emergente__pie button:hover { color: var(--azul-medio); }
+
+@media (max-width: 760px) {
+  .emergente { align-items: flex-end; padding: 28px 0 0; }
+  .emergente__panel {
+    height: 100%; max-height: none;
+    border-radius: var(--radio) var(--radio) 0 0;
+    transform: translateY(40px);
+  }
+  .emergente__portada { flex-direction: column; align-items: stretch; min-height: 0; }
+  .emergente__foto { position: static; height: 220px; object-position: 50% 30%; }
+  .emergente__portada::before { content: none; }
+  .emergente__presentacion { width: auto; gap: 8px; padding: 22px 20px 26px; }
+  .emergente__antetitulo { font-size: 12px; }
+  .emergente__titulo { font-size: 40px; line-height: 1.05; }
+  .emergente__lema { font-size: 20px; }
+  .emergente__cerrar { top: 10px; right: 10px; }
+  .emergente__participar { padding: 22px 20px 26px; }
+  .emergente__opciones { grid-template-columns: 1fr; gap: 10px; }
+  .emergente__productos { grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .emergente__lugar { align-items: flex-start; gap: 12px; padding: 14px 16px; }
+  .emergente__seccion--aporte { grid-template-columns: 1fr; }
+  .emergente__datos div { grid-template-columns: 92px minmax(0, 1fr); }
+  .emergente__pie { padding: 4px 20px; }
+}
+@media (max-width: 639px) {
+  .emergente__productos { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emergente, .emergente__panel { transition: none; }
+}
+@media print { .emergente { display: none; } }
+
 /* ========================================================================
    NAVIDAD · TEMPORAL, se quita entero en enero
 
