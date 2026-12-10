@@ -36,8 +36,9 @@ Lo que se hizo:
   asamblea 7,15–14,2, a 1440 y a 1024.
 - **La pieza de un aviso en la portada elige su versión según sea destacado
   o breve**: el HTML trae el `sizes` del primero grande (560px) y el de los
-  demás de 128px —96 en el teléfono—, y `iniciarAvisosInicio()` lo
-  reescribe al reordenar.
+  demás hasta 320px —la miniatura crece cuando el listado tiene pocos
+  avisos; 96 en el teléfono—, y `iniciarAvisosInicio()` lo reescribe al
+  reordenar.
 - **`<link rel="preload">` de la foto de portada** en Inicio, la Patrona,
   Pastorales y el 1 %: va de fondo en el CSS y el navegador no la veía hasta
   leer la hoja de estilo. Uno por ancho, con `media`.

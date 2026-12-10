@@ -11,8 +11,9 @@ Parte de la documentación del sitio. Las reglas generales están en `CLAUDE.md`
    horario de siempre, con la línea «Templo parroquial · Av. Balmaceda 1596».
 2. **Tres cajas** (`.cajas-inicio`) que montan sobre el canto del hero:
    Confesiones, Secretaría y el Evangelio del día.
-3. **Avisos** (`.avisos-inicio`): uno destacado a lo ancho y hasta tres
-   breves en una fila debajo. Ver «Los avisos de la portada, más bajos».
+3. **Avisos** (`.avisos-inicio`): en el escritorio, un protagonista a la
+   izquierda y el listado a la derecha; más angosto, el destacado a lo
+   ancho y los breves debajo. Ver «Los avisos de la portada».
 4. **Este mes en la parroquia** (`#este-mes`): ver «Calendario del mes».
 5. **Aquí hay un lugar para ti** (`.comunidad-inicio`): una celebración
    dentro del templo (`comunidad-inicio.jpg`) y las **cinco categorías de Pastorales** como píldoras, cada
@@ -125,7 +126,42 @@ calendario. Pasa en dos casos: una errata, o un mes que ya se fue.
 de Avisos: es un cambio de regla, y las piezas nuevas se piden en
 1600×800.
 
-### Los avisos de la portada, más bajos
+### Los avisos de la portada
+
+**El 10 de diciembre de 2026 volvió el protagonista a la izquierda**, a
+pedido de la parroquia, con la condición de que la sección no creciera.
+Desde 961px: el protagonista en un tercio del ancho (dos quintos entre
+961 y 1180), con la pieza 2:1 arriba y debajo la etiqueta, la fecha, el
+título en 22px, el dato y los dos botones; **sin la frase larga**. A la
+derecha, el listado con los demás avisos.
+
+**El listado reparte el alto del protagonista en filas iguales**
+(`grid-auto-rows: 1fr`), así que nunca deja media columna vacía, que era
+el defecto de la primera versión. El protagonista abarca tantas filas
+como avisos hay en el listado, contando los hijos de la rejilla con
+`:has()`. **Con menos avisos las filas son más altas y la miniatura crece
+con ellas**: 168px con tres, 240 con dos y 320 con uno (112, 168 y 240
+entre 961 y 1180). **Con un solo aviso vigente** no hay listado, y el
+destacado va a lo ancho y horizontal, como bajo 961px.
+
+| A 1280 | Alto de la sección |
+|---|---|
+| Primera versión, protagonista en 3/5 (hasta el 9 dic.) | 817px |
+| Destacado a lo ancho (9 dic.) | 582px |
+| **Protagonista en 1/3, con dos avisos en el listado** | **574px** |
+| Con tres (a 1440) | 628px |
+| Con uno | 543px |
+| Sin listado | 446px |
+
+A 1024, con tres en el listado, 606px. **«Ver todos los avisos (N)» se
+queda arriba a la derecha**: se probó como una caja al final del listado
+y la parroquia prefirió el enlace de siempre, que no ocupa alto.
+
+Bajo 961px no cambió nada: lo que sigue describe ese diseño, que nació
+el 9 de diciembre de 2026 y entonces era también el del escritorio.
+
+#### El destacado a lo ancho (bajo 961px, y con un solo aviso)
+
 
 **Se rehízo el 9 de diciembre de 2026**, a pedido de la parroquia: la
 sección era demasiado grande. El destacado bajaba por la columna

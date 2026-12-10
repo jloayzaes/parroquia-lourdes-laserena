@@ -3617,6 +3617,53 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   .aviso-inicio--destacado { padding: 0; }
 }
 
+/* --- El escritorio: protagonista a la izquierda y listado a la derecha ---
+   Desde el 10 de diciembre de 2026, a pedido de la parroquia, que además
+   pidió que la sección no creciera. Es la idea de la primera versión, que
+   se retiró por grande (817px a 1280), con las dos causas corregidas:
+   - El protagonista va en un tercio del ancho y no en tres quintos: su
+     pieza mide unos 400px y no 810, sin la frase larga, y la tarjeta baja
+     de 664 a unos 410.
+   - El listado reparte ese alto en filas iguales (grid-auto-rows: 1fr),
+     así que no deja media columna vacía. Con menos avisos las filas son
+     más altas, y la miniatura crece con ellas: 168px con tres, 240 con
+     dos, 320 con uno.
+   «Ver todos los avisos» se queda arriba a la derecha, como siempre.
+   El protagonista abarca tantas filas como avisos tiene el listado; se
+   cuentan los hijos de la rejilla con :has(). Con un solo aviso, y bajo
+   961px, sigue el diseño de antes: el destacado horizontal a lo ancho. */
+@media (min-width: 961px) {
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-auto-rows: 1fr; gap: 14px 24px;
+  }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) > * { grid-column: 2; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) > .aviso-inicio--destacado { grid-column: 1; grid-row: 1 / span 3; flex-direction: column; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)):not(:has(> :nth-child(4))) > .aviso-inicio--destacado { grid-row: 1 / span 2; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)):not(:has(> :nth-child(3))) > .aviso-inicio--destacado { grid-row: 1; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) .aviso-inicio--destacado .aviso-inicio__foto {
+    width: 100%; max-width: none; height: auto; min-height: 0; aspect-ratio: 2 / 1;
+  }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) .aviso-inicio--destacado .aviso-inicio__cuerpo { justify-content: flex-start; gap: 5px; padding: 16px 22px 20px; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) .aviso-inicio--destacado .aviso-inicio__titulo { font-size: 22px; }
+  /* La frase larga se queda en Avisos: con ella la tarjeta crecía 60px. */
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) .aviso-inicio--destacado .aviso-inicio__texto { display: none; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) .aviso-inicio--destacado .aviso-inicio__acciones { margin-top: auto; padding-top: 10px; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) > .aviso-inicio:not(.aviso-inicio--destacado) { gap: 18px; padding: 12px; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) > .aviso-inicio:not(.aviso-inicio--destacado) .aviso-inicio__foto { width: 168px; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)):not(:has(> :nth-child(4))) > .aviso-inicio:not(.aviso-inicio--destacado) .aviso-inicio__foto { width: 240px; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)):not(:has(> :nth-child(3))) > .aviso-inicio:not(.aviso-inicio--destacado) .aviso-inicio__foto { width: 320px; }
+}
+/* Entre 961 y 1180 el listado es más angosto: el protagonista pasa a dos
+   quintos y las miniaturas bajan un paso, para que el texto no se parta
+   en tres líneas y estire las filas. */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)) > .aviso-inicio:not(.aviso-inicio--destacado) .aviso-inicio__foto { width: 112px; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)):not(:has(> :nth-child(4))) > .aviso-inicio:not(.aviso-inicio--destacado) .aviso-inicio__foto { width: 168px; }
+  .avisos-inicio__rejilla.avisos-inicio__rejilla:has(> .aviso-inicio:nth-child(2)):not(:has(> :nth-child(3))) > .aviso-inicio:not(.aviso-inicio--destacado) .aviso-inicio__foto { width: 240px; }
+}
+
 /* La etiqueta de HOY va en oro, con la tinta del sitio encima (8,00). */
 .estado--hoy { color: var(--azul); background: var(--oro); }
 
