@@ -727,7 +727,7 @@ Con los accesos se fue la Adoración de la portada; sigue en Horarios.
 
 ### El aviso emergente
 
-**Desde el 9 de diciembre de 2026 la portada abre un aviso al entrar**
+**Desde el 9 de diciembre de 2026 la portada tiene un aviso emergente**
 (`.emergente`, al final de `index.html`): hoy la Caja Navideña, con el
 diseño que entregó la parroquia como componente de React
 (`CajaNavidenaModal.tsx`). **Se tradujo a HTML plano**, porque este sitio
@@ -738,13 +738,36 @@ el cielo `#021324` es `--azul`, el oro claro `#F3D58E` es `--oro` (8,0
 sobre `--azul`), los celestes sobre la noche son `--celeste-sobre-azul` y
 el gris `#5C6F8A` es `--texto-3`. Las esquinas llevan `--radio`.
 
-Lo que hace: se abre a los 1,2 segundos, al centro y con el fondo
+**Desde la tarde del mismo 9 de diciembre no se abre solo: lo anuncia
+una caja flotante** (`.anuncio`, justo antes del emergente en
+`index.html`), a pedido de la parroquia, que lo prefería menos invasivo.
+La caja aparece a los 1,2 segundos abajo a la izquierda, **no oscurece
+ni bloquea la página** y no se lleva el foco: no es un diálogo, es un
+`<aside>`. **Es chica y la misma en todo ancho**, como pidió la
+parroquia: la ilustración a la izquierda y, al lado, el título, el plazo
+y «Cómo participar», en **126px de alto** (360 de ancho en el escritorio).
+Se probó primero una versión de 340×301 con antetítulo y lema, y la
+parroquia la quiso del tamaño de la del teléfono. «Cómo participar»
+**abre el emergente** y retira la caja. La equis la cierra, y Escape
+también si el foco está dentro.
+
+**En el teléfono la caja ocupa el lugar de la píldora de Navidad**: a lo
+ancho, abajo. Las dos a la vez tapaban
+casi un 17 % de la pantalla, y la regla de la píldora es cambiar una
+flotante por otra, no sumarlas. Mientras la caja está abierta el `<body>`
+lleva `anuncio-abierto` y la píldora queda en `visibility: hidden`; al
+cerrarla, vuelve. En el escritorio caben las dos, una a cada lado.
+**Si se borra la caja, el emergente vuelve a abrirse solo**: es lo que
+hace `iniciarEmergente()` cuando no encuentra `.anuncio`.
+
+Lo que hace el emergente al abrirse: va al centro y con el fondo
 oscurecido; en el teléfono sube desde abajo, ocupa la pantalla y se
 desplaza por dentro mientras la página queda quieta (`fondoQuieto()`).
-**Una vez por visita** (`sessionStorage`); **«No volver a mostrar» lo
-apaga en ese navegador** (`localStorage`). Se cierra con la equis,
-«Cerrar», Escape o pinchando fuera, y el foco vuelve a donde estaba. Se
-retira solo el día después de `data-hasta`. Dentro van dos pestañas
+**La caja sale una vez por visita** (`sessionStorage`); **«No volver a
+mostrar» apaga la caja y el emergente en ese navegador** (`localStorage`). Se cierra con la equis,
+«Cerrar», Escape o pinchando fuera, y el foco vuelve a donde estaba si
+sigue a la vista; la caja ya se fue, así que desde ella no vuelve. Los
+dos se retiran solos el día después de `data-hasta`. Dentro van dos pestañas
 (`role="tab"`, con flechas): armar la caja, con los 13 productos y dónde
 entregarla, o transferir, con un botón de copiar por dato que avisa en una
 región `aria-live`; sin portapapeles los botones no aparecen. **No se

@@ -30,7 +30,7 @@
      leer la hoja de estilo: se la anuncia aquí para que empiece a bajar ya. -->
 <link rel="preload" as="image" href="assets/img/portada-parroquia.webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/portada-parroquia-movil.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/sitio.css?v=1aa405ca">
+<link rel="stylesheet" href="assets/css/sitio.css?v=d6936fe9">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -449,18 +449,35 @@
     <span class="flotante__dato">Misas del 24 y 25 de diciembre</span>
     <span class="flotante__flecha" aria-hidden="true">&rarr;</span>
   </a>
+  <!-- Caja flotante de la Caja Navideña, solo en la portada.
+       Aparece 1,2 segundos después de entrar, abajo a la izquierda, sin
+       oscurecer ni bloquear la página. «Cómo participar» abre el aviso
+       emergente de abajo, con todo el detalle. En el teléfono ocupa el lugar
+       de la píldora de Navidad mientras está abierta. Sale una vez por
+       visita, y no sale si se marcó «No volver a mostrar» en el emergente.
+       Nace con hidden: la enciende iniciarEmergente(). -->
+  <aside class="anuncio" aria-labelledby="anuncio-titulo" hidden>
+    <button class="anuncio__cerrar" type="button" aria-label="Cerrar el aviso de la Caja Navideña"><i class="ico" aria-hidden="true"><svg><use href="#i-x"></use></svg></i></button>
+    <img class="anuncio__foto" src="assets/img/pesebre-caja-navidena-movil.webp" alt="" width="1112" height="724">
+    <div class="anuncio__cuerpo">
+      <h2 class="anuncio__titulo" id="anuncio-titulo">Caja <strong>Navideña</strong></h2>
+      <p class="anuncio__plazo"><i class="ico" aria-hidden="true"><svg><use href="#i-sparkle"></use></svg></i>Hasta el martes 22 de diciembre</p>
+      <button class="anuncio__boton" type="button">Cómo participar</button>
+    </div>
+  </aside>
   <!-- Aviso emergente de la Caja Navideña, solo en la portada.
-       Diseño entregado por la parroquia el 9 de diciembre de 2026. Se abre
-       1,2 segundos después de entrar, al centro y con el fondo oscurecido
-       (en el teléfono sube desde abajo y ocupa la pantalla). Sale una vez
-       por visita; «No volver a mostrar» lo apaga en ese navegador. Se cierra
-       con la equis, «Cerrar», Escape o pinchando fuera, y se retira solo el
-       día después de data-hasta.
+       Diseño entregado por la parroquia el 9 de diciembre de 2026. Desde ese
+       mismo día no se abre solo: lo abre «Cómo participar» de la caja
+       flotante de arriba. Va al centro y con el fondo oscurecido (en el
+       teléfono sube desde abajo y ocupa la pantalla). «No volver a mostrar»
+       apaga la caja y el emergente en ese navegador. Se cierra con la equis,
+       «Cerrar», Escape o pinchando fuera, y los dos se retiran solos el día
+       después de data-hasta.
        Nace con hidden: sin JavaScript no aparece y no falta nada, porque la
        campaña entera está en avisos.html#aviso-caja-navidena.
        OJO: los productos y la cuenta están TAMBIÉN en avisos.html. Si cambia
        un dato, se cambia en los dos sitios.
-       AL TERMINAR LA CAMPAÑA se puede borrar el bloque entero. -->
+       AL TERMINAR LA CAMPAÑA se pueden borrar los dos bloques enteros. -->
   <div class="emergente" data-hasta="2026-12-22" data-clave="caja-navidena-2026" hidden>
     <section class="emergente__panel" role="dialog" aria-modal="true" aria-labelledby="emergente-titulo">
       <button class="emergente__cerrar" type="button" aria-label="Cerrar aviso"><i class="ico" aria-hidden="true"><svg><use href="#i-x"></use></svg></i></button>
@@ -625,6 +642,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=c8f3e7d6"></script>
+<script src="assets/js/sitio.js?v=33cbb5cd"></script>
 </body>
 </html>

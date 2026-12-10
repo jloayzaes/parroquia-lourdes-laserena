@@ -3133,18 +3133,12 @@ var COPIA_AL_SOLICITANTE = false;
       fondoQuieto(false);
       document.removeEventListener("keydown", alTeclear);
       setTimeout(function () { caja.hidden = true; }, 300);
-      if (antes && antes !== document.body && antes.focus) antes.focus({ preventScroll: true });
+      // Si se abrió desde la caja flotante, esa ya se fue: el foco no tiene
+      // adónde volver y se queda donde lo deje el navegador.
+      if (antes && antes !== document.body && antes.focus && antes.offsetParent) antes.focus({ preventScroll: true });
     }
-
-    caja.querySelector(".emergente__cerrar").addEventListener("click", function () { cerrar(); });
-    caja.querySelector(".emergente__cerrar-texto").addEventListener("click", function () { cerrar(); });
-    caja.querySelector(".emergente__no-mostrar").addEventListener("click", function () { cerrar(true); });
-    // Pinchar en el velo, fuera del recuadro. Con mousedown y no click: si
-    // se arrastra una selección desde dentro y se suelta fuera, no cierra.
-    caja.addEventListener("mousedown", function (e) { if (e.target === caja) cerrar(); });
-
-    setTimeout(function () {
-      guardar("sessionStorage", clave + ":visto");
+    function abrir() {
+      if (abierta) return;
       abierta = true;
       antes = document.activeElement;
       caja.hidden = false;
@@ -3157,6 +3151,42 @@ var COPIA_AL_SOLICITANTE = false;
       fondoQuieto(true);
       document.addEventListener("keydown", alTeclear);
       caja.querySelector(".emergente__cerrar").focus({ preventScroll: true });
+    }
+
+    // La caja flotante: no es un diálogo, así que no se lleva el foco ni
+    // detiene la página. Escape la cierra solo si el foco está dentro.
+    var anuncio = document.querySelector(".anuncio");
+    function mostrarAnuncio() {
+      anuncio.hidden = false;
+      void anuncio.offsetWidth;
+      anuncio.classList.add("anuncio--visible");
+      document.body.classList.add("anuncio-abierto");
+    }
+    function quitarAnuncio() {
+      anuncio.classList.remove("anuncio--visible");
+      document.body.classList.remove("anuncio-abierto");
+      setTimeout(function () { anuncio.hidden = true; }, 300);
+    }
+    if (anuncio) {
+      anuncio.querySelector(".anuncio__cerrar").addEventListener("click", quitarAnuncio);
+      anuncio.querySelector(".anuncio__boton").addEventListener("click", function () {
+        abrir();
+        quitarAnuncio();
+      });
+      anuncio.addEventListener("keydown", function (e) { if (e.key === "Escape") quitarAnuncio(); });
+    }
+
+    caja.querySelector(".emergente__cerrar").addEventListener("click", function () { cerrar(); });
+    caja.querySelector(".emergente__cerrar-texto").addEventListener("click", function () { cerrar(); });
+    caja.querySelector(".emergente__no-mostrar").addEventListener("click", function () { cerrar(true); });
+    // Pinchar en el velo, fuera del recuadro. Con mousedown y no click: si
+    // se arrastra una selección desde dentro y se suelta fuera, no cierra.
+    caja.addEventListener("mousedown", function (e) { if (e.target === caja) cerrar(); });
+
+    // Sin caja flotante en la página, el emergente se abre solo, como antes.
+    setTimeout(function () {
+      guardar("sessionStorage", clave + ":visto");
+      if (anuncio) mostrarAnuncio(); else abrir();
     }, 1200);
   }
 
