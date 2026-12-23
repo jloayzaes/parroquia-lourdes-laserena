@@ -153,8 +153,9 @@ está ahí, está en otro archivo.
   parroquia, como el reglamento de la sala velatoria, que trae los valores de
   24 y 48 horas—. Se dice **qué** hay que pagar y **cuándo**, y que el valor
   se consulta en la Secretaría; el monto, nunca. Lo pidió la parroquia el 29
-  de noviembre de 2026. Decir que algo **no** tiene costo sí se puede —las
-  intenciones por los enfermos—, porque eso no es un precio.
+  de noviembre de 2026. En las **Intenciones de Misa** no se habla de
+  dinero en absoluto: ni «aporte» ni «sin costo»; eso se ve en la
+  Secretaría (lo pidió la parroquia el 23 de diciembre de 2026).
 
   **La excepción son las campañas con fecha de término.** El aviso de la Caja
   Navideña publica los $25.000 que vale una caja, autorizado por la parroquia
