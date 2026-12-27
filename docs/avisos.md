@@ -178,6 +178,22 @@ afiche de WhatsApp, que baja las piezas a 900 de ancho.
 
 ### El contenido de cada aviso
 
+**Celebración de Término de Año (29 de diciembre de 2026)**, para los
+agentes pastorales: Misa de las 19:00 en el templo parroquial y luego un
+compartir. Se agregó el 27 de diciembre. **La parroquia mandó solo el afiche
+vertical de WhatsApp (900×1600)** y, por la fecha tan cercana, autorizó
+publicar sin esperar la pieza 2:1: `aviso-termino-de-ano-portada.webp` es el
+afiche reducido a 450×800 (nunca agrandado) sobre un fondo de su propio
+cielo difuminado, y **`data-grande`** en el `<img>` hace que el visor abra
+el afiche entero (`aviso-termino-de-ano-afiche.webp`) en vez de la pieza.
+`iniciarVisor()` lee ese atributo; sirve para cualquier otro afiche
+vertical. Si llega la pieza en 1600×800, la reemplaza y se quita
+`data-grande`. **El regalo de $5.000 sí se publica**, autorizado por la
+parroquia ese día como algo con fecha de término. El visor centra la imagen
+desde entonces (`align-items: center` en `.visor__figura`): con el estirado
+de flex, una imagen vertical quedaba sobre una caja blanca a lo ancho.
+
+
 Hay **cinco avisos vigentes**: las Misas de Aguinaldos, la Solemnidad de la
 Inmaculada Concepción, la Campaña Caja Navideña 2026, las Misas de Navidad y
 el 1%. **Los cinco llevan pieza de campaña**, entregada por la parroquia

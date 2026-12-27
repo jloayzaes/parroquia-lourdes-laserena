@@ -137,9 +137,12 @@ está ahí, está en otro archivo.
 
 ## Fechas que hay que atender
 
-- **Enero**: quitar la clase `navidad` del `<body>` en las trece páginas,
-  y en `index.html` cambiar la píldora navideña por la de siempre, que está
-  comentada debajo. Ver `docs/navidad.md`.
+- **Enero**: quitar la clase `navidad` del `<body>` en las trece páginas
+  (la píldora navideña ya se cambió por la de siempre el 27 de diciembre).
+  Ver `docs/navidad.md`.
+- **Enero, al cambiar el calendario de mes**: las Misas en la Delegación
+  Municipal de Avenida del Mar (domingos 12:30, desde el 10) pasan del
+  anuncio de arriba de la agenda a Horarios. Ver `docs/calendario.md`.
 
 ## Reglas de redacción que pidió la parroquia
 

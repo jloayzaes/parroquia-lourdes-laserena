@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=b87ec4a5">
+<link rel="stylesheet" href="assets/css/sitio.css?v=873b42d9">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -430,6 +430,48 @@
           </div>
         </article>
 
+        <!-- La parroquia mandó el afiche vertical (900x1600). La pieza 2:1 es
+             ese afiche reducido sobre un fondo de sí mismo difuminado, y
+             data-grande hace que al pincharla se vea el afiche entero. Si llega
+             la pieza en 1600x800, reemplaza a aviso-termino-de-ano-portada.webp
+             y se quita data-grande.
+             El regalo de $5.000 SÍ se publica: lo autorizó la parroquia el 27
+             de diciembre de 2026, como excepción de algo con fecha de término. -->
+        <article class="aviso" id="aviso-termino-de-ano" data-tipo-aviso="celebracion" data-registro="2026-12-29-termino-de-ano">
+          <div class="aviso__pieza">
+            <img class="aviso__imagen ampliable" src="assets/img/aviso-termino-de-ano-portada.webp" srcset="assets/img/aviso-termino-de-ano-portada-800.webp 800w, assets/img/aviso-termino-de-ano-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" data-grande="assets/img/aviso-termino-de-ano-afiche.webp" alt="Afiche de la Celebración de Término de Año para los agentes pastorales: un farol encendido, la estrella de Belén, el pesebre con la Sagrada Familia y, al fondo, la cruz y el faro de La Serena" width="1600" height="800" loading="lazy">
+          </div>
+          <div class="aviso__cuerpo">
+            <div class="aviso__cabeza">
+              <p class="aviso__etiquetas"><span class="estado estado--celebracion">Celebración</span></p>
+              <p class="aviso__cuenta" hidden></p>
+            </div>
+            <div class="aviso__textos">
+              <h2 class="aviso__titulo">Celebración de Término de Año</h2>
+              <p class="aviso__fecha"><time datetime="2026-12-29">Mar 29 dic</time> · 19:00 hrs. · Templo parroquial</p>
+              <p class="aviso__resumen">Para todos los agentes pastorales: celebramos la Santa Misa y luego compartimos. Terminemos juntos este año 2026.</p>
+            </div>
+          </div>
+          <div class="aviso__detalle">
+            <dl class="aviso__filas">
+              <div><dt>Hora</dt><dd><strong>19:00 hrs.</strong> · Santa Misa y, luego, un compartir</dd></div>
+              <div><dt>Lugar</dt><dd><strong>Templo parroquial</strong> · Av. Balmaceda 1596</dd></div>
+            </dl>
+            <div class="aviso__apoyo">
+              <p class="aviso__apoyo-titulo">Importante</p>
+              <ul class="lista-visto">
+                <li>Traer algo para compartir, por comunidad.</li>
+                <li>Traer un regalo de $5.000 para el intercambio.</li>
+              </ul>
+            </div>
+            <p class="aviso__acciones">
+              <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Balmaceda+1596%2C+La+Serena%2C+Chile" target="_blank" rel="noopener">Cómo llegar</a>
+              <button class="boton boton--linea-azul" type="button" data-ics="2026-12-29-termino-de-ano" hidden>Agregar a mi calendario</button>
+              <button class="aviso__compartir" type="button" data-compartir="compartir/aviso-termino-de-ano.html" data-titulo="Celebración de Término de Año" data-texto="Martes 29 de diciembre · 19:00 hrs. · Templo parroquial" hidden>Compartir</button>
+            </p>
+          </div>
+        </article>
+
         <article class="aviso" id="aviso-uno-por-ciento" data-tipo-aviso="inscripcion">
           <div class="aviso__pieza">
             <img class="aviso__imagen ampliable" src="assets/img/aviso-uno-por-ciento-portada.webp" srcset="assets/img/aviso-uno-por-ciento-portada-800.webp 800w, assets/img/aviso-uno-por-ciento-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" alt="Pieza de la campaña: sobre un crucifijo y un cirio encendido, el lema «1 % a mi Iglesia» y sus tres destinos, el sostén de la parroquia y las capillas, el apoyo a la labor pastoral y la evangelización" width="1600" height="800" loading="lazy">
@@ -548,6 +590,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=954142b0"></script>
+<script src="assets/js/sitio.js?v=4e62d1f0"></script>
 </body>
 </html>

@@ -47,6 +47,10 @@ FOTOS = {
     "aviso-aguinaldos-portada.webp": [800], "aviso-caja-navidena-portada.webp": [800],
     "aviso-inmaculada-portada.webp": [800], "aviso-misas-navidad-portada.webp": [800],
     "aviso-uno-por-ciento-portada.webp": [800],
+    # Término de Año: la parroquia mandó el afiche vertical (900x1600). La
+    # pieza 2:1 es el afiche reducido sobre un fondo de sí mismo difuminado;
+    # al pincharla se ve el afiche entero (data-grande).
+    "aviso-termino-de-ano-portada.webp": [800], "aviso-termino-de-ano-afiche.jpg": [],
     # Portadas de los videos de Instagram de la portada (360x640, como las da
     # Instagram). Se ven a unos 270px de ancho: no hace falta otra versión.
     "video-retablo-navideno.jpg": [], "video-campana-solidaria.jpg": [],

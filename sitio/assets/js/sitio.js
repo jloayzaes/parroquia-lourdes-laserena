@@ -617,7 +617,10 @@ var COPIA_AL_SOLICITANTE = false;
 
     function abrir(foto) {
       origen = foto;
-      img.src = foto.src;  /* el src es siempre la versión grande; currentSrc puede ser la del teléfono */
+      /* El src es siempre la versión grande; currentSrc puede ser la del
+         teléfono. data-grande, si lo hay, manda otra imagen entera: el afiche
+         vertical de un aviso cuya pieza 2:1 es solo un arreglo. */
+      img.src = foto.getAttribute("data-grande") || foto.src;
       img.alt = foto.alt || "";
       pie.textContent = foto.alt || "";
       pie.hidden = !foto.alt;

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=b87ec4a5">
+<link rel="stylesheet" href="assets/css/sitio.css?v=873b42d9">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -302,6 +302,13 @@
       <div class="cambios-mes" hidden></div>
       <div class="calendario-mes__cuerpo">
         <div class="calendario-mes__agenda">
+          <!-- Lo que viene en el mes siguiente, que no cabe en la agenda: el
+               calendario es de diciembre, y una actividad de enero caería en
+               la última semana. Lo pidió la parroquia el 27 de diciembre de
+               2026. EN ENERO, al cambiar de mes, se borra este párrafo y las
+               Misas de la Delegación (domingos 12:30) pasan a horarios.html,
+               que es su lugar: son de todas las semanas. -->
+          <p class="calendario__anuncio"><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i><span><strong>Desde el domingo 10 de enero</strong> comienzan las Misas en la Delegación Municipal de Avenida del Mar: Domingos 12:30 hrs.</span></p>
           <div class="filtros" role="group" aria-label="Filtrar actividades" hidden></div>
           <p class="aclaracion calendario__nota">Los horarios y lugares de cada celebración se confirmarán en los próximos días.</p>
 
@@ -428,6 +435,15 @@
           <p class="actividad__texto">Fiesta de los niños de Belén, los primeros mártires.</p>
         </li>
 
+        <!-- Es la Misa de siempre de los martes a las 19:00, con los agentes
+             pastorales: no es cambio de horario, por eso no lleva data-estado. -->
+        <li class="actividad" id="2026-12-29-termino-de-ano" data-fecha="2026-12-29" data-tipo="parroquia">
+          <p class="actividad__hora">19:00 hrs.</p>
+          <h3 class="actividad__titulo">Celebración de Término de Año</h3>
+          <p class="actividad__lugar">Templo parroquial</p>
+          <p class="actividad__texto">Para todos los agentes pastorales: Santa Misa y, luego, un compartir. Cada comunidad trae algo para compartir, y cada persona, un regalo de $5.000 para el intercambio.</p>
+        </li>
+
       </ol>
           <p class="agenda__vacio" hidden></p>
           <p class="agenda__pasadas" hidden></p>
@@ -529,6 +545,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=954142b0"></script>
+<script src="assets/js/sitio.js?v=4e62d1f0"></script>
 </body>
 </html>

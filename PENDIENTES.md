@@ -112,6 +112,9 @@ Los pidió el documento de cambios del 5 de diciembre de 2026 (puntos 18 a
 - **Nuestra Señora de Guadalupe**: Lugar de la celebración.
 - **San Andrés Apóstol**: Lugar de la celebración.
 - **Retablo Navideño · Capilla Corpus Christi**: Fecha y hora de la segunda presentación.
+- ~~Misas en la Delegación Municipal de Avenida del Mar: los días y la
+  hora.~~ Domingos 12:30 hrs., desde el 10 de enero de 2027. Lo dijo la
+  parroquia el 27 de diciembre de 2026.
 - ~~Inmaculada, Nochebuena y Navidad: si la Misa de las 19:00 se
   mantiene.~~ No se mantiene: en los días especiales se cambia. Resuelto el 5
   de diciembre de 2026; los tres van como «horario especial».

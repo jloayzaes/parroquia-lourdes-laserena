@@ -2827,7 +2827,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 }
 .visor--abierto { opacity: 1; visibility: visible; pointer-events: auto; }
 .visor__figura { margin: 0; display: flex; flex-direction: column; gap: 16px;
-  max-width: min(1100px, 100%); max-height: 100%; }
+  max-width: min(1100px, 100%); max-height: 100%;
+  /* Centrada y no estirada: con el estirado por defecto de flex, una imagen
+     vertical (el afiche de un aviso) quedaba sobre una caja blanca a lo ancho. */
+  align-items: center; }
 .visor__imagen { max-width: 100%; max-height: calc(100vh - 160px);
   object-fit: contain; border-radius: var(--radio); background: var(--blanco);
   transform: scale(.97); transition: transform .25s var(--curva); }
@@ -2856,6 +2859,15 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
    ni lugares. La reemplaza el mes de un vistazo de la columna lateral.
    -------------------------------------------------------------------------- */
 .calendario__nota { margin: 0 0 22px; }
+/* Lo del mes siguiente que no cabe en la agenda (las Misas de la Delegación
+   desde el 10 de enero). Caja blanca sobre el papel, como las fichas. */
+.calendario__anuncio {
+  display: flex; align-items: flex-start; gap: 12px; margin: 0 0 20px;
+  padding: 14px 18px; background: var(--blanco); border: 1px solid var(--borde);
+  border-radius: var(--radio); font: 400 15px/1.55 var(--fuente); color: var(--texto);
+}
+.calendario__anuncio .ico { font-size: 22px; color: var(--azul); flex: none; margin-top: 1px; }
+.calendario__anuncio strong { color: var(--azul); font-weight: 700; }
 
 /* --- La lista tal cual: lo que se ve sin JavaScript ---------------------- */
 .agenda { list-style: none; margin: 0; padding: 0; }

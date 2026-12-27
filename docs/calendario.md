@@ -257,6 +257,14 @@ y el `data-mes`. La página lleva un comentario con las instrucciones de
 copiar y pegar, como `avisos.html`; mantenerlo al día si cambia la
 estructura.
 
+**Lo del mes siguiente va en `.calendario__anuncio`**, una caja blanca con
+el ícono de la iglesia encima de los filtros: una actividad fuera de
+`data-mes` caería en la última semana. Desde el 27 de diciembre de 2026
+anuncia que **el domingo 10 de enero comienzan las Misas en la Delegación
+Municipal de Avenida del Mar**, los domingos a las 12:30 hrs. En enero se
+borra el párrafo y la Misa pasa a Horarios, porque es de todas las semanas;
+el calendario es para lo que no se repite.
+
 **No hay flechas a noviembre ni a enero**, aunque el documento las dibuja:
 no existen esas páginas, y serían dos enlaces muertos arriba de todo. Si
 algún día se archivan los meses, se agregan.
@@ -345,8 +353,10 @@ solo la pasa por `vigilarPastilla()`, sin esperar a la lectura de
 `calendario.html`. El bloque «Este mes en la parroquia» sigue leyéndolo
 igual que siempre.
 
-**EN ENERO:** en `index.html` la píldora de siempre está justo debajo,
-comentada. Se borra el bloque navideño y se descomenta.
+**Se retiró el 27 de diciembre de 2026**, a pedido de la parroquia: las
+Misas del 24 y 25 ya habían pasado. Desde entonces está la píldora de
+siempre, con la actividad más próxima. El CSS de `.flotante--navidad` sigue
+en `sitio.css` por si vuelve el año que viene.
 
 En el teléfono va **en una sola fila y con el texto a dos líneas como mucho**.
 Con `flex-wrap` el rótulo, el texto y la flecha caían en tres líneas y llegaba
