@@ -30,7 +30,7 @@
      leer la hoja de estilo: se la anuncia aquí para que empiece a bajar ya. -->
 <link rel="preload" as="image" href="assets/img/portada-parroquia.webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/portada-parroquia-movil.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/sitio.css?v=7eb6826a">
+<link rel="stylesheet" href="assets/css/sitio.css?v=08a84991">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -49,7 +49,7 @@
       <!-- AVISO DE LA BARRA · se repite en las doce páginas.
            Para cambiarlo:  python3 herramientas/aviso-barra.py "Texto" "destino.html"
            Para quitarlo:   python3 herramientas/aviso-barra.py --quitar          -->
-      <span class="barra-superior__dato barra-superior__aviso"><i class="ico" aria-hidden="true"><svg><use href="#i-calendar-dots"></use></svg></i><a href="avisos.html#aviso-caja-navidena">Campaña Caja Navideña · hasta el 22 de diciembre</a></span>
+      
       <span class="barra-superior__dato"><i class="ico" aria-hidden="true"><svg><use href="#i-phone"></use></svg></i><a href="tel:+56992803442">+56 9 9280 3442</a></span>
     </div>
   </div>
@@ -70,10 +70,10 @@
          mientras dure el vestido navideño. Se quita en enero junto con la
          clase navidad del <body>. -->
     <div class="marca__navidad">
-      <!-- OJO CON LA FECHA: el Adviento va del 29 de noviembre al 24 de
-           diciembre. El 25 esto pasa a decir «Tiempo de Navidad», y en enero
-           se quita la clase navidad del <body> y desaparece todo. -->
-      <p class="marca__temporada">Tiempo de Adviento</p>
+      <!-- Dijo «Tiempo de Adviento» hasta el 24 de diciembre y desde el 25
+           dice «Tiempo de Navidad». En enero se quita la clase navidad del
+           <body> y desaparece todo. -->
+      <p class="marca__temporada">Tiempo de Navidad</p>
       <picture>
         <img src="assets/img/navidad-pesebre-azul-320.webp" srcset="assets/img/navidad-pesebre-azul-220.webp 220w, assets/img/navidad-pesebre-azul-320.webp 320w" sizes="(max-width: 460px) 52px, (max-width: 1180px) 66px, 104px" alt="" width="320" height="270">
       </picture>
@@ -419,6 +419,74 @@
       </div>
     </section>
 
+    <!-- Videos de Instagram
+         Cada tarjeta es un enlace al reel. Con JavaScript, tocarla abre el
+         reproductor de Instagram en el visor del sitio, sin salir de la
+         página; sin JavaScript, abre el reel en Instagram. Mientras nadie toca
+         un video no se baja nada de Instagram: solo las portadas, que están en
+         assets/img (video-*.jpg, y su WebP con herramientas/fotos-web.py).
+         PARA CAMBIAR UN VIDEO: el código del reel es lo que va después de
+         /reel/ en su enlace; va en href y en data-reel. La portada se saca del
+         propio Instagram (ver docs/portada.md).
+         OJO: Instagram no deja reproducir fuera de su app algunos reels (con
+         música con derechos, por ejemplo): muestran «Ver en Instagram». Hay
+         que probar cada video nuevo antes de subirlo. -->
+    <section class="inicio-seccion videos-inicio" aria-labelledby="titulo-videos">
+      <div class="videos-inicio__texto">
+        <p class="antetitulo">En video</p>
+        <h2 class="titulo-grande" id="titulo-videos">Lo que vivimos <strong>juntos</strong></h2>
+        <p class="videos-inicio__bajada">Celebraciones y mensajes de nuestra comunidad, tal como los compartimos en Instagram.</p>
+        <a class="enlace-flecha videos-inicio__instagram" href="https://www.instagram.com/plourdes_laserena/?hl=es" target="_blank" rel="noopener"><i class="ico" aria-hidden="true"><svg><use href="#i-instagram-logo"></use></svg></i>Ver más en Instagram <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <ul class="videos-inicio__lista">
+        <!-- La Misa de Nochebuena (reel DhX9L8CsKK2) no se puede ver fuera de
+             Instagram: su reproductor solo ofrece «Ver en Instagram». La
+             tarjeta queda lista aquí, con su portada, por si Instagram lo
+             habilita o la parroquia vuelve a subir el video:
+        <li>
+          <a class="video" href="https://www.instagram.com/reel/DhX9L8CsKK2/" target="_blank" rel="noopener" data-reel="DhX9L8CsKK2" aria-label="Ver el video: Misa de Nochebuena">
+            <span class="video__portada">
+              <img src="assets/img/video-nochebuena.webp" alt="" width="360" height="640" loading="lazy">
+              <span class="video__boton" aria-hidden="true"></span>
+            </span>
+            <span class="video__titulo">Misa de Nochebuena</span>
+            <span class="video__fecha">24 de diciembre</span>
+          </a>
+        </li>
+        -->
+        <li>
+          <a class="video" href="https://www.instagram.com/reel/DhSoZSPBkvL/" target="_blank" rel="noopener" data-reel="DhSoZSPBkvL" aria-label="Ver el video: Retablo Navideño">
+            <span class="video__portada">
+              <img src="assets/img/video-retablo-navideno.webp" alt="" width="360" height="640" loading="lazy">
+              <span class="video__boton" aria-hidden="true"></span>
+            </span>
+            <span class="video__titulo">Retablo Navideño</span>
+            <span class="video__fecha">22 de diciembre</span>
+          </a>
+        </li>
+        <li>
+          <a class="video" href="https://www.instagram.com/reel/DbY3AsrsAl4/" target="_blank" rel="noopener" data-reel="DbY3AsrsAl4" aria-label="Ver el video: Mensaje del Padre Ariel Robledo">
+            <span class="video__portada">
+              <img src="assets/img/video-campana-solidaria.webp" alt="" width="360" height="640" loading="lazy">
+              <span class="video__boton" aria-hidden="true"></span>
+            </span>
+            <span class="video__titulo">Mensaje del Padre Ariel Robledo</span>
+            <span class="video__fecha">Campaña solidaria · julio</span>
+          </a>
+        </li>
+        <li>
+          <a class="video" href="https://www.instagram.com/reel/DZYhT31uwNY/" target="_blank" rel="noopener" data-reel="DZYhT31uwNY" aria-label="Ver el video: Saludo de Mons. René Rebolledo">
+            <span class="video__portada">
+              <img src="assets/img/video-pentecostes.webp" alt="" width="361" height="640" loading="lazy">
+              <span class="video__boton" aria-hidden="true"></span>
+            </span>
+            <span class="video__titulo">Saludo de Mons. René Rebolledo</span>
+            <span class="video__fecha">Pentecostés · 24 de mayo</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
     <!-- Secretaría parroquial · destino de la caja «Secretaría» de arriba. -->
     <section class="inicio-seccion secretaria-inicio" id="contacto">
       <div class="secretaria">
@@ -642,6 +710,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=d7bd7a83"></script>
+<script src="assets/js/sitio.js?v=954142b0"></script>
 </body>
 </html>

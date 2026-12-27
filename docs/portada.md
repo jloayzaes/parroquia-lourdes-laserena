@@ -28,12 +28,54 @@ Parte de la documentación del sitio. Las reglas generales están en `CLAUDE.md`
    recortado de la pieza oficial (`uno-sello.webp`) sobre una franja en sus
    colores, y lleva al formulario de inscripción y a
    `uno-por-ciento.html#transferencia`.
-8. **Secretaría** (`#contacto`): horario, teléfono, correo y cómo llegar.
+8. **En video** (`.videos-inicio`): videos de Instagram que se ven en la
+   misma página. Ver «Los videos de la portada».
+9. **Secretaría** (`#contacto`): horario, teléfono, correo y cómo llegar.
    La caja «Secretaría» de arriba salta aquí.
 
 **Salieron de la portada** la franja del Evangelio, la franja del 1 % con su
 banner, los seis accesos «Horarios y contacto» y la rejilla vieja de avisos.
 Con los accesos se fue la Adoración de la portada; sigue en Horarios.
+
+### Los videos de la portada
+
+**Desde el 27 de diciembre de 2026**, antes de la Secretaría, la franja
+«En video · Lo que vivimos juntos» muestra tres videos de Instagram: el texto
+a la izquierda y tres tarjetas verticales a la derecha (apilado bajo 961px; en
+el teléfono las tarjetas corren de lado con el dedo). La sección mide unos
+480px de alto a 1280.
+
+**Cómo funciona.** Cada tarjeta es un enlace al reel (`data-reel` lleva su
+código). Con JavaScript, `iniciarVideos()` abre el reproductor de Instagram
+en un visor como el de las fotos (`.visor--reproductor`) y el video se ve
+sin salir de la página; sin JavaScript, el enlace abre el reel en
+Instagram. **El iframe se crea al abrir y se borra al cerrar**: mientras
+nadie toca un video, la portada no baja nada de Instagram, solo las
+portadas, y al cerrar el video deja de sonar. Instagram avisa por
+`postMessage` el alto de su reproductor (`MEASURE`) y el código se lo pone
+al iframe. Se descartó el código oficial de Instagram (`embed.js`): más de
+1 MB por video aunque nadie lo mire, y con rastreo.
+
+**Hacen falta dos toques**: uno en la tarjeta, que abre el reproductor, y
+otro en el reproductor de Instagram, que no permite reproducir solo.
+
+**Algunos reels no se pueden ver fuera de Instagram**: el reproductor solo
+ofrece «Ver en Instagram». Le pasa a la Misa de Nochebuena (`DhX9L8CsKK2`),
+cuya tarjeta quedó comentada en el HTML. **Hay que probar cada video nuevo**
+abriéndolo en `localhost:8123` antes de subirlo.
+
+**Videos de Google Drive.** Para esos casos, la tarjeta acepta
+`data-drive="ID"` en vez de `data-reel`, con `href` al archivo de Drive: el
+visor abre el reproductor de Drive (`/file/d/ID/preview`) en una caja 9:16.
+El archivo tiene que estar compartido con «Cualquier persona con el
+enlace», o el visitante verá una página de permiso.
+
+**Las portadas** (`video-*.jpg`, 360×640) son las que da Instagram en la
+etiqueta `og:image` de cada reel: se piden con
+`curl -A "facebookexternalhit/1.1" https://www.instagram.com/reel/CÓDIGO/`.
+Traen estampado un triángulo blanco en el centro, que tapa `.video__boton`;
+la portada se recorta a 3:4. Se convierten con `herramientas/fotos-web.py`.
+El `alt` va vacío: el nombre del enlace es «Ver el video: título».
 
 ### El aviso emergente
 

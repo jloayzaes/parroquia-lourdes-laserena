@@ -16,7 +16,7 @@ Qué viste:
 | Elemento | Qué le hace |
 |---|---|
 | `.barra-superior` | pasa a `--navidad-noche` y le sale una estrella de ocho puntas, hecha con `clip-path`: ni imagen ni glifo |
-| `.marca` (la cabecera) | lleva el pesebre y el rótulo «Tiempo de Adviento», en **las trece páginas** |
+| `.marca` (la cabecera) | lleva el pesebre y el rótulo de la temporada («Tiempo de Navidad»), en **las trece páginas** |
 
 **El pesebre va en la cabecera de las TRECE páginas, no solo en la portada.**
 La cabecera es la misma en todo el sitio y el pesebre es parte de ella
@@ -92,9 +92,10 @@ rótulo e ilustración se lean como una sola pieza (15,16 sobre el arena).
 **Es la segunda excepción a que la cursiva sea solo de las citas**, y dura lo
 que dure el vestido navideño: se va con la clase `navidad` del `<body>`.
 
-**OJO CON LA FECHA:** el Adviento va del 29 de noviembre al 24 de diciembre.
-El 25 ese rótulo pasa a decir «Tiempo de Navidad». Está anotado también como
-comentario en `index.html`, justo encima de la línea.
+**El rótulo cambió con la fecha:** dijo «Tiempo de Adviento» del 29 de
+noviembre al 24 de diciembre, y dice «Tiempo de Navidad» desde el 27 de
+diciembre de 2026 (se cambió con dos días de atraso). Se va en enero con el
+resto del vestido.
 
 **La estrella de Belén va en oro, y el resto del dibujo en azul.** La pidió
 la parroquia el 3 de diciembre de 2026. No contradice lo de más arriba: lo

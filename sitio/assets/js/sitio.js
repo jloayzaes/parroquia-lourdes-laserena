@@ -655,6 +655,97 @@ var COPIA_AL_SOLICITANTE = false;
 
 
   /* ------------------------------------------------------------------------
+     Videos de la portada. Cada tarjeta es un enlace al video (la red de
+     seguridad: sin JavaScript se abre en Instagram o en Drive). Con
+     JavaScript, el reproductor se abre aquí mismo, en un visor como el de
+     las fotos. El iframe se crea al abrir y se borra al cerrar, así que
+     mientras nadie toca un video no se baja nada de Instagram, y al cerrar
+     el video deja de sonar.
+       data-reel="CÓDIGO"   reel de Instagram (instagram.com/reel/CÓDIGO/)
+       data-drive="ID"      archivo de Google Drive compartido con
+                            «Cualquier persona con el enlace»
+                            (drive.google.com/file/d/ID/view)
+     ------------------------------------------------------------------------ */
+  function iniciarVideos() {
+    var tarjetas = document.querySelectorAll(".video[data-reel], .video[data-drive]");
+    if (!tarjetas.length) return;
+
+    var visor = document.createElement("div");
+    visor.className = "visor visor--reproductor";
+    visor.setAttribute("role", "dialog");
+    visor.setAttribute("aria-modal", "true");
+    visor.innerHTML =
+      '<button class="visor__cerrar" type="button" aria-label="Cerrar el video">' +
+      '<i class="ico" aria-hidden="true"><svg><use href="#i-x"></use></svg></i></button>' +
+      '<div class="visor__video"></div>';
+    document.body.appendChild(visor);
+
+    var caja = visor.querySelector(".visor__video");
+    var cerrar = visor.querySelector(".visor__cerrar");
+    var origen = null;
+    var marco = null;
+
+    function abrir(tarjeta) {
+      var reel = tarjeta.getAttribute("data-reel");
+      var drive = tarjeta.getAttribute("data-drive");
+      var titulo = (tarjeta.querySelector(".video__titulo") || tarjeta).textContent.trim();
+      origen = tarjeta;
+      marco = document.createElement("iframe");
+      marco.title = "Video: " + titulo;
+      marco.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+      marco.setAttribute("allowfullscreen", "");
+      if (reel) {
+        marco.src = "https://www.instagram.com/reel/" + encodeURIComponent(reel) + "/embed/";
+        // Alto provisional, medido con el reproductor de Instagram a 400px
+        // de ancho; en cuanto carga, avisa su alto exacto (abajo).
+        marco.style.height = "706px";
+      } else {
+        marco.src = "https://drive.google.com/file/d/" + encodeURIComponent(drive) + "/preview";
+      }
+      caja.classList.toggle("visor__video--drive", !reel);
+      caja.innerHTML = "";
+      caja.appendChild(marco);
+      visor.setAttribute("aria-label", "Video: " + titulo);
+      visor.classList.add("visor--abierto");
+      fondoQuieto(true);
+      enfocarPronto(cerrar);
+    }
+    function ocultar() {
+      visor.classList.remove("visor--abierto");
+      fondoQuieto(false);
+      caja.innerHTML = "";
+      marco = null;
+      if (origen) { origen.focus(); origen = null; }
+    }
+
+    tarjetas.forEach(function (tarjeta) {
+      tarjeta.addEventListener("click", function (e) {
+        // Ctrl o Cmd + clic: que se abra en Instagram, como pide quien lo hace.
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        abrir(tarjeta);
+      });
+    });
+    cerrar.addEventListener("click", ocultar);
+    visor.addEventListener("click", function (e) { if (e.target === visor) ocultar(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && visor.classList.contains("visor--abierto")) ocultar();
+    });
+
+    // El reproductor de Instagram manda su alto con postMessage: el mismo
+    // aviso que usa el código oficial de Instagram para acomodar el iframe.
+    window.addEventListener("message", function (e) {
+      if (!marco || e.source !== marco.contentWindow || e.origin !== "https://www.instagram.com") return;
+      var datos;
+      try { datos = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+      if (datos && datos.type === "MEASURE" && datos.details && datos.details.height > 0) {
+        marco.style.height = Math.ceil(datos.details.height) + "px";
+      }
+    });
+  }
+
+
+  /* ------------------------------------------------------------------------
      7. Calendario del mes
      **La lista <ol class="agenda" data-mes="AAAA-MM"> es el registro de
      todo el sitio y aquí no se copia: se reordena en su sitio.** Cada
@@ -3200,6 +3291,7 @@ var COPIA_AL_SOLICITANTE = false;
     iniciarMenuAlto();
     iniciarRevelado();
     iniciarVisor();
+    iniciarVideos();
     iniciarVentanas();
     iniciarSacramentos();
     // Servicios: el reglamento de la sala velatoria se pliega.

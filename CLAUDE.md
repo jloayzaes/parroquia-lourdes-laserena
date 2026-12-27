@@ -49,7 +49,7 @@ liviana; por eso aquí van como ruta simple y no con `@`.
 |---|---|
 | El menú, la cabecera, la barra superior o el pie | `docs/menu-y-pie.md` |
 | Colores, tipografía, íconos, esquinas, movimiento, accesibilidad, móvil | `docs/diseno.md` |
-| Inicio: hero, cajas, avisos de portada, emergente y caja flotante, Evangelio | `docs/portada.md` |
+| Inicio: hero, cajas, avisos de portada, emergente y caja flotante, videos, Evangelio | `docs/portada.md` |
 | Horarios | `docs/horarios.md` |
 | El registro de celebraciones, la franja de la barra, el calendario | `docs/calendario.md` |
 | Avisos | `docs/avisos.md` |
@@ -137,11 +137,6 @@ está ahí, está en otro archivo.
 
 ## Fechas que hay que atender
 
-- **22 de diciembre**: quitar el aviso de la barra superior
-  (`python3 herramientas/aviso-barra.py --quitar`). La Caja Navideña de la
-  portada y su caja flotante se retiran solas al día siguiente.
-- **25 de diciembre**: el rótulo «Tiempo de Adviento» pasa a «Tiempo de
-  Navidad» (comentario en `index.html`).
 - **Enero**: quitar la clase `navidad` del `<body>` en las trece páginas,
   y en `index.html` cambiar la píldora navideña por la de siempre, que está
   comentada debajo. Ver `docs/navidad.md`.

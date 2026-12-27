@@ -47,6 +47,10 @@ FOTOS = {
     "aviso-aguinaldos-portada.webp": [800], "aviso-caja-navidena-portada.webp": [800],
     "aviso-inmaculada-portada.webp": [800], "aviso-misas-navidad-portada.webp": [800],
     "aviso-uno-por-ciento-portada.webp": [800],
+    # Portadas de los videos de Instagram de la portada (360x640, como las da
+    # Instagram). Se ven a unos 270px de ancho: no hace falta otra versión.
+    "video-retablo-navideno.jpg": [], "video-campana-solidaria.jpg": [],
+    "video-pentecostes.jpg": [], "video-nochebuena.jpg": [],
 }
 CALIDAD = 78
 FONDOS = {n for n in FOTOS if n.startswith(("portada-parroquia", "banda-gruta", "uno-asamblea"))}
