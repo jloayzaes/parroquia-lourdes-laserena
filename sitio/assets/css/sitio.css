@@ -4465,6 +4465,20 @@ p.distintivo {
 .vistazo, .dudas { border-radius: 16px; padding: 20px; }
 .vistazo { background: var(--blanco); box-shadow: var(--sombra); }
 .vistazo__titulo, .dudas__titulo { font: 700 17px/1.3 var(--fuente); color: var(--azul); margin-bottom: 12px; }
+/* Con más de un mes, la cabeza lleva dos flechas para pasar de uno a otro.
+   44px de lado, como todo lo táctil; la deshabilitada se apaga. */
+.vistazo__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.vistazo__cabeza .vistazo__titulo { margin-bottom: 0; }
+.vistazo__flechas { display: flex; gap: 2px; margin-right: -10px; }
+.vistazo__flecha {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border: 0; border-radius: var(--radio);
+  background: transparent; color: var(--azul); font-size: 20px; cursor: pointer;
+}
+.vistazo__flecha--anterior .ico { transform: rotate(90deg); }
+.vistazo__flecha--siguiente .ico { transform: rotate(-90deg); }
+.vistazo__flecha:hover:not(:disabled) { background: var(--celeste-claro); }
+.vistazo__flecha:disabled { color: var(--borde); cursor: default; }
 .vistazo__rejilla { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .vistazo__rotulo { text-align: center; font: 700 12px/1.4 var(--fuente); color: var(--texto-3); padding-bottom: 4px; }
 .vistazo__dia {

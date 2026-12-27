@@ -140,9 +140,11 @@ está ahí, está en otro archivo.
 - **Enero**: quitar la clase `navidad` del `<body>` en las trece páginas
   (la píldora navideña ya se cambió por la de siempre el 27 de diciembre).
   Ver `docs/navidad.md`.
-- **Enero, al cambiar el calendario de mes**: las Misas en la Delegación
-  Municipal de Avenida del Mar (domingos 12:30, desde el 10) pasan del
-  anuncio de arriba de la agenda a Horarios. Ver `docs/calendario.md`.
+- **Enero, al cambiar el calendario de mes**: el calendario ya llega al 31
+  de enero (`data-hasta`). Al pasar `data-mes` a enero, quitar o mover
+  `data-hasta` y poner en la lista los domingos de febrero de la Misa en la
+  Delegación Municipal de Avenida del Mar (12:30, enero y febrero). Ver
+  `docs/calendario.md`.
 
 ## Reglas de redacción que pidió la parroquia
 

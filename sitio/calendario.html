@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,300&family=Petrona:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="assets/css/sitio.css?v=873b42d9">
+<link rel="stylesheet" href="assets/css/sitio.css?v=37dbc9b2">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -177,8 +177,8 @@
     <section class="portada-seccion">
       <!-- El antetítulo nombra el tiempo litúrgico del mes: se cambia a mano
            con el mes, igual que el título. -->
-      <p class="antetitulo" style="margin-bottom:16px">Calendario · Tiempo de Adviento y Navidad</p>
-      <h1 class="titulo-portada">Diciembre 2026 <strong>en la parroquia</strong></h1>
+      <p class="antetitulo" style="margin-bottom:16px">Calendario · Tiempo de Navidad y Tiempo Ordinario</p>
+      <h1 class="titulo-portada">Diciembre y enero <strong>en la parroquia</strong></h1>
     </section>
 
     <!-- ======================================================================
@@ -197,8 +197,14 @@
               antes del día 1, cuando algo arranca a fin del mes anterior
               —hoy, el Adviento, que empieza el 29 de noviembre—. Formato
               AAAA-MM-DD. Si no hace falta, se borra el atributo entero y el
-              calendario vuelve a empezar el día 1. Nunca sirve para alargar
-              el final: el último día lo fija siempre data-mes.
+              calendario vuelve a empezar el día 1.
+
+            · data-hasta es OPCIONAL y alarga el calendario hasta el final
+              de otro mes, en formato AAAA-MM: a fin de mes sirve para que se
+              vea también el siguiente (hoy, data-hasta="2027-01"). El mes de
+              un vistazo lleva entonces una hoja por mes, con flechas. Si no
+              hace falta, se borra el atributo y el calendario termina con el
+              mes de data-mes. Si está, el título nombra los dos meses.
 
          2. UNA ACTIVIDAD. Copia este bloque dentro de <ol class="agenda">:
 
@@ -302,13 +308,12 @@
       <div class="cambios-mes" hidden></div>
       <div class="calendario-mes__cuerpo">
         <div class="calendario-mes__agenda">
-          <!-- Lo que viene en el mes siguiente, que no cabe en la agenda: el
-               calendario es de diciembre, y una actividad de enero caería en
-               la última semana. Lo pidió la parroquia el 27 de diciembre de
-               2026. EN ENERO, al cambiar de mes, se borra este párrafo y las
-               Misas de la Delegación (domingos 12:30) pasan a horarios.html,
-               que es su lugar: son de todas las semanas. -->
-          <p class="calendario__anuncio"><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i><span><strong>Desde el domingo 10 de enero</strong> comienzan las Misas en la Delegación Municipal de Avenida del Mar: Domingos 12:30 hrs.</span></p>
+          <!-- Lo que dura más que el calendario: las Misas de la Delegación
+               siguen en febrero, y la agenda llega hasta el 31 de enero. Lo
+               pidió la parroquia el 27 de diciembre de 2026. Al llegar
+               febrero, se agregan sus domingos a la lista; al terminar, se
+               borra este párrafo. -->
+          <p class="calendario__anuncio"><i class="ico" aria-hidden="true"><svg><use href="#i-church"></use></svg></i><span><strong>Enero y febrero:</strong> Misas en la Delegación Municipal de Avenida del Mar. Domingos 12:30 hrs., desde el 10 de enero.</span></p>
           <div class="filtros" role="group" aria-label="Filtrar actividades" hidden></div>
           <p class="aclaracion calendario__nota">Los horarios y lugares de cada celebración se confirmarán en los próximos días.</p>
 
@@ -317,7 +322,10 @@
            fuera el domingo que abre el tiempo. Solo sirve para empezar antes
            del día 1; el final lo fija siempre data-mes. -->
       <h2 class="solo-lectores">Agenda del mes</h2>
-      <ol class="agenda" data-mes="2026-12" data-desde="2026-11-29">
+      <!-- data-hasta alarga el calendario hasta el 31 de enero: a fin de
+           diciembre se ve también el mes siguiente. Lo pidió la parroquia el
+           27 de diciembre de 2026. -->
+      <ol class="agenda" data-mes="2026-12" data-desde="2026-11-29" data-hasta="2027-01">
 
         <li class="actividad actividad--destacada" id="2026-11-29-adviento-1" data-fecha="2026-11-29" data-tipo="liturgia">
           <h3 class="actividad__titulo">I Domingo de Adviento</h3>
@@ -444,6 +452,76 @@
           <p class="actividad__texto">Para todos los agentes pastorales: Santa Misa y, luego, un compartir. Cada comunidad trae algo para compartir, y cada persona, un regalo de $5.000 para el intercambio.</p>
         </li>
 
+        <!-- Las Misas del 31 de diciembre y del 1 de enero se suspenden: lo
+             dijo la parroquia el 27 de diciembre de 2026. Ninguno de los dos
+             días tiene otra Misa que la de las 19:00 del templo parroquial
+             (las capillas celebran sábados y domingos). El título es el
+             motivo y la nota dice qué pasa, que es lo que la barra pone
+             primero. -->
+        <li class="actividad" id="2026-12-31-sin-misa" data-fecha="2026-12-31" data-tipo="parroquia" data-estado="suspendida" data-validado="2026-12-27">
+          <p class="actividad__hora">19:00 hrs.</p>
+          <h3 class="actividad__titulo">Fin de año</h3>
+          <p class="actividad__lugar">Templo parroquial</p>
+          <p class="actividad__nota">No hay Misa de las 19:00.</p>
+        </li>
+
+        <!-- ====================== ENERO 2027 ====================== -->
+
+        <li class="actividad" id="2027-01-01-sin-misa" data-fecha="2027-01-01" data-tipo="parroquia" data-estado="suspendida" data-validado="2026-12-27">
+          <p class="actividad__hora">19:00 hrs.</p>
+          <h3 class="actividad__titulo">Año Nuevo</h3>
+          <p class="actividad__lugar">Templo parroquial</p>
+          <p class="actividad__nota">No hay Misa de las 19:00.</p>
+        </li>
+
+        <li class="actividad" id="2027-01-01-santa-maria-madre-de-dios" data-fecha="2027-01-01" data-tipo="liturgia">
+          <h3 class="actividad__titulo">Santa María, Madre de Dios</h3>
+          <p class="actividad__texto">Solemnidad del primer día del año y Jornada Mundial de la Paz.</p>
+        </li>
+
+        <li class="actividad" id="2027-01-03-epifania" data-fecha="2027-01-03" data-tipo="liturgia">
+          <h3 class="actividad__titulo">Epifanía del Señor</h3>
+          <p class="actividad__texto">Los Magos de Oriente adoran al Niño. En Chile se celebra el domingo.</p>
+        </li>
+
+        <li class="actividad" id="2027-01-10-bautismo-del-senor" data-fecha="2027-01-10" data-tipo="liturgia">
+          <h3 class="actividad__titulo">Bautismo del Señor</h3>
+          <p class="actividad__texto">Cierra el Tiempo de Navidad; al día siguiente comienza el Tiempo Ordinario.</p>
+        </li>
+
+        <!-- Las Misas de verano en la Delegación Municipal de Avenida del Mar:
+             todos los domingos de enero y febrero a las 12:30, desde el 10 de
+             enero (lo dijo la parroquia el 27 de diciembre de 2026). Una por
+             domingo, para que la barra y «Lo próximo» anuncien cada una. No
+             llevan data-estado: no cambian ni reemplazan ninguna Misa. -->
+        <li class="actividad" id="2027-01-10-misa-delegacion" data-fecha="2027-01-10" data-tipo="parroquia">
+          <p class="actividad__hora">12:30 hrs.</p>
+          <h3 class="actividad__titulo">Santa Misa en la Delegación Municipal</h3>
+          <p class="actividad__lugar">Delegación Municipal de Avenida del Mar</p>
+          <p class="actividad__texto">Primera Misa de verano en la Delegación Municipal. Se celebra todos los domingos de enero y febrero, a las 12:30 hrs.</p>
+        </li>
+
+        <li class="actividad" id="2027-01-17-misa-delegacion" data-fecha="2027-01-17" data-tipo="parroquia">
+          <p class="actividad__hora">12:30 hrs.</p>
+          <h3 class="actividad__titulo">Santa Misa en la Delegación Municipal</h3>
+          <p class="actividad__lugar">Delegación Municipal de Avenida del Mar</p>
+          <p class="actividad__texto">Misa de verano en la Delegación Municipal: todos los domingos de enero y febrero, a las 12:30 hrs.</p>
+        </li>
+
+        <li class="actividad" id="2027-01-24-misa-delegacion" data-fecha="2027-01-24" data-tipo="parroquia">
+          <p class="actividad__hora">12:30 hrs.</p>
+          <h3 class="actividad__titulo">Santa Misa en la Delegación Municipal</h3>
+          <p class="actividad__lugar">Delegación Municipal de Avenida del Mar</p>
+          <p class="actividad__texto">Misa de verano en la Delegación Municipal: todos los domingos de enero y febrero, a las 12:30 hrs.</p>
+        </li>
+
+        <li class="actividad" id="2027-01-31-misa-delegacion" data-fecha="2027-01-31" data-tipo="parroquia">
+          <p class="actividad__hora">12:30 hrs.</p>
+          <h3 class="actividad__titulo">Santa Misa en la Delegación Municipal</h3>
+          <p class="actividad__lugar">Delegación Municipal de Avenida del Mar</p>
+          <p class="actividad__texto">Misa de verano en la Delegación Municipal: todos los domingos de enero y febrero, a las 12:30 hrs.</p>
+        </li>
+
       </ol>
           <p class="agenda__vacio" hidden></p>
           <p class="agenda__pasadas" hidden></p>
@@ -545,6 +623,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=4e62d1f0"></script>
+<script src="assets/js/sitio.js?v=2d451ddf"></script>
 </body>
 </html>

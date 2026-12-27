@@ -252,18 +252,41 @@ no por número de día**: con el mes a caballo entre noviembre y diciembre,
 ordenar por el día suelto manda el 29 de noviembre detrás del 28 de
 diciembre.
 
+**Y puede terminar después, con `data-hasta` (AAAA-MM)**: alarga el
+calendario hasta el último día de ese mes. Desde el 27 de diciembre de 2026
+vale `2027-01`, a pedido de la parroquia, para que a fin de mes se vea
+también enero; el título pasó a «Diciembre y enero en la parroquia» y el
+filtro «Todo el mes» se llama «Todo». Tope de tres meses. Las semanas
+toman el Adviento y la Navidad **del año de cada semana** (`semanasDe()`):
+con el final en 2027, calcularlos con el año del final rompía los nombres
+de diciembre. Un trozo final de un solo día no se llama «Semana del 31 al
+31»: lleva el nombre del día. **El mes de un vistazo tiene una hoja por
+mes**, con dos flechas de 44px en la cabeza (`.vistazo__flecha`, el
+`i-caret-down` girado); abre en el mes de hoy, y la flecha sin destino va
+deshabilitada.
+
 **Al cambiar de mes se tocan dos cosas y tienen que coincidir**: el `<h1>`
 y el `data-mes`. La página lleva un comentario con las instrucciones de
 copiar y pegar, como `avisos.html`; mantenerlo al día si cambia la
 estructura.
 
-**Lo del mes siguiente va en `.calendario__anuncio`**, una caja blanca con
-el ícono de la iglesia encima de los filtros: una actividad fuera de
-`data-mes` caería en la última semana. Desde el 27 de diciembre de 2026
-anuncia que **el domingo 10 de enero comienzan las Misas en la Delegación
-Municipal de Avenida del Mar**, los domingos a las 12:30 hrs. En enero se
-borra el párrafo y la Misa pasa a Horarios, porque es de todas las semanas;
-el calendario es para lo que no se repite.
+**Lo que dura más que el calendario va en `.calendario__anuncio`**, una
+caja blanca con el ícono de la iglesia encima de los filtros. Desde el 27
+de diciembre de 2026 dice que en **enero y febrero** hay Misa en la
+Delegación Municipal de Avenida del Mar, **los domingos a las 12:30 hrs.,
+desde el 10 de enero**. Los domingos de enero están además en la lista,
+uno por uno (`2027-01-10-misa-delegacion`…), como actividades de la
+parroquia **sin `data-estado`**: no cambian ninguna Misa, y con estado
+habrían pasado por delante del Término de Año en la barra. Al llegar
+febrero se agregan sus domingos; al terminar, se borra el párrafo.
+
+**Las Misas de las 19:00 del 31 de diciembre y del 1 de enero se
+suspenden** (lo dijo la parroquia el 27 de diciembre de 2026): dos
+`suspendida` con título «Fin de año» y «Año Nuevo» y la nota «No hay Misa
+de las 19:00.». Esos días no hay otra Misa: las capillas celebran sábados
+y domingos. **Como son cambios, ganan la barra**: desde ese día la barra
+anuncia la suspensión del 31 y no el Término de Año del 29, que sigue en
+«Lo próximo», en la portada y en Avisos.
 
 **No hay flechas a noviembre ni a enero**, aunque el documento las dibuja:
 no existen esas páginas, y serían dos enlaces muertos arriba de todo. Si
