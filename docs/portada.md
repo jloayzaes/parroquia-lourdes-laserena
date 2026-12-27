@@ -40,10 +40,11 @@ Con los accesos se fue la Adoración de la portada; sigue en Horarios.
 ### Los videos de la portada
 
 **Desde el 27 de diciembre de 2026**, antes de la Secretaría, la franja
-«En video · Lo que vivimos juntos» muestra tres videos de Instagram: el texto
-a la izquierda y tres tarjetas verticales a la derecha (apilado bajo 961px; en
-el teléfono las tarjetas corren de lado con el dedo). La sección mide unos
-480px de alto a 1280.
+«En video · Lo que vivimos juntos» muestra cuatro videos: tres reels de
+Instagram y la Misa de Nochebuena desde Google Drive. El texto va a la
+izquierda y las cuatro tarjetas verticales a la derecha (apilado bajo 961px;
+en el teléfono las tarjetas corren de lado con el dedo). La sección mide unos
+410px de alto a 1280, 370 a 1024 y 460 a 1440.
 
 **Cómo funciona.** Cada tarjeta es un enlace al reel (`data-reel` lleva su
 código). Con JavaScript, `iniciarVideos()` abre el reproductor de Instagram
@@ -61,14 +62,18 @@ otro en el reproductor de Instagram, que no permite reproducir solo.
 
 **Algunos reels no se pueden ver fuera de Instagram**: el reproductor solo
 ofrece «Ver en Instagram». Le pasa a la Misa de Nochebuena (`DhX9L8CsKK2`),
-cuya tarjeta quedó comentada en el HTML. **Hay que probar cada video nuevo**
-abriéndolo en `localhost:8123` antes de subirlo.
+que por eso va desde Drive. **Hay que probar cada video nuevo** abriéndolo en
+`localhost:8123` antes de subirlo.
 
 **Videos de Google Drive.** Para esos casos, la tarjeta acepta
 `data-drive="ID"` en vez de `data-reel`, con `href` al archivo de Drive: el
 visor abre el reproductor de Drive (`/file/d/ID/preview`) en una caja 9:16.
 El archivo tiene que estar compartido con «Cualquier persona con el
-enlace», o el visitante verá una página de permiso.
+enlace», o el visitante verá una página de permiso. La de Nochebuena
+(`1LcDAmal6yPmRxrEUjX9LrtPJGj74295d`) se agregó el 27 de diciembre de 2026 y
+lleva la portada del reel. El navegador integrado de Claude no la
+reproduce (se queda «Cargando»); en Chrome sí: para probar un video de
+Drive, usar Chrome.
 
 **Las portadas** (`video-*.jpg`, 360×640) son las que da Instagram en la
 etiqueta `og:image` de cada reel: se piden con

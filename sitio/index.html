@@ -30,7 +30,7 @@
      leer la hoja de estilo: se la anuncia aquí para que empiece a bajar ya. -->
 <link rel="preload" as="image" href="assets/img/portada-parroquia.webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/portada-parroquia-movil.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/sitio.css?v=08a84991">
+<link rel="stylesheet" href="assets/css/sitio.css?v=b87ec4a5">
 </head>
 <body class="navidad">
 <!-- ICONOS -->
@@ -419,8 +419,8 @@
       </div>
     </section>
 
-    <!-- Videos de Instagram
-         Cada tarjeta es un enlace al reel. Con JavaScript, tocarla abre el
+    <!-- Videos de Instagram (y uno de Google Drive)
+         Cada tarjeta es un enlace al video. Con JavaScript, tocarla abre el
          reproductor de Instagram en el visor del sitio, sin salir de la
          página; sin JavaScript, abre el reel en Instagram. Mientras nadie toca
          un video no se baja nada de Instagram: solo las portadas, que están en
@@ -439,12 +439,13 @@
         <a class="enlace-flecha videos-inicio__instagram" href="https://www.instagram.com/plourdes_laserena/?hl=es" target="_blank" rel="noopener"><i class="ico" aria-hidden="true"><svg><use href="#i-instagram-logo"></use></svg></i>Ver más en Instagram <span aria-hidden="true">&rarr;</span></a>
       </div>
       <ul class="videos-inicio__lista">
-        <!-- La Misa de Nochebuena (reel DhX9L8CsKK2) no se puede ver fuera de
-             Instagram: su reproductor solo ofrece «Ver en Instagram». La
-             tarjeta queda lista aquí, con su portada, por si Instagram lo
-             habilita o la parroquia vuelve a subir el video:
+        <!-- La Misa de Nochebuena va desde Google Drive: el reel de Instagram
+             (DhX9L8CsKK2) no se puede ver fuera de la app. El archivo está
+             en el Drive de la parroquia, compartido con «Cualquier persona
+             con el enlace»: si se le quita ese permiso, la tarjeta deja de
+             funcionar. La portada es la del reel. -->
         <li>
-          <a class="video" href="https://www.instagram.com/reel/DhX9L8CsKK2/" target="_blank" rel="noopener" data-reel="DhX9L8CsKK2" aria-label="Ver el video: Misa de Nochebuena">
+          <a class="video" href="https://drive.google.com/file/d/1LcDAmal6yPmRxrEUjX9LrtPJGj74295d/view" target="_blank" rel="noopener" data-drive="1LcDAmal6yPmRxrEUjX9LrtPJGj74295d" aria-label="Ver el video: Misa de Nochebuena">
             <span class="video__portada">
               <img src="assets/img/video-nochebuena.webp" alt="" width="360" height="640" loading="lazy">
               <span class="video__boton" aria-hidden="true"></span>
@@ -453,7 +454,6 @@
             <span class="video__fecha">24 de diciembre</span>
           </a>
         </li>
-        -->
         <li>
           <a class="video" href="https://www.instagram.com/reel/DhSoZSPBkvL/" target="_blank" rel="noopener" data-reel="DhSoZSPBkvL" aria-label="Ver el video: Retablo Navideño">
             <span class="video__portada">
