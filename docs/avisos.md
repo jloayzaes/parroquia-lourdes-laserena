@@ -90,6 +90,18 @@ regla es una sola para las dos páginas**: `clasificarAvisos()`, que usan
 dos fechas es permanente (el 1%) y va al final. **El orden del HTML no
 importa**: se escribe en cualquiera.
 
+**`data-sin-plazo` es la excepción**, del 30 de diciembre de 2026, con la
+Inscripción de Catequesis 2027: está vigente y tiene término, pero la
+parroquia todavía no da la fecha. Se ordena con los permanentes, según su
+lugar en el HTML, y no dice «Permanente» ni lleva «TODO AÑO» sobre la
+imagen, que no serían verdad. **No se retira solo**: al saber la fecha se
+cambia por `data-hasta`, en las dos páginas.
+
+**La ficha de ese aviso es un formulario de Google** de la cuenta
+`plourdes.comunicaciones` (`forms.gle/53ntowaFYEA4GwCi6`), y el afiche con
+el QR es `assets/img/afiche-catequesis-2027.webp`. Va como imagen y no
+como PDF porque `.gitignore` deja fuera los PDF.
+
 **Cuánto falta y la fecha de la imagen los calcula el JavaScript** desde
 la próxima entrada del registro o el `data-hasta`. No se escriben a mano.
 

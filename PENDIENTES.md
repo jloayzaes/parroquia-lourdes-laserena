@@ -10,9 +10,9 @@ el sitio ya está en su dominio y esas marcas lo hacían parecer sin terminar.
 aquí.** Si se agrega un hueco nuevo, ponerle su comentario y sumarlo a esta
 lista: es el único sitio donde queda constancia.
 
-Total pendiente: **56 datos**.
+Total pendiente: **57 datos**.
 
-*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 55,
+*(La cuenta se comprueba con los comentarios `FALTA:` del HTML: son 56,
 más el logotipo SVG, que no tiene hueco marcado porque no es un dato de una
 ficha sino una pieza de diseño.)*
 
@@ -105,6 +105,12 @@ Los pidió el documento de cambios del 5 de diciembre de 2026 (puntos 18 a
 - ~~**RUT de la parroquia** para la cuenta del 1%.~~ 81.779.306-1, entregado
   el 5 de diciembre de 2026.
 - **Comprobante**: si hay que enviarlo, a qué correo y con qué asunto.
+
+## Avisos · `avisos.html` — 1 dato
+
+- **Inscripción de Catequesis 2027**: hasta cuándo se reciben
+  inscripciones. Al saberlo se cambia `data-sin-plazo` por
+  `data-hasta="AAAA-MM-DD"` en `avisos.html` y en `index.html`.
 
 ## Calendario · `calendario.html` — 4 datos
 

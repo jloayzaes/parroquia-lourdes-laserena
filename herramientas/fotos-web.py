@@ -48,6 +48,7 @@ FOTOS = {
     "aviso-inmaculada-portada.webp": [800], "aviso-misas-navidad-portada.webp": [800],
     "aviso-uno-por-ciento-portada.webp": [800],
     "aviso-termino-de-ano-portada.webp": [800],
+    "aviso-catequesis-2027-portada.webp": [800],
     # Portadas de los videos de Instagram de la portada (360x640, como las da
     # Instagram). Se ven a unos 270px de ancho: no hace falta otra versión.
     "video-retablo-navideno.jpg": [], "video-campana-solidaria.jpg": [],

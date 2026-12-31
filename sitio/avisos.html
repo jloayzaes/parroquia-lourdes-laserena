@@ -206,7 +206,11 @@
                                       el «En 3 días» y el orden.
              data-hasta="AAAA-MM-DD"  Si NO está en el calendario (una campaña):
                                       su último día. Se va solo al día siguiente.
-             Sin ninguno de los dos, el aviso es permanente.
+             data-sin-plazo           Está vigente y tiene término, pero todavía no
+                                      se sabe la fecha (unas inscripciones). No
+                                      dice «Permanente» ni «TODO AÑO». Al saber
+                                      la fecha se cambia por data-hasta.
+             Sin ninguno de los tres, el aviso es permanente.
 
            Un aviso que ya pasó no se borra de la vista de golpe: sale de la
            lista y queda abajo, en «Avisos que ya pasaron», con su enlace
@@ -467,6 +471,55 @@
           </div>
         </article>
 
+        <article class="aviso" id="aviso-catequesis-2027" data-tipo-aviso="inscripcion" data-sin-plazo>
+          <!-- FALTA: fecha de cierre de las inscripciones. Al tenerla, cambiar
+               data-sin-plazo por data-hasta="AAAA-MM-DD", aquí y en index.html. -->
+          <div class="aviso__pieza">
+            <img class="aviso__imagen ampliable" src="assets/img/aviso-catequesis-2027-portada.webp" srcset="assets/img/aviso-catequesis-2027-portada-800.webp 800w, assets/img/aviso-catequesis-2027-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" alt="Pieza de la inscripción de catequesis: una acuarela del cáliz con la hostia y espigas de trigo, las cuatro edades y el código QR que abre la ficha" width="1600" height="800" loading="lazy">
+          </div>
+          <div class="aviso__cuerpo">
+            <div class="aviso__cabeza">
+              <p class="aviso__etiquetas"><span class="estado estado--inscripcion">Inscripciones abiertas</span></p>
+              <p class="aviso__cuenta" hidden></p>
+            </div>
+            <div class="aviso__textos">
+              <h2 class="aviso__titulo">Inscripción de Catequesis 2027</h2>
+              <p class="aviso__fecha">Desde los 8 años · ficha en línea</p>
+              <p class="aviso__resumen">Te invitamos a la catequesis de nuestra parroquia, para niños, jóvenes y adultos.</p>
+            </div>
+          </div>
+          <div class="aviso__detalle">
+            <div class="aviso__apoyo">
+              <p class="aviso__apoyo-titulo">Elige la que corresponde por edad</p>
+              <ul class="lista-visto">
+                <li>Catequesis de niños: <strong>8 a 11 años</strong></li>
+                <li>Catequesis prejuvenil: <strong>11 a 13 años</strong></li>
+                <li>Catequesis juvenil: <strong>14 a 17 años</strong></li>
+                <li>Catequesis de adultos: <strong>18 años en adelante</strong></li>
+              </ul>
+            </div>
+            <div class="aviso__apoyo">
+              <p class="aviso__apoyo-titulo">Puedes prepararte para los sacramentos que te falten</p>
+              <ul class="lista-visto">
+                <li>Quien se prepara para la Primera Comunión y no está bautizado recibe el Bautismo durante el año.</li>
+                <li>Quien se prepara para la Confirmación y no tiene el Bautismo o la Primera Comunión los recibe en el mismo período de formación.</li>
+              </ul>
+            </div>
+            <div class="aviso__apoyo">
+              <p class="aviso__apoyo-titulo">Para completar la ficha</p>
+              <ul class="lista-visto">
+                <li>Ten a mano el RUT y, si quien se inscribe ya está bautizado, los datos de su Bautismo.</li>
+                <li>Si es menor de 18 años, la completa su madre, su padre o su apoderado.</li>
+              </ul>
+            </div>
+            <p class="aviso__acciones">
+              <a class="boton" href="https://forms.gle/53ntowaFYEA4GwCi6" target="_blank" rel="noopener">Inscribirme</a>
+              <a class="boton boton--linea-azul" href="assets/img/afiche-catequesis-2027.webp" target="_blank" rel="noopener">Ver el afiche</a>
+              <button class="aviso__compartir" type="button" data-compartir="compartir/aviso-catequesis-2027.html" data-titulo="Inscripción de Catequesis 2027" data-texto="Para niños, jóvenes y adultos, desde los 8 años" hidden>Compartir</button>
+            </p>
+          </div>
+        </article>
+
         <article class="aviso" id="aviso-uno-por-ciento" data-tipo-aviso="inscripcion">
           <div class="aviso__pieza">
             <img class="aviso__imagen ampliable" src="assets/img/aviso-uno-por-ciento-portada.webp" srcset="assets/img/aviso-uno-por-ciento-portada-800.webp 800w, assets/img/aviso-uno-por-ciento-portada.webp 1600w" sizes="(max-width: 760px) 100vw, 360px" alt="Pieza de la campaña: sobre un crucifijo y un cirio encendido, el lema «1 % a mi Iglesia» y sus tres destinos, el sostén de la parroquia y las capillas, el apoyo a la labor pastoral y la evangelización" width="1600" height="800" loading="lazy">
@@ -585,6 +638,6 @@
 
 </div>
 
-<script src="assets/js/sitio.js?v=2d451ddf"></script>
+<script src="assets/js/sitio.js?v=0e245ee7"></script>
 </body>
 </html>

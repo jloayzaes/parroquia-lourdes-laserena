@@ -2145,7 +2145,8 @@ var COPIA_AL_SOLICITANTE = false;
        mientras alguna siga en pie (sigueEnPie, la regla de la barra). Un id
        que ya no está en el calendario es de un mes que se fue.
      - data-hasta="AAAA-MM-DD": se va al día siguiente.
-     - Sin ninguno de los dos: permanente, y va al final.
+     - data-sin-plazo: vigente, con una fecha de término que aún no se sabe.
+     - Sin ninguno de los tres: permanente, y va al final.
      Los vigentes van por fecha; si dos coinciden, primero el que tiene
      estado y después el de hora más temprana. */
   function clasificarAvisos(arts, lista, ahora) {
@@ -2169,7 +2170,9 @@ var COPIA_AL_SOLICITANTE = false;
         if (hasta < ahora.fecha) { pasados.push(v); return; }
         v.fecha = hasta;
       } else {
-        v.permanente = true;
+        /* data-sin-plazo: vigente y con término, pero sin fecha todavía. Se
+           ordena con los permanentes, sin decir que lo es. */
+        v.permanente = !art.hasAttribute("data-sin-plazo");
       }
       vigentes.push(v);
     });
